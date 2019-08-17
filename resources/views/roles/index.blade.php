@@ -1,0 +1,167 @@
+@extends('layouts.app')
+
+@section('styles')
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+@endsection
+
+@section('content')
+    <div class="container-fluid">
+
+        @include('layouts.section_header', ['title' => 'CMS User Roles'])
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <button class="btn btn-primary pull-right" id="add-new-role"> Add New Role
+                        </button>
+                        <h4 class="card-title">Roles List</h4>
+                        <h6 class="card-subtitle">Listing</h6>
+                        <div id="roleTable"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @include('roles.create_modal')
+    </div>
+@endsection
+
+@section('scripts')
+    {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+    {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+    {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+    {{ Html::script('material-pro/js/validation.js') }}
+    {{ Html::script('material-pro/js/form.js') }}
+    <script>
+        let sessionForm = "create";
+        let isError = false;
+        let validationInput = $("input[required]").not("[type=submit]");
+        let roleModal = $('#editing-modal');
+        $().ready(function () {
+            let route = {
+                get: "{{ route('roles.index') }}",
+                post: "{{ route('roles.store') }}",
+                update: "{{ route('roles.update', ':id') }}",
+                delete: "{{ route('roles.destroy', ':id') }}",
+                permission: '{{ route('ajax.app.permission') }}',
+                cpermission: '{{ route('ajax.app.cpermission', ':id') }}',
+            };
+
+            let field = [{
+                name: "name",
+                title: 'Role Name',
+                type: "text",
+                editing: false,
+            }, {
+                name: 'display_name',
+                title: 'Display Name',
+                type: 'text'
+            },{
+                type: "control"
+            }];
+
+            jsgridTable.customEditRow(function (item) {
+                sessionForm = 'edit';
+                formRevalidateReset();
+                console.log(item['id']);
+
+                roleModal.find('.serialize-input').each(function (index) {
+                    console.log((this).id);
+                    $(this).val(item[(this).id]);
+                });
+                roleModal.find('.modal-title').html('CMS Role Edit');
+                loadPermission(sessionForm, item['id'])
+            }).customOnError(function (args) {
+                isError = true;
+                finishAjaxFormSpinner();
+            }).customOnItemInserted(function (args) {
+                if (!isError) {
+                    finishForm();
+                }
+            }).customOnItemUpdated(function (args) {
+                if (!isError) {
+                    finishForm();
+                }
+            }).canInsert(false).setField(field).setRoute(route).init("#roleTable");
+
+            roleModal.find('form').submit(function (event) {
+                event.preventDefault();
+                isError = false;
+                if (validationInput.jqBootstrapValidation("hasErrors")) {
+                    finishAjaxFormSpinner();
+                } else {
+                    startAjaxFormSpinner();
+                    insertItem($(this));
+                }
+            });
+
+            $("#editing-modal").on("hidden.bs.modal", function(){
+                $(this).removeData();
+            });
+
+            $('#add-new-role').on('click', function () {
+                sessionForm = 'create';
+                loadPermission(sessionForm, null);
+                formRevalidateReset();
+                roleModal.find('.serialize-input').each(function (index) {
+                    $(this).val('');
+                });
+
+                roleModal.find('.modal-title').html('CMS Role Create');
+            });
+
+            function finishForm() {
+                $('#roleTable').jsGrid('loadData');
+                finishAjaxFormSpinner();
+                roleModal.modal('hide');
+            }
+
+            function insertItem(array) {
+                let item = getDataFromInArray(array);
+                if(sessionForm === 'create'){
+                    delete item['id'];
+                    $('#roleTable').jsGrid('insertItem', item);
+                }
+                else
+                {
+                    $('#roleTable').jsGrid('updateItem', item);
+                }
+            }
+            function formRevalidateReset() {
+                validationInput.jqBootstrapValidation('destroy');
+                validationInput.jqBootstrapValidation();
+            }
+
+            function loadPermission(sessionForm, id) {
+                $('.roles-list').empty();
+                axios.get(route.permission)
+                    .then(function(response) {
+                        let rolesList = '';
+                        let roles = response.data;
+                        $.each( roles, function( key, value ) {
+                            rolesList += '<div class="col-md-4"><div class="switch"><label>'+
+                                '<input id="role_' + value.id + '" type="checkbox" name="role_' + value.id + '" class="serialize-input"><span class="lever"></span>' +
+                                value.display_name +
+                                '</label></div></div>'
+                        });
+
+                        $('.roles-list').append(rolesList);
+
+                        if(sessionForm == 'create') {
+                            roleModal.modal('show');
+                        }
+                        else {
+                            let url = route.cpermission.replace(':id', id);
+                            axios.get(url)
+                                .then(function(response) {
+                                    $.each(response.data, function( key, value){
+                                        $('#role_'+value.permission_id).attr('checked', true);
+                                    });
+                                });
+                            roleModal.modal('show');
+                        }
+                    });
+            }
+        });
+    </script>
+@endsection

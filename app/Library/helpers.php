@@ -1,0 +1,191 @@
+<?php
+
+define('METHOD_POST', 'POST');
+define('METHOD_GET', 'GET');
+define('METHOD_PATCH', 'PATCH');
+define('METHOD_DELETE', 'DELETE');
+
+use App\Library\ApiRequest;
+
+if (!function_exists('push_notification')) {
+    function push_notification($payload,  $channel = 'general')
+    {
+        dispatch(new \App\Jobs\TriggerPushJob($payload, $channel == null ? 'general' : $channel));
+    }
+}
+
+if (!function_exists('firebase')) {
+    function firebase()
+    {
+        return new \App\Firebase\FireBaseNotification();
+    }
+}
+
+if (!function_exists('api_request')) {
+    function api_request()
+    {
+        return new ApiRequest();
+    }
+}
+
+if (!function_exists('cms_activity')) {
+    function cms_activity($subject, $origin, $detail = null)
+    {
+        $activity = [
+            'subject' => ucwords($subject),
+            'type' => 'cms',
+            'origin_call' => str_slug(strtolower($origin)),
+            'user_id' => $origin != 'scheduler' ? auth()->user()->id : null,
+            'origin_detail' => $detail,
+            'user_agent' => request()->userAgent(),
+            'ip_address' => request()->getClientIp()
+        ];
+
+        \App\Models\UserActivity::create($activity);
+    }
+}
+
+if (! function_exists('store_error')) {
+    function store_error(\Exception $exception)
+    {
+        \Log::info($exception->getMessage());
+
+        try {
+            if ($exception->getCode() > 0) {
+                \App\Models\ErrorActivity::create([
+                    'error_code' => $exception->getCode(),
+                    'error_line' => $exception->getLine(),
+                    'error_file' => $exception->getFile(),
+                    'error_message' => $exception->getMessage(),
+                    'error_trace' => $exception->getTraceAsString(),
+                ]);
+            }
+        } catch (Exception $e) {
+        }
+    }
+}
+
+if (!function_exists('api_activity')) {
+    function api_activity()
+    {
+        try {
+            $activity = [
+                'device_id' => request()->user('api')->id,
+                'api_url' => request()->url(),
+                'api_method' => request()->getMethod(),
+                'ip_address' => request()->getClientIp(),
+                'user_agent' => request()->userAgent()
+            ];
+
+            \App\Models\ApiActivity::create($activity);
+        } catch (Exception $exception) {
+            store_error($exception);
+        }
+    }
+}
+
+if (! function_exists('sortBy')) {
+    function sortBy($data, $column)
+    {
+        usort(
+            $data, function ($a, $b) use ($column) {
+                $a = $a[$column];
+                $b = $b[$column];
+
+                if ($a == $b) {
+                    return 0;
+                }
+                return ($a < $b) ? 1 : -1;
+            }
+        );
+
+        return $data;
+    }
+}
+
+if (! function_exists('get_full_storage_path')) {
+
+    /**
+     * @param $filePath
+     * @param string   $disk
+     * @return string
+     */
+    function get_full_storage_path($filePath, $disk = "local")
+    {
+        return Storage::disk($disk)->getDriver()->getAdapter()->getPathPrefix().$filePath;
+    }
+}
+
+if (! function_exists('get_store_file')) {
+
+    /**
+     * @param $filePath
+     * @param string   $disk
+     * @param null     $defaultFile
+     * @param bool     $public_path
+     * @return string
+     */
+    function get_store_file($filePath, $disk = "local", $defaultFile = null, $public_path = false)
+    {
+        if ($filePath) {
+            if (Storage::disk($disk)->has($filePath)) {
+                if ($public_path) {
+                    return get_full_storage_path($filePath, $disk);
+                }
+                return Storage::disk($disk)->url($filePath);
+            }
+        }
+
+        if ($defaultFile == -1) {
+            return null;
+        }
+
+        if ($public_path) {
+            return ($defaultFile) ? $defaultFile : null;
+        }
+
+        return ($defaultFile) ? $defaultFile : null;
+    }
+}
+
+if (! function_exists('store_file')) {
+
+    /**
+     * @param $file
+     * @param string $disk
+     * @param bool $add_time
+     * @param bool $replace_space
+     * @param null $prefix
+     * @param null $fileType
+     * @return bool
+     */
+    function store_file($file, $disk = "local", $add_time = true, $replace_space = false, $prefix = null, $fileType = null)
+    {
+        $filePath = rename_file($file, $add_time, $replace_space, $prefix, $fileType);
+        Storage::disk($disk)->put($filePath, \File::get($file));
+        return $filePath;
+    }
+}
+
+if (! function_exists('rename_file')) {
+
+    /**
+     * @param $file
+     * @param bool $add_time
+     * @param bool $replace_space
+     * @param null $prefix
+     * @param null $fileType
+     * @return string
+     */
+    function rename_file($file, $add_time = true, $replace_space = false, $prefix = null, $fileType = null)
+    {
+        return App\Library\Utils::getFile($file, $add_time, $replace_space, $prefix, $fileType);
+    }
+}
+
+if (!function_exists('topic_management')) {
+    function topic_management()
+    {
+        return new \App\Firebase\FireBaseTopicManagement();
+    }
+}
