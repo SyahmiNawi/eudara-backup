@@ -2,60 +2,50 @@
 <html lang="{{ app()->getLocale() }}">
 
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <!-- Favicon icon -->
-    <link rel="icon" type="image/png" sizes="16x16" href="{{asset('material-pro/img/favicon.png')}}">
-    <title>{{ config('app.name') }}</title>
-
-    <link href="{{asset('css/app4.css')}}" rel="stylesheet">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="apple-touch-icon" sizes="76x76" href="{{asset('img/apple-icon.png')}}">
+    <link rel="icon" type="image/png" href="{{asset('img/logosmall.png')}}">
+    <title>
+    Sistem eUdara | Sistem Permohonan Bantuan Udara
+    </title>
+    <!--     Fonts and icons     -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,600,700,800" rel="stylesheet" />
+    <link href="https://use.fontawesome.com/releases/v5.0.6/css/all.css" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{{asset('css/bootstrap.min.css')}}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" type="text/css" href="{{asset('css/custom.css')}}">
     <link href="{{ asset('material-pro/plugins/toastr/css/toastr.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('material-pro/css/style.css') }}" rel="stylesheet">
-    <link href="{{ asset('material-pro/css/colors/blue.css') }}" id="theme" rel="stylesheet">
     @yield('styles')
 
     @include('layouts.support-ie')
 
-    <style>
-        #main-wrapper {
-            background: #eef5f9;
-            height: 100%;
-            position: absolute;
-            padding-top: 7%;
-            background-image: url("/img/bg-login.png");
-            background-position: center;
+    <style type="text/css">
+        @import url(https://fonts.googleapis.com/css?family=Dosis:300|Lato:300,400,600,700|Roboto+Condensed:300,700|Open+Sans+Condensed:300,600|Open+Sans:400,300,600,700|Maven+Pro:400,700);
+        @import url("https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css");
+        * {
+            -moz-box-sizing: border-box;
+            -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Poppins,sans-serif;
+            color: White;
+            font-smoothing: antialiased;
+        }
+
+        a {
+            color: #BBB;
+        }
+
+        html { 
+            background: url("{{ asset('img/login.jpg') }}") no-repeat center bottom fixed; 
+            -webkit-background-size: cover;
+            -moz-background-size: cover;
+            -o-background-size: cover;
             background-size: cover;
-        }
-
-        .card-shadow-bottom {
-            -webkit-box-shadow: 0 16px 20px -4px rgba(50, 50, 50, 0.35);
-            -moz-box-shadow:    0 16px 20px -4px rgba(50, 50, 50, 0.35);
-            box-shadow:         0 16px 20px -4px rgba(50, 50, 50, 0.35);
-            border: 0 !important;
-            border-radius: 0 !important;
-        }
-
-        .form-control {
-            min-height: 50px;
-            border-radius: 0 !important;
-        }
-
-        .footer {
-            left: 0;
-            color: white;
-            border-top: 0;
-            background: transparent;
-        }
-
-        .btn-primary {
-            background: #3A4FC0;
-            border: 1px solid #3A4FC0;
         }
     </style>
 </head>
@@ -64,27 +54,8 @@
 @include('layouts.preloader')
 <div id="main-wrapper">
     <div class="container">
-        <div class="row">
-            <div class="col-md-12 text-center">
-                <img src="{{ asset('img/logo-shadow.png') }}" width="100%" style="margin-bottom: 30px; width: 280px;">
-            </div>
-        </div>
     @yield('content')
     </div>
-
-    <footer class="footer">
-        <p class="copyright text-center mb-0">
-            <label> Powered By </label><br />
-            &copy;
-            {{ date('Y') }}
-            <a target="_blank" href="http://www.kwap.gov.my/en">Digital Hadith</a>,
-            <label class="mb-0">Made with <svg class="heart" style="fill: #e53770; width: 15px; height: 10px;" viewBox="0 0 32 29.6">
-                    <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
-	c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
-                </svg>  by <a target="_blank" href="http://www.teratotech.com/">TERATO</a>
-            </label>
-        </p>
-    </footer>
 </div>
 
 <script src="{{ asset('material-pro/js/jquery.min.js') }}"></script>

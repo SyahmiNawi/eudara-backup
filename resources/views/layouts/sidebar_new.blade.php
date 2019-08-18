@@ -1,0 +1,142 @@
+<div class="sidebar" data-color="danger" data-background-color="white" data-image="">
+  	<div class="logo">
+	    <a href="#" class="simple-text logo-normal">
+	      	Sistem <span style="text-transform:lowercase;">e</span>Udara
+	    </a>
+	</div>
+	<div class="sidebar-wrapper">
+	    <ul class="nav">
+			<li class="nav-item">
+				<a class="nav-link" href="{{ route('dashboard.index') }}">
+				 	<i class="material-icons">dashboard</i>
+				  	<p>Terkini</p>
+				</a>
+			</li>
+	      	{{-- <li class="nav-item">
+	        	<a class="nav-link" href="./user-permohonan.php">
+	          		<i class="material-icons">flight_takeoff</i>
+	          	<p>Permohonan Pesawat</p>
+	        </a>
+	      	</li>
+	      	<li class="nav-item">
+	        	<a class="nav-link" href="./senarai-penugasan-pesawat.php">
+	          		<i class="material-icons">content_paste</i>
+	          		<p>Penugasan Pesawat</p>
+	        	</a>
+	      	</li>
+	      	<li class="nav-item">
+	        	<a class="nav-link" href="./senarai-mission-brief.php">
+	          		<i class="material-icons">assignment</i>
+	          		<p>Mission Brief</p>
+	        	</a>
+	      	</li>
+	     	<li class="nav-item">
+	        	<a class="nav-link" href="./senarai-passenger-manifest.php">
+	          		<i class="material-icons">accessibility_new</i>
+	          		<p>Passenger Manifest</p>
+	        	</a>
+	      	</li>
+	      	<li class="nav-item">
+	        	<a class="nav-link" href="./senarai-maklumbalas.php">
+	          		<i class="material-icons">question_answer</i>
+	          		<p>Maklumbalas</p>
+	        	</a>
+	      	</li>
+	      	<li class="nav-item">
+	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan-operasi" aria-expanded="false"> <!-- href="./senarai-laporan-operasi-udara.php"> -->
+	          		<i class="material-icons">assessment</i>
+	          		<p>Laporan Operasi <b class="caret"></b></p>
+	        	</a>
+	        	<div class="collapse ml-4" id="laporan-operasi" style="">
+	          		<ul class="nav">
+	            		<li class="nav-item">
+	              			<a class="nav-link" href="./senarai-laporan-operasi-udara.php">
+	                			<span class="sidebar-normal"><i class="material-icons">wb_cloudy</i> Udara </span>
+	              			</a>
+	            		</li>
+		            	<li class="nav-item ">
+		              		<a class="nav-link" href="./laporan-flying-hours.php">
+		                		<span class="sidebar-normal"><i class="material-icons">landscape</i> Darat </span>
+		              		</a>
+		            	</li>
+	         		 </ul>
+	        	</div>
+	      	</li>
+ --}}	    
+{{--  			<li class="nav-item">
+	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->
+	          		<i class="material-icons">print</i>
+	          		<p>Laporan <b class="caret"></b></p>
+	       		</a>
+	       		<div class="collapse ml-4" id="laporan" style="">
+	          		<ul class="nav">
+		            	<li class="nav-item">
+		              		<a class="nav-link" href="./laporan.php">
+		                		<span class="sidebar-normal"><i class="material-icons">work</i> Jana </span>
+		              		</a>
+		            	</li>
+		            	<li class="nav-item ">
+		              		<a class="nav-link" href="./laporan-flying-hours.php">
+		                		<span class="sidebar-normal"><i class="material-icons">alarm</i> Flying hours </span>
+		              		</a>
+		            	</li>
+	          		</ul>
+	        	</div>
+	      	</li> --}}
+	      	<li class="nav-item">
+	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->
+	          		<i class="material-icons">print</i>
+	          		<p>Tetapan <b class="caret"></b></p>
+	       		</a>
+	       		<div class="collapse ml-4" id="laporan" style="">
+	          		<ul class="nav">
+		            	<li class="nav-item">
+		              		<a class="nav-link" href="{{ route('jawatan.index') }}">
+		                		<span class="sidebar-normal"><i class="material-icons">work</i> Jawatan </span>
+		              		</a>
+		            	</li>
+		            	<li class="nav-item">
+		              		<a class="nav-link" href="{{ route('kategori_pengguna.index') }}">
+		                		<span class="sidebar-normal"><i class="material-icons">work</i> Kategori Pengguna </span>
+		              		</a>
+		            	</li>
+
+		            	<li class="nav-item">
+		              		<a class="nav-link" href="{{ route('gred.index') }}">
+		                		<span class="sidebar-normal"><i class="material-icons">work</i> Gred </span>
+		              		</a>
+		            	</li>
+		            	<li class="nav-item">
+		              		<a class="nav-link" href="{{ route('pengkalan.index') }}">
+		                		<span class="sidebar-normal"><i class="material-icons">work</i> Pengkalan </span>
+		              		</a>
+		            	</li>
+		            	<li class="nav-item">
+		              		<a class="nav-link" href="{{ route('negeri.index') }}">
+		                		<span class="sidebar-normal"><i class="material-icons">work</i> Negeri </span>
+		              		</a>
+		            	</li>
+	          		</ul>
+	        	</div>
+	      	</li>
+	      	<li class="nav-item">
+	        	<a class="nav-link" href="{{ route('roles.index') }}">
+	          		<i class="material-icons">supervised_user_circle</i>
+	         		<p>Roles & Permission</p>
+	        	</a>
+	      	</li>
+	      	<li class="nav-item">
+	        	<a class="nav-link" href="{{ route('users.index') }}">
+	          		<i class="material-icons">supervised_user_circle</i>
+	         		<p>Pengguna</p>
+	        	</a>
+	      	</li>
+	      	<li class="nav-item">
+	        	<a class="nav-link" href="./index.php">
+	          		<i class="material-icons">exit_to_app</i>
+	          		<p>Log Keluar</p>
+	        	</a>
+	     	</li>
+	    </ul>
+	 </div>
+</div>

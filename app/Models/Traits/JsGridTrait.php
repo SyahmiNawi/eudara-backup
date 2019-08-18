@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: hafiq
- * Date: 20/07/2018
- * Time: 7:01 PM
- */
 
 namespace App\Models\Traits;
 

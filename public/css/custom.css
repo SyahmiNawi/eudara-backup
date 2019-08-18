@@ -1,0 +1,252 @@
+/* Custom CSS by Flexiter */
+
+/* CUSTOM CSS GOES HERE */
+
+/* LOGIN PAGE */
+
+/*@import url(https://fonts.googleapis.com/css?family=Dosis:300|Lato:300,400,600,700|Roboto+Condensed:300,700|Open+Sans+Condensed:300,600|Open+Sans:400,300,600,700|Maven+Pro:400,700);
+@import url("https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css");
+* {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html {
+  background: black;
+}
+
+body {
+  font-family: Poppins,sans-serif;
+  color: White;
+  font-smoothing: antialiased;
+}
+
+a {
+  color: #BBB;
+}*/
+.content-login {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 540px;
+  height: 420px;
+  background-color: rgba(10, 10, 10, 0.5);
+  margin: auto auto;
+  padding: 40px;
+  -moz-border-radius: 4px;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+  -moz-box-shadow: 0 0 10px black;
+  -webkit-box-shadow: 0 0 10px black;
+  box-shadow: 0 0 10px black;
+}
+.content-login .title {
+  text-align: center;
+  font-size: 2.0rem;
+  font-weight: 600;
+  padding-bottom: 30px;
+}
+.content-login small {
+	font-size: small;
+}
+.content-login input {
+  width: 100%;
+  font-size: 1.25rem !important;
+  font-family: Poppins,sans-serif;
+  margin: 10px 0px;
+  border: none;
+  padding: 10px;
+  -moz-border-radius: 4px;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+}
+.content-login input[type=checkbox] {
+  display: none;
+}
+.content-login label {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  position: relative;
+  margin-left: 5px;
+  margin-right: 10px;
+  top: 5px;
+}
+.content-login label:before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  -moz-border-radius: 3px;
+  -webkit-border-radius: 3px;
+  border-radius: 3px;
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  background-color: #aaa;
+  -moz-box-shadow: inset 0px 2px 3px 0px rgba(0, 0, 0, 0.3), 0px 1px 0px 0px rgba(255, 255, 255, 0.8);
+  -webkit-box-shadow: inset 0px 2px 3px 0px rgba(0, 0, 0, 0.3), 0px 1px 0px 0px rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0px 2px 3px 0px rgba(0, 0, 0, 0.3), 0px 1px 0px 0px rgba(255, 255, 255, 0.8);
+}
+.content-login input[type=checkbox]:checked + label:before {
+  content: "\2713";
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
+  font-size: 20px;
+  color: Black;
+  text-align: center;
+  line-height: 20px;
+}
+.content-login span {
+  font-size: 1.25rem;
+}
+.content-login button {
+  width: 100%;
+  font-size: 1.25rem;
+  padding: 10px;
+  margin: 20px 0px;
+  background-color: #66A756;
+  color: White;
+  border: none;
+  -moz-border-radius: 4px;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+}
+.content-login .social {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.content-login .social span {
+  display: inline-block;
+  vertical-align: baseline;
+  padding: 0 20px;
+}
+.content-login .social span:before, .content-login .social span:after {
+  content: '';
+  display: block;
+  width: 500px;
+  position: absolute;
+  top: 0.9em;
+  border-top: 1px solid White;
+}
+.content-login .social span:before {
+  right: 75%;
+}
+.content-login .social span:after {
+  left: 75%;
+}
+.content-login .buttons {
+  width: 100%;
+  margin: 30px 0px;
+}
+.content-login .buttons button {
+  float: left;
+  width: 30%;
+  margin: 0px 1.5%;
+}
+.content-login .buttons button i {
+  padding-right: 7px;
+}
+.content-login .buttons button.facebook {
+  background-color: #4464B2;
+}
+.content-login .buttons button.twitter {
+  background-color: #28A9E0;
+}
+.content-login .buttons button.google {
+  background-color: #DA4735;
+}
+.content-login .buttons:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.content-login .already {
+  text-align: center;
+  font-size: 1.25rem;
+}
+/*END LOGIN PAGE*/
+
+.flexit-label-bencana {
+    background-color: #ea4542;
+    color: white!important;
+    font-weight: bold;
+    padding: 3px 10px;
+}
+.flexit-label-bukan-bencana {
+    background-color: #fd9714;
+    color: white!important;
+    font-weight: bold;
+    padding: 3px 10px;
+}
+.flexit-label-baru {
+    background-color: #ea4542;
+    color: white!important;
+    font-weight: bold;
+    padding: 3px 10px;
+}
+.flexit-label-selesai {
+    background-color: #47a34b;
+    color: white!important;
+    font-weight: bold;
+    padding: 3px 10px;
+}
+.flexit-label-dlmsemakan {
+    background-color: #fd9714;
+    color: white!important;
+    font-weight: bold;
+    padding: 3px 10px;
+}
+
+.flx-form .row  {padding-bottom: 30px; }
+
+/* LABELING */
+
+.label-table {
+    display: inline-block;
+    width: 100%;
+    min-width: 4.5em;
+    font-size: 1em;
+    max-width: 100px;
+    padding: 5px;
+}
+
+.label {
+    font-weight: normal;
+    display: inline;
+    padding: .2em .6em .3em;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+}
+.label-success {
+    background-color: #449D44;
+}
+.label-info {
+    background-color: #00D5E6;
+}
+
+.label-default {
+    background-color: #e3e8ee;
+    color: #333;
+}
+.label-warning {
+    background-color: #FF9800;
+}
+.label-danger {
+    background-color: #f0300b;
+}
+.label-primary {
+    background-color: #2d85d2;
+}
+.label-purple {
+    background-color: #9C27B0;
+}

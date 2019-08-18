@@ -16,7 +16,6 @@ class CreateKategoriPenggunaTable extends Migration
         Schema::create('kategori_pengguna', function (Blueprint $table) {
             $table->increments('id');
             $table->string('nama');
-            $table->string('tugas');
             $table->timestamps();
         });
     }

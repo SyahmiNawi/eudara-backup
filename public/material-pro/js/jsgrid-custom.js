@@ -177,6 +177,29 @@ let errorClosure = function (args) {console.log(args);};
 let onItemUpdated = function (args) {console.log(args);};
 let onItemInserted = function (args) {console.log(args);};
 let onItemDeleted = function (args) {console.log(args);};
+
+let onRowRenderer = function(item, rowIndex) {
+    let $row = $('<tr>');
+    $row.data('cid', item.id);
+    this._renderCells($row, item);
+    return $row;
+};
+
+let onItemDeleting = function (args) {
+    if (!args.item.deleteConfirmed) {
+        args.cancel = true;
+        let destroyModal = $('#destroy-modal');
+        destroyModal.modal('show');
+        destroyModal.find('#destroy-form').submit(function (e) {
+            e.preventDefault();
+            args.item.deleteConfirmed = true;
+            $(jsName).jsGrid('deleteItem', args.item);
+            destroyModal.modal('hide');
+            finishAjaxFormSpinner();
+        });
+    }
+};
+
 let onClearFilter = function (args) {
     this._renderGrid();
     initFilterBootstrapDate(jsName);
@@ -188,8 +211,12 @@ let loadData = function(filter) {
     })
         .then(function (response) {
             response.data.data = $.map(response.data.data, function(item, itemIndex) {
+
+                page = response.data.page
+                add = response.data.page != 1 ?  (page*pageSize)-pageSize : 0;
+
                 return $.extend(item, {
-                    indexing: itemIndex + 1
+                        indexing: (itemIndex + 1) + add
                 })
             });
             return {
@@ -324,6 +351,14 @@ let jsgridTable = {
         onItemDeleted = method;
         return jsgridTable
     },
+    customOnItemDeleting: function(method) {
+        onItemDeleting = method;
+        return jsgridTable
+    },
+    customOnRowRenderer: function(method) {
+        onRowRenderer = method;
+        return jsgridTable
+    },
     customOnClearFilterClick: function(method) {
         onClearFilter = method;
         return jsgridTable;
@@ -349,26 +384,8 @@ let jsgridTable = {
             editItem: editRowClosure,
             rowClick: rowClick,
             onError: errorClosure,
-            rowRenderer: function(item, rowIndex) {
-                let $row = $('<tr>');
-                $row.data('cid', item.id);
-                this._renderCells($row, item);
-                return $row;
-            },
-            onItemDeleting: function (args) {
-                if (!args.item.deleteConfirmed) {
-                    args.cancel = true;
-                    let destroyModal = $('#destroy-modal');
-                    destroyModal.modal('show');
-                    destroyModal.find('#destroy-form').submit(function (e) {
-                        e.preventDefault();
-                        args.item.deleteConfirmed = true;
-                        $(name).jsGrid('deleteItem', args.item);
-                        destroyModal.modal('hide');
-                        finishAjaxFormSpinner();
-                    });
-                }
-            },
+            rowRenderer: onRowRenderer,
+            onItemDeleting: onItemDeleting,
             onItemUpdated: onItemUpdated,
             onItemInserted: onItemInserted,
             onItemDeleted: onItemDeleted,

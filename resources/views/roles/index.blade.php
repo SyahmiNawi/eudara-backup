@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app_new')
 
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
@@ -7,16 +7,13 @@
 
 @section('content')
     <div class="container-fluid">
-
-        @include('layouts.section_header', ['title' => 'CMS User Roles'])
         <div class="row">
             <div class="col-12">
                 <div class="card">
                     <div class="card-body">
                         <button class="btn btn-primary pull-right" id="add-new-role"> Add New Role
                         </button>
-                        <h4 class="card-title">Roles List</h4>
-                        <h6 class="card-subtitle">Listing</h6>
+                        <h4 class="card-title">ROLES & PERMISSION</h4>
                         <div id="roleTable"></div>
                     </div>
                 </div>

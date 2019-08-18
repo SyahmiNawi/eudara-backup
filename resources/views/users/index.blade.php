@@ -1,21 +1,25 @@
-@extends('layouts.app')
+@extends('layouts.app_new')
 
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
     {{ Html::style('material-pro/plugins/bootstrap-select/bootstrap-select.min.css') }}
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    <style type="text/css">
+        select.form-control:not([size]):not([multiple]) {
+          height: 36px !important;
+        }
+    </style>
 @endsection
 
 @section('content')
     <div class="container-fluid">
-        @include('layouts.section_header', ['title' => 'CMS User'])
         <div class="row">
             <div class="col-12">
                 <div class="card">
                     <div class="card-body">
-                        <button class="btn btn-primary pull-right" id="add-new-user"> Add New User</button>
-                        <h4 class="card-title">CMS User</h4>
-                        <h6 class="card-subtitle">Manage User</h6>
+                        <button class="btn btn-primary pull-right" id="add-new-user"> Tambah Pengguna</button>
+                        <h4 class="card-title">PENGGUNA</h4>
+                        {{-- <h6 class="card-subtitle">Manage User</h6> --}}
                         <div id="userTable"></div>
                     </div>
                 </div>
@@ -54,25 +58,6 @@
                 name: "email",
                 title: 'Email',
                 type: "text"
-            }, {
-                name: "active",
-                type: "select",
-                title: "Status",
-                width: 50,
-                items: [
-                    { Name: "", Id: null },
-                    { Name: "In-Active", Id: 0 },
-                    { Name: "Active", Id: 1 }
-                ],
-                valueField: "Id",
-                textField: "Name",
-                itemTemplate: function (value, item) {
-                    if (value === 1) {
-                        return '<span class="label label-success">Active</span>';
-                    } else {
-                        return '<span class="label label-danger">InActive</span>';
-                    }
-                }
             }, {
                 name: "current_role",
                 title: "Role",

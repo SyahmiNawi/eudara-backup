@@ -3,7 +3,6 @@
 namespace App\Console\Commands;
 
 use App\ConfigurationSystemScheduler;
-use App\Repository\ErrorLogRepository;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
@@ -44,8 +43,6 @@ class ClearLaravelLog extends Command
     {
         $file = new Filesystem();
         $file->cleanDirectory('storage/logs');
-
-        cms_activity('Clear Laravel Error Log', 'scheduler');
 
         if ($this->argument('config_id')) {
             ConfigurationSystemScheduler::findBySlug($this->argument('config_id'))->update(['last_running_time' => Carbon::now()]);

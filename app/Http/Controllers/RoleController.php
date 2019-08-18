@@ -66,8 +66,6 @@ class RoleController extends Controller
             $input['name'] = str_replace(' ', '_' , strtolower($request->name));
             $role = $this->role->create($input);
 
-            cms_activity('Create Role ' . $request->display_name, 'role permission');
-
             if ($role) {
                 foreach ($permission as $value) {
                     $role->attachPermission($value);
@@ -130,8 +128,6 @@ class RoleController extends Controller
             $input['name'] = str_replace(' ', '_' , strtolower($request->name));
             $role = $this->role->update($id, $input);
 
-            cms_activity('Edit Role ' . $request->display_name, 'role permission');
-
             \DB::table("permission_role")->where("permission_role.role_id", $id)->delete();
             
             foreach ($permission as $value) {
@@ -151,7 +147,6 @@ class RoleController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        cms_activity('Delete Role', 'role permission');
         if ($request->wantsJson()) {
             $this->role->delete($id);
             return response()->success('Delete Success');

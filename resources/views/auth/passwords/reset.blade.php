@@ -1,4 +1,12 @@
-@extends('layouts.app')
+@extends('auth.layouts.app')
+
+@section('styles')
+    <style>
+        .content-login {
+            height: 320px !important;
+        }
+    </style>
+@endsection
 
 @section('content')
 <div class="container">

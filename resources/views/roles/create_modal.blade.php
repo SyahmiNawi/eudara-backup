@@ -12,7 +12,7 @@
                             <div class="form-group">
                                 <label>Name</label>
                                 <div class="controls">
-                                    <input type="text" id="name" class="form-control serialize-input" name="name" required data-validation-required-message="Name is Required" placeholder="Name * ">
+                                    <input type="text" id="name" class="form-control serialize-input" name="name" required data-validation-required-message="Name is Required">
                                 </div>
                             </div>
                         </div>
@@ -20,7 +20,7 @@
                             <div class="form-group">
                                 <label>Display Name</label>
                                 <div class="controls">
-                                    <input type="text" id="display_name" class="form-control serialize-input"  name="display_name" required data-validation-required-message="Display Name is Required" placeholder="Display Name * ">
+                                    <input type="text" id="display_name" class="form-control serialize-input"  name="display_name" required data-validation-required-message="Display Name is Required">
                                 </div>
                             </div>
                         </div>
@@ -28,7 +28,7 @@
                             <div class="form-group ">
                                 <label>Description</label>
                                 <div class="controls">
-                                    <input type="text" id="description" class="form-control serialize-input" name="description" required data-validation-required-message="Description is Required" placeholder="Description *">
+                                    <input type="text" id="description" class="form-control serialize-input" name="description" required data-validation-required-message="Description is Required">
                                 </div>
                             </div>
                         </div>

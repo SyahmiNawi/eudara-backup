@@ -1,6 +1,22 @@
-<footer class="footer text-center"> ©  <a target="_blank" href="">Digital Hadith</a>,
-    <label class="mb-0">Made with <svg class="heart" style="fill: #e53770; width: 15px; height:10px" viewBox="0 0 32 29.6">
-            <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
-	c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"></path>
-        </svg>  by <a target="_blank" href="http://www.teratotech.com/">Terato</a>
-    </label> </footer>
+<footer class="footer">
+    <div class="container-fluid">
+      	<nav class="float-left">
+        	<ul>
+          		<li>
+            		<a href="#">
+              			Bantuan
+            		</a>
+          		</li>
+	          	<li>
+				    <a href="http://www.bomba.gov.my">
+				        Laman Web Rasmi Jabatan Bomba dan Penyelamat Malaysia
+				    </a>
+				</li>
+			</ul>
+		</nav>
+		<div class="copyright float-right" id="date">
+    		, made with <i class="material-icons">favorite</i> by
+    		Malaysian.
+		</div>
+	</div>
+</footer>

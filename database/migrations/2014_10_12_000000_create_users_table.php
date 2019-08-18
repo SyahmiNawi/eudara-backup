@@ -22,7 +22,7 @@ class CreateUsersTable extends Migration
             $table->string('no_kp')->unique()->nullable();
             $table->string('no_badan')->nullable();
             $table->integer('gred_id')->unsigned()->nullable();
-            $table->integer('kategory_id')->unsigned()->nullable();
+            $table->integer('kategori_id')->unsigned()->nullable();
             $table->integer('pengkalan_id')->unsigned()->nullable();
             $table->integer('negeri_id')->unsigned()->nullable();
             $table->boolean('jantina')->nullable();

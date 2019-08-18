@@ -16,7 +16,7 @@ class CreateJawatanTable extends Migration
         Schema::create('jawatan', function (Blueprint $table) {
             $table->increments('id');
             $table->string('kod');
-            $table->string('nama');
+            $table->string('nama')->nullable();
             $table->timestamps();
         });
     }

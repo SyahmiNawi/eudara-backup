@@ -11,6 +11,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
+
+        $this->call(GredSeeder::class);
+        $this->call(JawatanSeeder::class);
+        $this->call(KategoriSeeder::class);
+        $this->call(PengkalanSeeder::class);
 		$this->call(UserTableSeeder::class);
 		$this->call(PermissionTableSeeder::class);
 		$this->call(RoleTableSeeder::class);

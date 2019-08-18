@@ -23,27 +23,27 @@ class PermissionTableSeeder extends Seeder
         	],
         	[
                 'id' => 2,
-        		'name' => 'announcement',
-        		'display_name' => 'Announcement',
-        		'description' => 'Announcement'
+        		'name' => 'tetapan',
+        		'display_name' => 'Tetapan',
+        		'description' => 'Tetapan'
         	],
         	[
                 'id' => 3,
-        		'name' => 'appointment',
-        		'display_name' => 'Appointment',
-        		'description' => 'Appointment'
+        		'name' => 'menu',
+        		'display_name' => 'Menu 1',
+        		'description' => 'Menu 1'
         	],
         	[
                 'id' => 4,
-        		'name' => 'kwap_application',
-        		'display_name' => 'KWAP Applications',
-        		'description' => 'KWAP Applications'
+        		'name' => 'roles',
+        		'display_name' => 'Roles & Permission',
+        		'description' => 'Roles & Permission'
         	],
         	[
                 'id' => 5,
-        		'name' => 'pdpa',
-        		'display_name' => 'Personal Data Protection Act',
-        		'description' => 'Personal Data Protection Act'
+        		'name' => 'user',
+        		'display_name' => 'Pengguna',
+        		'description' => 'Pengguna'
         	],
         ];
 

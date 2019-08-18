@@ -15,7 +15,7 @@ class CreateNegeriTable extends Migration
     {
         Schema::create('negeri', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('nageri');
+            $table->string('negeri');
             $table->timestamps();
         });
     }

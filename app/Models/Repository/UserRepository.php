@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: hafiq
- * Date: 19/07/2018
- * Time: 2:20 PM
- */
 
 namespace App\Models\Repository;
 
@@ -49,10 +43,6 @@ class UserRepository extends BaseRepository
 
         if ($request->email) {
             $query = $query->where('email', "LIKE", "%$request->email%");
-        }
-
-        if ($request->active != "") {
-            $query = $query->where('active', $request->active);
         }
 
         if ($request->sortField) {

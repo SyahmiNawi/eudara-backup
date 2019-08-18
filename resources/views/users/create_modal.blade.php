@@ -18,7 +18,7 @@
                                 <div class="form-group">
                                     <label>First Name</label>
                                     <div class="controls">
-                                        <input type="text" id="first_name" class="form-control serialize-input" name="first_name" required data-validation-required-message="First Name is Required" placeholder="First Name * ">
+                                        <input type="text" id="first_name" class="form-control serialize-input" name="first_name" required data-validation-required-message="First Name is Required">
                                     </div>
                                 </div>
                             </div>
@@ -26,7 +26,7 @@
                                 <div class="form-group">
                                     <label>Last Name</label>
                                     <div class="controls">
-                                        <input type="text" id="last_name" class="form-control serialize-input"  name="last_name" required data-validation-required-message="Last Name is Required" placeholder="Last Name * ">
+                                        <input type="text" id="last_name" class="form-control serialize-input"  name="last_name" required data-validation-required-message="Last Name is Required">
                                     </div>
                                 </div>
                             </div>
@@ -34,7 +34,7 @@
                                 <div class="form-group ">
                                     <label>User Name</label>
                                     <div class="controls">
-                                        <input type="text" id="username" class="form-control serialize-input" name="username" required data-validation-required-message="Username is Required" placeholder="Username *">
+                                        <input type="text" id="username" class="form-control serialize-input" name="username" required data-validation-required-message="Username is Required">
                                     </div>
                                 </div>
                             </div>
@@ -51,7 +51,7 @@
                                 <div class="form-group ">
                                     <label>Phone Number</label>
                                     <div class="controls">
-                                        <input type="text" id="mobile_phone" class="form-control serialize-input" name="mobile_phone" placeholder="Mobile Phone">
+                                        <input type="text" id="mobile_phone" class="form-control serialize-input" name="mobile_phone" >
                                     </div>
                                 </div>
                             </div>
@@ -66,7 +66,7 @@
                                 <div class="form-group ">
                                     <label>Email</label>
                                     <div class="controls">
-                                        <input type="email" id="email" class="form-control serialize-input" name="email" required data-validation-required-message="Email is Required" placeholder="Email Address *" autocomplete="off">
+                                        <input type="email" id="email" class="form-control serialize-input" name="email" required data-validation-required-message="Email is Required" autocomplete="off">
                                     </div>
                                 </div>
                             </div>
@@ -75,7 +75,7 @@
                                 <div class="form-group">
                                     <label>Password</label>
                                     <div class="controls">
-                                        <input type="password" id="password" class="form-control serialize-input"  name="password" required data-validation-required-message="Password is Required" placeholder="Password * " autocomplete="off">
+                                        <input type="password" id="password" class="form-control serialize-input"  name="password" required data-validation-required-message="Password is Required"  autocomplete="off">
                                     </div>
                                 </div>
                             </div>
@@ -83,7 +83,7 @@
                                 <div class="form-group">
                                     <label>Password Confirm</label>
                                     <div class="controls">
-                                        <input type="password" id="password-confirm" class="form-control serialize-input"  name="password_confirmation" required data-validation-required-message="Confirmation Password is Required" placeholder="Confirm Password * " autocomplete="off">
+                                        <input type="password" id="password-confirm" class="form-control serialize-input"  name="password_confirmation" required data-validation-required-message="Confirmation Password is Required"  autocomplete="off">
                                     </div>
                                 </div>
                             </div>

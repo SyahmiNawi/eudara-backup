@@ -81,7 +81,6 @@ class ConfigurationSystemSchedulerController extends Controller
     {
         $cron = $this->cron->updateBySlug($id, $request->all());
 
-        $this->log('Update Cron '.$cron->command_name);
 
         return response()->success('Update Success');
     }
@@ -99,6 +98,5 @@ class ConfigurationSystemSchedulerController extends Controller
 
     private function log($message)
     {
-        cms_activity($message, 'cron scheduler');
     }
 }
