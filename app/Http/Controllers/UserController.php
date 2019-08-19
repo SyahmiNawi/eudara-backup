@@ -12,16 +12,30 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use App\Models\Repository\GredRepository;
 use App\Models\Repository\UserRepository;
+use App\Models\Repository\JawatanRepository;
 use App\Http\Requests\UserUpdatePasswordRequest;
+use App\Models\Repository\KategoriPenggunaRepository;
 
 class UserController extends Controller
 {
     protected $userRepository;
+    protected $jawatan;
+    protected $kategori;
+    protected $gred;
 
-    public function __construct(UserRepository $userRepository)
+    public function __construct(
+        UserRepository $userRepository, 
+        JawatanRepository $jawatan,
+        KategoriPenggunaRepository $kategori,
+        GredRepository $gred
+    )
     {
         $this->userRepository = $userRepository;
+        $this->jawatan = $jawatan;
+        $this->kategori = $kategori;
+        $this->gred = $gred;
     }
 
     /**
@@ -36,7 +50,11 @@ class UserController extends Controller
             return $this->userRepository->jsGrid($request);
         }
 
-        return view('users.index');
+        $jawatans = $this->jawatan->getJsGridCategory();
+        $kategoris = $this->kategori->getJsGridCategory();
+        $greds = $this->gred->getJsGridCategory();
+
+        return view('users.index', compact('jawatans', 'kategoris', 'greds'));
     }
 
     public function currentUser(Request $request)
@@ -67,7 +85,6 @@ class UserController extends Controller
     {
         $password = str_random(8);
         $input = $request->all();
-        $input['created_by'] = Auth::id();
         $input['password'] = Hash::make($password);
         $user = $this->userRepository->create($input);
 
@@ -75,8 +92,6 @@ class UserController extends Controller
         // Mail::send(new UserMail($input));
 
         $user->attachRole($request->roles);
-
-        cms_activity('Create User ' . $request->username, 'cms user');
 
         if ($request->wantsJson()) {
             return response()->success('User Created!', $user);
@@ -130,8 +145,6 @@ class UserController extends Controller
 
         $user = $this->userRepository->update($id, $input);
 
-        cms_activity('Edit User ' . $request->username, 'cms user');
-
         \DB::table('role_user')->where('user_id', $user->id)->delete();
         $user->attachRole($request->roles);
 
@@ -152,7 +165,6 @@ class UserController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        cms_activity('Delete User ' . ($this->userRepository->getQuery()->find($id))->username, 'cms user');
         if ($request->wantsJson()) {
             if ($this->userRepository->delete($id)) {
                 return response()->success('Delete Success');

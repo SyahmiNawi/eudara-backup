@@ -19,6 +19,9 @@
                     <div class="card-body">
                         <button class="btn btn-primary pull-right" id="add-new-user"> Tambah Pengguna</button>
                         <h4 class="card-title">PENGGUNA</h4>
+                        <div class="jawatan-data" data-jawatan="{{ json_encode($jawatans) }}"></div>
+                        <div class="kategori-data" data-kategori="{{ json_encode($kategoris) }}"></div>
+                        <div class="gred-data" data-gred="{{ json_encode($greds) }}"></div>
                         {{-- <h6 class="card-subtitle">Manage User</h6> --}}
                         <div id="userTable"></div>
                     </div>
@@ -51,22 +54,38 @@
             };
 
             let fields = [{
-                name: "first_name",
-                title: 'First Name',
+                name: "nama",
+                title: 'Nama',
                 type: "text",
-            }, {
+            },{
+                name: "kategori_id",
+                title: 'Kategori',
+                type: "select",
+                items: $('.kategori-data').data('kategori'),
+                valueField: "Id",
+                textField: "Name",
+            },{
+                name: "jawatan_id",
+                title: 'Jawatan',
+                type: "select",
+                items: $('.jawatan-data').data('jawatan'),
+                valueField: "Id",
+                textField: "Name",
+            },{
                 name: "email",
                 title: 'Email',
                 type: "text"
-            }, {
+            },{
+                name: "gred_id",
+                title: 'Gred',
+                type: "select",
+                items: $('.gred-data').data('gred'),
+                valueField: "Id",
+                textField: "Name",
+
+            },{
                 name: "current_role",
-                title: "Role",
-                type: "text",
-                editing: false,
-                filtering: false,
-            }, {
-                name: "updated_at",
-                title: "Updated At",
+                title: "Peranan",
                 type: "text",
                 editing: false,
                 filtering: false,
@@ -179,8 +198,8 @@
             }
 
             function formTitle(){
-                if(sessionForm === 'create') $('.modal-title').text('CMS User Create');
-                if(sessionForm === 'edit') $('.modal-title').text('CMS User Edit');
+                if(sessionForm === 'create') $('.modal-title').text('Tambah Pengguna');
+                if(sessionForm === 'edit') $('.modal-title').text('Ubah Pengguna');
             }
         });
     </script>

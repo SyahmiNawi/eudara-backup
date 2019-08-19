@@ -2,6 +2,11 @@
 
 namespace App\Models;
 
+use App\Models\Gred;
+use App\Models\Negeri;
+use App\Models\Jawatan;
+use App\Models\Pengkalan;
+use App\Models\KategoriPengguna;
 use Illuminate\Notifications\Notifiable;
 use Zizaco\Entrust\Traits\EntrustUserTrait;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -22,9 +27,29 @@ class User extends Authenticatable
         'fake_password', 'current_role'
     ];
 
-    public function createdBy()
+    public function greds()
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(Gred::class, 'gred_id');
+    }
+
+    public function jawatans()
+    {
+        return $this->belongsTo(Jawatan::class, 'jawatan_id');
+    }
+
+    public function kategoris()
+    {
+        return $this->belongsTo(KategoriPengguna::class, 'kategori_id');
+    }
+
+    public function pengkalans()
+    {
+        return $this->belongsTo(Pengkalan::class, 'pengkalan_id');
+    }
+
+    public function negeris()
+    {
+        return $this->belongsTo(Negeri::class, 'negeri_id');
     }
 
     public function getFakePasswordAttribute()

@@ -35,7 +35,7 @@ class UserRepository extends BaseRepository
 
     public function jsGrid($request)
     {
-        $query = $this->getQuery()->with('createdBy');
+        $query = $this->getQuery();
 
         if ($request->username) {
             $query = $query->where('username', "LIKE", "%$request->username%");
@@ -44,6 +44,20 @@ class UserRepository extends BaseRepository
         if ($request->email) {
             $query = $query->where('email', "LIKE", "%$request->email%");
         }
+
+        if ($request->jawatan_id) {
+            $query = $query->where('jawatan_id', $request->jawatan_id);
+        }
+
+        if ($request->gred_id) {
+            $query = $query->where('gred_id', $request->gred_id);
+        }
+
+
+        if ($request->kategori_id) {
+            $query = $query->where('kategori_id', $request->kategori_id);
+        }
+
 
         if ($request->sortField) {
             $query = $query->orderBy($request->sortField, $request->sortOrder);
