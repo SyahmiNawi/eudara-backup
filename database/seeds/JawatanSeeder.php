@@ -15,7 +15,7 @@ class JawatanSeeder extends Seeder
 
         $jawatan = [
         	['kod' => 'Capt', 'id' => 1],
-        	['kod' => 'Lt Col', 'id' => 2],
+        	['kod' => 'Lt Kol', 'id' => 2],
         	['kod' => 'PB', 'id' => 3],
         	['kod' => 'PKB I', 'id' => 4],
         	['kod' => 'PKB II', 'id' => 5],
@@ -28,7 +28,8 @@ class JawatanSeeder extends Seeder
         	['kod' => 'PKPgB II', 'id' => 12],
         	['kod' => 'PN', 'id' => 13],
         	['kod' => 'PPgB', 'id' => 14],
-        	['kod' => 'TPgB', 'id' => 15],
+            ['kod' => 'TPgB', 'id' => 15],
+        	['kod' => 'PKPjB', 'id' => 16],
         ];
 
         foreach ($jawatan as $key => $value) {

@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
         $this->call(JawatanSeeder::class);
         $this->call(KategoriSeeder::class);
         $this->call(PengkalanSeeder::class);
-		$this->call(UserTableSeeder::class);
+		$this->call(PenggunaSeeder::class);
 		$this->call(PermissionTableSeeder::class);
 		$this->call(RoleTableSeeder::class);
 		$this->call(RoleUserTableSeeder::class);
