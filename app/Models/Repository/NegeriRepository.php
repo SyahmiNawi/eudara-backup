@@ -29,4 +29,23 @@ class NegeriRepository extends BaseRepository
 
         return $this->getData($query);
     }
+
+    public function getJsGridCategory()
+    {
+        $data = $this->getQuery()->get();
+        $jsCat = [];
+        $jsCat[] = [
+            'Id' => '',
+            'Name' => null
+        ];
+
+        foreach ($data as $dt) {
+            $jsCat[] = [
+                'Id' => $dt->id,
+                'Name' => $dt->negeri
+            ];
+        }
+
+        return $jsCat;
+    }
 }

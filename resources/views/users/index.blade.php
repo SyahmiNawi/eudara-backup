@@ -22,6 +22,8 @@
                         <div class="jawatan-data" data-jawatan="{{ json_encode($jawatans) }}"></div>
                         <div class="kategori-data" data-kategori="{{ json_encode($kategoris) }}"></div>
                         <div class="gred-data" data-gred="{{ json_encode($greds) }}"></div>
+                        <div class="negeri-data" data-negeri="{{ json_encode($negeris) }}"></div>
+                        <div class="pengkalan-data" data-pengkalan="{{ json_encode($pengkalans) }}"></div>
                         {{-- <h6 class="card-subtitle">Manage User</h6> --}}
                         <div id="userTable"></div>
                     </div>
@@ -104,9 +106,6 @@
                         $(this).val(item[(this).id]);
                     }
                 });
-
-                $('#created_by').html(item.created_by.first_name);
-
                 userModal.find('.modal-title').html('CMS User Edit');
             }).customOnError(function (args) {
                 isError = true;
@@ -139,9 +138,6 @@
                 userModal.find('.serialize-input').each(function (index) {
                     $(this).val('');
                 });
-                $('.actived').html('');
-                active = '<label>Active</label><br><select id="active" name="active" class="selectpicker serialize-input" data-style="form-control btn-secondary"><option value=1 selected>Active</option><option value=2>In Active</option></select>';
-                $('.actived').append(active);
                 loadRoles(sessionForm, null);
             });
 
@@ -179,7 +175,7 @@
 
                 axios.get(route.role)
                     .then(function(response) {
-                        let roleList = '<label>Role</label><br><select id="roles" name="roles" class="selectpicker serialize-input" data-style="form-control btn-secondary">';
+                        let roleList = '';
                         let roles = response.data;
                         $.each(roles, function( key, value ){
                             if(key == currentRole){
@@ -189,9 +185,7 @@
                                 roleList += '<option value="' + key + '">' + value + '</option>';
                             }
                         });
-                        roleList += '</select>';
-                        $('.roles').append(roleList);
-                        $('.selectpicker').selectpicker('refresh');
+                        $('.roles-list').append(roleList);
                         formTitle();
                         userModal.modal('show');
                     });

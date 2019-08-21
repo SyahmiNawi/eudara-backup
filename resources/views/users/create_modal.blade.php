@@ -9,69 +9,127 @@
                 </div>
                 <div class="modal-body">
                         <div class="row p-t-20">
-                            <div class="col-md-12 mb-3">
-                                <div>
-                                    <span> Account Created By : <i id="created_by"></i></span>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
+                            <div class="col-md-6 mb-3">
                                 <div class="form-group">
-                                    <label>First Name</label>
+                                    <label>Nama</label>
                                     <div class="controls">
-                                        <input type="text" id="first_name" class="form-control serialize-input" name="first_name" required data-validation-required-message="First Name is Required">
+                                        <input type="text" id="nama" class="form-control serialize-input" name="nama">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-6 mb-3">
                                 <div class="form-group">
-                                    <label>Last Name</label>
+                                    <label>Nama Panggilan</label>
                                     <div class="controls">
-                                        <input type="text" id="last_name" class="form-control serialize-input"  name="last_name" required data-validation-required-message="Last Name is Required">
+                                        <input type="text" id="nama_panggilan" class="form-control serialize-input"  name="nama_panggilan">
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="form-group ">
-                                    <label>User Name</label>
-                                    <div class="controls">
-                                        <input type="text" id="username" class="form-control serialize-input" name="username" required data-validation-required-message="Username is Required">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group actived">
-                                    <label>Active</label><br>
-                                    <select id="active" name="active" class="selectpicker serialize-input" data-style="form-control btn-secondary">
-                                        <option value=1 selected>Active</option>
-                                        <option value=2>In Active</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group ">
-                                    <label>Phone Number</label>
-                                    <div class="controls">
-                                        <input type="text" id="mobile_phone" class="form-control serialize-input" name="mobile_phone" >
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group roles">
-                                    <label>Role</label><br>
-                                    <select class="selectpicker roles" data-style="form-control btn-secondary" title="">
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
+                            <div class="col-md-6 mb-3">
                                 <div class="form-group ">
                                     <label>Email</label>
                                     <div class="controls">
-                                        <input type="email" id="email" class="form-control serialize-input" name="email" required data-validation-required-message="Email is Required" autocomplete="off">
+                                        <input type="email" id="email" class="form-control serialize-input" name="email">
                                     </div>
                                 </div>
                             </div>
-
-                            <div class="col-md-6 password-sections">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label>No. Kad Pengenalan</label>
+                                    <div class="controls">
+                                        <input type="text" id="no_kp" class="form-control serialize-input"  name="no_kp">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label>No. Badan</label>
+                                    <div class="controls">
+                                        <input type="text" id="no_badan" class="form-control serialize-input"  name="no_badan">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="roles" class="title">Peranan</label>
+                                    <select id="roles" name="roles" class="form-control serialize-input roles-list">
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="jawatan_id" class="title">Jawatan</label>
+                                    <select id="jawatan_id" name="jawatan_id" class="form-control serialize-input">
+                                        @foreach ($jawatans as $jawatan)
+                                            <option value="{{$jawatan['Id']}}">{{ $jawatan['Name'] }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="kategori_id" class="title">Ketegori</label>
+                                    <select id="kategori_id" name="kategori_id" class="form-control serialize-input">
+                                        @foreach ($kategoris as $kategori)
+                                            <option value="{{$kategori['Id']}}">{{ $kategori['Name'] }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="gred_id" class="title">Gred</label>
+                                    <select id="gred_id" name="gred_id" class="form-control serialize-input">
+                                        @foreach ($greds as $gred)
+                                            <option value="{{$gred['Id']}}">{{ $gred['Name'] }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="pengkalan_id" class="title">Pengkalan</label>
+                                    <select id="pengkalan_id" name="pengkalan_id" class="form-control serialize-input">
+                                        @foreach ($pengkalans as $pengkalan)
+                                            <option value="{{$pengkalan['Id']}}">{{ $pengkalan['Name'] }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="negeri_id" class="title">Negeri</label>
+                                    <select id="negeri_id" name="negeri_id" class="form-control serialize-input">
+                                        @foreach ($negeris as $negeri)
+                                            <option value="{{$negeri['Id']}}">{{ $negeri['Name'] }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="jantina" class="title">Jantina</label>
+                                    <select id="jantina" name="jantina" class="form-control serialize-input">
+                                        <option value="1">Lelaki</option>
+                                        <option value="2">Perempuan</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="bangsa" class="title">Bangsa</label>
+                                    <select id="bangsa" name="bangsa" class="form-control serialize-input">
+                                        <option value=""></option>
+                                        <option value="Melayu">Melayu</option>
+                                        <option value="Cina">Cina</option>
+                                        <option value="India">India</option>
+                                        <option value="Lain-lain">Lain-lain</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                            </div>
+                            <div class="col-md-6 mb-3 password-sections">
                                 <div class="form-group">
                                     <label>Password</label>
                                     <div class="controls">
@@ -79,7 +137,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6 password-sections">
+                            <div class="col-md-6 mb-3 password-sections">
                                 <div class="form-group">
                                     <label>Password Confirm</label>
                                     <div class="controls">

@@ -14,7 +14,9 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use App\Models\Repository\GredRepository;
 use App\Models\Repository\UserRepository;
+use App\Models\Repository\NegeriRepository;
 use App\Models\Repository\JawatanRepository;
+use App\Models\Repository\PengkalanRepository;
 use App\Http\Requests\UserUpdatePasswordRequest;
 use App\Models\Repository\KategoriPenggunaRepository;
 
@@ -24,18 +26,24 @@ class UserController extends Controller
     protected $jawatan;
     protected $kategori;
     protected $gred;
+    protected $negeri;
+    protected $pengkalan;
 
     public function __construct(
         UserRepository $userRepository, 
         JawatanRepository $jawatan,
         KategoriPenggunaRepository $kategori,
-        GredRepository $gred
+        NegeriRepository $negeri,
+        GredRepository $gred,
+        PengkalanRepository $pengkalan
     )
     {
         $this->userRepository = $userRepository;
         $this->jawatan = $jawatan;
+        $this->negeri = $negeri;
         $this->kategori = $kategori;
         $this->gred = $gred;
+        $this->pengkalan = $pengkalan;
     }
 
     /**
@@ -53,8 +61,10 @@ class UserController extends Controller
         $jawatans = $this->jawatan->getJsGridCategory();
         $kategoris = $this->kategori->getJsGridCategory();
         $greds = $this->gred->getJsGridCategory();
+        $negeris = $this->negeri->getJsGridCategory();
+        $pengkalans = $this->pengkalan->getJsGridCategory();
 
-        return view('users.index', compact('jawatans', 'kategoris', 'greds'));
+        return view('users.index', compact('jawatans', 'kategoris', 'greds', 'negeris', 'pengkalans'));
     }
 
     public function currentUser(Request $request)

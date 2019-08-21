@@ -122,7 +122,7 @@
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('roles.index') }}">
 	          		<i class="material-icons">supervised_user_circle</i>
-	         		<p>Roles & Permission</p>
+	         		<p>Peranan & Akses</p>
 	        	</a>
 	      	</li>
 	      	<li class="nav-item">

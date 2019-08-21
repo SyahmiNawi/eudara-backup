@@ -16,7 +16,19 @@ class User extends Authenticatable
     use Notifiable, EntrustUserTrait;
 
     protected $fillable = [
-        'email', 'username', 'active', 'first_name', 'last_name' ,'mobile_phone' ,'password'
+        'email',
+        'nama',
+        'nama_panggilan',
+        'jawatan_id',
+        'no_kp',
+        'no_badan',
+        'gred_id',
+        'kategori_id',
+        'pengkalan_id',
+        'negeri_id',
+        'jantina',
+        'bangsa',
+        'password'
     ];
 
     protected $hidden = [
