@@ -43,6 +43,14 @@ a {
   -webkit-box-shadow: 0 0 10px black;
   box-shadow: 0 0 10px black;
 }
+
+.label-warning {
+  background-color: red;
+  padding: 3px 15px;
+  border-radius: 5px;
+  color: #CC2523;
+}
+
 .content-login .title {
   text-align: center;
   font-size: 2.0rem;

@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateApplicationsTable extends Migration
+class CreateBarangTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,13 +13,14 @@ class CreateApplicationsTable extends Migration
      */
     public function up()
     {
-        Schema::create('applications', function (Blueprint $table) {
+        Schema::create('barang', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('os_type');
-            $table->string('app_package_name');
-            $table->string('app_version');
-            $table->string('update_type');
+            $table->integer('permohonan_id')->unsigned()->nullable();;
+            $table->string('jenis')->nullable();
+            $table->string('berat')->nullable();
             $table->timestamps();
+
+            $table->foreign('permohonan_id')->references('id')->on('permohonan')->onDelete('cascade');
         });
     }
 
@@ -30,6 +31,6 @@ class CreateApplicationsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('applications');
+        Schema::dropIfExists('barang');
     }
 }

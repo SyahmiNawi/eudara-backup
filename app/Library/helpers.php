@@ -103,16 +103,22 @@ if (! function_exists('sortBy')) {
     }
 }
 
-if (! function_exists('get_full_storage_path')) {
+if (! function_exists('store_file')) {
 
     /**
-     * @param $filePath
-     * @param string   $disk
-     * @return string
+     * @param $file
+     * @param string $disk
+     * @param bool $add_time
+     * @param bool $replace_space
+     * @param null $prefix
+     * @param null $fileType
+     * @return bool
      */
-    function get_full_storage_path($filePath, $disk = "local")
+    function store_file($file, $disk = "public", $add_time = true, $replace_space = false, $prefix = null, $fileType = null)
     {
-        return Storage::disk($disk)->getDriver()->getAdapter()->getPathPrefix().$filePath;
+        $filePath = rename_file($file, $add_time, $replace_space, $prefix, $fileType);
+        Storage::disk($disk)->put($filePath, \File::get($file));
+        return $filePath;
     }
 }
 
@@ -125,7 +131,7 @@ if (! function_exists('get_store_file')) {
      * @param bool     $public_path
      * @return string
      */
-    function get_store_file($filePath, $disk = "local", $defaultFile = null, $public_path = false)
+    function get_store_file($filePath, $disk = "public", $defaultFile = null, $public_path = false)
     {
         if ($filePath) {
             if (Storage::disk($disk)->has($filePath)) {
@@ -148,22 +154,16 @@ if (! function_exists('get_store_file')) {
     }
 }
 
-if (! function_exists('store_file')) {
+if (! function_exists('get_full_storage_path')) {
 
     /**
-     * @param $file
-     * @param string $disk
-     * @param bool $add_time
-     * @param bool $replace_space
-     * @param null $prefix
-     * @param null $fileType
-     * @return bool
+     * @param $filePath
+     * @param string   $disk
+     * @return string
      */
-    function store_file($file, $disk = "local", $add_time = true, $replace_space = false, $prefix = null, $fileType = null)
+    function get_full_storage_path($filePath, $disk = "public")
     {
-        $filePath = rename_file($file, $add_time, $replace_space, $prefix, $fileType);
-        Storage::disk($disk)->put($filePath, \File::get($file));
-        return $filePath;
+        return Storage::disk($disk)->getDriver()->getAdapter()->getPathPrefix().$filePath;
     }
 }
 

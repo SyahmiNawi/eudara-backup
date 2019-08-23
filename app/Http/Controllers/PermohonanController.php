@@ -1,0 +1,210 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Barang;
+use App\Models\Lokasi;
+use App\Models\Pegawai;
+use App\Models\Kasualti;
+use App\Models\Penumpang;
+use Illuminate\Http\Request;
+use App\Models\PemohonanPenugasan;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Repository\AgensiRepository;
+use App\Models\Repository\NegeriRepository;
+use App\Models\Repository\PermohonanRepository;
+use App\Models\Repository\PenugasanKategoriRepository;
+
+class PermohonanController extends Controller
+{
+    protected $agensi;
+    protected $negeri;
+	protected $permohonan;
+	protected $penugasan_kategori;
+
+    public function __construct(
+    	AgensiRepository $agensi,
+        NegeriRepository $negeri,
+    	PermohonanRepository $permohonan,
+    	PenugasanKategoriRepository $penugasan_kategori
+    ){
+        $this->agensi = $agensi;
+        $this->negeri = $negeri;
+        $this->permohonan = $permohonan;
+        $this->penugasan_kategori = $penugasan_kategori;
+    }
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Request $request)
+    {
+        $agensis = $this->agensi->getJsGridCategory();
+
+        if ($request->wantsJson()) {
+            return $this->permohonan->jsGrid($request);
+        }
+
+        return view('permohonan.index', compact('agensis'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+    	$agensis = $this->agensi->getSelectionField();
+    	$negeris = $this->negeri->getSelectionField();
+        return view('permohonan.form', compact('agensis','negeris'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $user = Auth::user()->id;
+        $input = $request->all();
+        $input['pemohon_id'] = $user;
+
+        if($request->has('file_rujukan'))
+        {
+            $filePath = store_file($request->file('file_rujukan'));
+            $input['file_rujukan'] = $filePath;
+        }
+
+        $permohonan = $this->permohonan->create($input);
+
+        if($request->jenis_barang)
+        {
+            foreach ($request->jenis_barang as $key => $value) {
+                Barang::create(
+                    [
+                        'permohonan_id' => $permohonan->id,
+                        'jenis' => $request->jenis_barang[$key],
+                        'berat' => $request->berat_barang[$key]
+                    ]);
+            }
+        }
+
+        if($request->nama_penumpang)
+        {
+            foreach ($request->nama_penumpang as $key => $value) {
+                Penumpang::create(
+                    [
+                        'permohonan_id' => $permohonan->id,
+                        'nama' => $request->nama_penumpang[$key],
+                        'no_kp' => $request->no_kp_penumpang[$key],
+                        'bangsa' => $request->bangsa_penumpang[$key],
+                        'jantina' => $request->jantina_penumpang[$key],
+                        'berat' => $request->berat_penumpang[$key],
+                    ]);
+            }
+        }
+
+        if($request->nama_kasualti)
+        {
+            foreach ($request->nama_kasualti as $key => $value) {
+                Kasualti::create(
+                    [
+                        'permohonan_id' => $permohonan->id,
+                        'nama' => $request->nama_kasualti[$key],
+                        'no_kp' => $request->no_kp_kasualti[$key],
+                        'bangsa' => $request->bangsa_kasualti[$key],
+                        'jantina' => $request->jantina_kasualti[$key],
+                        'keadaan' => $request->keadaan_kasualti[$key],
+                        'berat' => $request->berat_kasualti[$key],
+                    ]);
+            }
+        }
+
+        if($request->tempat_pendaratan)
+        {
+            foreach ($request->tempat_pendaratan as $key => $value) {
+                Lokasi::create(
+                    [
+                        'permohonan_id' => $permohonan->id,
+                        'latitude' => $request->latitude[$key],
+                        'longitude' => $request->longitude[$key],
+                        'lokasi' => $request->tempat_pendaratan[$key],
+                    ]);
+            }
+        }
+
+        if($request->nama_pegawai)
+        {
+            foreach ($request->nama_pegawai as $key => $value) {
+                Pegawai::create(
+                    [
+                        'permohonan_id' => $permohonan->id,
+                        'nama' => $request->nama_pegawai[$key],
+                        'jawatan' => $request->jawatan_pegawai[$key],
+                        'no_phone' => $request->phone_pegawai[$key],
+                    ]);
+            }
+        }
+
+        if($request->penugasan)
+        {
+            foreach ($request->penugasan as $key => $value) {
+                PemohonanPenugasan::create(
+                    [
+                        'permohonan_id' => $permohonan->id,
+                        'penugasan_id' => $value,
+                    ]);
+            }
+        }
+
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

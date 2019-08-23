@@ -48,4 +48,9 @@ class NegeriRepository extends BaseRepository
 
         return $jsCat;
     }
+
+    public function getSelectionField()
+    {
+        return $this->getQuery()->orderBy('id')->pluck('negeri', 'id')->toArray();
+    }
 }

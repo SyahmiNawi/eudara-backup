@@ -16,6 +16,7 @@ class CreatePenugasanKategoriTable extends Migration
         Schema::create('penugasan_kategori', function (Blueprint $table) {
             $table->increments('id');
             $table->string('penugasan_kategori');
+            $table->string('kod');
             $table->timestamps();
         });
     }

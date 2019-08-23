@@ -12,13 +12,19 @@
 				  	<p>Terkini</p>
 				</a>
 			</li>
-	      	{{-- <li class="nav-item">
-	        	<a class="nav-link" href="./user-permohonan.php">
+	      	<li class="nav-item">
+	        	<a class="nav-link" href="{{ route('permohonan.create') }}">
 	          		<i class="material-icons">flight_takeoff</i>
 	          	<p>Permohonan Pesawat</p>
 	        </a>
 	      	</li>
 	      	<li class="nav-item">
+	        	<a class="nav-link" href="{{ route('permohonan.index') }}">
+	          		<i class="material-icons">flight_takeoff</i>
+	          	<p>Senarai Permohonan</p>
+	        </a>
+	      	</li>
+	      	{{-- <li class="nav-item">
 	        	<a class="nav-link" href="./senarai-penugasan-pesawat.php">
 	          		<i class="material-icons">content_paste</i>
 	          		<p>Penugasan Pesawat</p>

@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\User;
+use App\Models\Barang;
+use App\Models\Lokasi;
+use App\Models\Kasualti;
+use App\Models\Penugasan;
+use App\Models\Penumpang;
+use Illuminate\Database\Eloquent\Model;
+
+class Permohonan extends Model
+{
+    protected $table = 'permohonan';
+
+    protected $fillable = [
+    	'agensi_id',
+    	'negeri_id',
+    	'keterangan_penugasan',
+    	'tarikh_penugasan',
+    	'masa_penugasan',
+    	'rujukan_surat',
+    	'tarikh_rujukan',
+    	'file_rujukan',
+    	'penglibatan_agensi',
+    	'maklumat_lain',
+        'pemohon_id'
+    ];
+
+    public function penumpang()
+    {
+        return $this->hasMany(Penumpang::class, 'permohonan_id');
+        
+    }
+
+    public function penugasan()
+    {
+        return $this->belongsToMany(Penugasan::class, 'permohonan_penugasan');
+    }
+
+    public function kasualti()
+    {
+    	return $this->hasMany(Kasualti::class, 'permohonan_id');
+    }
+
+    public function barang()
+    {
+    	return $this->hasMany(Barang::class, 'permohonan_id');
+    }
+
+    public function lokasi()
+    {
+    	return $this->hasMany(Lokasi::class, 'permohonan_id');
+    }
+
+    public function pegawai()
+    {
+    	return $this->hasMany(Pegawai::class, 'permohonan_id');
+    }
+
+    public function pemohon()
+    {
+        return $this->belongsTo(User::class, 'pemohon_id');
+    }
+}

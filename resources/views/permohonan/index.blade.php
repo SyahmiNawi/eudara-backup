@@ -1,0 +1,118 @@
+@extends('layouts.app_new')
+
+@section('styles')
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    <style type="text/css">
+        select.form-control:not([size]):not([multiple]) {
+          height: 36px !important;
+        }
+    </style>
+@endsection
+
+@section('content')
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header card-header-info">
+                    <h4 class="card-title">Senarai Permohonan</h4>
+                    <p class="card-category">Senarai Permohonan Bantuan Udara</p>
+                </div>
+                    <div class="card-body">
+                        <div class="agensi-data" data-agensi="{{ json_encode($agensis) }}"></div>
+                        <div id="permohonanTable"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('scripts')
+    {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+    {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+    <script>
+
+        $().ready(function () {
+            let route = {
+                get: "{{ route('permohonan.index') }}",
+                post: "{{ route('permohonan.store') }}",
+                update: "{{ route('permohonan.update', ':id') }}",
+                delete: "{{ route('permohonan.destroy', ':id') }}",
+            };
+
+            let field = [{
+                name: "indexing",
+                title: '#',
+                type: 'number',
+                width: '1%',
+                filtering: false,
+            },
+            {
+                name: "tarikh_penugasan",
+                title: 'Tarikh / Masa',
+                type: "text",
+                itemTemplate: function (value, item) {
+                    return item['tarikh_penugasan'] + ' / ' + item['masa_penugasan']
+                },
+                sorting: false
+            },
+            {
+                name: "status",
+                type: "select",
+                title: "Status Permohonan",
+                items: [
+                    {Name: "", Id: null},
+                    {Name: "Baru", Id: 0},
+                    {Name: "Dalam Semakan", Id: 1},
+                    {Name: "Diluluskan", Id: 2},
+                    {Name: "Selesai", Id: 3},
+                ],
+                valueField: "Id",
+                textField: "Name",
+                itemTemplate: function (value, item) {
+                    if (value === 0) {
+                        return '<button type="button" class="btn btn-danger btn-sm">Baru</button>'
+                    } else if (value === 1) {
+                        return '<button type="button" class="btn btn-warning btn-sm">Dalam Semakan</button>'
+                    } else if (value === 2) {
+                        return '<button type="button" class="btn btn-success btn-sm">Diluluskan</button>'
+                    } else {
+                        return '<button type="button" class="btn btn-info btn-sm">Selesai</button>'
+                    }
+                }
+            },{
+                name: "penugasan",
+                title: 'Penugasan',
+                type: "text",
+                itemTemplate: function (value, item) {
+                    var text = '';
+                    item['penugasan'].forEach(function(entry) {
+                        text = text + entry['nama_penugasan'] + '<br>';
+                    });
+                    return text;
+                },
+                filtering: false,
+                sorting: false
+            },
+            {
+                name: "agensi_id",
+                title: 'Agensi',
+                type: "select",
+                items: $('.agensi-data').data('agensi'),
+                valueField: "Id",
+                textField: "Name",
+            },{
+                type: "control",
+            }];
+
+            jsgridTable
+                .setRoute(route)
+                .canInsert(false)
+                .canEdit(false)
+                .setField(field)
+                .init("#permohonanTable");
+        });
+</script>
+@endsection
