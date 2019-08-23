@@ -10,10 +10,13 @@
         <div class="row">
             <div class="col-12">
                 <div class="card">
+                    <div class="card-header card-header-info">
+                        <h4 class="card-title">Peranan & Akses</h4>
+                        <p class="card-category">Peranan & Akses Pengguna Sistem</p>
+                    </div>
                     <div class="card-body">
                         <button class="btn btn-primary pull-right" id="add-new-role"> Add New Role
                         </button>
-                        <h4 class="card-title">ROLES & PERMISSION</h4>
                         <div id="roleTable"></div>
                     </div>
                 </div>

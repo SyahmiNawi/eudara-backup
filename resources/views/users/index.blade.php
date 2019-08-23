@@ -16,6 +16,10 @@
         <div class="row">
             <div class="col-12">
                 <div class="card">
+                    <div class="card-header card-header-info">
+                        <h4 class="card-title">Pengguna</h4>
+                        <p class="card-category">Pengguna Sistem</p>
+                    </div>
                     <div class="card-body">
                         <button class="btn btn-primary pull-right" id="add-new-user"> Tambah Pengguna</button>
                         <h4 class="card-title">PENGGUNA</h4>
@@ -158,7 +162,7 @@
             }
 
             function loadRoles(sessionForm, id){
-                $('.roles').empty();
+                $('.roles-list').empty();
                 let currentRole = '';
                 if(sessionForm === 'edit') {
                     $('.password-sections').show();

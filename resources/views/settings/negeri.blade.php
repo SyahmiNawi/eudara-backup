@@ -15,15 +15,17 @@
         <div class="row">
             <div class="col-12">
                 <div class="card">
+                    <div class="card-header card-header-info">
+                        <h4 class="card-title">Tetapan Negeri</h4>
+                        <p class="card-category">Tetapan Negeri Sistem</p>
+                    </div>
                     <div class="card-body">
-                        <h4 class="card-title">NEGERI</h4>
                         <div id="negeriTable"></div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    @include('users.create_modal')
 @endsection
 
 @section('scripts')
