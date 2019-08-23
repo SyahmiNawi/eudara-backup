@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use App\Models\User;
+use App\Models\Agensi;
 use App\Models\Barang;
 use App\Models\Lokasi;
+use App\Models\Negeri;
 use App\Models\Kasualti;
 use App\Models\Penugasan;
 use App\Models\Penumpang;
@@ -28,10 +30,21 @@ class Permohonan extends Model
         'pemohon_id'
     ];
 
+    protected $appends = ['file_path'];
+
+    public function agensi()
+    {
+        return $this->belongsTo(Agensi::class, 'agensi_id');
+    }
+
+    public function negeri()
+    {
+        return $this->belongsTo(Negeri::class, 'negeri_id');
+    }
+
     public function penumpang()
     {
         return $this->hasMany(Penumpang::class, 'permohonan_id');
-        
     }
 
     public function penugasan()
@@ -62,5 +75,15 @@ class Permohonan extends Model
     public function pemohon()
     {
         return $this->belongsTo(User::class, 'pemohon_id');
+    }
+
+    public function getFilePathAttribute()
+    {
+        if($this->file_rujukan)
+        {
+            return get_store_file($this->file_rujukan);
+        }
+
+        return null;
     }
 }

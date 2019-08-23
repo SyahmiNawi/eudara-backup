@@ -38,7 +38,7 @@
                                 <div class="col">
                                     <div class="form-group">
                                         <label>Negeri</label>
-                                        {!! Form::select('agensi_id', isset($negeris) ? $negeris : [], isset($permohonan->negeri_id) ? $permohonan->negeri_id : null, ['class' => 'form-control serialize-input', 'id' => 'negeri_id', 'title' => 'Please Select Negeri', 'required' => 'required']) !!}
+                                        {!! Form::select('negeri_id', isset($negeris) ? $negeris : [], isset($permohonan->negeri_id) ? $permohonan->negeri_id : null, ['class' => 'form-control serialize-input', 'id' => 'negeri_id', 'title' => 'Please Select Negeri', 'required' => 'required']) !!}
                                     </div>
                                 </div>
                             </div>
@@ -175,7 +175,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        {!! Form::textarea('matlumat_lain', null, ['class' => 'form-control serialize-input','rows' => 3, 'id' => 'matlumat_lain']) !!}
+                                        {!! Form::textarea('maklumat_lain', null, ['class' => 'form-control serialize-input','rows' => 3, 'id' => 'maklumat_lain']) !!}
                                     </div>
                                 </div>
                             </div>

@@ -171,7 +171,20 @@ class PermohonanController extends Controller
      */
     public function show($id)
     {
-        //
+        $permohonan = $this->permohonan->getQuery()->with(
+            'agensi',
+            'negeri',
+            'penumpang',
+            'penugasan',
+            'kasualti',
+            'barang',
+            'lokasi',
+            'pegawai',
+            'pemohon'
+        )->where('id', $id)->first();
+
+        // return $permohonan;
+        return view('permohonan.view', compact('permohonan'));
     }
 
     /**

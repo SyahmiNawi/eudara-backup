@@ -105,6 +105,15 @@
                 textField: "Name",
             },{
                 type: "control",
+                deleteButton: false,
+                editButton: false,
+                itemTemplate: function(value, item) {
+                    var $result = jsGrid.fields.control.prototype.itemTemplate.apply(this, arguments);
+                    var $myButton = $('<a href="permohonan/' + item['id'] + '" rel="tooltip" title="Lihat Permohonan" class="btn btn-default btn-link btn-sm">\
+                                <i class="material-icons">visibility</i>\
+                            </a>');
+                    return $result.add($myButton);
+                }
             }];
 
             jsgridTable

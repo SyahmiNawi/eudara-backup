@@ -15,8 +15,16 @@ class Penugasan extends Model
     	'kod_penugasan'
     ];
 
+    protected $appends = ['kategori'];
+
+
     public function penugasanKetegori()
     {
-    	return $this->belongsTo(PenugasanKategori::class, 'id', 'kategori_id');
+    	return $this->belongsTo(PenugasanKategori::class, 'kategori_id');
+    }
+
+    public function getKategoriAttribute()
+    {
+        return $this->penugasanKetegori->penugasan_kategori;
     }
 }
