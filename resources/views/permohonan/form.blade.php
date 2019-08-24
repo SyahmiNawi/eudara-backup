@@ -16,6 +16,7 @@
                 <div class="card">
                     @if(isset($permohonan))
                         {!! Form::model($permohonan, ['url' => route('permohonan.update', $permohonan->id), 'class' => 'form form-need-loading', 'id' => 'form-permohonan', 'enctype' => 'multipart/form-data' ]) !!}
+                        {{ method_field('PUT') }}
                     @else
                         {!!  Form::open(['url' => route('permohonan.store'), 'class' => 'form form-need-loading', 'id' => 'form-permohonan', 'enctype' => 'multipart/form-data']) !!}
                     @endif
@@ -220,9 +221,20 @@
                 addPenugasan: "{{ route('ajax.app.penugasan_add') }}"
             };
 
+    let id = {{ $permohonan->id ?? 0 }};
     $( document ).ready(function() {
-        addPenugasan();
-        addLokasi();
+        if(id != 0)
+        {
+            addPenugasan(id);
+            addPenumpang(id);
+            addKasualti(id);
+            addBarang(id);
+            addLokasi(id);
+            addPegawai(id);
+        } else 
+        {
+            addPenugasan(0);
+        }
 
         $('#tarikh_penugasan').bootstrapMaterialDatePicker({
                 format: 'YYYY-MM-DD',
@@ -242,62 +254,62 @@
     });
 
     $( "#add_penumpang" ).click(function() {
-        addPenumpang();
+        addPenumpang(0);
     });
 
     $( "#add_kasualti" ).click(function() {
-        addKasualti();
+        addKasualti(0);
     });
 
     $( "#add_barang" ).click(function() {
-        addBarang();
+        addBarang(0);
     });
 
     $( "#add_lokasi" ).click(function() {
-        addLokasi();
+        addLokasi(0);
     });
 
     $( "#add_pegawai" ).click(function() {
-        addPegawai();
+        addPegawai(0);
     });
 
-    function addPenumpang(){
-        axios.get(route.addPenumpang)
+    function addPenumpang(permohonan){
+        axios.get(route.addPenumpang + '?id=' + permohonan)
             .then(function(response) {
                 $('#penumpang_section').append(response.data);
             });
     }
 
-    function addKasualti(){
-        axios.get(route.addKasualti)
+    function addKasualti(permohonan){
+        axios.get(route.addKasualti + '?id=' + permohonan)
             .then(function(response) {
                 $('#kasualti_section').append(response.data);
             });
     }
 
-    function addBarang(){
-        axios.get(route.addBarang)
+    function addBarang(permohonan){
+        axios.get(route.addBarang + '?id=' + permohonan)
             .then(function(response) {
                 $('#barang_section').append(response.data);
             });
     }
 
-    function addLokasi(){
-        axios.get(route.addLokasi)
+    function addLokasi(permohonan){
+        axios.get(route.addLokasi + '?id=' + permohonan)
             .then(function(response) {
                 $('#lokasi_section').append(response.data);
             });
     }
 
-    function addPegawai(){
-        axios.get(route.addPegawai)
+    function addPegawai(permohonan){
+        axios.get(route.addPegawai + '?id=' + permohonan)
             .then(function(response) {
                 $('#pegawai_section').append(response.data);
             });
     }
 
-    function addPenugasan(){
-        axios.get(route.addPenugasan)
+    function addPenugasan(permohonan){
+        axios.get(route.addPenugasan + '?id=' + permohonan)
             .then(function(response) {
                 $('#penugasan_section').append(response.data);
             });

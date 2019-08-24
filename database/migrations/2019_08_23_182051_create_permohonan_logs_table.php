@@ -14,8 +14,14 @@ class CreatePermohonanLogsTable extends Migration
     public function up()
     {
         Schema::create('permohonan_logs', function (Blueprint $table) {
-            $table->bigIncrements('id');
+            $table->increaments('id');
+            $table->integer('permohonan_id')->unsigned()->nullable();
+            $table->integer('pengguna_id')->unsigned()->nullable();
+            $table->string('message')->nullable();
             $table->timestamps();
+
+            $table->foreign('permohonan_id')->references('id')->on('permohonan')->onDelete('cascade');
+            $table->foreign('pengguna_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

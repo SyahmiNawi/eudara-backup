@@ -37,6 +37,11 @@ class Permohonan extends Model
         return $this->belongsTo(Agensi::class, 'agensi_id');
     }
 
+    public function penglibatan()
+    {
+        return $this->belongsTo(Agensi::class, 'penglibatan_agensi');
+    }
+
     public function negeri()
     {
         return $this->belongsTo(Negeri::class, 'negeri_id');

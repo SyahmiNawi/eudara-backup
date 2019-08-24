@@ -9,6 +9,7 @@ use App\Models\Kasualti;
 use App\Models\Penumpang;
 use Illuminate\Http\Request;
 use App\Models\PemohonanPenugasan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Repository\AgensiRepository;
 use App\Models\Repository\NegeriRepository;
@@ -161,6 +162,7 @@ class PermohonanController extends Controller
             }
         }
 
+        return redirect()->route('permohonan.index')->withMessage('Permohonan berjaya diubah.');
     }
 
     /**
@@ -180,7 +182,8 @@ class PermohonanController extends Controller
             'barang',
             'lokasi',
             'pegawai',
-            'pemohon'
+            'pemohon',
+            'penglibatan'
         )->where('id', $id)->first();
 
         // return $permohonan;
@@ -195,7 +198,12 @@ class PermohonanController extends Controller
      */
     public function edit($id)
     {
-        //
+        $permohonan = $this->permohonan->find($id);
+
+        $agensis = $this->agensi->getSelectionField();
+        $negeris = $this->negeri->getSelectionField();
+        return view('permohonan.form', compact('agensis','negeris','permohonan'));
+        return $permohonan;
     }
 
     /**
@@ -207,7 +215,103 @@ class PermohonanController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $input = $request->all();
+
+        if($request->has('file_rujukan'))
+        {
+            $filePath = store_file($request->file('file_rujukan'));
+            $input['file_rujukan'] = $filePath;
+        }
+
+        $permohonan = $this->permohonan->update($id, $input);
+
+        if($request->jenis_barang)
+        {
+            DB::table('barang')->where('permohonan_id', $id)->delete();
+            foreach ($request->jenis_barang as $key => $value) {
+                Barang::create(
+                    [
+                        'permohonan_id' => $permohonan->id,
+                        'jenis' => $request->jenis_barang[$key],
+                        'berat' => $request->berat_barang[$key]
+                    ]);
+            }
+        }
+
+        if($request->nama_penumpang)
+        {
+            DB::table('penumpang')->where('permohonan_id', $id)->delete();
+            foreach ($request->nama_penumpang as $key => $value) {
+                Penumpang::create(
+                    [
+                        'permohonan_id' => $permohonan->id,
+                        'nama' => $request->nama_penumpang[$key],
+                        'no_kp' => $request->no_kp_penumpang[$key],
+                        'bangsa' => $request->bangsa_penumpang[$key],
+                        'jantina' => $request->jantina_penumpang[$key],
+                        'berat' => $request->berat_penumpang[$key],
+                    ]);
+            }
+        }
+
+        if($request->nama_kasualti)
+        {
+            DB::table('kasualti')->where('permohonan_id', $id)->delete();
+            foreach ($request->nama_kasualti as $key => $value) {
+                Kasualti::create(
+                    [
+                        'permohonan_id' => $permohonan->id,
+                        'nama' => $request->nama_kasualti[$key],
+                        'no_kp' => $request->no_kp_kasualti[$key],
+                        'bangsa' => $request->bangsa_kasualti[$key],
+                        'jantina' => $request->jantina_kasualti[$key],
+                        'keadaan' => $request->keadaan_kasualti[$key],
+                        'berat' => $request->berat_kasualti[$key],
+                    ]);
+            }
+        }
+
+        if($request->tempat_pendaratan)
+        {
+            DB::table('lokasi')->where('permohonan_id', $id)->delete();
+            foreach ($request->tempat_pendaratan as $key => $value) {
+                Lokasi::create(
+                    [
+                        'permohonan_id' => $permohonan->id,
+                        'latitude' => $request->latitude[$key],
+                        'longitude' => $request->longitude[$key],
+                        'lokasi' => $request->tempat_pendaratan[$key],
+                    ]);
+            }
+        }
+
+        if($request->nama_pegawai)
+        {
+            DB::table('pegawai')->where('permohonan_id', $id)->delete();
+            foreach ($request->nama_pegawai as $key => $value) {
+                Pegawai::create(
+                    [
+                        'permohonan_id' => $permohonan->id,
+                        'nama' => $request->nama_pegawai[$key],
+                        'jawatan' => $request->jawatan_pegawai[$key],
+                        'no_phone' => $request->phone_pegawai[$key],
+                    ]);
+            }
+        }
+
+        if($request->penugasan)
+        {
+            DB::table('permohonan_penugasan')->where('permohonan_id', $id)->delete();
+            foreach ($request->penugasan as $key => $value) {
+                PemohonanPenugasan::create(
+                    [
+                        'permohonan_id' => $permohonan->id,
+                        'penugasan_id' => $value,
+                    ]);
+            }
+        }
+
+        return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan berjaya diubah.');
     }
 
     /**

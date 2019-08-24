@@ -229,7 +229,7 @@
 							<div class="col-md-3">
 								<div class="form-group">
 									<label>Penglibatan Agensi Lain</label>
-									<h5>{{ $permohonan->penglibatan_agensi }}</h5>
+									<h5>{{ $permohonan->penglibatan->nama }}</h5>
 								</div>
 							</div>
 							<div class="col-md-3">
@@ -293,7 +293,9 @@
 					    <hr>
 					    <button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#lulus">PERAKU</button>
 	        			<button type="button" class="btn btn-success btn-block">LULUS</button>
-	        			<button type="button" class="btn btn-warning btn-block">KEMASKINI</button>
+	        			<a href="{{ route('permohonan.edit', $permohonan->id) }}">
+	        				<button type="button" class="btn btn-warning btn-block">KEMASKINI</button>
+	        			</a>
 	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#sbbBatal">TIDAK LULUS</button>
 	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#sbbBatal">BATAL PERMOHONAN</button>
 	        			<button type="button" class="btn btn-info btn-block">CETAK</button>
