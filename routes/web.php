@@ -28,6 +28,7 @@ Route::middleware('auth')->group(function() {
     Route::resource('jawatan', 'JawatanController');
     Route::resource('kategori_pengguna', 'KategoriPenggunaController');
     Route::resource('permohonan', 'PermohonanController');
+    Route::resource('penugasan_pesawat', 'PenugasanPesawatController');
     Route::resource('pengkalan', 'PengkalanController');
 
 
@@ -41,6 +42,11 @@ Route::middleware('auth')->group(function() {
         Route::get('penumpang_add', 'AjaxController@addPenumpang')->name('ajax.app.penumpang_add');
         Route::get('penugasan_add', 'AjaxController@addPenugasan')->name('ajax.app.penugasan_add');
         Route::get('kasualti_add', 'AjaxController@addKasualti')->name('ajax.app.kasualti_add');
+        Route::get('pesawat_add', 'AjaxController@addPesawat')->name('ajax.app.pesawat_add');
+        Route::get('catatan_add', 'AjaxController@addCatatan')->name('ajax.app.catatan_add');
+        Route::get('departure_add', 'AjaxController@addDeparture')->name('ajax.app.departure_add');
+        Route::get('user_cat', 'AjaxController@getUserCat')->name('ajax.app.user_cat');
+        Route::get('crew_add', 'AjaxController@addCrew')->name('ajax.app.crew_add');
         Route::get('barang_add', 'AjaxController@addBarang')->name('ajax.app.barang_add');
         Route::get('lokasi_add', 'AjaxController@addLokasi')->name('ajax.app.lokasi_add');
         Route::get('pegawai_add', 'AjaxController@addPegawai')->name('ajax.app.pegawai_add');

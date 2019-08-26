@@ -14,11 +14,11 @@ class CreatePenugasanPesawatTable extends Migration
     public function up()
     {
         Schema::create('penugasan_pesawat', function (Blueprint $table) {
-            $table->bigIncrements('id');
+            $table->increments('id');
             $table->integer('permohonan_id')->unsigned()->nullable();
             $table->timestamps();
 
-            
+            $table->foreign('permohonan_id')->references('id')->on('permohonan')->onDelete('cascade');
         });
     }
 

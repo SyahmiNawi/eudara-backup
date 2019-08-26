@@ -6,24 +6,40 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
 use App\Models\Repository\RoleRepository;
+use App\Models\Repository\UserRepository;
+use App\Models\Repository\PesawatRepository;
 use App\Models\Repository\PermohonanRepository;
+use App\Models\Repository\KategoriPenggunaRepository;
+use App\Models\Repository\PenugasanPesawatRepository;
 use App\Models\Repository\PenugasanKategoriRepository;
 
 class AjaxController extends Controller
 {
     protected $role;
+    protected $user;
     protected $penugasan_kategori;
+    protected $penugasan_pesawat;
     protected $permohonan;
+    protected $pesawat;
+    protected $kategori;
 
     public function __construct( 
         RoleRepository $role,
+        UserRepository $user,
         PermohonanRepository $permohonan,
-        PenugasanKategoriRepository $penugasan_kategori
+        PenugasanKategoriRepository $penugasan_kategori,
+        PenugasanPesawatRepository $penugasan_pesawat,
+        PesawatRepository $pesawat,
+        KategoriPenggunaRepository $kategori
     ) 
     {
         $this->role = $role;
+        $this->user = $user;
+        $this->pesawat = $pesawat;
+        $this->kategori = $kategori;
         $this->permohonan = $permohonan;
         $this->penugasan_kategori = $penugasan_kategori;
+        $this->penugasan_pesawat = $penugasan_pesawat;
     }
 
     public function getRoleList()
@@ -149,5 +165,34 @@ class AjaxController extends Controller
 
 
         return view('form.penugasan', compact('penugasans'));
+    }
+
+    public function addPesawat(Request $request)
+    {
+        $pesawats = $this->pesawat->all();
+        $users = $this->user->all();
+        return view('form.tugas_pesawat', compact('pesawats', 'users'));
+    }
+
+    public function addDeparture(Request $request)
+    {
+        return view('form.departure_arrival');
+    }
+
+    public function addCatatan(Request $request)
+    {
+        return view('form.catatan');
+    }
+
+    public function addCrew(Request $request)
+    {
+        $kategoris = $this->kategori->all();
+        return view('form.anak_kapal', compact('kategoris'));
+    }
+
+     public function getUserCat(Request $request)
+    {
+        $users = $this->user->getQuery()->with('jawatans')->where('kategori_id', $request->kategori)->get();
+        return $users;
     }
 }
