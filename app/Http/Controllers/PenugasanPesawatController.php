@@ -23,7 +23,7 @@ class PenugasanPesawatController extends Controller
      */
     public function create()
     {
-        //
+        return view('penugasan.form');
     }
 
     /**

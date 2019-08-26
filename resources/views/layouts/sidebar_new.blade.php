@@ -24,13 +24,13 @@
 	          	<p>Senarai Permohonan</p>
 	        </a>
 	      	</li>
-	      	{{-- <li class="nav-item">
-	        	<a class="nav-link" href="./senarai-penugasan-pesawat.php">
+	      	<li class="nav-item">
+	        	<a class="nav-link" href="{{ route('penugasan_pesawat.create')}}">
 	          		<i class="material-icons">content_paste</i>
-	          		<p>Penugasan Pesawat</p>
+	          		<p>Penugasan Pesawat WIP</p>
 	        	</a>
 	      	</li>
-	      	<li class="nav-item">
+	 {{--      	<li class="nav-item">
 	        	<a class="nav-link" href="./senarai-mission-brief.php">
 	          		<i class="material-icons">assignment</i>
 	          		<p>Mission Brief</p>
@@ -49,7 +49,7 @@
 	        	</a>
 	      	</li>
 	      	<li class="nav-item">
-	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan-operasi" aria-expanded="false"> <!-- href="./senarai-laporan-operasi-udara.php"> -->
+	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan-operasi" aria-expanded="false"> href="./senarai-laporan-operasi-udara.php">
 	          		<i class="material-icons">assessment</i>
 	          		<p>Laporan Operasi <b class="caret"></b></p>
 	        	</a>
@@ -67,8 +67,8 @@
 		            	</li>
 	         		 </ul>
 	        	</div>
-	      	</li>
- --}}	    
+	      	</li> --}}
+	    
 {{--  			<li class="nav-item">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->
 	          		<i class="material-icons">print</i>

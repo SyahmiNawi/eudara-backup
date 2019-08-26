@@ -19,6 +19,7 @@
       <div class="form-group">
         <h4>Untuk Perhatian</h4>
         <select class="form-control" id="exampleFormControlSelect1" name="rujukan_pegawai[]">
+            <option> - Sila Pilih -</option>
           	@foreach ($users as $user)
           		<option value="{{ $user->id }}">{{ $user->nama }}</option>
           	@endforeach
