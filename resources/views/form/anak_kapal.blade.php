@@ -5,7 +5,9 @@
             <select class="form-control select-control" id="crew_select">
                 <option> - Sila Pilih - </option>
         		@foreach ($kategoris as $kategori)
-                    <option value="{{ $kategori->id }}">{{ $kategori->nama }}</option>
+                    <option value="{{ $kategori->id }}" 
+                        {{ isset($data->user->kategori_id) ? $data->user->kategori_id == $kategori->id ? 'selected="selected"' : '' : '' }}>
+                        {{ $kategori->nama }}</option>
                     {{-- expr --}}
                 @endforeach
         	</select>
@@ -15,20 +17,27 @@
         <div class="form-group">
         	<label class="title">Nama</label>
             <select class="form-control select-control nama" id="nama">
+                @if(isset($user_list))
+                    @foreach ( $user_list as $user)
+                        <option value="{{ $user->id }}" data-badan="{{ $user->email }}" 
+                        {{ isset($data->crew_id) ? $data->crew_id == $user->id ? 'selected="selected"' : '' : '' }}>
+                        {{ $user->nama }} ( {{ $user->jawatans->kod }} )</option>
+                    @endforeach 
+                @endif
         	</select>
         </div>
     </div>
-    <input type="hidden" class="crew_id" name="crew_id[]">
+    <input type="hidden" class="crew_id" name="crew_id[]" value="{{ $data->crew_id ?? '' }}">
     <div class="col-md-2">
         <div class="form-group">
             <label class="title">No Badan</label>
-            <input type="text" class="form-control badan" name="" disabled="" value="-">
+            <input type="text" class="form-control badan" name="" disabled="" value="{{ $data->user->email ?? '' }}">
         </div>
     </div>
     <div class="col-md-4">
         <div class="form-group">
             <label class="title">Catatan</label>
-            <input type="text" class="form-control" name="">
+            <input type="text" class="form-control" name="catatan_crew[]" value="{{ $data->catatan ?? '' }}">
         </div>
     </div>
 </div>

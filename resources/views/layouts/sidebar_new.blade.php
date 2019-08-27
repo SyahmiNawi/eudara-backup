@@ -24,12 +24,12 @@
 	          	<p>Senarai Permohonan</p>
 	        </a>
 	      	</li>
-	      	<li class="nav-item">
+{{-- 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('penugasan_pesawat.create')}}">
 	          		<i class="material-icons">content_paste</i>
 	          		<p>Penugasan Pesawat WIP</p>
 	        	</a>
-	      	</li>
+	      	</li> --}}
 	 {{--      	<li class="nav-item">
 	        	<a class="nav-link" href="./senarai-mission-brief.php">
 	          		<i class="material-icons">assignment</i>

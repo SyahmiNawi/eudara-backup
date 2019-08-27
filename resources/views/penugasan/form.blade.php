@@ -18,6 +18,12 @@
         <div class="row">
         	<div class="col-md-9">
     			<div class="card">
+    				@if(isset($penugasan_pesawat))
+                        {!! Form::model($penugasan_pesawat, ['url' => route('penugasan_pesawat.update', $penugasan_pesawat->id), 'class' => 'form form-need-loading', 'id' => 'form-penugasan_pesawat']) !!}
+                        {{ method_field('PATCH') }}
+                    @else
+                        {!!  Form::open(['url' => route('penugasan_pesawat.store', $id), 'class' => 'form form-need-loading', 'id' => 'form-penugasan_pesawat']) !!}
+                    @endif
     				<div class="card-header card-header-primary">
           				<h4 class="card-title">PENUGASAN PESAWAT (TASK ORDER)</h4>
 	                  	<p class="card-category">Sila Penuhkan Ruangan Dibawah</p>
@@ -83,11 +89,11 @@
 		            <div class="card-footer">
 		            	<div class="row">
 	                		<div class="col">
-	                			<button type="button" class="btn btn-success">Hantar</button>
+	                			<button type="submit" class="btn btn-success">Hantar</button>
 	                		</div>
 	                	</div>
 		            </div>
-		            </form>
+		            {{ Form::close() }}
 		        </div>
 	        </div>
 	        <div class="col-md-3">
@@ -149,15 +155,32 @@
                 addCrew: "{{ route('ajax.app.crew_add') }}",
                 getUserCat: "{{ route('ajax.app.user_cat') }}"
             };
+
     let user_list = [];
+    let id = {{ $penugasan_pesawat->id ?? 0 }};
+    console.log(id);
     $( document ).ready(function() {
-    	
+    	if(id > 0)
+    	{
+	    	addPesawat(id);
+	    	addDeparture(id);
+	    	addCatatan(id);
+	    	addCrew(id)
+    	}
     });
 
-    function loadPicker() {
+    function loadDate() {
 	  	$('.tarikh_departure').bootstrapMaterialDatePicker({
                 format: 'YYYY-MM-DD',
                 time: false
+            });
+	}
+
+	function loadTime() {
+	  	$('.masa_departure').bootstrapMaterialDatePicker({
+                format: 'HH:mm',
+                date: false,
+                time: true
             });
 	}
 
@@ -216,7 +239,8 @@
         axios.get(route.addDeparture + '?id=' + permohonan)
             .then(function(response) {
                 $('#departure_section').append(response.data);
-                loadPicker();
+                loadDate();
+                loadTime();
             });
     }
 

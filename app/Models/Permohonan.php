@@ -10,6 +10,7 @@ use App\Models\Negeri;
 use App\Models\Kasualti;
 use App\Models\Penugasan;
 use App\Models\Penumpang;
+use App\Models\PenugasanPesawat;
 use Illuminate\Database\Eloquent\Model;
 
 class Permohonan extends Model
@@ -31,6 +32,11 @@ class Permohonan extends Model
     ];
 
     protected $appends = ['file_path'];
+
+    public function penugasan_pesawat()
+    {
+        return $this->hasOne(PenugasanPesawat::class, 'permohonan_id');
+    }
 
     public function agensi()
     {

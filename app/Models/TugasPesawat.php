@@ -6,5 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class TugasPesawat extends Model
 {
-    //
+    protected $table = 'tugas_pesawat';
+
+    protected $fillable = [
+    	'penugasan_pesawat_id',
+    	'pesawat_id',
+    	'rujukan_pegawai_id'
+    ];
+
+    public function pesawat()
+    {
+    	return $this->belongsTo(Pesawat::class, 'pesawat_id');
+    }
 }

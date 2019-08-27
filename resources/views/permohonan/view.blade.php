@@ -370,7 +370,9 @@
 						</div>
 						<!-- END Modal -->						    
 						<hr>				    
-						<button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat (Task Order)</button>
+						<a href="{{ route('penugasan_pesawat.create', $permohonan->id)}}">
+							<button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat (Task Order)</button>
+						</a>
 					    <button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button>
 					    <button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button>
 					    <button type="button" class="btn btn-default btn-block btn-sm">Maklumbalas</button>

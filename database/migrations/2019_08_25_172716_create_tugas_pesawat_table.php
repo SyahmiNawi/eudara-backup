@@ -21,8 +21,8 @@ class CreateTugasPesawatTable extends Migration
             $table->timestamps();
 
             $table->foreign('penugasan_pesawat_id')->references('id')->on('penugasan_pesawat')->onDelete('cascade');
-            $table->foreign('pesawat_id')->references('id')->on('penugasan_pesawat')->onDelete('set null');
-            $table->foreign('rujukan_pegawai_id')->references('id')->on('users')->onDelete('set null');
+            $table->foreign('pesawat_id')->references('id')->on('pesawat')->onDelete('cascade');
+            $table->foreign('rujukan_pegawai_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

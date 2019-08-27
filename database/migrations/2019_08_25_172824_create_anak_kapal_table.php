@@ -17,6 +17,7 @@ class CreateAnakKapalTable extends Migration
             $table->increments('id');
             $table->integer('penugasan_pesawat_id')->unsigned()->nullable();
             $table->integer('crew_id')->unsigned()->nullable();
+            $table->string('catatan')->nullable();
             $table->timestamps();
 
             $table->foreign('penugasan_pesawat_id')->references('id')->on('penugasan_pesawat')->onDelete('cascade');

@@ -170,23 +170,61 @@ class AjaxController extends Controller
     public function addPesawat(Request $request)
     {
         $pesawats = $this->pesawat->all();
-        $users = $this->user->all();
+        $users = $this->user->getQuery()->orderBy('nama', 'asc')->get();
+
+        if($request->id != 0)
+        {
+            $penugasan_pesawat = $this->penugasan_pesawat->getQuery()->where('id', $request->id)->with('pesawat.pesawat')->first();
+            $html = '';
+            foreach($penugasan_pesawat->pesawat as $key => $data) {
+                $html .= (string)View::make('form.tugas_pesawat', compact('pesawats', 'users', 'data'));
+            }
+            return $html;
+        }
         return view('form.tugas_pesawat', compact('pesawats', 'users'));
     }
 
     public function addDeparture(Request $request)
     {
+        if($request->id != 0)
+        {
+            $penugasan_pesawat = $this->penugasan_pesawat->getQuery()->where('id', $request->id)->with('departure_arrival')->first();
+            $html = '';
+            foreach($penugasan_pesawat->departure_arrival as $key => $data) {
+                $html .= (string)View::make('form.departure_arrival', compact('data'));
+            }
+            return $html;
+        }
         return view('form.departure_arrival');
     }
 
     public function addCatatan(Request $request)
     {
+        if($request->id != 0)
+        {
+            $penugasan_pesawat = $this->penugasan_pesawat->getQuery()->where('id', $request->id)->with('catatan')->first();
+            $html = '';
+            foreach($penugasan_pesawat->catatan as $key => $data) {
+                $html .= (string)View::make('form.catatan', compact('data'));
+            }
+            return $html;
+        }
         return view('form.catatan');
     }
 
     public function addCrew(Request $request)
     {
         $kategoris = $this->kategori->all();
+        if($request->id != 0)
+        {
+            $penugasan_pesawat = $this->penugasan_pesawat->getQuery()->where('id', $request->id)->with('crew.user')->first();
+            $html = '';
+            foreach($penugasan_pesawat->crew as $key => $data) {
+                $user_list = $this->user->getQuery()->with('jawatans')->where('kategori_id', $data->user->kategori_id)->get();
+                $html .= (string)View::make('form.anak_kapal', compact('kategoris', 'data', 'user_list'));
+            }
+            return $html;
+        }
         return view('form.anak_kapal', compact('kategoris'));
     }
 
