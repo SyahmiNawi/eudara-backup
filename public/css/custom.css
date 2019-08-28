@@ -25,6 +25,17 @@ body {
 a {
   color: #BBB;
 }*/
+.set-relative {
+  position: relative !important;
+}
+
+.delete-icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  cursor: pointer;
+}
+
 .content-login {
   position: absolute;
   top: 0;

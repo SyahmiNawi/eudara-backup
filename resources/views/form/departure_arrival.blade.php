@@ -1,4 +1,4 @@
-<div class="table-responsive">
+<div class="table-responsive pr-5 set-relative">
 	<table class="table">
         <thead class="text-primary">
             <tr>
@@ -55,4 +55,7 @@
             </tr>
         </tbody>
     </table>
+    <a class="delete-icon" rel="tooltip" title="Padam">   
+        <i class="material-icons" style="color: #f0300b">delete</i>
+    </a>
 </div>

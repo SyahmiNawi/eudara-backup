@@ -253,6 +253,10 @@
             });
     });
 
+    $('.container-fluid').on('click', '.delete-icon', function () {
+        $(this).closest('.set-relative').remove();
+    });
+
     $( "#add_penumpang" ).click(function() {
         addPenumpang(0);
     });

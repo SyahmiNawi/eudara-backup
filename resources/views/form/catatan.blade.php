@@ -1,4 +1,4 @@
-<div class="row">
+<div class="row pr-5 set-relative">
 	<div class="col-md-12">
 		<div class="form-group">
 			<label for="textar">Maklumat</label>
@@ -30,4 +30,7 @@
 	    	<input type="text" class="form-control" id="diberitahu" placeholder="" name="diberitahu[]" value="{{ $data->diberitahu ?? '' }}">
     	</div>
     </div>
+    <a class="delete-icon" rel="tooltip" title="Padam">   
+        <i class="material-icons" style="color: #f0300b">delete</i>
+    </a>
 </div>

@@ -184,6 +184,10 @@
             });
 	}
 
+	$('.container-fluid').on('click', '.delete-icon', function () {
+        $(this).closest('.set-relative').remove();
+    });
+
     $('#pesawat_section').on('change', 'select[id=pesawat_select]', function () {
     	$(this).closest(".row").find("#isy_panggilan_h3").text($(this).find('option:selected').data('isy'))
 	});

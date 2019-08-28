@@ -18,7 +18,7 @@
 
 	<!-- CSS Just for demo purpose, don't include it in your project -->
 	<!-- Custom CSS -->
-	<link href="{{asset('css/custom.css')}}"/>
+	<link href="{{asset('css/custom.css')}}" rel="stylesheet"/>
 
 	@yield('styles')
 </head>

@@ -1,4 +1,4 @@
-<div class="row"> <!-- Pesawat  -->
+<div class="row pr-5 set-relative"> <!-- Pesawat  -->
 	<div class="col-md-4">
       <div class="form-group">
         <h4>Pesawat</h4>
@@ -26,4 +26,7 @@
         </select>
       </div>
 	</div>
+  <a class="delete-icon" rel="tooltip" title="Padam">   
+    <i class="material-icons" style="color: #f0300b">delete</i>
+</a>
 </div>

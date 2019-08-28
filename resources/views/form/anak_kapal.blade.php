@@ -1,4 +1,4 @@
-<div class="row">
+<div class="row pr-5 set-relative">
 	<div class="col-md-2">
         <div class="form-group">
             <label class="title">Kategori</label>
@@ -40,4 +40,7 @@
             <input type="text" class="form-control" name="catatan_crew[]" value="{{ $data->catatan ?? '' }}">
         </div>
     </div>
+    <a class="delete-icon" rel="tooltip" title="Padam">   
+        <i class="material-icons" style="color: #f0300b">delete</i>
+    </a>
 </div>
