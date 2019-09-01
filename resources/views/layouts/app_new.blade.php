@@ -77,6 +77,19 @@
 {{-- <script src="{{asset('js/plugins/bootstrap-timepicker.js')}}"></script> --}}
 
 @yield('scripts')
+<script>
+    $().ready(function () {
+        @if (session()->has('message'))
+            notifySuccess("{{ session()->get('message') }}");
+        @endif
+
+        @if (isset($errors))
+        @foreach ($errors->all() as $error)
+            notifyError("{{ $error }}");
+        @endforeach
+        @endif
+    })
+</script>
 </body>
 </html>
 

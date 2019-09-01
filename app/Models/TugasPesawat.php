@@ -18,4 +18,9 @@ class TugasPesawat extends Model
     {
     	return $this->belongsTo(Pesawat::class, 'pesawat_id');
     }
+
+    public function pegawai()
+    {
+        return $this->belongsTo(User::class, 'rujukan_pegawai_id');
+    }
 }

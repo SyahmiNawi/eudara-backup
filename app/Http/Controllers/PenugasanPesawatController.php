@@ -10,6 +10,7 @@ use App\Models\DepartureArrival;
 use App\Models\PenugasanPesawat;
 use Illuminate\Support\Facades\DB;
 use App\Models\Repository\PermohonanRepository;
+use App\Models\Repository\PenugasanPesawatRepository;
 
 class PenugasanPesawatController extends Controller
 {
@@ -18,7 +19,7 @@ class PenugasanPesawatController extends Controller
 
     public function __construct(
         PermohonanRepository $permohonan,
-        PenugasanPesawat $penugasan_pesawat
+        PenugasanPesawatRepository $penugasan_pesawat
     ){
         $this->permohonan = $permohonan;
         $this->penugasan_pesawat = $penugasan_pesawat;
@@ -41,13 +42,20 @@ class PenugasanPesawatController extends Controller
     public function create(Request $request)
     {
         $id = $request->route('id');
-        $permohonan = $this->permohonan->getQuery()->where('id', $request->route('id'))->with('penugasan_pesawat')->first();
-        if($permohonan->penugasan_pesawat)
+        $permohonan = $this->permohonan->getQuery()->where('id', $request->route('id'))->with(
+            'agensi',
+            'negeri',
+            'pemohon.jawatans',
+            'penugasan',
+            'penugasan_pesawat'
+        )->first();
+
+        if(isset($permohonan->penugasan_pesawat->id))
         {
             return redirect()->route('penugasan_pesawat.edit', $permohonan->penugasan_pesawat->id);
         }
 
-        return view('penugasan.form', compact('id'));
+        return view('penugasan.form', compact('id', 'permohonan'));
     }
 
     /**
@@ -129,9 +137,38 @@ class PenugasanPesawatController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        //
+        $id = $request->route('id');
+        $permohonan = $this->permohonan->getQuery()->where('id', $request->route('id'))->with(
+            'agensi',
+            'negeri',
+            'pemohon.jawatans',
+            'penugasan',
+            'penugasan_pesawat'
+        )->first();
+        
+        if(isset($permohonan->penugasan_pesawat->id))
+        {
+            $penugasan = $this->penugasan_pesawat->getQuery()->where('permohonan_id', $request->route('id'))->with(
+                'permohonan.agensi',
+                'permohonan.negeri',
+                'permohonan.pemohon.jawatans',
+                'permohonan.penugasan',
+                'pesawat.pesawat',
+                'pesawat.pegawai',
+                'departure_arrival',
+                'catatan',
+                'crew.user.jawatans',
+                'crew.user.kategoris'
+            )->first();
+
+            // return $penugasan;
+            return view('penugasan.view', compact('penugasan'));
+            // return redirect()->route('penugasan_pesawat.edit', $permohonan->penugasan_pesawat->id);
+        }
+
+        return view('penugasan.form', compact('id', 'permohonan'));
     }
 
     /**
@@ -143,8 +180,14 @@ class PenugasanPesawatController extends Controller
     public function edit($id)
     {
         $penugasan_pesawat = $this->penugasan_pesawat->find($id);
+        $permohonan = $this->permohonan->getQuery()->where('id', $penugasan_pesawat->permohonan_id)->with(
+            'agensi',
+            'negeri',
+            'pemohon.jawatans',
+            'penugasan'
+        )->first();
 
-        return view('penugasan.form', compact('penugasan_pesawat'));
+        return view('penugasan.form', compact('penugasan_pesawat', 'permohonan'));
     }
 
     /**
@@ -160,15 +203,27 @@ class PenugasanPesawatController extends Controller
 
         if($request->pesawat)
         {
-            DB::table('tugas_pesawat')->where('penugasan_pesawat_id', $id)->delete();
+            $pesawat = DB::table('tugas_pesawat')->where('penugasan_pesawat_id', $id)->pluck('id');
+            
+            foreach ($pesawat as $key => $value) {
+                if(!in_array($value, $request->pesawat_id)){
+                    $pesawat = DB::table('tugas_pesawat')->where('id', $value)->delete();
+                }
+            }
+
             foreach ($request->pesawat as $key => $value) {
-                TugasPesawat::create(
+                TugasPesawat::updateOrCreate(
+                    [
+                        'id' => $request->pesawat_id[$key]
+                    ],
                     [
                         'penugasan_pesawat_id' => $id,
                         'pesawat_id' => $request->pesawat[$key],
                         'rujukan_pegawai_id' => $request->rujukan_pegawai[$key]
                     ]);
             }
+        } else {
+            DB::table('tugas_pesawat')->where('penugasan_pesawat_id', $id)->delete();
         }
 
         if($request->tarikh_departure)

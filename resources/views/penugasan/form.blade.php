@@ -33,7 +33,7 @@
 		            	<div class="row">
 							<div class="col-md-12">
 								<h4>1. Jenis Penugasan</h4>
-								<h3>KEBOMBAAN - PEMADAMAN KEBAKARAN HUTAN</h3>
+								<h3>{{ $permohonan->penugasan[0]->kategori }} - {{ $permohonan->penugasan[0]->nama_penugasan }}</h3>
 							</div>
 							<div class="col-md-12">
                                  <div class="form-group">
@@ -100,13 +100,13 @@
 	        	<div class="card">
 	        		<div class="card-body">
 	        			<h6 class="card-title">No. Rujukan</h6>
-					    <h4 class="card-subtitle mb-2 text-muted text-success">2019/01/A1/0001</h4>
+					    <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m')}}/{{$permohonan->penugasan[0]->kod_penugasan}}/{{ $permohonan->id + 1000 }}</h4>
 					    <h6 class="card-title">Status</h6>
 					    <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
 	        			<h6 class="card-title">Pemohon</h6>
-					    <h4 class="card-subtitle mb-2 text-muted">JBPM Pulau Pinang</h4>
+					    <h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->agensi->nama }} {{ $permohonan->negeri->negeri  }}</h4>
 					    <h6 class="card-title">Pegawai Memohon</h6>
-					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">PGB ISKANDAR ZULKARNAIN</h4></a> <!-- link to user profile -->
+					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->pemohon->jawatans->kod }} {{$permohonan->pemohon->nama }}</h4></a> <!-- link to user profile -->
 
 					    <hr>
 					    <button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#sbbBatal">BATAL PERMOHONAN</button>

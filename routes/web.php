@@ -30,10 +30,12 @@ Route::middleware('auth')->group(function() {
     Route::get('penugasan_pesawat', 'PenugasanPesawatController@index')->name('penugasan_pesawat.index');
     Route::get('penugasan_pesawat/{id}', 'PenugasanPesawatController@edit')->name('penugasan_pesawat.edit');
     Route::get('permohonan/{id}/penugasan_pesawat/create', 'PenugasanPesawatController@create')->name('penugasan_pesawat.create');
+    Route::get('permohonan/{id}/penugasan_pesawat/show', 'PenugasanPesawatController@show')->name('penugasan_pesawat.show');
     Route::post('permohonan/{id}/penugasan_pesawat', 'PenugasanPesawatController@store')->name('penugasan_pesawat.store');
     Route::patch('penugasan_pesawat/{id}', 'PenugasanPesawatController@update')->name('penugasan_pesawat.update');
     Route::delete('penugasan_pesawat/{id}', 'PenugasanPesawatController@destroy')->name('penugasan_pesawat.destroy');
     Route::resource('permohonan', 'PermohonanController');
+    Route::resource('mission_brief', 'BriefController');
     // Route::resource('permohonan/{id}/penugasan_pesawat', 'PenugasanPesawatController');
     Route::resource('pengkalan', 'PengkalanController');
 

@@ -7,6 +7,7 @@
         		<option value="{{$pesawat->id}}" data-isy="{{ $pesawat->isy_panggilan }}" {{ isset($data->pesawat_id) ? $data->pesawat_id == $pesawat->id ? 'selected="selected"' : '' : '' }}>{{ $pesawat->nama_pesawat }}</option>
         	@endforeach
         </select>
+        <input type="hidden" name="pesawat_id[]" value="{{ $data->id ?? null }}">
       </div>
 	</div>
 	<div class="col-md-4">

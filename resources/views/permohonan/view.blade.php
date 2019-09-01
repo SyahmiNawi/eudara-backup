@@ -287,9 +287,15 @@
     			<div class="card">
 	        		<div class="card-body">
 	        			<h6 class="card-title">No. Rujukan</h6>
-					    <h4 class="card-subtitle mb-2 text-muted text-success">2019/01/A1/0001</h4>
+					    <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m')}}/{{$permohonan->penugasan[0]->kod_penugasan}}/{{ $permohonan->id + 1000 }}</h4>
 					    <h6 class="card-title">Status</h6>
-					    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru / Sokongan 1 / Semakan PBU / Semakan TKP (O) / Lulus / Tidak Lulus</h4>
+					    @if ($permohonan->status == 0)
+						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>
+						@elseif ($permohonan->status == 1)
+						    <h4 class="card-subtitle mb-2 text-muted text-danger">Sokongan 1/h4>
+						@else
+						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru / Sokongan 1 / Semakan PBU / Semakan TKP (O) / Lulus / Tidak Lulus</h4>
+						@endif
 					    <hr>
 					    <button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#lulus">PERAKU</button>
 	        			<button type="button" class="btn btn-success btn-block">LULUS</button>
@@ -370,7 +376,7 @@
 						</div>
 						<!-- END Modal -->						    
 						<hr>				    
-						<a href="{{ route('penugasan_pesawat.create', $permohonan->id)}}">
+						<a href="{{ route('penugasan_pesawat.show', $permohonan->id)}}">
 							<button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat (Task Order)</button>
 						</a>
 					    <button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button>
