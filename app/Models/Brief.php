@@ -30,6 +30,7 @@ class Brief extends Model
         'f_plan',
         'ground',
         'others',
+        'height',
         'eet',
         'start_up',
         'min_fuel',
@@ -52,4 +53,9 @@ class Brief extends Model
         'airmanship',
         'notam'
     ];
+
+    public function tugas_pesawat()
+    {
+        return $this->belongsTo(TugasPesawat::class, 'tugas_pesawat_id');
+    }
 }

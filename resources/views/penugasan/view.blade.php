@@ -48,7 +48,7 @@
 													<td width="25%">{{ $pesawat->pesawat->nama_pesawat }}</td>
 													<td width="20%">{{ $pesawat->pesawat->isy_panggilan }}</td>
 													<td width="20%">{{ $pesawat->pegawai->nama }} </td>
-													<td width="20%"><button class="btn btn-success">Mission Brief</button></td>
+													<td width="20%"><a href="{{ route('mission_brief.create', $pesawat->id )}}"><button class="btn btn-success">Mission Brief</button></a></td>
 												</tr>
 											@endforeach
 										</tbody>

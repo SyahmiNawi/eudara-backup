@@ -20,13 +20,22 @@ Route::middleware('auth')->group(function() {
 
     Route::get('/', 'DashboardController@index')->name('dashboard.index');  
 
-
     Route::resource('gred', 'GredController');
 	Route::resource('negeri', 'NegeriController');
     Route::resource('users', 'UserController');
     Route::resource('roles', 'RoleController');
     Route::resource('jawatan', 'JawatanController');
     Route::resource('kategori_pengguna', 'KategoriPenggunaController');
+
+    Route::get('tugas_pesawat/{id}/mission_brief', 'BriefController@list')->name('mission_brief.list');
+    Route::get('mission_brief', 'BriefController@index')->name('mission_brief.index');
+    Route::get('mission_brief/{id}', 'BriefController@edit')->name('mission_brief.edit');
+    Route::get('tugas_pesawat/{id}/mission_brief/create', 'BriefController@create')->name('mission_brief.create');
+    Route::get('tugas_pesawat/{id}/mission_brief/show', 'BriefController@show')->name('mission_brief.show');
+    Route::post('tugas_pesawat/{id}/mission_brief', 'BriefController@store')->name('mission_brief.store');
+    Route::patch('mission_brief/{id}', 'BriefController@update')->name('mission_brief.update');
+    Route::delete('mission_brief/{id}', 'BriefController@destroy')->name('mission_brief.destroy');
+
     Route::get('penugasan_pesawat', 'PenugasanPesawatController@index')->name('penugasan_pesawat.index');
     Route::get('penugasan_pesawat/{id}', 'PenugasanPesawatController@edit')->name('penugasan_pesawat.edit');
     Route::get('permohonan/{id}/penugasan_pesawat/create', 'PenugasanPesawatController@create')->name('penugasan_pesawat.create');
@@ -34,8 +43,8 @@ Route::middleware('auth')->group(function() {
     Route::post('permohonan/{id}/penugasan_pesawat', 'PenugasanPesawatController@store')->name('penugasan_pesawat.store');
     Route::patch('penugasan_pesawat/{id}', 'PenugasanPesawatController@update')->name('penugasan_pesawat.update');
     Route::delete('penugasan_pesawat/{id}', 'PenugasanPesawatController@destroy')->name('penugasan_pesawat.destroy');
+
     Route::resource('permohonan', 'PermohonanController');
-    Route::resource('mission_brief', 'BriefController');
     // Route::resource('permohonan/{id}/penugasan_pesawat', 'PenugasanPesawatController');
     Route::resource('pengkalan', 'PengkalanController');
 

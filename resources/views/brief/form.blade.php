@@ -22,7 +22,7 @@
                         {!! Form::model($brief, ['url' => route('mission_brief.update', $brief->id), 'class' => 'form form-need-loading', 'id' => 'form-brief']) !!}
                         {{ method_field('PATCH') }}
                     @else
-                        {!!  Form::open(['url' => route('mission_brief.store'), 'class' => 'form form-need-loading', 'id' => 'form-brief']) !!}
+                        {!!  Form::open(['url' => route('mission_brief.store', $id), 'class' => 'form form-need-loading', 'id' => 'form-brief']) !!}
                     @endif
 		            <div class="card-body">
 		            	<div class="row">
@@ -32,7 +32,11 @@
 		            			<input class="form-control" type="text" name="aim" value="{{ $brief->aim ?? '' }}">
 		            		</div>
 		            	</div>
-		            	<input type="hidden" name="id" value="{{ $brief->id ?? null }}">
+		            	@if (isset($id))
+		            		<input type="hidden" name="tugas_pesawat_id" value="{{ $id ?? null }}">
+		            	@else
+		            		<input type="hidden" name="tugas_pesawat_id" value="{{ $brief->id ?? null }}">
+		            	@endif
 		            	<div class="row">
 		            		<div class="col-md-12">
 		            			<h4>METEOROLOGY</h4>
@@ -327,6 +331,8 @@
 	        <div class="col-md-3">
 	        	<div class="card">
 	        		<div class="card-body">
+	        			<h6 class="card-title">No. Rujukan</h6>
+					    <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m')}}/{{$permohonan->penugasan[0]->kod_penugasan}}/{{ $permohonan->id + 1000 }}</h4>
 	        			<h6 class="card-title">Status</h6>
 					    <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
 	        			<h6 class="card-title">Pemohon</h6>

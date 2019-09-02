@@ -36,6 +36,7 @@ class CreateMissionBriefTable extends Migration
             $table->string('f_plan')->nullable();
             $table->string('ground')->nullable();
             $table->longText('others')->nullable();
+            $table->string('height')->nullable();
             $table->string('eet')->nullable();
             $table->string('start_up')->nullable();
             $table->string('min_fuel')->nullable();

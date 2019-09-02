@@ -23,4 +23,14 @@ class TugasPesawat extends Model
     {
         return $this->belongsTo(User::class, 'rujukan_pegawai_id');
     }
+
+    public function brief()
+    {
+        return $this->hasOne(Brief::class, 'tugas_pesawat_id');
+    }
+
+    public function penugasan_pesawat()
+    {
+        return $this->belongsTo(PenugasanPesawat::class, 'penugasan_pesawat_id');
+    }
 }
