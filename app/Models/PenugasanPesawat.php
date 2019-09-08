@@ -35,9 +35,4 @@ class PenugasanPesawat extends Model
     {
         return $this->hasMany(Catatan::class, 'penugasan_pesawat_id');
     }
-
-    public function crew()
-    {
-        return $this->hasMany(AnakKapal::class, 'penugasan_pesawat_id');
-    }
 }

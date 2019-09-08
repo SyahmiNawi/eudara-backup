@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Brief;
+use App\Models\AnakKapal;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Models\Repository\BriefRepository;
 use App\Models\Repository\PermohonanRepository;
 use App\Models\Repository\TugasPesawatRepository;
@@ -37,9 +39,13 @@ class BriefController extends Controller
         return view('brief.index');
     }
 
-    public function list()
+    public function list(Request $request)
     {
-        return view('brief.form');
+        if ($request->wantsJson()) {
+            return $this->mission_brief->jsGrid2($request, $request->route('id'));
+        }
+
+        return view('brief.index_sub');
     }
 
     /**
@@ -50,10 +56,10 @@ class BriefController extends Controller
     public function create(Request $request)
     {
         $id = $request->route('id');
-        $tugas_pesawat = $this->tugas_pesawat->getQuery()->where('id', $id)->with('penugasan_pesawat.permohonan', 'brief')->first();
+        $tugas_pesawat = $this->tugas_pesawat->getQuery()->where('id', $id)->with('pesawat', 'penugasan_pesawat.permohonan', 'brief')->first();
 
         if(isset($tugas_pesawat->brief->id)){
-            return redirect()->route('mission_brief.edit', $tugas_pesawat->brief->id);
+            return redirect()->route('mission_brief.show', $tugas_pesawat->id);
         }
 
         $permohonan = $this->permohonan->getQuery()->where('id', $tugas_pesawat->penugasan_pesawat->permohonan->id)->with(
@@ -74,9 +80,26 @@ class BriefController extends Controller
      */
     public function store(Request $request)
     {
-        $tugas_pesawat = $this->tugas_pesawat->getQuery()->where('id', $request->tugas_pesawat_id)->with('penugasan_pesawat')->first();
 
-        return redirect()->route('penugasan_pesawat.show', $tugas_pesawat->penugasan_pesawat->permohonan_id);
+        $tugas_pesawat = $this->tugas_pesawat->getQuery()->where('id', $request->tugas_pesawat_id)->with('brief')->first();
+
+        if($tugas_pesawat->brief == null)
+        {
+            $brief = $this->mission_brief->create($request->all());
+            if($request->crew_id)
+            {
+                foreach ($request->crew_id as $key => $value) {
+                    AnakKapal::create(
+                        [
+                            'mission_brief_id' => $brief->id,
+                            'crew_id' => $request->crew_id[$key],
+                            'catatan' => $request->catatan_crew[$key]
+                        ]);
+                }
+            }
+        }
+
+        return redirect()->route('penugasan_pesawat.show', $tugas_pesawat->penugasan_pesawat->permohonan_id)->withMessage('Mission Brief berjaya dicipta');
     }
 
     /**
@@ -87,7 +110,16 @@ class BriefController extends Controller
      */
     public function show($id)
     {
-        //
+        $brief = $this->mission_brief->getQuery()->where('tugas_pesawat_id', $id)->with(
+            'crew',
+            'tugas_pesawat.pesawat',
+            'tugas_pesawat.penugasan_pesawat.permohonan.penugasan',
+            'tugas_pesawat.penugasan_pesawat.permohonan.pemohon',
+            'tugas_pesawat.penugasan_pesawat.permohonan.agensi',
+            'tugas_pesawat.penugasan_pesawat.permohonan.negeri'
+        )->first();
+        
+        return view('brief.view', compact('brief'));
     }
 
     /**
@@ -98,7 +130,7 @@ class BriefController extends Controller
      */
     public function edit($id)
     {
-        $brief = $this->mission_brief->getQuery()->where('id', $id)->with('tugas_pesawat.penugasan_pesawat.permohonan')->first();
+        $brief = $this->mission_brief->getQuery()->where('id', $id)->with('tugas_pesawat.penugasan_pesawat.permohonan', 'tugas_pesawat.pesawat')->first();
         $permohonan = $this->permohonan->getQuery()->where('id', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)->with(
             'agensi',
             'negeri',
@@ -119,7 +151,24 @@ class BriefController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $brief = $this->mission_brief->update($id, $request->all());
+
+        if($request->crew_id)
+        {
+            DB::table('anak_kapal')->where('mission_brief_id', $id)->delete();
+            foreach ($request->crew_id as $key => $value) {
+                AnakKapal::create(
+                    [
+                        'mission_brief_id' => $brief->id,
+                        'crew_id' => $request->crew_id[$key],
+                        'catatan' => $request->catatan_crew[$key]
+                    ]);
+            }
+        }
+
+        $mission_brief = $this->mission_brief->getQuery()->where('id', $id)->with('tugas_pesawat.penugasan_pesawat')->first();
+
+        return redirect()->route('penugasan_pesawat.show', $mission_brief->tugas_pesawat->penugasan_pesawat->permohonan_id)->withMessage('Mission Brief berjaya diubah');
     }
 
     /**

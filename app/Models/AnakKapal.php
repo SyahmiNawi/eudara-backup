@@ -9,7 +9,7 @@ class AnakKapal extends Model
     protected $table = 'anak_kapal';
 
     protected $fillable = [
-    	'penugasan_pesawat_id',
+    	'mission_brief_id',
     	'crew_id',
     	'catatan'
     ];

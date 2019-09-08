@@ -148,38 +148,6 @@
 							</div>
 							@endforeach
 	                    </div>
-	                    <hr>
-	                    <div class="row"> <!-- Lokasi / Destinasi Penugasan -->
-							<div class="col-md-12">
-								<label class="title">5. Senarai Nama Anak Kapal</label>
-							</div>
-							<div class="col-md-12">
-								<div class="table-responsive">
-									<table class="table">
-										<thead>
-											<tr>
-												<th>Bil.</th>
-												<th>Kategori</th>
-												<th>Nama</th>
-												<th>No. Badan</th>
-												<th>Catatan</th>
-											</tr>
-										</thead>
-										<tbody>
-											@foreach ($penugasan->crew as $index => $crew)
-											<tr>
-												<td width="5%">{{ $index + 1 }}</td>
-												<td width="15%">{{ $crew->user->kategoris->nama }}</td>
-												<td width="30%">{{ $crew->user->nama }} ( {{ $crew->user->jawatans->kod }} )</td>
-												<td width="15%">{{ $crew->user->email }}</td>
-												<td width="35%">{{ $crew->catatan }}</td>
-											</tr>
-											@endforeach
-										</tbody>
-									</table>
-								</div>
-							</div>
-						</div>
 	                </div>
     			</div>
     		</div>
@@ -220,7 +188,7 @@
 						<!-- END Modal -->
 					    <hr>
 					    <a href="{{ route('permohonan.show', $penugasan->permohonan->id) }}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
-					    <a href="#"><button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button></a>
+					    <a href="{{ route('mission_brief.list', $penugasan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button></a>
 					    <a href="#"><button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button></a>
 					    <a href="#"><button type="button" class="btn btn-default btn-block btn-sm">Maklumbalas</button></a>
 					    <a href="#"><button type="button" class="btn btn-default btn-block btn-sm">Laporan Operasi Udara</button></a>

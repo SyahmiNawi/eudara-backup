@@ -27,7 +27,7 @@ Route::middleware('auth')->group(function() {
     Route::resource('jawatan', 'JawatanController');
     Route::resource('kategori_pengguna', 'KategoriPenggunaController');
 
-    Route::get('tugas_pesawat/{id}/mission_brief', 'BriefController@list')->name('mission_brief.list');
+    Route::get('penugasan_pesawat/{id}/mission_brief', 'BriefController@list')->name('mission_brief.list');
     Route::get('mission_brief', 'BriefController@index')->name('mission_brief.index');
     Route::get('mission_brief/{id}', 'BriefController@edit')->name('mission_brief.edit');
     Route::get('tugas_pesawat/{id}/mission_brief/create', 'BriefController@create')->name('mission_brief.create');

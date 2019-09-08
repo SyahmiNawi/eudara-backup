@@ -300,7 +300,7 @@
 					    <button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#lulus">PERAKU</button>
 	        			<button type="button" class="btn btn-success btn-block">LULUS</button>
 	        			<a href="{{ route('permohonan.edit', $permohonan->id) }}">
-	        				<button type="button" class="btn btn-warning btn-block">KEMASKINI</button>
+	        				<button type="button" class="btn btn-warning btn-block">KEMASKINI PERMOHONAN</button>
 	        			</a>
 	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#sbbBatal">TIDAK LULUS</button>
 	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#sbbBatal">BATAL PERMOHONAN</button>
@@ -379,10 +379,14 @@
 						<a href="{{ route('penugasan_pesawat.show', $permohonan->id)}}">
 							<button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat (Task Order)</button>
 						</a>
-					    <button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button>
-					    <button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button>
-					    <button type="button" class="btn btn-default btn-block btn-sm">Maklumbalas</button>
-					    <button type="button" class="btn btn-default btn-block btn-sm">Laporan Operasi Udara</button>
+						@if (isset($permohonan->penugasan_pesawat->id))
+							<a href="{{ route('mission_brief.list', $permohonan->penugasan_pesawat->id)}}">
+						    	<button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button>
+							</a>
+						@endif
+					    <button type="button" class="btn btn-danger btn-block btn-sm">Passenger Manifest</button>
+					    <button type="button" class="btn btn-danger btn-block btn-sm">Maklumbalas</button>
+					    <button type="button" class="btn btn-danger btn-block btn-sm">Laporan Operasi Udara</button>
 	        		</div>
 	        	</div>
 	        	<div class="card">

@@ -16,7 +16,7 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header card-header-info">
-                    <h4 class="card-title">Senarai Permohonan</h4>
+                    <h4 class="card-title">Keseluruhan Senarai Permohonan</h4>
                     <p class="card-category">Senarai Permohonan Bantuan Udara</p>
                 </div>
                     <div class="card-body">

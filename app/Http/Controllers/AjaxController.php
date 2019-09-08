@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
 use App\Models\Repository\RoleRepository;
 use App\Models\Repository\UserRepository;
+use App\Models\Repository\BriefRepository;
 use App\Models\Repository\PesawatRepository;
 use App\Models\Repository\PermohonanRepository;
 use App\Models\Repository\KategoriPenggunaRepository;
@@ -22,6 +23,7 @@ class AjaxController extends Controller
     protected $permohonan;
     protected $pesawat;
     protected $kategori;
+    protected $mission_brief;
 
     public function __construct( 
         RoleRepository $role,
@@ -30,13 +32,15 @@ class AjaxController extends Controller
         PenugasanKategoriRepository $penugasan_kategori,
         PenugasanPesawatRepository $penugasan_pesawat,
         PesawatRepository $pesawat,
-        KategoriPenggunaRepository $kategori
+        KategoriPenggunaRepository $kategori,
+        BriefRepository $mission_brief
     ) 
     {
         $this->role = $role;
         $this->user = $user;
         $this->pesawat = $pesawat;
         $this->kategori = $kategori;
+        $this->mission_brief = $mission_brief;
         $this->permohonan = $permohonan;
         $this->penugasan_kategori = $penugasan_kategori;
         $this->penugasan_pesawat = $penugasan_pesawat;
@@ -217,9 +221,9 @@ class AjaxController extends Controller
         $kategoris = $this->kategori->all();
         if($request->id != 0)
         {
-            $penugasan_pesawat = $this->penugasan_pesawat->getQuery()->where('id', $request->id)->with('crew.user')->first();
+            $mission_brief = $this->mission_brief->getQuery()->where('id', $request->id)->with('crew.user')->first();
             $html = '';
-            foreach($penugasan_pesawat->crew as $key => $data) {
+            foreach($mission_brief->crew as $key => $data) {
                 $user_list = $this->user->getQuery()->with('jawatans')->where('kategori_id', $data->user->kategori_id)->get();
                 $html .= (string)View::make('form.anak_kapal', compact('kategoris', 'data', 'user_list'));
             }

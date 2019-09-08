@@ -29,9 +29,9 @@ class PermissionTableSeeder extends Seeder
         	],
         	[
                 'id' => 3,
-        		'name' => 'menu',
-        		'display_name' => 'Menu 1',
-        		'description' => 'Menu 1'
+        		'name' => 'user',
+                'display_name' => 'Pengguna',
+                'description' => 'Pengguna'
         	],
         	[
                 'id' => 4,
@@ -41,10 +41,82 @@ class PermissionTableSeeder extends Seeder
         	],
         	[
                 'id' => 5,
-        		'name' => 'user',
-        		'display_name' => 'Pengguna',
-        		'description' => 'Pengguna'
+        		'name' => 'create_permohonan',
+        		'display_name' => 'Cipta Permohonan',
+        		'description' => 'Cipta Permohonan'
         	],
+            [
+                'id' => 6,
+                'name' => 'update_permohonan',
+                'display_name' => 'Kemaskini Permohonan',
+                'description' => 'Kemaskini Permohonan'
+            ],
+            [
+                'id' => 7,
+                'name' => 'papar_permohonan',
+                'display_name' => 'Papar Permohonan',
+                'description' => 'Papar Permohonan'
+            ],
+            [
+                'id' => 8,
+                'name' => 'sah_permohonan',
+                'display_name' => 'Pengesahan Permohonan',
+                'description' => 'Pengesahan Permohonan'
+            ],
+            [
+                'id' => 9,
+                'name' => 'create_penugasan',
+                'display_name' => 'Cipta Task Order',
+                'description' => 'Cipta Task Order'
+            ],
+            [
+                'id' => 10,
+                'name' => 'update_penugasan',
+                'display_name' => 'Kemaskini Task Order',
+                'description' => 'Kemaskini Task Order'
+            ],
+            [
+                'id' => 11,
+                'name' => 'papar_penugasan',
+                'display_name' => 'Papar Task Order',
+                'description' => 'Papar Task Order'
+            ],
+            [
+                'id' => 12,
+                'name' => 'create_brief',
+                'display_name' => 'Cipta Mission Brief',
+                'description' => 'Cipta Mission Brief'
+            ],
+            [
+                'id' => 13,
+                'name' => 'update_brief',
+                'display_name' => 'Kemaskini Mission Brief',
+                'description' => 'Kemaskini Mission Brief'
+            ],
+            [
+                'id' => 14,
+                'name' => 'papar_brief',
+                'display_name' => 'Papar Mission Brief',
+                'description' => 'Papar Mission Brief'
+            ],
+            [
+                'id' => 15,
+                'name' => 'create_operasi',
+                'display_name' => 'Cipta Laporan Operasi',
+                'description' => 'Cipta Laporan Operasi'
+            ],
+            [
+                'id' => 16,
+                'name' => 'update_operasi',
+                'display_name' => 'Kemaskini Laporan Operasi',
+                'description' => 'Kemaskini Laporan Operasi'
+            ],
+            [
+                'id' => 17,
+                'name' => 'papar_operasi',
+                'display_name' => 'Papar Laporan Operasi',
+                'description' => 'Papar Laporan Operasi'
+            ],
         ];
 
         foreach ($permission as $key => $value) {

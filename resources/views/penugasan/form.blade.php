@@ -107,36 +107,8 @@
 					    <h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->agensi->nama }} {{ $permohonan->negeri->negeri  }}</h4>
 					    <h6 class="card-title">Pegawai Memohon</h6>
 					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->pemohon->jawatans->kod }} {{$permohonan->pemohon->nama }}</h4></a> <!-- link to user profile -->
-
 					    <hr>
-					    <button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#sbbBatal">BATAL PERMOHONAN</button>
-					    <!-- Modal -->
-						<div class="modal fade" id="sbbBatal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-						  <div class="modal-dialog" role="document">
-						    <div class="modal-content">
-						      <div class="modal-header">
-						        <h5 class="modal-title" id="exampleModalLabel">Batalkan Permohonan</h5>
-						        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-						          <span aria-hidden="true">&times;</span>
-						        </button>
-						      </div>
-						      <div class="modal-body">
-						        <textarea class="form-control" placeholder="Masukkan sebab batal permohonan" rows="5"></textarea>
-						      </div>
-						      <div class="modal-footer">
-						        <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-						        <button type="button" class="btn btn-danger">Batal</button>
-						      </div>
-						    </div>
-						  </div>
-						</div>
-						<!-- END Modal -->
-					    <hr>
-					    <a href="pegawai-permohonan.php"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
-					    <a href="#"><button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button></a>
-					    <a href="#"><button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button></a>
-					    <a href="#"><button type="button" class="btn btn-default btn-block btn-sm">Maklumbalas</button></a>
-					    <a href="#"><button type="button" class="btn btn-default btn-block btn-sm">Laporan Operasi Udara</button></a>
+					    <a href="{{ route('permohonan.show', $permohonan->id )}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
 	        		</div>
 	        	</div>
 	        </div>
@@ -152,7 +124,6 @@
                 addPesawat: "{{ route('ajax.app.pesawat_add') }}",
                 addCatatan: "{{ route('ajax.app.catatan_add') }}",
                 addDeparture: "{{ route('ajax.app.departure_add') }}",
-                addCrew: "{{ route('ajax.app.crew_add') }}",
                 getUserCat: "{{ route('ajax.app.user_cat') }}"
             };
 
@@ -165,7 +136,6 @@
 	    	addPesawat(id);
 	    	addDeparture(id);
 	    	addCatatan(id);
-	    	addCrew(id)
     	}
     });
 

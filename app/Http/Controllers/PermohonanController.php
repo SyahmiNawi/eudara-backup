@@ -162,7 +162,7 @@ class PermohonanController extends Controller
             }
         }
 
-        return redirect()->route('permohonan.index')->withMessage('Permohonan berjaya diubah.');
+        return redirect()->route('permohonan.index')->withMessage('Permohonan berjaya dicipta.');
     }
 
     /**
@@ -183,10 +183,10 @@ class PermohonanController extends Controller
             'lokasi',
             'pegawai',
             'pemohon',
-            'penglibatan'
+            'penglibatan',
+            'penugasan_pesawat'
         )->where('id', $id)->first();
 
-        // return $permohonan;
         return view('permohonan.view', compact('permohonan'));
     }
 

@@ -58,4 +58,9 @@ class Brief extends Model
     {
         return $this->belongsTo(TugasPesawat::class, 'tugas_pesawat_id');
     }
+
+    public function crew()
+    {
+        return $this->hasMany(AnakKapal::class, 'mission_brief_id');
+    }
 }

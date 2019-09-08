@@ -116,19 +116,7 @@ class PenugasanPesawatController extends Controller
             }
         }
 
-        if($request->crew_id)
-        {
-            foreach ($request->crew_id as $key => $value) {
-                AnakKapal::create(
-                    [
-                        'penugasan_pesawat_id' => $penugasan_pesawat->id,
-                        'crew_id' => $request->crew_id[$key],
-                        'catatan' => $request->catatan_crew[$key]
-                    ]);
-            }
-        }
-
-        return redirect()->route('permohonan.show', $request->route('id'))->withMessage('Penugasan Pesawat berjaya dicipta.');
+        return redirect()->route('penugasan_pesawat.show', $request->route('id'))->withMessage('Penugasan Pesawat berjaya dicipta.');
     }
 
     /**
@@ -158,9 +146,7 @@ class PenugasanPesawatController extends Controller
                 'pesawat.pesawat',
                 'pesawat.pegawai',
                 'departure_arrival',
-                'catatan',
-                'crew.user.jawatans',
-                'crew.user.kategoris'
+                'catatan'
             )->first();
 
             // return $penugasan;
@@ -262,20 +248,7 @@ class PenugasanPesawatController extends Controller
             }
         }
 
-        if($request->crew_id)
-        {
-            DB::table('anak_kapal')->where('penugasan_pesawat_id', $id)->delete();
-            foreach ($request->crew_id as $key => $value) {
-                AnakKapal::create(
-                    [
-                        'penugasan_pesawat_id' => $id,
-                        'crew_id' => $request->crew_id[$key],
-                        'catatan' => $request->catatan_crew[$key]
-                    ]);
-            }
-        }
-
-        return redirect()->route('permohonan.show', $penugasan_pesawat->permohonan_id)->withMessage('Penugasan Pesawat berjaya diubah.');
+        return redirect()->route('penugasan_pesawat.show', $penugasan_pesawat->permohonan_id)->withMessage('Penugasan Pesawat berjaya diubah.');
     }
 
     /**

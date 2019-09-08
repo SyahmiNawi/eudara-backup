@@ -15,12 +15,12 @@ class CreateAnakKapalTable extends Migration
     {
         Schema::create('anak_kapal', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('penugasan_pesawat_id')->unsigned()->nullable();
+            $table->integer('mission_brief_id')->unsigned()->nullable();
             $table->integer('crew_id')->unsigned()->nullable();
             $table->string('catatan')->nullable();
             $table->timestamps();
 
-            $table->foreign('penugasan_pesawat_id')->references('id')->on('penugasan_pesawat')->onDelete('cascade');
+            $table->foreign('mission_brief_id')->references('id')->on('mission_brief')->onDelete('cascade');
             $table->foreign('crew_id')->references('id')->on('users')->onDelete('cascade');
         });
     }

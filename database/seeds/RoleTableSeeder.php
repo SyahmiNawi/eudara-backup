@@ -19,6 +19,7 @@ class RoleTableSeeder extends Seeder
             'id' => 1,
             'name' => 'superadmin',
             'display_name' => 'Super Admin',
+            'supervisor_id' => null,
             'description' => 'Grant all access to cms',
             'created_at' => date('Y-m-d'),
             'updated_at' => date('Y-m-d'),
