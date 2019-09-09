@@ -17,7 +17,7 @@ class CreateBarangTable extends Migration
             $table->increments('id');
             $table->integer('permohonan_id')->unsigned()->nullable();;
             $table->string('jenis')->nullable();
-            $table->string('berat')->nullable();
+            $table->string('berat')->default(0);
             $table->timestamps();
 
             $table->foreign('permohonan_id')->references('id')->on('permohonan')->onDelete('cascade');

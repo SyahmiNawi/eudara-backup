@@ -17,4 +17,9 @@ class Kasualti extends Model
     	'keadaan',
     	'berat',
     ];
+
+    public function permohonan()
+    {
+        return $this->belongsTo(Permohonan::class);
+    }
 }

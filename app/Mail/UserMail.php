@@ -33,6 +33,6 @@ class UserMail extends Mailable
         $input = $this->input;
         return $this->view('emails.user_invite', compact('input'))
             ->to($input['email'])
-            ->subject('Invitation to MyPesara CMS');
+            ->subject('Invitation to eUdara CMS');
     }
 }

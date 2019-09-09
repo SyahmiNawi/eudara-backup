@@ -5,7 +5,7 @@
         </div>
             <form class="login-form" role="form" method="POST" action="{{ route('login') }}">
             {{ csrf_field() }}
-                <input id="email"  placeholder="No. Kad Pengenalan - contoh : 123456789012" type="email" class="form-control" name="email" value="{{ old('email') }}" required autofocus>
+                <input id="no_kp"  placeholder="No. Kad Pengenalan - contoh : 123456789012" type="text" class="form-control" name="no_kp" value="{{ old('email') }}" required autofocus>
                 <input id="password" placeholder="Kata Laluan" type="password" class="form-control" name="password" required>
                 <input type="checkbox" id="rememberMe"/>
                 <label for="rememberMe"></label><span>Ingat saya</span>

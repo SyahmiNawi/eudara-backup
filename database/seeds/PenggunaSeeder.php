@@ -17,10 +17,15 @@ class PenggunaSeeder extends Seeder
             [
                 'id' => 1,
                 'nama' => 'Admin',
+                "jawatan_id" => 1,
+                'nama' => 'Admin',
                 'email' => 'admin@example.com',
                 'password' => bcrypt('password'),
                 'created_at' => date('Y-m-d'),
                 'updated_at' => date('Y-m-d'),
+                "kategori_id" => 6,
+                "gred_id" => 11,
+                "pengkalan_id" => 1,
             ],
             [
                 'password' => bcrypt('password'),

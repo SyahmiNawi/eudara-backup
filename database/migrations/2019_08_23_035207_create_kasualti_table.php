@@ -21,7 +21,7 @@ class CreateKasualtiTable extends Migration
             $table->string('bangsa')->nullable();
             $table->string('jantina')->nullable();
             $table->string('keadaan')->nullable();
-            $table->string('berat')->nullable();
+            $table->string('berat')->default(0);
             $table->timestamps();
 
             $table->foreign('permohonan_id')->references('id')->on('permohonan')->onDelete('cascade');

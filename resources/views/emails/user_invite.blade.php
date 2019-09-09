@@ -3,15 +3,15 @@
 @section('content')
     <div class="main-content">
         <div id="content-header">
-            <span>Hi, {{ $input['username'] }}</span>
+            <span>Hi, {{ $input['nama'] }}</span>
             <span class="label statuslabel label-success" style="float: right;">Welcome</span>
         </div>
         <div id="content-body" class="table-responsive">
-            <p>You have been invited to MyPesara CMS, please login using these credentials : </p>
+            <p>You have been invited to eUdara CMS, please login using these credentials : </p>
             <br />
             <table class="table">
                 <tr>
-                    <td style="font-weight: bold">E-Mail</td>
+                    <td style="font-weight: bold">No KP</td>
                     <td>:</td>
                     <td>{{ $input['email'] }}</td>
                 </tr>

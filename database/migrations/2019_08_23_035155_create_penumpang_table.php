@@ -16,11 +16,11 @@ class CreatePenumpangTable extends Migration
         Schema::create('penumpang', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('permohonan_id')->unsigned()->nullable();
-            $table->string('nama')->nullable();;
-            $table->string('no_kp')->nullable();;
-            $table->string('bangsa')->nullable();;
-            $table->string('jantina')->nullable();;
-            $table->string('berat')->nullable();;
+            $table->string('nama')->nullable();
+            $table->string('no_kp')->nullable();
+            $table->string('bangsa')->nullable();
+            $table->string('jantina')->nullable();
+            $table->string('berat')->default(0);
             $table->timestamps();
 
             $table->foreign('permohonan_id')->references('id')->on('permohonan')->onDelete('cascade');

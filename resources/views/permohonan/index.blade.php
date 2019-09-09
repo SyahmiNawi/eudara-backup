@@ -59,6 +59,40 @@
                 sorting: false
             },
             {
+                name: "penugasan",
+                title: 'Penugasan',
+                type: "text",
+                itemTemplate: function (value, item) {
+                    var text = '';
+                    item['penugasan'].forEach(function(entry) {
+                        text = text + entry['nama_penugasan'] + '<br>';
+                    });
+                    return text;
+                },
+                filtering: false,
+                sorting: false
+            },{
+                name: "pemohon.nama",
+                title: 'Pemohon',
+                type: "text",
+                filtering: false,
+                sorting: false
+            },
+            {
+                name: "agensi_id",
+                title: 'Agensi',
+                type: "select",
+                items: $('.agensi-data').data('agensi'),
+                valueField: "Id",
+                textField: "Name",
+            },
+            {
+                name: "negeri.negeri",
+                title: 'Negeri',
+                type: "text",
+                filtering: false,
+                sorting: false
+            },{
                 name: "status",
                 type: "select",
                 title: "Status Permohonan",
@@ -82,27 +116,6 @@
                         return '<button type="button" class="btn btn-info btn-sm">Selesai</button>'
                     }
                 }
-            },{
-                name: "penugasan",
-                title: 'Penugasan',
-                type: "text",
-                itemTemplate: function (value, item) {
-                    var text = '';
-                    item['penugasan'].forEach(function(entry) {
-                        text = text + entry['nama_penugasan'] + '<br>';
-                    });
-                    return text;
-                },
-                filtering: false,
-                sorting: false
-            },
-            {
-                name: "agensi_id",
-                title: 'Agensi',
-                type: "select",
-                items: $('.agensi-data').data('agensi'),
-                valueField: "Id",
-                textField: "Name",
             },{
                 type: "control",
                 deleteButton: false,

@@ -336,7 +336,13 @@
 					<h6 class="card-title">No. Rujukan</h6>
 					<h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m')}}/{{$permohonan->penugasan[0]->kod_penugasan}}/{{ $permohonan->id + 1000 }}</h4>
 					<h6 class="card-title">Status</h6>
-					<h4 class="card-subtitle mb-2 text-muted text-success">Lulus***</h4>
+					@if ($permohonan->status == 0)
+					    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>
+					@elseif ($permohonan->status == 1)
+					    <h4 class="card-subtitle mb-2 text-muted text-danger">Sokongan 1/h4>
+					@else
+					    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru / Sokongan 1 / Semakan PBU / Semakan TKP (O) / Lulus / Tidak Lulus</h4>
+					@endif
 					<h6 class="card-title">Pemohon</h6>
 					<h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->agensi->nama }} {{ $permohonan->negeri->negeri }}</h4>
 					<h6 class="card-title">Jenis Tugasan</h6>

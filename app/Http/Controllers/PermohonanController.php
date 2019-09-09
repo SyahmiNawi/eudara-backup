@@ -2,15 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Models\Barang;
 use App\Models\Lokasi;
 use App\Models\Pegawai;
 use App\Models\Kasualti;
 use App\Models\Penumpang;
 use Illuminate\Http\Request;
+use App\Models\PermohonanLog;
 use App\Models\PemohonanPenugasan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Repository\LogsRepository;
 use App\Models\Repository\AgensiRepository;
 use App\Models\Repository\NegeriRepository;
 use App\Models\Repository\PermohonanRepository;
@@ -19,17 +22,20 @@ use App\Models\Repository\PenugasanKategoriRepository;
 class PermohonanController extends Controller
 {
     protected $agensi;
+    protected $logs;
     protected $negeri;
 	protected $permohonan;
 	protected $penugasan_kategori;
 
     public function __construct(
-    	AgensiRepository $agensi,
+        AgensiRepository $agensi,
+    	LogsRepository $logs,
         NegeriRepository $negeri,
     	PermohonanRepository $permohonan,
     	PenugasanKategoriRepository $penugasan_kategori
     ){
         $this->agensi = $agensi;
+        $this->logs = $logs;
         $this->negeri = $negeri;
         $this->permohonan = $permohonan;
         $this->penugasan_kategori = $penugasan_kategori;
@@ -70,9 +76,9 @@ class PermohonanController extends Controller
      */
     public function store(Request $request)
     {
-        $user = Auth::user()->id;
+        $user = Auth::user();
         $input = $request->all();
-        $input['pemohon_id'] = $user;
+        $input['pemohon_id'] = $user->id;
 
         if($request->has('file_rujukan'))
         {
@@ -162,6 +168,15 @@ class PermohonanController extends Controller
             }
         }
 
+        PermohonanLog::create([
+            'permohonan_id' => $permohonan->id,
+            'pengguna_id' => $user->id,
+            'message' => 'Permohonan dicipta oleh '
+        ]);
+
+        $user = Auth::user();
+        $supervisors = User::withRole($user->roles[0]->supervisors->name)->get();
+
         return redirect()->route('permohonan.index')->withMessage('Permohonan berjaya dicipta.');
     }
 
@@ -187,7 +202,9 @@ class PermohonanController extends Controller
             'penugasan_pesawat'
         )->where('id', $id)->first();
 
-        return view('permohonan.view', compact('permohonan'));
+        $logs = $this->logs->getQuery()->where('permohonan_id', $permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
+
+        return view('permohonan.view', compact('permohonan', 'logs'));
     }
 
     /**
@@ -311,7 +328,13 @@ class PermohonanController extends Controller
             }
         }
 
-        return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan berjaya diubah.');
+        PermohonanLog::create([
+            'permohonan_id' => $permohonan->id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Permohonan dikemaskini oleh '
+        ]);
+
+        return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan berjaya dikemaskini.');
     }
 
     /**

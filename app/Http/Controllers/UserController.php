@@ -99,7 +99,7 @@ class UserController extends Controller
         $user = $this->userRepository->create($input);
 
         $input['password'] = $password;
-        // Mail::send(new UserMail($input));
+        Mail::send(new UserMail($input));
 
         $user->attachRole($request->roles);
 

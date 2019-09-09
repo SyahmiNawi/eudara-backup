@@ -78,13 +78,18 @@ function setDeleteTextInModal(text) {
         .html(text);
 }
 
+$('.btn-logout').on('click', function (e) {
+    e.preventDefault();
+    logout();
+});
+
 function logout() {
-    axios.post('/logout')
+    axios.post($('body').data('logout'))
         .then(function (response) {
             console.log(response);
-            window.location = '/login'
+            window.location = $('body').data('login')
         })
         .catch(function (error) {
             console.log(error);
-        });
+    });
 }

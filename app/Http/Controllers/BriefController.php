@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Brief;
 use App\Models\AnakKapal;
 use Illuminate\Http\Request;
+use App\Models\PermohonanLog;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Repository\LogsRepository;
 use App\Models\Repository\BriefRepository;
 use App\Models\Repository\PermohonanRepository;
 use App\Models\Repository\TugasPesawatRepository;
@@ -15,13 +18,16 @@ class BriefController extends Controller
     protected $tugas_pesawat;
     protected $permohonan;
     protected $mission_brief;
+    protected $logs;
 
     public function __construct(
         TugasPesawatRepository $tugas_pesawat,
         PermohonanRepository $permohonan,
-        BriefRepository $mission_brief
+        BriefRepository $mission_brief,
+        LogsRepository $logs
     ){
         $this->permohonan = $permohonan;
+        $this->logs = $logs;
         $this->tugas_pesawat = $tugas_pesawat;
         $this->mission_brief = $mission_brief;
     }
@@ -69,6 +75,8 @@ class BriefController extends Controller
             'penugasan',
             'penugasan_pesawat'
         )->first();
+
+
         return view('brief.form', compact('id', 'permohonan', 'tugas_pesawat'));
     }
 
@@ -81,7 +89,7 @@ class BriefController extends Controller
     public function store(Request $request)
     {
 
-        $tugas_pesawat = $this->tugas_pesawat->getQuery()->where('id', $request->tugas_pesawat_id)->with('brief')->first();
+        $tugas_pesawat = $this->tugas_pesawat->getQuery()->where('id', $request->tugas_pesawat_id)->with('brief, pesawat, penugasan_pesawat')->first();
 
         if($tugas_pesawat->brief == null)
         {
@@ -98,6 +106,12 @@ class BriefController extends Controller
                 }
             }
         }
+
+        PermohonanLog::create([
+            'permohonan_id' => $tugas_pesawat->penugasan_pesawat->permohonan_id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Mission Brief ' . $tugas_pesawat->pesawat->nama_pesawat . ' dicipta oleh '
+        ]);
 
         return redirect()->route('penugasan_pesawat.show', $tugas_pesawat->penugasan_pesawat->permohonan_id)->withMessage('Mission Brief berjaya dicipta');
     }
@@ -118,8 +132,10 @@ class BriefController extends Controller
             'tugas_pesawat.penugasan_pesawat.permohonan.agensi',
             'tugas_pesawat.penugasan_pesawat.permohonan.negeri'
         )->first();
+
+        $logs = $this->logs->getQuery()->where('permohonan_id', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
         
-        return view('brief.view', compact('brief'));
+        return view('brief.view', compact('brief', 'logs'));
     }
 
     /**
@@ -166,7 +182,13 @@ class BriefController extends Controller
             }
         }
 
-        $mission_brief = $this->mission_brief->getQuery()->where('id', $id)->with('tugas_pesawat.penugasan_pesawat')->first();
+        $mission_brief = $this->mission_brief->getQuery()->where('id', $id)->with('tugas_pesawat.penugasan_pesawat', 'tugas_pesawat.pesawat')->first();
+
+        PermohonanLog::create([
+            'permohonan_id' => $mission_brief->tugas_pesawat->penugasan_pesawat->permohonan_id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Mission Brief ' . $mission_brief->tugas_pesawat->pesawat->nama_pesawat . ' dikemaskini oleh '
+        ]);
 
         return redirect()->route('penugasan_pesawat.show', $mission_brief->tugas_pesawat->penugasan_pesawat->permohonan_id)->withMessage('Mission Brief berjaya diubah');
     }

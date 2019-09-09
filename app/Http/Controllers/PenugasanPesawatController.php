@@ -6,9 +6,12 @@ use App\Models\Catatan;
 use App\Models\AnakKapal;
 use App\Models\TugasPesawat;
 use Illuminate\Http\Request;
+use App\Models\PermohonanLog;
 use App\Models\DepartureArrival;
 use App\Models\PenugasanPesawat;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Repository\LogsRepository;
 use App\Models\Repository\PermohonanRepository;
 use App\Models\Repository\PenugasanPesawatRepository;
 
@@ -16,12 +19,15 @@ class PenugasanPesawatController extends Controller
 {
     protected $permohonan;
     protected $penugasan_pesawat;
+    protected $logs;
 
     public function __construct(
         PermohonanRepository $permohonan,
+        LogsRepository $logs,
         PenugasanPesawatRepository $penugasan_pesawat
     ){
         $this->permohonan = $permohonan;
+        $this->logs = $logs;
         $this->penugasan_pesawat = $penugasan_pesawat;
     }
     /**
@@ -29,9 +35,13 @@ class PenugasanPesawatController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('penugasan.form');
+        if ($request->wantsJson()) {
+            return $this->penugasan_pesawat->jsGrid($request);
+        }
+
+        return view('penugasan.index');
     }
 
     /**
@@ -116,6 +126,12 @@ class PenugasanPesawatController extends Controller
             }
         }
 
+        PermohonanLog::create([
+            'permohonan_id' => $request->route('id'),
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Penugasan Pesawat dicipta oleh '
+        ]);
+
         return redirect()->route('penugasan_pesawat.show', $request->route('id'))->withMessage('Penugasan Pesawat berjaya dicipta.');
     }
 
@@ -144,14 +160,15 @@ class PenugasanPesawatController extends Controller
                 'permohonan.pemohon.jawatans',
                 'permohonan.penugasan',
                 'pesawat.pesawat',
+                'pesawat.brief',
                 'pesawat.pegawai',
                 'departure_arrival',
                 'catatan'
             )->first();
 
-            // return $penugasan;
-            return view('penugasan.view', compact('penugasan'));
-            // return redirect()->route('penugasan_pesawat.edit', $permohonan->penugasan_pesawat->id);
+            $logs = $this->logs->getQuery()->where('permohonan_id', $penugasan->permohonan_id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
+
+            return view('penugasan.view', compact('penugasan', 'logs'));
         }
 
         return view('penugasan.form', compact('id', 'permohonan'));
@@ -247,6 +264,12 @@ class PenugasanPesawatController extends Controller
                     ]);
             }
         }
+
+        PermohonanLog::create([
+            'permohonan_id' => $penugasan_pesawat->permohonan_id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Penugasan Pesawat dikemaskini oleh '
+        ]);
 
         return redirect()->route('penugasan_pesawat.show', $penugasan_pesawat->permohonan_id)->withMessage('Penugasan Pesawat berjaya diubah.');
     }

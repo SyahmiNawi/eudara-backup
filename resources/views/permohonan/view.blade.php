@@ -296,6 +296,10 @@
 						@else
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru / Sokongan 1 / Semakan PBU / Semakan TKP (O) / Lulus / Tidak Lulus</h4>
 						@endif
+						<h6 class="card-title">Pemohon</h6>
+						<h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->agensi->nama }} {{ $permohonan->negeri->negeri  }}</h4>
+					    <h6 class="card-title">Pegawai Memohon</h6>
+					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->pemohon->jawatans->kod }} {{$permohonan->pemohon->nama }}</h4></a>
 					    <hr>
 					    <button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#lulus">PERAKU</button>
 	        			<button type="button" class="btn btn-success btn-block">LULUS</button>
@@ -384,7 +388,12 @@
 						    	<button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button>
 							</a>
 						@endif
-					    <button type="button" class="btn btn-danger btn-block btn-sm">Passenger Manifest</button>
+						<a href="{{ route('passenger_manifest.index', $permohonan->id) }}">
+					    	<button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button>
+						</a>
+						<a href="{{ route('casualty_manifest.index', $permohonan->id) }}">
+					    	<button type="button" class="btn btn-default btn-block btn-sm">Casualty Manifest</button>
+						</a>
 					    <button type="button" class="btn btn-danger btn-block btn-sm">Maklumbalas</button>
 					    <button type="button" class="btn btn-danger btn-block btn-sm">Laporan Operasi Udara</button>
 	        		</div>
@@ -392,10 +401,10 @@
 	        	<div class="card">
 	        		<div class="card-body">
 	        			<h6 class="card-title">Log</h6>
-	        			<p>10-04-2019<br>
-	        			<span class="text-muted">Permohonan oleh Pemohon</span></p>
-	        			<p>11-04-2019<br>
-	        			<span class="text-muted">Semakan oleh PGOU ABC</span></p>
+	        			@foreach ($logs as $log)
+	        				<p>{{  \Carbon\Carbon::parse($log->created_at)->format('Y/m/d H:i') }}<br>
+	        				<span class="text-muted">{{ $log->message }}{{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
+	        			@endforeach
 	        		</div>
 	        	</div>		        	
     		</div>

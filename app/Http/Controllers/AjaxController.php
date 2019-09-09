@@ -237,4 +237,9 @@ class AjaxController extends Controller
         $users = $this->user->getQuery()->with('jawatans')->where('kategori_id', $request->kategori)->get();
         return $users;
     }
+
+    public function getSupervisorList()
+    {
+        return $this->role->all();
+    }
 }

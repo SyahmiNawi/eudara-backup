@@ -3,6 +3,11 @@
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    <style type="text/css">
+        .select-control {
+            height: 36px !important;
+        }
+    </style>
 @endsection
 
 @section('content')
@@ -44,17 +49,17 @@
                 update: "{{ route('roles.update', ':id') }}",
                 delete: "{{ route('roles.destroy', ':id') }}",
                 permission: '{{ route('ajax.app.permission') }}',
+                supervisor: '{{ route('ajax.app.supervisor') }}',
                 cpermission: '{{ route('ajax.app.cpermission', ':id') }}',
             };
 
             let field = [{
-                name: "name",
-                title: 'Role Name',
-                type: "text",
-                editing: false,
-            }, {
                 name: 'display_name',
                 title: 'Display Name',
+                type: 'text'
+            },{
+                name: 'description',
+                title: 'Description',
                 type: 'text'
             },{
                 type: "control"
@@ -63,14 +68,12 @@
             jsgridTable.customEditRow(function (item) {
                 sessionForm = 'edit';
                 formRevalidateReset();
-                console.log(item['id']);
 
                 roleModal.find('.serialize-input').each(function (index) {
-                    console.log((this).id);
                     $(this).val(item[(this).id]);
                 });
                 roleModal.find('.modal-title').html('CMS Role Edit');
-                loadPermission(sessionForm, item['id'])
+                loadPermission(sessionForm, item['id'], item['supervisor_id'])
             }).customOnError(function (args) {
                 isError = true;
                 finishAjaxFormSpinner();
@@ -101,7 +104,7 @@
 
             $('#add-new-role').on('click', function () {
                 sessionForm = 'create';
-                loadPermission(sessionForm, null);
+                loadPermission(sessionForm, null, null);
                 formRevalidateReset();
                 roleModal.find('.serialize-input').each(function (index) {
                     $(this).val('');
@@ -132,8 +135,10 @@
                 validationInput.jqBootstrapValidation();
             }
 
-            function loadPermission(sessionForm, id) {
+            function loadPermission(sessionForm, id, supervisor) {
                 $('.roles-list').empty();
+                $('#supervisor').empty();
+                console.log(supervisor);
                 axios.get(route.permission)
                     .then(function(response) {
                         let rolesList = '';
@@ -159,6 +164,33 @@
                                     });
                                 });
                             roleModal.modal('show');
+                        }
+                    });
+
+                axios.get(route.supervisor)
+                    .then(function(response) {
+                        let spvr = response.data;
+                        append = '<option value="null">Tiada</option>'; 
+                        if(supervisor != null){
+                            $.each(spvr, function( key, value){
+                                if(value.id != id) {
+                                    if(supervisor == value.id) {
+                                        append += '<option value="' + value.id + '" selected>' + value.display_name + '</option>'
+                                    }
+                                    else {
+                                        append += '<option value="' + value.id + '">' + value.display_name + '</option>'
+                                    }
+                                }
+                            });
+                            $('#supervisor').append(append);
+                        } else {
+                            $.each(spvr, function( key, value){
+                                if(value.id != id) {
+                                append += '<option value="' + value.id + '" >' + value.display_name + '</option>'
+                                }
+                            });
+
+                            $('#supervisor').append(append);
                         }
                     });
             }

@@ -24,7 +24,14 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-12">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Supervisor</label>
+                                <select name="supervisor_id" id="supervisor" class="form-control select-control">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
                             <div class="form-group ">
                                 <label>Description</label>
                                 <div class="controls">

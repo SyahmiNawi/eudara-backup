@@ -22,6 +22,7 @@ Route::middleware('auth')->group(function() {
 
     Route::resource('gred', 'GredController');
 	Route::resource('negeri', 'NegeriController');
+    Route::resource('pengkalan', 'PengkalanController');
     Route::resource('users', 'UserController');
     Route::resource('roles', 'RoleController');
     Route::resource('jawatan', 'JawatanController');
@@ -44,9 +45,24 @@ Route::middleware('auth')->group(function() {
     Route::patch('penugasan_pesawat/{id}', 'PenugasanPesawatController@update')->name('penugasan_pesawat.update');
     Route::delete('penugasan_pesawat/{id}', 'PenugasanPesawatController@destroy')->name('penugasan_pesawat.destroy');
 
-    Route::resource('permohonan', 'PermohonanController');
+    Route::get('permohonan', 'PermohonanController@index')->name('permohonan.index');
+    Route::get('permohonan/{permohonan}/edit', 'PermohonanController@edit')->name('permohonan.edit');
+    Route::get('permohonan/create', 'PermohonanController@create')->name('permohonan.create');
+    Route::get('permohonan/{permohonan}', 'PermohonanController@show')->name('permohonan.show');
+    Route::post('permohonan', 'PermohonanController@store')->name('permohonan.store');
+    Route::patch('permohonan/{permohonan}', 'PermohonanController@update')->name('permohonan.update');
+    Route::delete('permohonan/{permohonan}', 'PermohonanController@destroy')->name('permohonan.destroy');
+    // Route::resource('permohonan', 'PermohonanController');
     // Route::resource('permohonan/{id}/penugasan_pesawat', 'PenugasanPesawatController');
-    Route::resource('pengkalan', 'PengkalanController');
+    Route::get('permohonan/{id}/passenger_manifest', 'PenumpangController@index')->name('passenger_manifest.index');
+    Route::post('permohonan/{id}/passenger_manifest', 'PenumpangController@store')->name('passenger_manifest.store');
+    Route::patch('passenger_manifest/{id}', 'PenumpangController@update')->name('passenger_manifest.update');
+    Route::delete('passenger_manifest/{id}', 'PenumpangController@destroy')->name('passenger_manifest.destroy');
+
+    Route::get('permohonan/{id}/casualty_manifest', 'KasualtiController@index')->name('casualty_manifest.index');
+    Route::post('permohonan/{id}/casualty_manifest', 'KasualtiController@store')->name('casualty_manifest.store');
+    Route::patch('casualty_manifest/{id}', 'KasualtiController@update')->name('casualty_manifest.update');
+    Route::delete('casualty_manifest/{id}', 'KasualtiController@destroy')->name('casualty_manifest.destroy');
 
 
     Route::prefix('scheduler')->group(function () {
@@ -70,5 +86,6 @@ Route::middleware('auth')->group(function() {
         Route::get('role/{id}', 'AjaxController@getCurrentRole')->name('ajax.app.crole');
         Route::get('permission', 'AjaxController@getPermissionList')->name('ajax.app.permission');
         Route::get('permission/{id}', 'AjaxController@getCurrentPermissionList')->name('ajax.app.cpermission');
+        Route::get('supervisor', 'AjaxController@getSupervisorList')->name('ajax.app.supervisor');
     });
 });

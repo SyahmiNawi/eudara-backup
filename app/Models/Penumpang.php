@@ -16,4 +16,9 @@ class Penumpang extends Model
     	'jantina',
     	'berat',
     ];
+
+    public function permohonan()
+    {
+    	return $this->belongsTo(Permohonan::class);
+    }
 }

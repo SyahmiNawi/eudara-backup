@@ -63,6 +63,10 @@ class RoleController extends Controller
 
         if ($request->wantsJson()) {
             $input = $request->all();
+            if($input['supervisor_id'] == 'null')
+            {
+                $input['supervisor_id'] = null;
+            }
             $input['name'] = str_replace(' ', '_' , strtolower($request->name));
             $role = $this->role->create($input);
 
@@ -125,6 +129,10 @@ class RoleController extends Controller
 
         if ($request->wantsJson()) {
             $input = $request->all();
+            if($input['supervisor_id'] == 'null')
+            {
+                $input['supervisor_id'] = null;
+            }
             $input['name'] = str_replace(' ', '_' , strtolower($request->name));
             $role = $this->role->update($id, $input);
 

@@ -16,7 +16,7 @@
                 <div class="card">
                     @if(isset($permohonan))
                         {!! Form::model($permohonan, ['url' => route('permohonan.update', $permohonan->id), 'class' => 'form form-need-loading', 'id' => 'form-permohonan', 'enctype' => 'multipart/form-data' ]) !!}
-                        {{ method_field('PUT') }}
+                        {{ method_field('PATCH') }}
                     @else
                         {!!  Form::open(['url' => route('permohonan.store'), 'class' => 'form form-need-loading', 'id' => 'form-permohonan', 'enctype' => 'multipart/form-data']) !!}
                     @endif

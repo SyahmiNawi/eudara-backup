@@ -21,13 +21,19 @@
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('permohonan.index') }}">
 	          		<i class="material-icons">flight_takeoff</i>
-	          	<p>Senarai Permohonan</p>
-	        </a>
+		          	<p>Senarai Permohonan</p>
+		        </a>
+	      	</li>
+	      	   	<li class="nav-item">
+	        	<a class="nav-link" href="{{ route('penugasan_pesawat.index')}}">
+	          		<i class="material-icons">content_paste</i>
+	          		<p>Senarai Penugasan</p>
+	        	</a>
 	      	</li>
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('mission_brief.index') }}">
 	          		<i class="material-icons">assignment</i>
-	          		<p>Mission Brief</p>
+	          		<p>Senarai Mission Brief</p>
 	        	</a>
 	      	</li>
 {{-- 	      	<li class="nav-item">
@@ -144,7 +150,7 @@
 	        	</a>
 	      	</li>
 	      	<li class="nav-item">
-	        	<a class="nav-link" href="./index.php">
+	        	<a class="nav-link btn-logout" href="./index.php">
 	          		<i class="material-icons">exit_to_app</i>
 	          		<p>Log Keluar</p>
 	        	</a>

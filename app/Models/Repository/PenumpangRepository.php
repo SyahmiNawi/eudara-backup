@@ -17,40 +17,32 @@ class PenumpangRepository extends BaseRepository
         parent::__construct($model);
     }
 
-    public function jsGrid($request)
+    public function jsGrid($request, $id)
     {
         $query = $this->getQuery();
 
-        if ($request->negeri) {
-            $query = $query->where('negeri', "LIKE", "%$request->negeri%");
+        if ($request->nama) {
+            $query = $query->where('nama', "LIKE", "%$request->nama%");
+        }
+        
+        if ($request->no_kp) {
+            $query = $query->where('no_kp', "LIKE", "%$request->no_kp%");
         }
 
-        $query = $query->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
+        if ($request->bangsa) {
+            $query = $query->where('bangsa', "LIKE", "%$request->bangsa%");
+        }
+
+        if ($request->jantina) {
+            $query = $query->where('jantina', "LIKE", "%$request->jantina%");
+        }
+
+        if ($request->berat) {
+            $query = $query->where('berat', "LIKE", "%$request->berat%");
+        }
+
+        $query = $query->where('permohonan_id', $id)->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
 
         return $this->getData($query);
-    }
-
-    public function getJsGridCategory()
-    {
-        $data = $this->getQuery()->get();
-        $jsCat = [];
-        $jsCat[] = [
-            'Id' => '',
-            'Name' => null
-        ];
-
-        foreach ($data as $dt) {
-            $jsCat[] = [
-                'Id' => $dt->id,
-                'Name' => $dt->negeri
-            ];
-        }
-
-        return $jsCat;
-    }
-
-    public function getSelectionField()
-    {
-        return $this->getQuery()->orderBy('id')->pluck('negeri', 'id')->toArray();
     }
 }

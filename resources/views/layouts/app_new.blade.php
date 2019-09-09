@@ -22,7 +22,7 @@
 
 	@yield('styles')
 </head>
-<body class="light-edition">
+<body class="light-edition" data-logout="{{ route('logout') }}"  data-login="{{ route('login') }}">
 	<div class="wrapper">
 			{{-- start sidebar --}}
 		@include('layouts.sidebar_new')

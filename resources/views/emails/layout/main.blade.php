@@ -63,11 +63,11 @@
             bottom: 0;
             left: 0;
             text-align: center;
-            background: #937AC7;
-            background: -webkit-linear-gradient(left, #937AC7, #8B58C7);
-            background: -o-linear-gradient(right, #937AC7, #8B58C7);
-            background: -moz-linear-gradient(right, #937AC7, #8B58C7);
-            background: linear-gradient(to right, #937ac7, #8B58C7);
+            background: #980001;
+            background: -webkit-linear-gradient(left, #980001, #FE0002);
+            background: -o-linear-gradient(right, #980001, #FE0002);
+            background: -moz-linear-gradient(right, #980001, #FE0002);
+            background: linear-gradient(to right, #980001, #FE0002);
             color: white;
         }
         footer #text {
@@ -449,7 +449,7 @@
 <header>
     <div id="title"><br><br>
         <div class="company-logo">
-            <img src="{{asset('img/logo_email.png')}}"/>
+            <img src="{{asset('img/logosmall.png')}}"/>
         </div>
     </div>
 </header>
@@ -458,19 +458,18 @@
     <div class="last-content" style="max-width: 500px;margin:40px auto 60px auto;">
         <div style="text-align: center; margin-bottom: 30px">
             <span class="email-disclaimer">This is a system generated email, do not reply to this email.</span>
-            <span class="email-disclaimer">If you have any questions, please contact KWAP Administrator</span>
+            <span class="email-disclaimer">If you have any questions, please contact eUdara Administrator</span>
         </div>
     </div>
 </content>
 <footer>
     <div id="text" style="margin-top: 10px">
         <label>
-            <strong>Kumpulan Wang Persaraan (KWAP)</strong><br>
-            Level 36, Integra Tower, The Intermark ​348<br>
-            Jalan Tun Razak​​​​ 50400 Kuala Lumpur Malaysia​<br>
+            <strong>Jabatan Bomba dan Penyelamat Malaysia</strong><br>
+            Sedia Menyelamat, Cepat Dan Mesra<br>
         </label>
         <br>
-        © {{\Carbon\Carbon::now()->year}} MyPesara. All rights reserved.
+        © {{\Carbon\Carbon::now()->year}} eUdara. All rights reserved.
     </div>
 </footer>
 </body>

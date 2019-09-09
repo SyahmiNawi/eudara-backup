@@ -48,7 +48,13 @@
 													<td width="25%">{{ $pesawat->pesawat->nama_pesawat }}</td>
 													<td width="20%">{{ $pesawat->pesawat->isy_panggilan }}</td>
 													<td width="20%">{{ $pesawat->pegawai->nama }} </td>
-													<td width="20%"><a href="{{ route('mission_brief.create', $pesawat->id )}}"><button class="btn btn-success">Mission Brief</button></a></td>
+													<td width="20%">
+														@if(isset($pesawat->brief))
+															<a href="{{ route('mission_brief.show', $pesawat->id )}}"><button class="btn btn-info">Papar Mission Brief</button></a>
+														@else 
+															<a href="{{ route('mission_brief.create', $pesawat->id )}}"><button class="btn btn-success">Cipta Mission Brief</button></a>
+														@endif
+													</td>
 												</tr>
 											@endforeach
 										</tbody>
@@ -157,7 +163,13 @@
 	        			<h6 class="card-title">No. Rujukan</h6>
 					    <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($penugasan->permohonan->tarikh_penugasan)->format('Y/m')}}/{{$penugasan->permohonan->penugasan[0]->kod_penugasan}}/{{ $penugasan->permohonan->id + 1000 }}</h4>
 					    <h6 class="card-title">Status</h6>
-					    <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
+					    @if ($penugasan->permohonan->status == 0)
+						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>
+						@elseif ($penugasan->permohonan->status == 1)
+						    <h4 class="card-subtitle mb-2 text-muted text-danger">Sokongan 1/h4>
+						@else
+						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru / Sokongan 1 / Semakan PBU / Semakan TKP (O) / Lulus / Tidak Lulus</h4>
+						@endif
 	        			<h6 class="card-title">Pemohon</h6>
 					    <h4 class="card-subtitle mb-2 text-muted">{{ $penugasan->permohonan->agensi->nama }} {{ $penugasan->permohonan->negeri->negeri  }}</h4>
 					    <h6 class="card-title">Pegawai Memohon</h6>
@@ -189,18 +201,23 @@
 					    <hr>
 					    <a href="{{ route('permohonan.show', $penugasan->permohonan->id) }}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
 					    <a href="{{ route('mission_brief.list', $penugasan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button></a>
-					    <a href="#"><button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button></a>
-					    <a href="#"><button type="button" class="btn btn-default btn-block btn-sm">Maklumbalas</button></a>
-					    <a href="#"><button type="button" class="btn btn-default btn-block btn-sm">Laporan Operasi Udara</button></a>
+					    <a href="{{ route('passenger_manifest.index', $penugasan->permohonan->id) }}">
+					    	<button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button>
+						</a>
+						<a href="{{ route('casualty_manifest.index', $penugasan->permohonan->id) }}">
+					    	<button type="button" class="btn btn-default btn-block btn-sm">Casualty Manifest</button>
+						</a>
+					    <a href="#"><button type="button" class="btn btn-danger btn-block btn-sm">Maklumbalas</button></a>
+					    <a href="#"><button type="button" class="btn btn-danger btn-block btn-sm">Laporan Operasi Udara</button></a>
 	        		</div>
 	        	</div>
 	        	<div class="card">
 	        		<div class="card-body">
 	        			<h6 class="card-title">Log</h6>
-	        			<p>10-04-2019<br>
-	        			<span class="text-muted">Permohonan oleh Pemohon</span></p>
-	        			<p>11-04-2019<br>
-	        			<span class="text-muted">Semakan oleh PGOU ABC</span></p>
+	        			@foreach ($logs as $log)
+	        				<p>{{  \Carbon\Carbon::parse($log->created_at)->format('Y/m/d H:i') }}<br>
+	        				<span class="text-muted">{{ $log->message }}{{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
+	        			@endforeach
 	        		</div>
 	        	</div>		        	
     		</div>

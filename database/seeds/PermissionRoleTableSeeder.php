@@ -13,31 +13,37 @@ class PermissionRoleTableSeeder extends Seeder
     {
         \DB::table('permission_role')->delete();
 
-        $permissionrole = [
-        	[
-        		'permission_id' => 1,
-        		'role_id' => 1,
-        	],
-        	[
-        		'permission_id' => 2,
-        		'role_id' => 1,
-        	],
-        	[
-        		'permission_id' => 3,
-        		'role_id' => 1,
-        	],
-        	[
-        		'permission_id' => 4,
-        		'role_id' => 1,
-        	],
-        	[
-        		'permission_id' => 5,
-        		'role_id' => 1,
-        	],
-        ];
+        // $permissionrole = [
+        // 	[
+        // 		'permission_id' => 1,
+        // 		'role_id' => 1,
+        // 	],
+        // 	[
+        // 		'permission_id' => 2,
+        // 		'role_id' => 1,
+        // 	],
+        // 	[
+        // 		'permission_id' => 3,
+        // 		'role_id' => 1,
+        // 	],
+        // 	[
+        // 		'permission_id' => 4,
+        // 		'role_id' => 1,
+        // 	],
+        // 	[
+        // 		'permission_id' => 5,
+        // 		'role_id' => 1,
+        // 	],
+        // ];
 
-        foreach ($permissionrole as $key => $value) {
-        	\DB::table('permission_role')->insert($value);
+        for ($x = 1; $x <= 17; $x++) {
+            \DB::table('permission_role')->insert([
+                'permission_id' => $x,
+                'role_id' => 1,
+            ]);
         }
+        // foreach ($permissionrole as $key => $value) {
+        // 	\DB::table('permission_role')->insert($value);
+        // }
     }
 }

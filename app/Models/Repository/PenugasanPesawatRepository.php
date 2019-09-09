@@ -19,7 +19,14 @@ class PenugasanPesawatRepository extends BaseRepository
 
     public function jsGrid($request)
     {
-        $query = $this->getQuery();
+        $query = $this->getQuery()->with(
+            'permohonan.penugasan', 
+            'permohonan.agensi', 
+            'permohonan.negeri', 
+            'permohonan.pemohon', 
+            'permohonan.lokasi',
+            'pesawat'
+        );
 
         $query = $query->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
 
