@@ -8,7 +8,7 @@
     <div class="col-md-3">
         <div class="form-group">
             <label class="title">Berat</label>
-            <input type="text" class="form-control" placeholder="(KG)" name="berat_barang[]" value="{{ $data->berat ?? '' }}">
+            <input type="number" class="form-control" placeholder="(KG)" name="berat_barang[]" value="{{ $data->berat ?? '' }}">
         </div>
     </div>
     <a class="delete-icon" rel="tooltip" title="Padam">   

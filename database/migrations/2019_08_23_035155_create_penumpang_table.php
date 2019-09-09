@@ -20,7 +20,7 @@ class CreatePenumpangTable extends Migration
             $table->string('no_kp')->nullable();
             $table->string('bangsa')->nullable();
             $table->string('jantina')->nullable();
-            $table->string('berat')->default(0);
+            $table->integer('berat')->default(0);
             $table->timestamps();
 
             $table->foreign('permohonan_id')->references('id')->on('permohonan')->onDelete('cascade');

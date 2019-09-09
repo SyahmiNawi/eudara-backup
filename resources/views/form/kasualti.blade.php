@@ -50,7 +50,7 @@
     <div class="col-md-1">
         <div class="form-group">
             <label class="title">Berat</label>
-            <input type="text" class="form-control" placeholder="(KG)" name="berat_kasualti[]" value="{{ $data->berat ?? '' }}">
+            <input type="number" class="form-control" placeholder="(KG)" name="berat_kasualti[]" value="{{ $data->berat ?? '' }}">
         </div>
     </div>
     <a class="delete-icon" rel="tooltip" title="Padam">   

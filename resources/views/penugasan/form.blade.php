@@ -71,20 +71,6 @@
 								<button type="button" class="btn btn-primary btn-sm" id="add_catatan"><i class="material-icons">add</i> Tambah</button>
 							</div>
 						</div>
-						<br>
-						<div class="row">
-							<div class="col-md-12">
-                                 <div class="form-group">
-                                    <h4 class="title">5. Senarai Nama Anak Kapal</h4>
-                                </div>
-                            </div>
-                            <div class="col-md-12" id="crew_section">
-
-                            </div>
-                            <div class="col-md-12">
-								<button type="button" class="btn btn-primary btn-sm" id="add_crew"><i class="material-icons">add</i> Tambah</button>
-							</div>
-						</div>
 		            </div>
 		            <div class="card-footer">
 		            	<div class="row">
@@ -102,7 +88,13 @@
 	        			<h6 class="card-title">No. Rujukan</h6>
 					    <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m')}}/{{$permohonan->penugasan[0]->kod_penugasan}}/{{ $permohonan->id + 1000 }}</h4>
 					    <h6 class="card-title">Status</h6>
-					    <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
+					    @if ($permohonan->status == 0)
+                            <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>
+                        @elseif ($permohonan->status == 1)
+                            <h4 class="card-subtitle mb-2 text-muted text-danger">Sokongan 1/h4>
+                        @else
+                            <h4 class="card-subtitle mb-2 text-muted text-danger">Baru / Sokongan 1 / Semakan PBU / Semakan TKP (O) / Lulus / Tidak Lulus</h4>
+                        @endif
 	        			<h6 class="card-title">Pemohon</h6>
 					    <h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->agensi->nama }} {{ $permohonan->negeri->negeri  }}</h4>
 					    <h6 class="card-title">Pegawai Memohon</h6>

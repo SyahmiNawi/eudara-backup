@@ -13,6 +13,7 @@ use App\Models\PermohonanLog;
 use App\Models\PemohonanPenugasan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\PermohonanRequest;
 use App\Models\Repository\LogsRepository;
 use App\Models\Repository\AgensiRepository;
 use App\Models\Repository\NegeriRepository;
@@ -74,7 +75,7 @@ class PermohonanController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(PermohonanRequest $request)
     {
         $user = Auth::user();
         $input = $request->all();
@@ -230,7 +231,7 @@ class PermohonanController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(PermohonanRequest $request, $id)
     {
         $input = $request->all();
 
