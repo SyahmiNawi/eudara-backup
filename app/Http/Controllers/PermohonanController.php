@@ -174,8 +174,8 @@ class PermohonanController extends Controller
             'message' => 'Permohonan dicipta oleh '
         ]);
 
-        $user = Auth::user();
-        $supervisors = User::withRole($user->roles[0]->supervisors->name)->get();
+        // $user = Auth::user();
+        // $supervisors = User::withRole($user->roles[0]->supervisors->name)->get();
 
         return redirect()->route('permohonan.index')->withMessage('Permohonan berjaya dicipta.');
     }

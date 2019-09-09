@@ -16,7 +16,7 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header card-header-info">
-                        <h4 class="card-title">Keseluruhan Penugasan Pesawat</h4>
+                        <h4 class="card-title">Keseluruhan Senarai Penugasan Pesawat</h4>
                         <p class="card-category">-</p>
                     </div>
                     <div class="card-body">
