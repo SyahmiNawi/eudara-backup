@@ -218,13 +218,13 @@ class AjaxController extends Controller
 
     public function addCrew(Request $request)
     {
-        $kategoris = $this->kategori->all();
+        $kategoris = $this->role->all();
         if($request->id != 0)
         {
-            $mission_brief = $this->mission_brief->getQuery()->where('id', $request->id)->with('crew.user')->first();
+            $mission_brief = $this->mission_brief->getQuery()->where('id', $request->id)->with('crew.user.roles')->first();
             $html = '';
             foreach($mission_brief->crew as $key => $data) {
-                $user_list = $this->user->getQuery()->with('jawatans')->where('kategori_id', $data->user->kategori_id)->get();
+                $user_list = $this->user->getQuery()->withRole($data->user->roles[0]->name)->with('jawatans')->get();
                 $html .= (string)View::make('form.anak_kapal', compact('kategoris', 'data', 'user_list'));
             }
             return $html;
@@ -234,7 +234,7 @@ class AjaxController extends Controller
 
      public function getUserCat(Request $request)
     {
-        $users = $this->user->getQuery()->with('jawatans')->where('kategori_id', $request->kategori)->get();
+        $users = $this->user->getQuery()->withRole($request->kategori)->with('jawatans')->get();
         return $users;
     }
 

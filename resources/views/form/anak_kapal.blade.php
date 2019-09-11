@@ -5,9 +5,9 @@
             <select class="form-control select-control" id="crew_select">
                 <option> - Sila Pilih - </option>
         		@foreach ($kategoris as $kategori)
-                    <option value="{{ $kategori->id }}" 
-                        {{ isset($data->user->kategori_id) ? $data->user->kategori_id == $kategori->id ? 'selected="selected"' : '' : '' }}>
-                        {{ $kategori->nama }}</option>
+                    <option value="{{ $kategori->name }}" 
+                        {{ isset($data->user->roles[0]->name) ? $data->user->roles[0]->name == $kategori->name ? 'selected="selected"' : '' : '' }}>
+                        {{ $kategori->display_name }}</option>
                     {{-- expr --}}
                 @endforeach
         	</select>

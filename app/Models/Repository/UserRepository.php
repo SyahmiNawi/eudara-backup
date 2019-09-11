@@ -53,9 +53,10 @@ class UserRepository extends BaseRepository
             $query = $query->where('gred_id', $request->gred_id);
         }
 
-
-        if ($request->kategori_id) {
-            $query = $query->where('kategori_id', $request->kategori_id);
+        if ($request->role) {
+            $query = $query->whereHas('roles', function ($query) use ($request) {
+                $query->where('name', $request->role);
+            });
         }
 
 

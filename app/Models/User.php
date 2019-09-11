@@ -23,7 +23,6 @@ class User extends Authenticatable
         'no_kp',
         'no_badan',
         'gred_id',
-        'kategori_id',
         'pengkalan_id',
         'negeri_id',
         'jantina',
@@ -49,10 +48,10 @@ class User extends Authenticatable
         return $this->belongsTo(Jawatan::class, 'jawatan_id');
     }
 
-    public function kategoris()
-    {
-        return $this->belongsTo(KategoriPengguna::class, 'kategori_id');
-    }
+    // public function kategoris()
+    // {
+    //     return $this->belongsTo(KategoriPengguna::class, 'kategori_id');
+    // }
 
     public function pengkalans()
     {

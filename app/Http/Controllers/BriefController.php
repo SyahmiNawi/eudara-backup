@@ -88,8 +88,7 @@ class BriefController extends Controller
      */
     public function store(Request $request)
     {
-
-        $tugas_pesawat = $this->tugas_pesawat->getQuery()->where('id', $request->tugas_pesawat_id)->with('brief, pesawat, penugasan_pesawat')->first();
+        $tugas_pesawat = $this->tugas_pesawat->getQuery()->where('id', $request->tugas_pesawat_id)->with('brief')->first();
 
         if($tugas_pesawat->brief == null)
         {

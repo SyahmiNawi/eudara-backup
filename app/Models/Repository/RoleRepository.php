@@ -63,4 +63,23 @@ class RoleRepository extends BaseRepository
             return $role;
         }
     }
+
+    public function getJsGridCategory()
+    {
+        $data = $this->getQuery()->get();
+        $jsCat = [];
+        $jsCat[] = [
+            'Id' => '',
+            'Name' => null
+        ];
+
+        foreach ($data as $dt) {
+            $jsCat[] = [
+                'Id' => $dt->name,
+                'Name' => $dt->display_name
+            ];
+        }
+
+        return $jsCat;
+    }
 }

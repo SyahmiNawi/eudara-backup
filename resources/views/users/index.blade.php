@@ -24,7 +24,7 @@
                         <button class="btn btn-primary pull-right" id="add-new-user"> Tambah Pengguna</button>
                         <h4 class="card-title">PENGGUNA</h4>
                         <div class="jawatan-data" data-jawatan="{{ json_encode($jawatans) }}"></div>
-                        <div class="kategori-data" data-kategori="{{ json_encode($kategoris) }}"></div>
+                        <div class="role-data" data-role="{{ json_encode($roles) }}"></div>
                         <div class="gred-data" data-gred="{{ json_encode($greds) }}"></div>
                         <div class="negeri-data" data-negeri="{{ json_encode($negeris) }}"></div>
                         <div class="pengkalan-data" data-pengkalan="{{ json_encode($pengkalans) }}"></div>
@@ -64,12 +64,21 @@
                 title: 'Nama',
                 type: "text",
             },{
-                name: "kategori_id",
-                title: 'Kategori',
+                name: "role",
+                title: 'Peranan',
                 type: "select",
-                items: $('.kategori-data').data('kategori'),
+                items: $('.role-data').data('role'),
                 valueField: "Id",
                 textField: "Name",
+                itemTemplate: function (value, item) {
+                    console.log(item);
+                    if(item['roles']['length'] > 0)
+                    {
+                        return item['roles'][0]['display_name'];
+                    }
+
+                    return '-';
+                },
             },{
                 name: "jawatan_id",
                 title: 'Jawatan',

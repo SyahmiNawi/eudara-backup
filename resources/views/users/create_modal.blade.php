@@ -66,7 +66,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-6 mb-3">
+{{--                             <div class="col-md-6 mb-3">
                                 <div class="form-group">
                                     <label for="kategori_id" class="title">Ketegori</label>
                                     <select id="kategori_id" name="kategori_id" class="form-control serialize-input">
@@ -75,7 +75,7 @@
                                         @endforeach
                                     </select>
                                 </div>
-                            </div>
+                            </div> --}}
                             <div class="col-md-6 mb-3">
                                 <div class="form-group">
                                     <label for="gred_id" class="title">Gred</label>

@@ -29,7 +29,6 @@ class UserRequest extends BaseFormRequest
                     'jawatan_id' => 'required',
                     'email' => 'required|email|unique:users,email',
                     'roles' => 'required',
-                    'kategori_id' => 'required',
                     'pengkalan_id' => 'required',
                     'no_kp' => 'required',
                 ];
@@ -41,7 +40,6 @@ class UserRequest extends BaseFormRequest
                     'jawatan_id' => 'required',
                     'email' => 'required|email|unique:users,email,'.$this->id,
                     'roles' => 'required',
-                    'kategori_id' => 'required',
                     'pengkalan_id' => 'required',
                     'no_kp' => 'required',
                 ];
