@@ -26,7 +26,7 @@
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('permohonan.index') }}">
 	          		<i class="material-icons">flight_takeoff</i>
-		          	<p>Senarai Permohonan</p>
+		          	<p>Permohonan</p>
 		        </a>
 	      	</li>
 	      	@endpermission
@@ -34,7 +34,7 @@
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('penugasan_pesawat.index')}}">
 	          		<i class="material-icons">content_paste</i>
-	          		<p>Senarai Penugasan</p>
+	          		<p>Penugasan Pesawat</p>
 	        	</a>
 	      	</li>
 	      	@endpermission
@@ -42,7 +42,7 @@
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('mission_brief.index') }}">
 	          		<i class="material-icons">assignment</i>
-	          		<p>Senarai Mission Brief</p>
+	          		<p>Mission Brief</p>
 	        	</a>
 	      	</li>
 	      	@endpermission

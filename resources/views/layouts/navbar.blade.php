@@ -24,7 +24,10 @@
                     </div>
                 </li> --}}
                 <li class="nav-item">
-                    <a class="nav-link">{{ Auth::user()->nama }}&nbsp&nbsp
+                    @php
+                        $user = Auth::user();
+                    @endphp
+                    <a class="nav-link">{{ $user->roles[0]->display_name ?? '' }} {{ $user->nama }}&nbsp&nbsp
                         <i class="material-icons">person</i>
                         <p class="d-lg-none d-md-block">
                             Account

@@ -166,9 +166,9 @@
 						@if ($penugasan->permohonan->status == 0)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>
 						@elseif ($penugasan->permohonan->status == 1)
-						    <h4 class="card-subtitle mb-2 text-muted text-success">Sokongan</h4>
+						    <h4 class="card-subtitle mb-2 text-muted text-warning">Sokongan</h4>
 						@elseif ($penugasan->permohonan->status == 2)
-						    <h4 class="card-subtitle mb-2 text-muted text-success">Peraku</h4>
+						    <h4 class="card-subtitle mb-2 text-muted text-warning">Peraku</h4>
 						@elseif ($penugasan->permohonan->status == 3)
 						    <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
 						@elseif ($penugasan->permohonan->status == 4)

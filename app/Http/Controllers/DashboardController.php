@@ -4,17 +4,34 @@ namespace App\Http\Controllers;
 
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use App\Models\Repository\AgensiRepository;
+use App\Models\Repository\PermohonanRepository;
 
 class DashboardController extends Controller
 {
 
-    function __construct()
-    {
+	protected $permohonan;
+	protected $agensi;
 
+    function __construct(PermohonanRepository $permohonan, AgensiRepository $agensi)
+    {
+    	$this->permohonan = $permohonan;
+    	$this->agensi = $agensi;
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        return view('dashboard.index');
+    	$agensis = $this->agensi->getJsGridCategory();
+
+        if ($request->wantsJson()) {
+            return $this->permohonan->jsGrid($request);
+        }
+
+    	$data['baru'] = $this->permohonan->getQuery()->where('status', 0)->count();
+    	$data['proses'] = $this->permohonan->getQuery()->where('status', [1,2])->count();
+    	$data['lulus'] = $this->permohonan->getQuery()->where('status', 3)->count();
+    	$data['batal'] = $this->permohonan->getQuery()->where('status', [4,5])->count();
+
+        return view('dashboard.index', compact('agensis', 'data'));
     }
 }
