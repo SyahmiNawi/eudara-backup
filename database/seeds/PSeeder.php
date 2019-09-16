@@ -84,7 +84,7 @@ class PSeeder extends Seeder
                 "jawatan_id" => 4,
                 'nama' => 'Amin',
                 "no_kp" => 900000109005,
-                'email' => 'eudara_pgo@sharklasers.com',
+                'email' => 'eudara_ppon@sharklasers.com',
                 'password' => bcrypt('password'),
                 'created_at' => date('Y-m-d'),
                 'updated_at' => date('Y-m-d'),
