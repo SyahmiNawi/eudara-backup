@@ -149,7 +149,7 @@ class PSeeder extends Seeder
                 "jawatan_id" => 4,
                 'nama' => 'Acik',
                 "no_kp" => 900000109010,
-                'email' => 'eudara_ketuacaw@sharklasers.com',
+                'email' => 'eudara_ketuapgou@sharklasers.com',
                 'password' => bcrypt('password'),
                 'created_at' => date('Y-m-d'),
                 'updated_at' => date('Y-m-d'),
