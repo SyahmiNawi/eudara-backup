@@ -175,6 +175,7 @@ class AjaxController extends Controller
     {
         $pesawats = $this->pesawat->all();
         $users = $this->user->getQuery()->orderBy('nama', 'asc')->get();
+        // $users = $this->user->getQuery()->withRole('pilot')->get();
 
         if($request->id != 0)
         {
@@ -219,6 +220,7 @@ class AjaxController extends Controller
     public function addCrew(Request $request)
     {
         $kategoris = $this->role->all();
+        // $kategoris = $this->role->getQuery()->whereIn('id',[16,17,18])->get();
         if($request->id != 0)
         {
             $mission_brief = $this->mission_brief->getQuery()->where('id', $request->id)->with('crew.user.roles')->first();

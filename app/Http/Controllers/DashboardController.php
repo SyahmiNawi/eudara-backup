@@ -28,9 +28,9 @@ class DashboardController extends Controller
         }
 
     	$data['baru'] = $this->permohonan->getQuery()->where('status', 0)->count();
-    	$data['proses'] = $this->permohonan->getQuery()->where('status', [1,2])->count();
+    	$data['proses'] = $this->permohonan->getQuery()->whereIn('status', [1,2])->count();
     	$data['lulus'] = $this->permohonan->getQuery()->where('status', 3)->count();
-    	$data['batal'] = $this->permohonan->getQuery()->where('status', [4,5])->count();
+    	$data['batal'] = $this->permohonan->getQuery()->whereIn('status', [4,5])->count();
 
         return view('dashboard.index', compact('agensis', 'data'));
     }
