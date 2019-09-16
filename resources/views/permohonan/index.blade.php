@@ -112,9 +112,9 @@
                     if (value === 0) {
                         return '<button type="button" class="btn btn-danger btn-sm">Baru</button>'
                     } else if (value === 1) {
-                        return '<button type="button" class="btn btn-success btn-sm">Sokongan</button>'
+                        return '<button type="button" class="btn btn-warning btn-sm">Sokongan</button>'
                     } else if (value === 2) {
-                        return '<button type="button" class="btn btn-success btn-sm">Peraku</button>'
+                        return '<button type="button" class="btn btn-warning btn-sm">Peraku</button>'
                     } else if (value === 3) {
                         return '<button type="button" class="btn btn-success btn-sm">Lulus</button>'
                     } else if (value === 4) {
