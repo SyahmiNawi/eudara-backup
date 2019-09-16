@@ -347,7 +347,7 @@
 					@elseif ($permohonan->status == 4)
 					    <h4 class="card-subtitle mb-2 text-muted text-danger">Batal</h4>
 					@elseif ($permohonan->status == 5)
-					    <h4 class="card-subtitle mb-2 text-muted text-success">Tidak Sokongan</h4>
+					    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Sokongan</h4>
 					@endif
 					<h6 class="card-title">Pemohon</h6>
 					<h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->agensi->nama }} {{ $permohonan->negeri->negeri }}</h4>

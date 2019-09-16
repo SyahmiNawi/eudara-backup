@@ -319,7 +319,7 @@
 						@elseif ($brief->tugas_pesawat->penugasan_pesawat->permohonan->status == 4)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Batal</h4>
 						@elseif ($brief->tugas_pesawat->penugasan_pesawat->permohonan->status == 5)
-						    <h4 class="card-subtitle mb-2 text-muted text-success">Tidak Sokongan</h4>
+						    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Sokongan</h4>
 						@endif
 	        			<h6 class="card-title">Pemohon</h6>
 					    <h4 class="card-subtitle mb-2 text-muted">{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->agensi->nama }} {{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->negeri->negeri  }}</h4>
