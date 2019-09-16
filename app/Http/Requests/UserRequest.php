@@ -29,8 +29,7 @@ class UserRequest extends BaseFormRequest
                     'jawatan_id' => 'required',
                     'email' => 'required|email|unique:users,email',
                     'roles' => 'required',
-                    'pengkalan_id' => 'required',
-                    'no_kp' => 'required',
+                    'no_kp' => 'required|unique:users,email',
                 ];
                 break;
             case 'PATCH':
@@ -40,8 +39,7 @@ class UserRequest extends BaseFormRequest
                     'jawatan_id' => 'required',
                     'email' => 'required|email|unique:users,email,'.$this->id,
                     'roles' => 'required',
-                    'pengkalan_id' => 'required',
-                    'no_kp' => 'required',
+                    'no_kp' => 'required|unique:users,email,'.$this->id,
                 ];
                 break;
             default:

@@ -79,6 +79,7 @@
 
                     return '-';
                 },
+                sorting: false
             },{
                 name: "jawatan_id",
                 title: 'Jawatan',
@@ -104,6 +105,7 @@
                 type: "text",
                 editing: false,
                 filtering: false,
+                sorting: false
             },{
                 type: "control"
             }];

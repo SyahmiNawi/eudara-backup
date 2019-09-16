@@ -10,11 +10,14 @@ use App\Models\Kasualti;
 use App\Models\Penumpang;
 use Illuminate\Http\Request;
 use App\Models\PermohonanLog;
+use Illuminate\Support\Carbon;
+use App\Jobs\PermohonanEmailJob;
 use App\Models\PemohonanPenugasan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\PermohonanRequest;
 use App\Models\Repository\LogsRepository;
+use App\Models\Repository\UserRepository;
 use App\Models\Repository\AgensiRepository;
 use App\Models\Repository\NegeriRepository;
 use App\Models\Repository\PermohonanRepository;
@@ -23,6 +26,7 @@ use App\Models\Repository\PenugasanKategoriRepository;
 class PermohonanController extends Controller
 {
     protected $agensi;
+    protected $user;
     protected $logs;
     protected $negeri;
 	protected $permohonan;
@@ -30,12 +34,14 @@ class PermohonanController extends Controller
 
     public function __construct(
         AgensiRepository $agensi,
+        UserRepository $user,
     	LogsRepository $logs,
         NegeriRepository $negeri,
     	PermohonanRepository $permohonan,
     	PenugasanKategoriRepository $penugasan_kategori
     ){
         $this->agensi = $agensi;
+        $this->user = $user;
         $this->logs = $logs;
         $this->negeri = $negeri;
         $this->permohonan = $permohonan;
@@ -175,6 +181,65 @@ class PermohonanController extends Controller
             'message' => 'Permohonan dicipta oleh '
         ]);
 
+        $role = $user->roles[0]->name;
+
+        if($role == 'pgo') {
+            $timbalan = User::withRole('timbalan')->get();
+            $pengarah = User::withRole('pengarah')->get();
+            $ppon = User::withRole('ppon')->get();
+
+            foreach ($timbalan as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
+<b>Sokongan</b>.');
+            }
+            foreach ($pengarah as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
+<b>Sokongan</b>.');
+            }
+            foreach ($ppon as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
+<b>Sokongan</b>.');
+            }
+
+        }
+
+        if($role == 'ppo') {
+            $ketua_ppo = User::withRole('ketua_ppo')->get();
+            $pegawai_ppo = User::withRole('pegawai_ppo')->get();
+            foreach ($ketua_ppo as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
+<b>Sokongan</b>.');
+            }
+            foreach ($pegawai_ppo as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
+<b>Sokongan</b>.');
+            }
+        }
+
+        if($role == 'pgou') {
+            $pujbpm = User::withRole('pujbpm')->get();
+            $ketua_cawangan = User::withRole('ketua_cawangan')->get();
+            foreach ($pujbpm as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
+<b>Sokongan</b>.');
+            }
+            foreach ($ketua_cawangan as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
+<b>Sokongan</b>.');
+            }
+        }
+
+        $pgou = User::withRole('pgou')->get();
+        $kpgou = User::withRole('ketua_pgou')->get();
+        foreach ($pgou as $key => $value) {
+            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan anda telah dihantar.');
+        }
+        foreach ($kpgou as $key => $value) {
+            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan anda telah dihantar.');
+        }
+
+        PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan anda telah dihantar.');
+            
         // $user = Auth::user();
         // $supervisors = User::withRole($user->roles[0]->supervisors->name)->get();
 
@@ -329,6 +394,21 @@ class PermohonanController extends Controller
             }
         }
 
+        $pendaftaran = Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m') .'/'. $permohonan->penugasan[0]->kod_penugasan .'/' . ((int)$permohonan->id + 1000);
+
+        $pgou = User::withRole('pgou')->get();
+        $kpgou = User::withRole('ketua_pgou')->get();
+        foreach ($pgou as $key => $value) {
+            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' telah dipinda/dikemaskini.');
+        }
+        foreach ($kpgou as $key => $value) {
+            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' telah dipinda/dikemaskini.');
+        }
+
+        $user = $this->user->find($permohonan->pemohon_id);
+
+        PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan '.$pendaftaran.' anda telah dipinda/dikemaskini.');
+
         PermohonanLog::create([
             'permohonan_id' => $permohonan->id,
             'pengguna_id' => Auth::user()->id,
@@ -347,5 +427,108 @@ class PermohonanController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function sokong($id)
+    {
+        $permohonan = $this->permohonan->update($id, [
+            'status' => 1
+        ]);
+
+        PermohonanLog::create([
+            'permohonan_id' => $id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Permohonan disokong oleh '
+        ]);
+
+        $this->sendEmail($permohonan, 'disokong.');
+
+        return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan disokong.');
+    }
+
+    public function tidak_sokong($id)
+    {
+        $permohonan = $this->permohonan->update($id, [
+            'status' => 5
+        ]);
+
+        PermohonanLog::create([
+            'permohonan_id' => $id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Permohonan tidak disokong oleh '
+        ]);
+
+        $this->sendEmail($permohonan, 'tidak disokong.');
+
+        return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan tidak disokong.');
+    }
+
+    public function peraku($id)
+    {
+        $permohonan = $this->permohonan->update($id, [
+            'status' => 2
+        ]);
+
+        PermohonanLog::create([
+            'permohonan_id' => $id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Permohonan diperaku oleh '
+        ]);
+
+        $this->sendEmail($permohonan, 'diperaku.');
+
+        return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan diperaku.');
+    }
+
+    public function lulus($id)
+    {
+        $permohonan = $this->permohonan->update($id, [
+            'status' => 3
+        ]);
+
+        PermohonanLog::create([
+            'permohonan_id' => $id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Permohonan dilulus oleh '
+        ]);
+
+        $this->sendEmail($permohonan, 'dilulus.');
+
+        return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan lulus.');
+    }
+
+    public function batal($id)
+    {
+        $permohonan = $this->permohonan->update($id, [
+            'status' => 4
+        ]);
+
+        PermohonanLog::create([
+            'permohonan_id' => $id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Permohonan dibatal oleh '
+        ]);
+
+        $this->sendEmail($permohonan, 'dibatalkan.');
+
+        return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan dibatalkan.');
+    }
+
+    public function sendEmail($permohonan, $message)
+    {
+        $pendaftaran = Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m') .'/'. $permohonan->penugasan[0]->kod_penugasan .'/' . ((int)$permohonan->id + 1000);
+
+        $pgou = User::withRole('pgou')->get();
+        $kpgou = User::withRole('ketua_pgou')->get();
+        foreach ($pgou as $key => $value) {
+            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
+        }
+        foreach ($kpgou as $key => $value) {
+            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
+        }
+
+        $user = $this->user->find($permohonan->pemohon_id);
+
+        PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan '.$pendaftaran.' ' .$message);
     }
 }

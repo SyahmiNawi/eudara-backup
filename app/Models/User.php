@@ -30,6 +30,8 @@ class User extends Authenticatable
         'password'
     ];
 
+    protected $with = ['jawatans'];
+
     protected $hidden = [
         'password', 'remember_token',
     ];

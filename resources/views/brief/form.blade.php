@@ -339,35 +339,20 @@
 					@if ($permohonan->status == 0)
 					    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>
 					@elseif ($permohonan->status == 1)
-					    <h4 class="card-subtitle mb-2 text-muted text-danger">Sokongan 1/h4>
-					@else
-					    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru / Sokongan 1 / Semakan PBU / Semakan TKP (O) / Lulus / Tidak Lulus</h4>
+					    <h4 class="card-subtitle mb-2 text-muted text-success">Sokongan</h4>
+					@elseif ($permohonan->status == 2)
+					    <h4 class="card-subtitle mb-2 text-muted text-success">Peraku</h4>
+					@elseif ($permohonan->status == 3)
+					    <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
+					@elseif ($permohonan->status == 4)
+					    <h4 class="card-subtitle mb-2 text-muted text-danger">Batal</h4>
+					@elseif ($permohonan->status == 5)
+					    <h4 class="card-subtitle mb-2 text-muted text-success">Tidak Sokongan</h4>
 					@endif
 					<h6 class="card-title">Pemohon</h6>
 					<h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->agensi->nama }} {{ $permohonan->negeri->negeri }}</h4>
 					<h6 class="card-title">Jenis Tugasan</h6>
 					<h4 class="card-subtitle mb-2 text-muted">Bencana - SAR</h4>
-					<!-- Modal : TIDAK LULUS / BATAL-->
-					<div class="modal fade" id="sbbBatal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-						<div class="modal-dialog" role="document">
-							<div class="modal-content">
-								<div class="modal-header">
-									<h5 class="modal-title" id="exampleModalLabel">Batalkan Permohonan</h5>
-									<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-										<span aria-hidden="true">&times;</span>
-									</button>
-								</div>
-								<div class="modal-body">
-									<textarea class="form-control" placeholder="Masukkan sebab permohonan dibatalkan" rows="5"></textarea>
-								</div>
-								<div class="modal-footer">
-									<button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-									<button type="button" class="btn btn-danger">Batal</button>
-								</div>
-							</div>
-						</div>
-					</div>
-					<!-- END Modal -->	
 					<hr>
 					<a href="{{ route('permohonan.show', $permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
 					    <a href="{{ route('penugasan_pesawat.show', $permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat</button></a>

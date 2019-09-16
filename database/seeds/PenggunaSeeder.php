@@ -18,7 +18,6 @@ class PenggunaSeeder extends Seeder
                 'id' => 1,
                 'nama' => 'Admin',
                 "jawatan_id" => 1,
-                'nama' => 'Admin',
                 "no_kp" => 900000109000,
                 'email' => 'admin@example.com',
                 'password' => bcrypt('password'),

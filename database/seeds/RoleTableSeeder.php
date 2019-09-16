@@ -87,7 +87,7 @@ class RoleTableSeeder extends Seeder
 
         Role::create([
             'id' => 8,
-            'name' => 'timbahan',
+            'name' => 'timbalan',
             'display_name' => 'Timbalan Pengarah Bomba Negeri',
             'supervisor_id' => null,
             'description' => 'Timbalan Pengarah Bomba Negeri',

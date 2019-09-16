@@ -234,6 +234,7 @@
         } else 
         {
             addPenugasan(0);
+            addLokasi(0);
         }
 
         $('#tarikh_penugasan').bootstrapMaterialDatePicker({

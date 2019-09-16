@@ -27,6 +27,7 @@ class CreatePermohonanTable extends Migration
             $table->longText('maklumat_lain')->nullable();
             $table->integer('status')->default(0);
             $table->integer('pemohon_id')->unsigned()->nullable();
+            $table->longText('remarks')->nullable();
             $table->timestamps();
 
             $table->foreign('agensi_id')->references('id')->on('agensi')->onDelete('set null');

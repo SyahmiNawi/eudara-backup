@@ -28,7 +28,8 @@ class PermohonanRequest extends FormRequest
             'negeri_id' => 'required',
             'tarikh_penugasan'=> 'required',
             'masa_penugasan'=> 'required',
-            'penugasan' => 'required'
+            'penugasan' => 'required',
+            'tempat_pendaratan' => 'required'
         ];
     }
 

@@ -6,36 +6,46 @@
 	</div>
 	<div class="sidebar-wrapper">
 	    <ul class="nav">
+	    	@permission(('dashboard'))
 			<li class="nav-item">
 				<a class="nav-link" href="{{ route('dashboard.index') }}">
 				 	<i class="material-icons">dashboard</i>
 				  	<p>Terkini</p>
 				</a>
 			</li>
+			@endpermission
+			@permission(('create_permohonan'))
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('permohonan.create') }}">
 	          		<i class="material-icons">flight_takeoff</i>
 	          	<p>Permohonan Pesawat</p>
 	        </a>
 	      	</li>
+	      	@endpermission
+			@permission(('papar_permohonan'))
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('permohonan.index') }}">
 	          		<i class="material-icons">flight_takeoff</i>
 		          	<p>Senarai Permohonan</p>
 		        </a>
 	      	</li>
-	      	   	<li class="nav-item">
+	      	@endpermission
+			@permission(('papar_penugasan'))
+	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('penugasan_pesawat.index')}}">
 	          		<i class="material-icons">content_paste</i>
 	          		<p>Senarai Penugasan</p>
 	        	</a>
 	      	</li>
+	      	@endpermission
+			@permission(('papar_brief'))
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('mission_brief.index') }}">
 	          		<i class="material-icons">assignment</i>
 	          		<p>Senarai Mission Brief</p>
 	        	</a>
 	      	</li>
+	      	@endpermission
 {{-- 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('penugasan_pesawat.create')}}">
 	          		<i class="material-icons">content_paste</i>
@@ -101,6 +111,7 @@
 	          		</ul>
 	        	</div>
 	      	</li> --}}
+			@permission(('tetapan'))
 	      	<li class="nav-item">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->
 	          		<i class="material-icons">print</i>
@@ -136,18 +147,23 @@
 	          		</ul>
 	        	</div>
 	      	</li>
+	      	@endpermission
+			@permission(('roles'))
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('roles.index') }}">
 	          		<i class="material-icons">supervised_user_circle</i>
 	         		<p>Peranan & Akses</p>
 	        	</a>
 	      	</li>
+	      	@endpermission
+			@permission(('user'))
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('users.index') }}">
 	          		<i class="material-icons">supervised_user_circle</i>
 	         		<p>Pengguna</p>
 	        	</a>
 	      	</li>
+	      	@endpermission
 	      	<li class="nav-item">
 	        	<a class="nav-link btn-logout" href="./index.php">
 	          		<i class="material-icons">exit_to_app</i>

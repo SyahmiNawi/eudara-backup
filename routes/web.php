@@ -52,6 +52,12 @@ Route::middleware('auth')->group(function() {
     Route::post('permohonan', 'PermohonanController@store')->name('permohonan.store');
     Route::patch('permohonan/{permohonan}', 'PermohonanController@update')->name('permohonan.update');
     Route::delete('permohonan/{permohonan}', 'PermohonanController@destroy')->name('permohonan.destroy');
+    Route::get('permohonan/sokong/{permohonan}', 'PermohonanController@sokong')->name('permohonan.sokong');
+    Route::get('permohonan/tidak_sokong/{permohonan}', 'PermohonanController@tidak_sokong')->name('permohonan.tidak_sokong');
+    Route::get('permohonan/peraku/{permohonan}', 'PermohonanController@peraku')->name('permohonan.peraku');
+    Route::get('permohonan/lulus/{permohonan}', 'PermohonanController@lulus')->name('permohonan.lulus');
+    Route::get('permohonan/batal/{permohonan}', 'PermohonanController@batal')->name('permohonan.batal');
+
     // Route::resource('permohonan', 'PermohonanController');
     // Route::resource('permohonan/{id}/penugasan_pesawat', 'PenugasanPesawatController');
     Route::get('permohonan/{id}/passenger_manifest', 'PenumpangController@index')->name('passenger_manifest.index');

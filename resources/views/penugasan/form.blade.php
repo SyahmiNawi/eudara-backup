@@ -91,9 +91,15 @@
 					    @if ($permohonan->status == 0)
                             <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>
                         @elseif ($permohonan->status == 1)
-                            <h4 class="card-subtitle mb-2 text-muted text-danger">Sokongan 1/h4>
-                        @else
-                            <h4 class="card-subtitle mb-2 text-muted text-danger">Baru / Sokongan 1 / Semakan PBU / Semakan TKP (O) / Lulus / Tidak Lulus</h4>
+                            <h4 class="card-subtitle mb-2 text-muted text-success">Sokongan</h4>
+                        @elseif ($permohonan->status == 2)
+                            <h4 class="card-subtitle mb-2 text-muted text-success">Peraku</h4>
+                        @elseif ($permohonan->status == 3)
+                            <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
+                        @elseif ($permohonan->status == 4)
+                            <h4 class="card-subtitle mb-2 text-muted text-danger">Batal</h4>
+                        @elseif ($permohonan->status == 5)
+                            <h4 class="card-subtitle mb-2 text-muted text-success">Tidak Sokongan</h4>
                         @endif
 	        			<h6 class="card-title">Pemohon</h6>
 					    <h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->agensi->nama }} {{ $permohonan->negeri->negeri  }}</h4>

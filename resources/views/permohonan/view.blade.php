@@ -292,23 +292,65 @@
 					    @if ($permohonan->status == 0)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>
 						@elseif ($permohonan->status == 1)
-						    <h4 class="card-subtitle mb-2 text-muted text-danger">Sokongan 1/h4>
-						@else
-						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru / Sokongan 1 / Semakan PBU / Semakan TKP (O) / Lulus / Tidak Lulus</h4>
+						    <h4 class="card-subtitle mb-2 text-muted text-success">Sokongan</h4>
+						@elseif ($permohonan->status == 2)
+						    <h4 class="card-subtitle mb-2 text-muted text-success">Peraku</h4>
+						@elseif ($permohonan->status == 3)
+						    <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
+						@elseif ($permohonan->status == 4)
+						    <h4 class="card-subtitle mb-2 text-muted text-danger">Batal</h4>
+						@elseif ($permohonan->status == 5)
+						    <h4 class="card-subtitle mb-2 text-muted text-success">Tidak Sokongan</h4>
+						@elseif ($permohonan->status == 6)
+						    <h4 class="card-subtitle mb-2 text-muted text-primary">Selesai</h4>
 						@endif
 						<h6 class="card-title">Pemohon</h6>
 						<h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->agensi->nama }} {{ $permohonan->negeri->negeri  }}</h4>
 					    <h6 class="card-title">Pegawai Memohon</h6>
 					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->pemohon->jawatans->kod }} {{$permohonan->pemohon->nama }}</h4></a>
 					    <hr>
-					    <button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#lulus">PERAKU</button>
-	        			<button type="button" class="btn btn-success btn-block">LULUS</button>
+					    @permission(('sah_permohonan'))
+					    @if($permohonan->status < 1)
+					    	<a href="{{ route('permohonan.sokong', $permohonan->id) }}">
+						    <button type="button" class="btn btn-success btn-block" data-toggle="modal">SOKONG</button>
+					    	</a>
+					    	<a href="{{ route('permohonan.tidak_sokong', $permohonan->id) }}">
+						    <button type="button" class="btn btn-danger btn-block" data-toggle="modal">TIDAK SOKONG</button>
+							</a>
+					    @endif
+					    @if($permohonan->status == 1)
+						    <a href="{{ route('permohonan.peraku', $permohonan->id) }}">
+						    <button type="button" class="btn btn-success btn-block" data-toggle="modal">PERAKU</button>
+							</a>
+					    @endif
+					    @if($permohonan->status == 2)
+					    	<a href="{{ route('permohonan.lulus', $permohonan->id) }}">
+	        				<button type="button" class="btn btn-success btn-block">LULUS</button>
+	        				</a>
+	        			@endif
+	        			@if($permohonan->status == 4)
+					    	<a href="{{ route('permohonan.lulus', $permohonan->id) }}">
+	        				<button type="button" class="btn btn-success btn-block">LULUS SEMULA</button>
+	        				</a>
+	        			@endif
+	        			@if($permohonan->status == 3)
+					    	<a href="">
+	        				<button type="button" class="btn btn-primary btn-block">SELESAI</button>
+	        				</a>
+	        			@endif
+	        			@if($permohonan->status != 4)
+	        			<a href="{{ route('permohonan.batal', $permohonan->id) }}">
+	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal">BATAL PERMOHONAN</button>
+	        			{{-- <button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#sbbBatal">BATAL PERMOHONAN</button> --}}
+	        			</a>
+	        			@endif
+	        			@endpermission
+	        			@permission('update_permohonan')
 	        			<a href="{{ route('permohonan.edit', $permohonan->id) }}">
 	        				<button type="button" class="btn btn-warning btn-block">KEMASKINI PERMOHONAN</button>
 	        			</a>
-	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#sbbBatal">TIDAK LULUS</button>
-	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#sbbBatal">BATAL PERMOHONAN</button>
-	        			<button type="button" class="btn btn-info btn-block">CETAK</button>
+	        			@endpermission
+	        			{{-- <button type="button" class="btn btn-info btn-block">CETAK</button> --}}
 						<!-- Modal : SOKONG -->
 						<div class="modal fade" id="lulus" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
 						  <div class="modal-dialog" role="document">
@@ -379,7 +421,8 @@
 						  </div>
 						</div>
 						<!-- END Modal -->						    
-						<hr>				    
+						<hr>				   
+						@if($permohonan->status == 3) 
 						<a href="{{ route('penugasan_pesawat.show', $permohonan->id)}}">
 							<button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat (Task Order)</button>
 						</a>
@@ -396,6 +439,7 @@
 						</a>
 					    <button type="button" class="btn btn-danger btn-block btn-sm">Maklumbalas</button>
 					    <button type="button" class="btn btn-danger btn-block btn-sm">Laporan Operasi Udara</button>
+						@endif
 	        		</div>
 	        	</div>
 	        	<div class="card">

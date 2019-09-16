@@ -28,10 +28,13 @@ class Permohonan extends Model
     	'file_rujukan',
     	'penglibatan_agensi',
     	'maklumat_lain',
-        'pemohon_id'
+        'pemohon_id',
+        'status'
     ];
 
     protected $appends = ['file_path'];
+
+    protected $with = ['penugasan'];
 
     public function penugasan_pesawat()
     {
