@@ -45,6 +45,10 @@ class UserRepository extends BaseRepository
             $query = $query->where('email', "LIKE", "%$request->email%");
         }
 
+        if ($request->no_kp) {
+            $query = $query->where('no_kp', "LIKE", "%$request->no_kp%");
+        }
+
         if ($request->jawatan_id) {
             $query = $query->where('jawatan_id', $request->jawatan_id);
         }

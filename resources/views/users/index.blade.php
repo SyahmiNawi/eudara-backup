@@ -100,12 +100,10 @@
                 textField: "Name",
 
             },{
-                name: "current_role",
-                title: "Peranan",
+                name: "no_kp",
+                title: "No. KP",
                 type: "text",
                 editing: false,
-                filtering: false,
-                sorting: false
             },{
                 type: "control"
             }];
