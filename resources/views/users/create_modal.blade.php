@@ -127,8 +127,6 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-6 mb-3">
-                            </div>
                             <div class="col-md-6 mb-3 password-sections">
                                 <div class="form-group">
                                     <label>Password</label>
