@@ -139,7 +139,7 @@
 
     function loadDate() {
 	  	$('.tarikh_departure').bootstrapMaterialDatePicker({
-                format: 'YYYY-MM-DD',
+                format: 'DD-MM-YYYY',
                 time: false
             });
 	}

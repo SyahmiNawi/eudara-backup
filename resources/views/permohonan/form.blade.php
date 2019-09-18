@@ -238,12 +238,12 @@
         }
 
         $('#tarikh_penugasan').bootstrapMaterialDatePicker({
-                format: 'YYYY-MM-DD',
+                format: 'DD-MM-YYYY',
                 time: false
             });
 
         $('#tarikh_rujukan').bootstrapMaterialDatePicker({
-                format: 'YYYY-MM-DD',
+                format: 'DD-MM-YYYY',
                 time: false
             });
 
@@ -257,6 +257,16 @@
     $('.container-fluid').on('click', '.delete-icon', function () {
         $(this).closest('.set-relative').remove();
     });
+
+    // $('.container-fluid').off('click').on('click', '#degree-lat', function (e) {
+    //     e.stopImmediatePropagation();
+    //     element = $(this).siblings('.latitude-input');
+    //     string = element.val() + '°';
+    //     console.log(string);
+    //     setDegree(element, string)
+    // });
+
+
 
     $( "#add_penumpang" ).click(function() {
         addPenumpang(0);
@@ -277,6 +287,10 @@
     $( "#add_pegawai" ).click(function() {
         addPegawai(0);
     });
+
+    function setDegree(element, string) {
+        element.val(string);
+    }
 
     function addPenumpang(permohonan){
         axios.get(route.addPenumpang + '?id=' + permohonan)

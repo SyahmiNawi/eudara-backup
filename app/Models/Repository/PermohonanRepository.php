@@ -20,9 +20,14 @@ class PermohonanRepository extends BaseRepository
     public function jsGrid($request)
     {
         $query = $this->getQuery()->with('penugasan', 'agensi', 'negeri', 'pemohon', 'lokasi');
+        $user = \Auth::user();
 
         if ($request->agensi_id) {
             $query = $query->where('agensi_id', $request->agensi_id);
+        }
+
+        if ($user->roles[0]->name == 'pgou' || $user->roles[0]->name == 'ppo') {
+            $query = $query->where('pemohon_id', $user->id);
         }
 
         if ($request->tarikh_penugasan) {

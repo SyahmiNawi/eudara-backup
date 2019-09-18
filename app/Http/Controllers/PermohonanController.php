@@ -101,8 +101,8 @@ class PermohonanController extends Controller
                 Barang::create(
                     [
                         'permohonan_id' => $permohonan->id,
-                        'jenis' => $request->jenis_barang[$key],
-                        'berat' => $request->berat_barang[$key]
+                        'jenis' => $request->jenis_barang[$key] ?? '-',
+                        'berat' => $request->berat_barang[$key] ?? 0
                     ]);
             }
         }
@@ -117,7 +117,7 @@ class PermohonanController extends Controller
                         'no_kp' => $request->no_kp_penumpang[$key],
                         'bangsa' => $request->bangsa_penumpang[$key],
                         'jantina' => $request->jantina_penumpang[$key],
-                        'berat' => $request->berat_penumpang[$key],
+                        'berat' => $request->berat_penumpang[$key]  ?? 0,
                     ]);
             }
         }
@@ -133,7 +133,7 @@ class PermohonanController extends Controller
                         'bangsa' => $request->bangsa_kasualti[$key],
                         'jantina' => $request->jantina_kasualti[$key],
                         'keadaan' => $request->keadaan_kasualti[$key],
-                        'berat' => $request->berat_kasualti[$key],
+                        'berat' => $request->berat_kasualti[$key]  ?? 0,
                     ]);
             }
         }
@@ -232,10 +232,10 @@ class PermohonanController extends Controller
         $pgou = User::withRole('pgou')->get();
         // $kpgou = User::withRole('ketua_pgou')->get();
         foreach ($pgou as $key => $value) {
-            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan anda telah dihantar.');
+            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar.');
         }
         // foreach ($kpgou as $key => $value) {
-        //     PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan anda telah dihantar.');
+        //     PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar.');
         // }
 
         PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan anda telah dihantar.');
@@ -315,8 +315,8 @@ class PermohonanController extends Controller
                 Barang::create(
                     [
                         'permohonan_id' => $permohonan->id,
-                        'jenis' => $request->jenis_barang[$key],
-                        'berat' => $request->berat_barang[$key]
+                        'jenis' => $request->jenis_barang[$key] ?? '-',
+                        'berat' => $request->berat_barang[$key] ?? 0
                     ]);
             }
         }
@@ -332,7 +332,7 @@ class PermohonanController extends Controller
                         'no_kp' => $request->no_kp_penumpang[$key],
                         'bangsa' => $request->bangsa_penumpang[$key],
                         'jantina' => $request->jantina_penumpang[$key],
-                        'berat' => $request->berat_penumpang[$key],
+                        'berat' => $request->berat_penumpang[$key] ?? 0,
                     ]);
             }
         }
@@ -349,7 +349,7 @@ class PermohonanController extends Controller
                         'bangsa' => $request->bangsa_kasualti[$key],
                         'jantina' => $request->jantina_kasualti[$key],
                         'keadaan' => $request->keadaan_kasualti[$key],
-                        'berat' => $request->berat_kasualti[$key],
+                        'berat' => $request->berat_kasualti[$key] ?? 0,
                     ]);
             }
         }
