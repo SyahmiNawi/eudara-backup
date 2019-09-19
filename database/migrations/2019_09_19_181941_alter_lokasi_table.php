@@ -20,7 +20,7 @@ class AlterLokasiTable extends Migration
             $table->string('degree_lat')->nullable();
             $table->string('minute_lat')->nullable();
             $table->string('second_lat')->nullable();
-            $table->string('Cardinal_long')->nullable();
+            $table->string('cardinal_long')->nullable();
             $table->string('degree_long')->nullable();
             $table->string('minute_long')->nullable();
             $table->string('second_long')->nullable();
