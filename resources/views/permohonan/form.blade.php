@@ -159,7 +159,12 @@
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label>Penglibatan Agensi Lain</label>
-                                        {!! Form::select('penglibatan_agensi', isset($agensis) ? $agensis : [], isset($permohonan->penglibatan_agensi) ? $permohonan->penglibatan_agensi : null, ['class' => 'form-control serialize-input select-control', 'id' => 'penglibatan_agensi', 'title' => 'Please Select Agensi']) !!}
+                                        <select class="form-control select-control" name="penglibatan_agensi" required="required">
+                                            <option value="0">Tiada</option>
+                                            @foreach ( $agensis as $index => $agensi)
+                                                <option value="{{ $index }}" {{ isset($permohonan->penglibatan_agensi) ? $permohonan->penglibatan_agensi == $index ? 'selected="selected"' : '' : '' }}>{{ $agensi }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="col-md-3">

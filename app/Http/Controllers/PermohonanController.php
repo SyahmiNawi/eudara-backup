@@ -72,6 +72,7 @@ class PermohonanController extends Controller
     {
     	$agensis = $this->agensi->getSelectionField();
     	$negeris = $this->negeri->getSelectionField();
+
         return view('permohonan.form', compact('agensis','negeris'));
     }
 
@@ -91,6 +92,11 @@ class PermohonanController extends Controller
         {
             $filePath = store_file($request->file('file_rujukan'));
             $input['file_rujukan'] = $filePath;
+        }
+
+        if($input['penglibatan_agensi'] == '0')
+        {
+            $input['penglibatan_agensi'] = null;
         }
 
         $permohonan = $this->permohonan->create($input);
@@ -144,8 +150,14 @@ class PermohonanController extends Controller
                 Lokasi::create(
                     [
                         'permohonan_id' => $permohonan->id,
-                        'latitude' => $request->latitude[$key],
-                        'longitude' => $request->longitude[$key],
+                        'cardinal_lat' => $request->cardinal_lat[$key],
+                        'degree_lat' => $request->degree_lat[$key],
+                        'minute_lat' => $request->minute_lat[$key],
+                        'second_lat' => $request->second_lat[$key],
+                        'cardinal_long' => $request->cardinal_long[$key],
+                        'degree_long' => $request->degree_long[$key],
+                        'minute_long' => $request->minute_long[$key],
+                        'second_long' => $request->second_long[$key],
                         'lokasi' => $request->tempat_pendaratan[$key],
                     ]);
             }
@@ -306,6 +318,11 @@ class PermohonanController extends Controller
             $input['file_rujukan'] = $filePath;
         }
 
+        if($input['penglibatan_agensi'] == '0')
+        {
+            $input['penglibatan_agensi'] = null;
+        }
+
         $permohonan = $this->permohonan->update($id, $input);
 
         if($request->jenis_barang)
@@ -361,8 +378,14 @@ class PermohonanController extends Controller
                 Lokasi::create(
                     [
                         'permohonan_id' => $permohonan->id,
-                        'latitude' => $request->latitude[$key],
-                        'longitude' => $request->longitude[$key],
+                        'cardinal_lat' => $request->cardinal_lat[$key],
+                        'degree_lat' => $request->degree_lat[$key],
+                        'minute_lat' => $request->minute_lat[$key],
+                        'second_lat' => $request->second_lat[$key],
+                        'cardinal_long' => $request->cardinal_long[$key],
+                        'degree_long' => $request->degree_long[$key],
+                        'minute_long' => $request->minute_long[$key],
+                        'second_long' => $request->second_long[$key],
                         'lokasi' => $request->tempat_pendaratan[$key],
                     ]);
             }

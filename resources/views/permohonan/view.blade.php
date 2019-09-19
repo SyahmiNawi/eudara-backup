@@ -192,8 +192,8 @@
 											@foreach ($permohonan->lokasi as $index => $data)
 											<tr>
 												<td width="5%">{{ $index + 1 }}</td>
-												<td width="15%">{{ $data->latitude }}</td>
-												<td width="15%">{{ $data->longitude }}</td>
+												<td width="15%">{{ $data->cardinal_lat }} {{ $data->degree_lat }}&deg; {{ $data->minute_lat }}' {{ $data->second_lat }}"</td>
+												<td width="15%">{{ $data->cardinal_long }} {{ $data->degree_long }}&deg; {{ $data->minute_long }}' {{ $data->second_long }}"</td>
 												<td width="65%">{{ $data->lokasi }}</td>
 											</tr>
 											@endforeach
@@ -229,7 +229,7 @@
 							<div class="col-md-3">
 								<div class="form-group">
 									<label>Penglibatan Agensi Lain</label>
-									<h5>{{ $permohonan->penglibatan->nama }}</h5>
+									<h5>{{ $permohonan->penglibatan->nama ?? '-' }}</h5>
 								</div>
 							</div>
 							<div class="col-md-3">
