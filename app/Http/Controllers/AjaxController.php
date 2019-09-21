@@ -174,8 +174,8 @@ class AjaxController extends Controller
     public function addPesawat(Request $request)
     {
         $pesawats = $this->pesawat->all();
-        $users = $this->user->getQuery()->orderBy('nama', 'asc')->get();
-        // $users = $this->user->getQuery()->withRole('pilot')->get();
+        // $users = $this->user->getQuery()->orderBy('nama', 'asc')->get();
+        $users = $this->user->getQuery()->withRole('pilot')->get();
 
         if($request->id != 0)
         {

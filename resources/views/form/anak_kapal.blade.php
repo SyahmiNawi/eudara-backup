@@ -31,7 +31,7 @@
     <div class="col-md-2">
         <div class="form-group">
             <label class="title">No Badan</label>
-            <input type="text" class="form-control badan" name="" disabled="" value="{{ $data->user->email ?? '' }}">
+            <input type="text" class="form-control badan" name="" disabled="" value="{{ $data->user->no_badan ?? '' }}">
         </div>
     </div>
     <div class="col-md-4">

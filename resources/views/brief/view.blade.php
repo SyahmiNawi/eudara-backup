@@ -86,7 +86,7 @@
 											@foreach ($brief->crew as $index => $crew)
 											<tr>
 												<td width="5%">{{ $index + 1 }}</td>
-												<td width="15%">{{ $crew->user->kategoris->nama }}</td>
+												<td width="15%">{{ $crew->user->roles[0]->display_name }}</td>
 												<td width="30%">{{ $crew->user->nama }} ( {{ $crew->user->jawatans->kod }} )</td>
 												<td width="15%">{{ $crew->user->email }}</td>
 												<td width="35%">{{ $crew->catatan }}</td>
@@ -183,7 +183,7 @@
 								<h4>EXECUTION <br><small>ROUTE AND TASK</small></h4>
 								<div class="form-group">
 									<label>DEP : </label>
-									<h4>BERTAM - PDG POLO // HOSPITAL SERDANG // SUBANG //</h4>
+									<h4>{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi }}</h4>
 								</div>
 								<div class="form-group">
 									<label>HEIGHT : </label>
@@ -329,15 +329,18 @@
 					    <a href="{{ route('mission_brief.edit', $brief->id) }}">
 					    	<button type="button" class="btn btn-warning btn-block">KEMASKINI MISSION BRIEF</button>
 					    </a>
+					    <a href="{{ route('laporan_udara.show', $brief->id) }}">
+					    	<button type="button" class="btn btn-success btn-block">LAPORAN UDARA</button>
+					    </a>
 					    <hr>
 					    <a href="{{ route('permohonan.show', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
 					    <a href="{{ route('penugasan_pesawat.show', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat</button></a>
 					    <a href="{{ route('passenger_manifest.index', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button>
 						</a>
-						<a href="{{ route('casualty_manifest.index', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id) }}">
+{{-- 						<a href="{{ route('casualty_manifest.index', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Casualty Manifest</button>
-						</a>
+						</a> --}}
 					    <a href="#"><button type="button" class="btn btn-danger btn-block btn-sm">Maklumbalas</button></a>
 					    <a href="#"><button type="button" class="btn btn-danger btn-block btn-sm">Laporan Operasi Udara</button></a>
 	        		</div>

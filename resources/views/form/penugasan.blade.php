@@ -6,7 +6,7 @@
 				@foreach ($data->penugasan as $dt)
 					<div class="form-check">
 		                <label class="form-check-label">
-		                    <input class="form-check-input" type="checkbox" value="{{ $dt->id }}" name="penugasan[]" {{ isset($dts) ? in_array($dt->id, (array)$dts) ? 'checked' : '' : '' }}>
+		                    <input class="form-check-input" type="radio" value="{{ $dt->id }}" name="penugasan[]" {{ isset($dts) ? in_array($dt->id, (array)$dts) ? 'checked' : '' : '' }}>
 		                    {{ $dt->nama_penugasan }}
 		                    <span class="form-check-sign">
 		                        <span class="check"></span>

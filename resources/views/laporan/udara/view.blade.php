@@ -1,0 +1,132 @@
+@extends('layouts.app_new')
+
+@section('styles')
+    {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
+    <style type="text/css">
+        .select-control {
+            height: 36px !important;
+        }
+
+        .mt-0 {
+        	margin-top: 0px !important;
+        }
+    </style>
+@endsection
+
+@section('content')
+    <div class="container-fluid">
+        <div class="row">
+        	<div class="col-md-9">
+    			<div class="card">
+                    <div class="card-header card-header-primary">
+                        <h4 class="card-title">LAPORAN OPERASI UDARA</h4>
+                        <p class="card-category">{{ $brief->tugas_pesawat->pesawat->nama_pesawat }} - {{ $brief->tugas_pesawat->pesawat->isy_panggilan }}</p>
+                    </div>
+                    <input type="hidden" name="mission_brief_id" value="{{ $id }}">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                        <label class="title h5">A. MISSION DETAIL</label>
+                                </div>
+                                <div class="form-group">
+                                    <h6>1. Nature of Task :</h6>
+                                    <h4>{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->penugasan[0]->kategori }} - {{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->penugasan[0]->nama_penugasan }}</h4>
+                                </div>
+                                <div class="form-group">
+                                    <h6>2. Date / Time Commenced :</h6>
+                                    <h4>{{ \Carbon\Carbon::parse($brief->tugas_pesawat->penugasan_pesawat->permohonan->tarikh_penugasan)->format('d F Y') }} / {{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->masa_penugasan }}</h4>
+                                </div>
+                                <div class="form-group">
+                                    <h6>3. Aircraft Registration :</h6>
+                                    <h4>{{ $brief->tugas_pesawat->pesawat->nama_pesawat }} - {{ $brief->tugas_pesawat->pesawat->isy_panggilan }}</h4>
+                                </div>
+                                <div class="form-group">
+                                    <h6>4. Pilot in Command / Pic :</h6>
+                                    <h4>{{ $brief->tugas_pesawat->pegawai->jawatans->kod }} {{ $brief->tugas_pesawat->pegawai->nama }}</h4>
+                                </div>
+                                <div class="form-group">
+                                    <h6>5. List of Crews :</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <tbody>
+                                                @foreach ($brief->crew as $crew)
+                                                    <tr>
+                                                        <td>{{ $crew->user->jawatans->kod }} {{ $crew->user->nama }}</td>
+                                                        <td>{{ $crew->user->roles[0]->display_name }}</td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="form-group"><!-- 6. Location of Task : -->
+                                    <h6>6. Location of Task :</h6>
+                                    <h4>{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi }}</h4>
+                                </div>
+                                <div class="row pb-3">
+                                    <div class="col-md-12">
+                                        <div class="form-group"><!-- 7. Pax Detail : -->
+                                            <h6>7. Pax Detail :</h6>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label>MIL</label><br>
+                                        {{ $brief->laporan_udara->mil ?? '-' }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label>POL</label><br>
+                                        {{ $brief->laporan_udara->pol ?? '-' }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label>CIV</label><br>
+                                        {{ $brief->laporan_udara->civ ?? '-' }}
+                                    </div>                        
+                                </div>  
+                                <div class="form-group"> <!-- 8. Freight Detail : -->
+                                    <h6>8. Freight Detail :</h6>
+                                    {{ $brief->laporan_udara->freight ?? '-' }}
+                                </div>
+                                <div class="form-group"> <!-- 9. Total Flying Hours : -->
+                                    <h6>9. Total Flying Hours :</h6>
+                                    {{ $brief->laporan_udara->flying_hour ?? '-' }}
+                                </div>
+                                <div class="form-group"> <!-- 10. Total Sortie -->
+                                    <h6>10. Total Sortie :</h6>
+                                    {{ $brief->laporan_udara->sortie ?? '-' }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+		        </div>
+	        </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Pengkalan</h6>
+                        <h4 class="card-subtitle mb-2 text-muted text-success">Subang</h4>
+                        <h6 class="card-title">No. Rujukan</h6>
+                        <h4 class="card-subtitle mb-2 text-muted text-success">{{\Carbon\Carbon::parse($brief->tugas_pesawat->penugasan_pesawat->permohonan->tarikh_penugasan)->format('Y/m')}}/{{$brief->tugas_pesawat->penugasan_pesawat->permohonan->penugasan[0]->kod_penugasan}}/{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->id + 1000 }}</h4>
+                        <h6 class="card-title">Tarikh</h6>
+                        <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($brief->tugas_pesawat->penugasan_pesawat->permohonan->tarikh_penugasan)->format('d F Y') }}</h4>
+                        <hr>
+                        <a href="{{ route('laporan_udara.edit', $brief->laporan_udara->id) }}">
+                            <button type="button" class="btn btn-warning btn-block">KEMASKINI LAPORAN UDARA</button>
+                        </a>
+                        <hr>            
+                        <a href="{{ route('permohonan.show', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
+                        <a href="{{ route('penugasan_pesawat.show', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat</button></a>
+                        <a href="{{ route('mission_brief.show', $brief->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button></a>
+                    </div>
+                </div>            
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('scripts')
+{{ Html::script('material-pro/plugins/moment/moment.js') }}
+{{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
+<script>
+</script>
+@endsection

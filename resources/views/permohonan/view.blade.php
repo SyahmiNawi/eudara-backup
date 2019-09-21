@@ -333,11 +333,6 @@
 	        				<button type="button" class="btn btn-success btn-block">LULUS SEMULA</button>
 	        				</a>
 	        			@endif
-	        			@if($permohonan->status == 3)
-					    	<a href="">
-	        				<button type="button" class="btn btn-primary btn-block">SELESAI</button>
-	        				</a>
-	        			@endif
 	        			@if($permohonan->status != 4)
 	        			<a href="{{ route('permohonan.batal', $permohonan->id) }}">
 	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal">BATAL PERMOHONAN</button>
@@ -434,9 +429,9 @@
 						<a href="{{ route('passenger_manifest.index', $permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button>
 						</a>
-						<a href="{{ route('casualty_manifest.index', $permohonan->id) }}">
+						{{-- <a href="{{ route('casualty_manifest.index', $permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Casualty Manifest</button>
-						</a>
+						</a> --}}
 					    <button type="button" class="btn btn-danger btn-block btn-sm">Maklumbalas</button>
 					    <button type="button" class="btn btn-danger btn-block btn-sm">Laporan Operasi Udara</button>
 						@endif

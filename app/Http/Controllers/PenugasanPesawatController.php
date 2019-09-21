@@ -11,6 +11,7 @@ use App\Models\DepartureArrival;
 use App\Models\PenugasanPesawat;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\PenugasanRequest;
 use App\Models\Repository\LogsRepository;
 use App\Models\Repository\PermohonanRepository;
 use App\Models\Repository\PenugasanPesawatRepository;
@@ -74,7 +75,7 @@ class PenugasanPesawatController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(PenugasanRequest $request)
     {
         $penugasan_pesawat = PenugasanPesawat::create([
             'permohonan_id' => $request->route('id')
@@ -200,7 +201,7 @@ class PenugasanPesawatController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(PenugasanRequest $request, $id)
     {
         $penugasan_pesawat = $this->penugasan_pesawat->find($id);
 

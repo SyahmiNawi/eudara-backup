@@ -29,6 +29,11 @@ class TugasPesawat extends Model
         return $this->hasOne(Brief::class, 'tugas_pesawat_id');
     }
 
+    public function laporan_udara()
+    {
+        return $this->hasOne(LaporanUdara::class);
+    }
+
     public function penugasan_pesawat()
     {
         return $this->belongsTo(PenugasanPesawat::class, 'penugasan_pesawat_id');

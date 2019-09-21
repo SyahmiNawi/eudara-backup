@@ -28,6 +28,15 @@ Route::middleware('auth')->group(function() {
     Route::resource('jawatan', 'JawatanController');
     Route::resource('kategori_pengguna', 'KategoriPenggunaController');
 
+    // Route::get('penugasan_pesawat/{id}/mission_brief', 'LaporanUdaraController@list')->name('mission_brief.list');
+    Route::get('mission_brief/{id}/laporan_udara', 'LaporanUdaraController@index')->name('laporan_udara.index');
+    Route::get('laporan_udara/{id}', 'LaporanUdaraController@edit')->name('laporan_udara.edit');
+    Route::get('mission_brief/{id}/laporan_udara/create', 'LaporanUdaraController@create')->name('laporan_udara.create');
+    Route::get('mission_brief/{id}/laporan_udara/show', 'LaporanUdaraController@show')->name('laporan_udara.show');
+    Route::post('mission_brief/{id}/laporan_udara', 'LaporanUdaraController@store')->name('laporan_udara.store');
+    Route::patch('laporan_udara/{id}', 'LaporanUdaraController@update')->name('laporan_udara.update');
+    Route::delete('laporan_udara/{id}', 'LaporanUdaraController@destroy')->name('laporan_udara.destroy');
+
     Route::get('penugasan_pesawat/{id}/mission_brief', 'BriefController@list')->name('mission_brief.list');
     Route::get('mission_brief', 'BriefController@index')->name('mission_brief.index');
     Route::get('mission_brief/{id}', 'BriefController@edit')->name('mission_brief.edit');
@@ -58,7 +67,7 @@ Route::middleware('auth')->group(function() {
     Route::get('permohonan/lulus/{permohonan}', 'PermohonanController@lulus')->name('permohonan.lulus');
     Route::get('permohonan/batal/{permohonan}', 'PermohonanController@batal')->name('permohonan.batal');
 
-    // Route::resource('permohonan', 'PermohonanController');
+    // Route::resource('laporan_udara', 'LaporanUdaraController');
     // Route::resource('permohonan/{id}/penugasan_pesawat', 'PenugasanPesawatController');
     Route::get('permohonan/{id}/passenger_manifest', 'PenumpangController@index')->name('passenger_manifest.index');
     Route::post('permohonan/{id}/passenger_manifest', 'PenumpangController@store')->name('passenger_manifest.store');

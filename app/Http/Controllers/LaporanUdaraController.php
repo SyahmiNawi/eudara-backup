@@ -1,0 +1,171 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\FlyingCrew;
+use Illuminate\Http\Request;
+use App\Models\Repository\LogsRepository;
+use App\Models\Repository\BriefRepository;
+use App\Models\Repository\PermohonanRepository;
+use App\Models\Repository\LaporanUdaraRepository;
+use App\Models\Repository\PenugasanPesawatRepository;
+
+class LaporanUdaraController extends Controller
+{
+    protected $permohonan;
+    protected $penugasan_pesawat;
+    protected $logs;
+    protected $udara;
+    protected $brief;
+
+    public function __construct(
+        PermohonanRepository $permohonan,
+        LaporanUdaraRepository $udara,
+        LogsRepository $logs,
+        PenugasanPesawatRepository $penugasan_pesawat,
+        BriefRepository $brief
+    ){
+        $this->permohonan = $permohonan;
+        $this->logs = $logs;
+        $this->brief = $brief;
+        $this->udara = $udara;
+        $this->penugasan_pesawat = $penugasan_pesawat;
+    }
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        return view('laporan.udara.form');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create(Request $request)
+    {
+        $id = $request->route('id');
+
+        $brief = $this->brief->getQuery()->where('id', $id)->with(
+            'crew.user',
+            'tugas_pesawat.pesawat',
+            'tugas_pesawat.pegawai',
+            'tugas_pesawat.penugasan_pesawat.permohonan.penugasan',
+            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi'
+        )->first();
+
+        return view('laporan.udara.form', compact('id', 'brief'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $laporan_udara = $this->udara->create($request->all());
+
+        $brief = $this->brief->getQuery()->where('id', $laporan_udara->mission_brief_id)->with('crew')->get();
+
+        foreach ($brief->crew as $key => $crew) {
+            FlyingCrew::create([
+                'user_id' => $crew->id,
+                'laporan_udara_id' => $laporan_udara->id,
+                'hour' => $laporan_udara->flying_hour,
+                'mission_date' => \Carbon\Carbon::parse($request->date)
+            ]);
+        }
+
+        return redirect()->route('laporan_udara.show', $laporan_udara->mission_brief_id)->withMessage('Laporan Udara berjaya dicipta');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        $brief = $this->brief->getQuery()->where('id', $id)->with(
+            'laporan_udara',
+            'crew.user',
+            'tugas_pesawat.pesawat',
+            'tugas_pesawat.pegawai',
+            'tugas_pesawat.penugasan_pesawat.permohonan.penugasan',
+            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi'
+        )->first();
+
+        if(!isset($brief->laporan_udara->id))
+        {
+            return redirect()->route('laporan_udara.create', $brief->id);
+        }
+
+        return view('laporan.udara.view', compact('id', 'brief'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        $udara = $this->udara->find($id);
+
+        $brief = $this->brief->getQuery()->where('id', $udara->mission_brief_id)->with(
+            'laporan_udara',
+            'crew.user',
+            'tugas_pesawat.pesawat',
+            'tugas_pesawat.pegawai',
+            'tugas_pesawat.penugasan_pesawat.permohonan.penugasan',
+            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi'
+        )->first();
+
+        return view('laporan.udara.form', compact('brief'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $laporan_udara = $this->udara->update($id, $request->all());
+
+        $brief = $this->brief->getQuery()->where('id', $laporan_udara->mission_brief_id)->with('crew')->first();
+
+        FlyingCrew::where('laporan_udara_id', $laporan_udara->id)->delete();
+        foreach ($brief->crew as $key => $crew) {
+            FlyingCrew::create([
+                'user_id' => $crew->id,
+                'laporan_udara_id' => $laporan_udara->id,
+                'hour' => $laporan_udara->flying_hour,
+                'mission_date' => \Carbon\Carbon::parse($request->date)
+            ]);
+        }
+
+        return redirect()->route('laporan_udara.show', $laporan_udara->mission_brief_id)->withMessage('Laporan Udara berjaya dikemaskini');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

@@ -63,4 +63,9 @@ class Brief extends Model
     {
         return $this->hasMany(AnakKapal::class, 'mission_brief_id');
     }
+
+    public function laporan_udara()
+    {
+        return $this->hasOne(LaporanUdara::class, 'mission_brief_id');
+    }
 }

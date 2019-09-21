@@ -34,9 +34,9 @@ class PermohonanRequest extends FormRequest
     }
 
     public function messages()
-{
-    return [
-        'penugasan.required' => 'Jenis Penugasan is required',
-    ];
-}
+    {
+        return [
+            'penugasan.required' => 'Jenis Penugasan is required',
+        ];
+    }
 }

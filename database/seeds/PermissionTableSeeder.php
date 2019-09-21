@@ -59,60 +59,78 @@ class PermissionTableSeeder extends Seeder
             ],
             [
                 'id' => 8,
-                'name' => 'sah_permohonan',
-                'display_name' => 'Pengesahan Permohonan',
-                'description' => 'Pengesahan Permohonan'
+                'name' => 'sokong_permohonan',
+                'display_name' => 'Sokong Permohonan',
+                'description' => 'Sokong Permohonan'
             ],
             [
                 'id' => 9,
+                'name' => 'peraku_permohonan',
+                'display_name' => 'Peraku Permohonan',
+                'description' => 'Peraku Permohonan'
+            ],
+            [
+                'id' => 10,
+                'name' => 'lulus_permohonan',
+                'display_name' => 'Lulus Permohonan',
+                'description' => 'Lulus Permohonan'
+            ],
+            [
+                'id' => 11,
+                'name' => 'batal_permohonan',
+                'display_name' => 'Batal Permohonan',
+                'description' => 'Batal Permohonan'
+            ],
+            [
+                'id' => 12,
                 'name' => 'create_penugasan',
                 'display_name' => 'Cipta Task Order',
                 'description' => 'Cipta Task Order'
             ],
             [
-                'id' => 10,
+                'id' => 13,
                 'name' => 'update_penugasan',
                 'display_name' => 'Kemaskini Task Order',
                 'description' => 'Kemaskini Task Order'
             ],
             [
-                'id' => 11,
+                'id' => 14,
                 'name' => 'papar_penugasan',
                 'display_name' => 'Papar Task Order',
                 'description' => 'Papar Task Order'
             ],
             [
-                'id' => 12,
+                'id' => 15,
                 'name' => 'create_brief',
                 'display_name' => 'Cipta Mission Brief',
                 'description' => 'Cipta Mission Brief'
             ],
             [
-                'id' => 13,
+                'id' => 16,
                 'name' => 'update_brief',
                 'display_name' => 'Kemaskini Mission Brief',
                 'description' => 'Kemaskini Mission Brief'
             ],
             [
-                'id' => 14,
+                'id' => 17,
                 'name' => 'papar_brief',
                 'display_name' => 'Papar Mission Brief',
                 'description' => 'Papar Mission Brief'
             ],
             [
-                'id' => 15,
+                'id' => 18,
                 'name' => 'create_operasi',
                 'display_name' => 'Cipta Laporan Operasi',
                 'description' => 'Cipta Laporan Operasi'
             ],
             [
-                'id' => 16,
+                'id' => 19,
                 'name' => 'update_operasi',
                 'display_name' => 'Kemaskini Laporan Operasi',
                 'description' => 'Kemaskini Laporan Operasi'
             ],
             [
-                'id' => 17,
+                'id' => 20,
                 'name' => 'papar_operasi',
                 'display_name' => 'Papar Laporan Operasi',
                 'description' => 'Papar Laporan Operasi'

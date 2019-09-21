@@ -200,7 +200,7 @@
 
 							<div class="form-group">
 								<label>DEP</label>
-								<h4>BERTAM - PDG POLO // HOSPITAL SERDANG // SUBANG //</h4>
+								<h4>{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi }}</h4>
 							</div>
 							<div class="form-group">
 								<label>HEIGHT</label>
@@ -408,7 +408,7 @@
                 user_list = response.data;
                 option = '<option> - Sila Pilih - </option>';
                 jQuery.each(user_list, function(index, item) {
-				    option += '<option value="' + item.id + '" data-badan="' + item.email + '">' + item.nama + ' ( ' + item.jawatans.kod + ' )</option>'
+				    option += '<option value="' + item.id + '" data-badan="' + item.no_badan + '">' + item.nama + ' ( ' + item.jawatans.kod + ' )</option>'
 				});
 				element.append(option)
             });

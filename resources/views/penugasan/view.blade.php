@@ -50,9 +50,13 @@
 													<td width="20%">{{ $pesawat->pegawai->nama }} </td>
 													<td width="20%">
 														@if(isset($pesawat->brief))
+															@permission('create_brief')
 															<a href="{{ route('mission_brief.show', $pesawat->id )}}"><button class="btn btn-info">Papar Mission Brief</button></a>
+															@endpermission
 														@else 
+															@permission('papar_brief')
 															<a href="{{ route('mission_brief.create', $pesawat->id )}}"><button class="btn btn-success">Cipta Mission Brief</button></a>
+															@endpermission
 														@endif
 													</td>
 												</tr>
@@ -190,9 +194,9 @@
 					    <a href="{{ route('passenger_manifest.index', $penugasan->permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button>
 						</a>
-						<a href="{{ route('casualty_manifest.index', $penugasan->permohonan->id) }}">
+						{{-- <a href="{{ route('casualty_manifest.index', $penugasan->permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Casualty Manifest</button>
-						</a>
+						</a> --}}
 					    <a href="#"><button type="button" class="btn btn-danger btn-block btn-sm">Maklumbalas</button></a>
 					    <a href="#"><button type="button" class="btn btn-danger btn-block btn-sm">Laporan Operasi Udara</button></a>
 	        		</div>
