@@ -31,7 +31,7 @@
             <input type="text" class="form-control" name="tempat_pendaratan[]" placeholder=""  value="{{ $data->lokasi ?? '' }}">
         </div>
     </div>
-{{--     <a class="delete-icon" rel="tooltip" title="Padam">   
+    <a class="delete-icon" rel="tooltip" title="Padam">   
         <i class="material-icons" style="color: #f0300b">delete</i>
-    </a> --}}
+    </a>
 </div>
