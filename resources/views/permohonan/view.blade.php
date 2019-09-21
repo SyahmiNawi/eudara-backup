@@ -309,7 +309,7 @@
 					    <h6 class="card-title">Pegawai Memohon</h6>
 					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->pemohon->jawatans->kod }} {{$permohonan->pemohon->nama }}</h4></a>
 					    <hr>
-					    @permission(('sah_permohonan'))
+					    @permission('sah_permohonan')
 					    @if($permohonan->status < 1)
 					    	<a href="{{ route('permohonan.sokong', $permohonan->id) }}">
 						    <button type="button" class="btn btn-success btn-block" data-toggle="modal">SOKONG</button>
@@ -318,11 +318,15 @@
 						    <button type="button" class="btn btn-danger btn-block" data-toggle="modal">TIDAK SOKONG</button>
 							</a>
 					    @endif
+					    @endpermission
+					    @permission('peraku_permohonan')
 					    @if($permohonan->status == 1)
 						    <a href="{{ route('permohonan.peraku', $permohonan->id) }}">
 						    <button type="button" class="btn btn-success btn-block" data-toggle="modal">PERAKU</button>
 							</a>
 					    @endif
+					    @endpermission
+					    @permission('lulus_permohonan')
 					    @if($permohonan->status == 2)
 					    	<a href="{{ route('permohonan.lulus', $permohonan->id) }}">
 	        				<button type="button" class="btn btn-success btn-block">LULUS</button>
@@ -333,6 +337,8 @@
 	        				<button type="button" class="btn btn-success btn-block">LULUS SEMULA</button>
 	        				</a>
 	        			@endif
+	        			@endpermission
+					    @permission('batal_permohonan')
 	        			@if($permohonan->status != 4)
 	        			<a href="{{ route('permohonan.batal', $permohonan->id) }}">
 	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal">BATAL PERMOHONAN</button>

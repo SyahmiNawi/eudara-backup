@@ -26,7 +26,7 @@ class PermohonanRepository extends BaseRepository
             $query = $query->where('agensi_id', $request->agensi_id);
         }
 
-        if ($user->roles[0]->name == 'pgou' || $user->roles[0]->name == 'ppo') {
+        if ($user->roles[0]->name == 'pgo' || $user->roles[0]->name == 'ppo') {
             $query = $query->where('pemohon_id', $user->id);
         }
 
