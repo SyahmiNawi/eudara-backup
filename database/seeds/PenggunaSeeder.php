@@ -11,22 +11,20 @@ class PenggunaSeeder extends Seeder
      */
     public function run()
     {
-        \DB::table('users')->delete();
-
         $pengguna = [
-            [
-                'id' => 1,
-                'nama' => 'Admin',
-                "jawatan_id" => 1,
-                "no_kp" => 900000109000,
-                'email' => 'admin@example.com',
-                'password' => bcrypt('password'),
-                'created_at' => date('Y-m-d'),
-                'updated_at' => date('Y-m-d'),
-                "kategori_id" => 6,
-                "gred_id" => 11,
-                "pengkalan_id" => 1,
-            ],
+            // [
+            //     'id' => 1,
+            //     'nama' => 'Admin',
+            //     "jawatan_id" => 1,
+            //     "no_kp" => 900000109000,
+            //     'email' => 'admin@example.com',
+            //     'password' => bcrypt('password'),
+            //     'created_at' => date('Y-m-d'),
+            //     'updated_at' => date('Y-m-d'),
+            //     "kategori_id" => 6,
+            //     "gred_id" => 11,
+            //     "pengkalan_id" => 1,
+            // ],
             [
                 'password' => bcrypt('password'),
                 "jawatan_id" => 16,

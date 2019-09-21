@@ -35,12 +35,13 @@ class PermissionRoleTableSeeder extends Seeder
         // 		'role_id' => 1,
         // 	],
         // ];
-
-        for ($x = 1; $x <= 17; $x++) {
-            \DB::table('permission_role')->insert([
-                'permission_id' => $x,
-                'role_id' => 1,
-            ]);
+        for ($j=1; $j <= 18; $j++) { 
+            for ($x = 1; $x <= 20; $x++) {
+                \DB::table('permission_role')->insert([
+                    'permission_id' => $x,
+                    'role_id' => $j,
+                ]);
+            }
         }
         // foreach ($permissionrole as $key => $value) {
         // 	\DB::table('permission_role')->insert($value);
