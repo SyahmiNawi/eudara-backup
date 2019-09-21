@@ -309,7 +309,7 @@
 					    <h6 class="card-title">Pegawai Memohon</h6>
 					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->pemohon->jawatans->kod }} {{$permohonan->pemohon->nama }}</h4></a>
 					    <hr>
-					    @permission('sah_permohonan')
+					    @permission('sokong_permohonan')
 					    @if($permohonan->status < 1)
 					    	<a href="{{ route('permohonan.sokong', $permohonan->id) }}">
 						    <button type="button" class="btn btn-success btn-block" data-toggle="modal">SOKONG</button>
