@@ -503,27 +503,93 @@ class PermohonanController extends Controller
         return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan diperaku.');
     }
 
-    public function lulus($id)
+    public function tidak_peraku($id)
     {
         $permohonan = $this->permohonan->update($id, [
-            'status' => 3
+            'status' => 6
         ]);
 
         PermohonanLog::create([
             'permohonan_id' => $id,
             'pengguna_id' => Auth::user()->id,
-            'message' => 'Permohonan dilulus oleh '
+            'message' => 'Permohonan tidak diperaku oleh '
         ]);
+
+        $this->sendEmail($permohonan, 'tidak diperaku.');
+
+        return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan tidak diperaku.');
+    }
+
+    public function lulus($id)
+    {
+        $mohon = $this->permohonan->getQuery()->where('id', $id)->with('penugasan')->first();
+        
+        if($mohon->penugasan[0]->kategori_id == 3 || $mohon->penugasan[0]->kategori_id == 4) 
+        {
+            if ($mohon->status == 2) {
+                $permohonan = $this->permohonan->update($id, [
+                    'status' => 3
+                ]);
+
+                PermohonanLog::create([
+                    'permohonan_id' => $id,
+                    'pengguna_id' => Auth::user()->id,
+                    'message' => 'Permohonan dilulus oleh '
+                ]);
+
+                $this->sendEmail($permohonan, 'dilulus.');
+
+                return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan lulus, semakan TKP (O) diperlukan.');
+
+            } elseif ($mohon->status == 3) {
+                $permohonan = $this->permohonan->update($id, [
+                    'status' => 4
+                ]);
+
+                PermohonanLog::create([
+                    'permohonan_id' => $id,
+                    'pengguna_id' => Auth::user()->id,
+                    'message' => 'Permohonan dilulus oleh '
+                ]);
+            }
+        } else {
+            $permohonan = $this->permohonan->update($id, [
+                'status' => 4
+            ]);
+
+            PermohonanLog::create([
+                'permohonan_id' => $id,
+                'pengguna_id' => Auth::user()->id,
+                'message' => 'Permohonan dilulus oleh '
+            ]);
+        }
 
         $this->sendEmail($permohonan, 'dilulus.');
 
         return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan lulus.');
     }
 
+    public function tidak_lulus($id)
+    {
+        $permohonan = $this->permohonan->update($id, [
+            'status' => 7
+        ]);
+
+        PermohonanLog::create([
+            'permohonan_id' => $id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Permohonan tidak dilulus oleh '
+        ]);
+
+        $this->sendEmail($permohonan, 'tidak disokong.');
+
+        return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan tidak dilulus.');
+    }
+
     public function batal($id)
     {
         $permohonan = $this->permohonan->update($id, [
-            'status' => 4
+            'status' => 9
         ]);
 
         PermohonanLog::create([
