@@ -449,7 +449,7 @@
 <header>
     <div id="title"><br><br>
         <div class="company-logo">
-            <img src="{{asset('img/logosmall.png')}}"/>
+            <img src="https://i.imgur.com/O2ZGz81.png"/>
         </div>
     </div>
 </header>
