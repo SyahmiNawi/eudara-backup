@@ -101,10 +101,13 @@
                     {Name: "Baru", Id: 0},
                     {Name: "Sokongan", Id: 1},
                     {Name: "Peraku", Id: 2},
-                    {Name: "Lulus", Id: 3},
-                    {Name: "Batal", Id: 4},
+                    {Name: "Lulus TKP(O)", Id: 3},
+                    {Name: "Lulus", Id: 4},
                     {Name: "Tidak Sokong", Id: 5},
-                    {Name: "Selesai", Id: 6},
+                    {Name: "Tidak Peraku", Id: 6},
+                    {Name: "Tidak Lulus", Id: 7},
+                    {Name: "Selesai", Id: 8},
+                    {Name: "Batal", Id: 6},
                 ],
                 valueField: "Id",
                 textField: "Name",
@@ -116,13 +119,19 @@
                     } else if (value === 2) {
                         return '<button type="button" class="btn btn-warning btn-sm">Peraku</button>'
                     } else if (value === 3) {
-                        return '<button type="button" class="btn btn-success btn-sm">Lulus</button>'
+                        return '<button type="button" class="btn btn-warning btn-sm">Lulus TKP(O)</button>'
                     } else if (value === 4) {
-                        return '<button type="button" class="btn btn-danger btn-sm">Batal</button>'
+                        return '<button type="button" class="btn btn-success btn-sm">Lulus</button>'
                     } else if (value === 5) {
                         return '<button type="button" class="btn btn-danger btn-sm">Tidak Sokong</button>'
                     } else if (value === 6) {
+                        return '<button type="button" class="btn btn-danger btn-sm">Tidak Peraku</button>'
+                    } else if (value === 7) {
+                        return '<button type="button" class="btn btn-danger btn-sm">Tidak Lulus</button>'
+                    } else if (value === 8) {
                         return '<button type="button" class="btn btn-primary btn-sm">Selesai</button>'
+                    } else if (value === 9) {
+                        return '<button type="button" class="btn btn-danger btn-sm">Selesai</button>'
                     }
                 }
             },{
