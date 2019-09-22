@@ -14,13 +14,17 @@ class RoleUserTableSeeder extends Seeder
     {
     	\DB::table('role_user')->delete();
 
-        $users = User::get();
-        foreach ($users as $key => $user) {
-            \DB::table('role_user')->insert([
-                'user_id' => $user->id,
-                'role_id' => rand(1, 18)
-            ]);
-        }
+        \DB::table('role_user')->insert([
+            'user_id' => 1,
+            'role_id' => 1,
+        ]);
+        // $users = User::get();
+        // foreach ($users as $key => $user) {
+        //     \DB::table('role_user')->insert([
+        //         'user_id' => $user->id,
+        //         'role_id' => rand(1, 18)
+        //     ]);
+        // }
 
     }
 }

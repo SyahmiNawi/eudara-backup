@@ -197,17 +197,17 @@ class PermohonanController extends Controller
 
 //         if($role == 'pgo') {
 //             $timbalan = User::withRole('timbalan')->get();
-//             $pengarah = User::withRole('pengarah')->get();
+            $pengarah = User::withRole('pengarah')->get();
 //             $ppon = User::withRole('ppon')->get();
 
 //             foreach ($timbalan as $key => $value) {
 //                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
 // <b>Sokongan</b>.');
 //             }
-//             foreach ($pengarah as $key => $value) {
-//                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
-// <b>Sokongan</b>.');
-//             }
+            foreach ($pengarah as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
+<b>Sokongan</b>.');
+            }
 //             foreach ($ppon as $key => $value) {
 //                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
 // <b>Sokongan</b>.');
@@ -250,7 +250,7 @@ class PermohonanController extends Controller
         //     PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar.');
         // }
 
-        PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan anda telah dihantar.');
+        // PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan anda telah dihantar.');
             
         // $user = Auth::user();
         // $supervisors = User::withRole($user->roles[0]->supervisors->name)->get();
@@ -523,7 +523,7 @@ class PermohonanController extends Controller
     public function lulus($id)
     {
         $mohon = $this->permohonan->getQuery()->where('id', $id)->with('penugasan')->first();
-        
+
         if($mohon->penugasan[0]->kategori_id == 3 || $mohon->penugasan[0]->kategori_id == 4) 
         {
             if ($mohon->status == 2) {
@@ -608,16 +608,39 @@ class PermohonanController extends Controller
         $pendaftaran = Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m') .'/'. $permohonan->penugasan[0]->kod_penugasan .'/' . ((int)$permohonan->id + 1000);
 
         $pgou = User::withRole('pgou')->get();
-        // $kpgou = User::withRole('ketua_pgou')->get();
-        foreach ($pgou as $key => $value) {
-            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
+        $kpgou = User::withRole('ketua_pgou')->get();
+        $tkp = User::withRole('tkp')->get();
+        $pbu = User::withRole('pbu')->get();
+
+        if($permohonan->status == 1 || $permohonan->status == 2 || $permohonan->status == 3 || $permohonan->status == 4){
+            foreach ($pgou as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
+            }
         }
-        // foreach ($kpgou as $key => $value) {
-        //     PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
-        // }
 
-        $user = $this->user->find($permohonan->pemohon_id);
+        if($permohonan->status == 1 || $permohonan->status == 4)
+        {
+            foreach ($kpgou as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
+            }
+        }
 
-        PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan '.$pendaftaran.' ' .$message);
+        if($permohonan->status == 3)
+        {
+            foreach ($tkp as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
+            }
+        }
+
+        if($permohonan->status == 2)
+        {
+            foreach ($pbu as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
+            }
+        }
+
+        // $user = $this->user->find($permohonan->pemohon_id);
+
+        // PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan '.$pendaftaran.' ' .$message);
     }
 }
