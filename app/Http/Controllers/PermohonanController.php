@@ -193,7 +193,7 @@ class PermohonanController extends Controller
             'message' => 'Permohonan dicipta oleh '
         ]);
 
-//         $role = $user->roles[0]->name;
+        $role = $user->roles[0]->name;
 
         if($role == 'pgo') {
 //             $timbalan = User::withRole('timbalan')->get();
