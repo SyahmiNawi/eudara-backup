@@ -6,7 +6,7 @@
 	</div>
 	<div class="sidebar-wrapper">
 	    <ul class="nav">
-	    	@permission(('dashboard'))
+	    	@permission('dashboard')
 			<li class="nav-item">
 				<a class="nav-link" href="{{ route('dashboard.index') }}">
 				 	<i class="material-icons">dashboard</i>
@@ -14,7 +14,7 @@
 				</a>
 			</li>
 			@endpermission
-			@permission(('create_permohonan'))
+			@permission('create_permohonan')
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('permohonan.create') }}">
 	          		<i class="material-icons">flight_takeoff</i>
@@ -22,7 +22,7 @@
 	        </a>
 	      	</li>
 	      	@endpermission
-			@permission(('papar_permohonan'))
+			@permission('papar_permohonan')
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('permohonan.index') }}">
 	          		<i class="material-icons">flight_takeoff</i>
@@ -30,7 +30,7 @@
 		        </a>
 	      	</li>
 	      	@endpermission
-			@permission(('papar_penugasan'))
+			@permission('papar_penugasan')
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('penugasan_pesawat.index')}}">
 	          		<i class="material-icons">content_paste</i>
@@ -38,7 +38,7 @@
 	        	</a>
 	      	</li>
 	      	@endpermission
-			@permission(('papar_brief'))
+			@permission('papar_brief')
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('mission_brief.index') }}">
 	          		<i class="material-icons">assignment</i>
@@ -111,7 +111,7 @@
 	          		</ul>
 	        	</div>
 	      	</li> --}}
-			@permission(('tetapan'))
+			@permission('tetapan')
 	      	<li class="nav-item">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->
 	          		<i class="material-icons">print</i>
@@ -148,7 +148,7 @@
 	        	</div>
 	      	</li>
 	      	@endpermission
-			@permission(('roles'))
+			@permission('roles')
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('roles.index') }}">
 	          		<i class="material-icons">supervised_user_circle</i>
@@ -156,7 +156,7 @@
 	        	</a>
 	      	</li>
 	      	@endpermission
-			@permission(('user'))
+			@permission('user')
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('users.index') }}">
 	          		<i class="material-icons">supervised_user_circle</i>

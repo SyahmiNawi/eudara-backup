@@ -195,7 +195,7 @@ class PermohonanController extends Controller
 
 //         $role = $user->roles[0]->name;
 
-//         if($role == 'pgo') {
+        if($role == 'pgo') {
 //             $timbalan = User::withRole('timbalan')->get();
             $pengarah = User::withRole('pengarah')->get();
 //             $ppon = User::withRole('ppon')->get();
@@ -213,33 +213,33 @@ class PermohonanController extends Controller
 // <b>Sokongan</b>.');
 //             }
 
-//         }
+        }
 
-//         if($role == 'ppo') {
-//             $ketua_ppo = User::withRole('ketua_ppo')->get();
+        if($role == 'ppo') {
+            $ketua_ppo = User::withRole('ketua_ppo')->get();
 //             $pegawai_ppo = User::withRole('pegawai_ppo')->get();
-//             foreach ($ketua_ppo as $key => $value) {
-//                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
-// <b>Sokongan</b>.');
-//             }
+            foreach ($ketua_ppo as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
+<b>Sokongan</b>.');
+            }
 //             foreach ($pegawai_ppo as $key => $value) {
 //                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
 // <b>Sokongan</b>.');
 //             }
-//         }
+        }
 
-//         if($role == 'pgou') {
-//             $pujbpm = User::withRole('pujbpm')->get();
+        if($role == 'pgou') {
+            $pujbpm = User::withRole('pujbpm')->get();
 //             $ketua_cawangan = User::withRole('ketua_cawangan')->get();
-//             foreach ($pujbpm as $key => $value) {
-//                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
-// <b>Sokongan</b>.');
-//             }
+            foreach ($pujbpm as $key => $value) {
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
+<b>Sokongan</b>.');
+            }
 //             foreach ($ketua_cawangan as $key => $value) {
 //                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
 // <b>Sokongan</b>.');
 //             }
-//         }
+        }
 
         $pgou = User::withRole('pgou')->get();
         // $kpgou = User::withRole('ketua_pgou')->get();
