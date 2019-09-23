@@ -172,7 +172,7 @@ class PenugasanPesawatController extends Controller
             return view('penugasan.view', compact('penugasan', 'logs'));
         }
 
-        return view('penugasan.form', compact('id', 'permohonan'));
+        return redirect()->route('penugasan_pesawat.create', $permohonan->id);
     }
 
     /**
