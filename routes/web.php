@@ -61,6 +61,7 @@ Route::middleware('auth')->group(function() {
     Route::post('permohonan', 'PermohonanController@store')->name('permohonan.store')->middleware(['permission:create_permohonan']);
     Route::patch('permohonan/{permohonan}', 'PermohonanController@update')->name('permohonan.update')->middleware(['permission:update_permohonan']);
     Route::delete('permohonan/{permohonan}', 'PermohonanController@destroy')->name('permohonan.destroy');
+    
     Route::get('permohonan/sokong/{permohonan}', 'PermohonanController@sokong')->name('permohonan.sokong')->middleware(['permission:Sokong Permohonan']);
     Route::get('permohonan/tidak_sokong/{permohonan}', 'PermohonanController@tidak_sokong')->name('permohonan.tidak_sokong')->middleware(['permission:Sokong Permohonan']);
     Route::get('permohonan/peraku/{permohonan}', 'PermohonanController@peraku')->name('permohonan.peraku')->middleware(['permission:peraku_permohonan']);
