@@ -37,8 +37,8 @@ class UserRepository extends BaseRepository
     {
         $query = $this->getQuery();
 
-        if ($request->username) {
-            $query = $query->where('username', "LIKE", "%$request->username%");
+        if ($request->nama) {
+            $query = $query->where('nama', "LIKE", "%$request->nama%");
         }
 
         if ($request->email) {
