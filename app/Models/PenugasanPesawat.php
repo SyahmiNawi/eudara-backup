@@ -13,7 +13,8 @@ class PenugasanPesawat extends Model
     protected $table = 'penugasan_pesawat';
 
     protected $fillable = [
-    	'permohonan_id'
+    	'permohonan_id',
+        'status'
     ];
 
     public function permohonan()

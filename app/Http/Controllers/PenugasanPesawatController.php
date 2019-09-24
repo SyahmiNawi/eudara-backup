@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Models\Catatan;
 use App\Models\AnakKapal;
+use App\Jobs\BriefEmailJob;
 use App\Models\TugasPesawat;
 use Illuminate\Http\Request;
 use App\Models\PermohonanLog;
+use Illuminate\Support\Carbon;
+use App\Jobs\PenugasanEmailJob;
 use App\Models\DepartureArrival;
 use App\Models\PenugasanPesawat;
 use Illuminate\Support\Facades\DB;
@@ -132,6 +136,13 @@ class PenugasanPesawatController extends Controller
             'pengguna_id' => Auth::user()->id,
             'message' => 'Penugasan Pesawat dicipta oleh '
         ]);
+
+        $permohonan = $this->permohonan->find($penugasan_pesawat->permohonan_id);
+        $ketua_pgou = User::withRole('ketua_pgou')->get();
+        foreach ($ketua_pgou as $key => $value) {
+            PenugasanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
+<b>Kelulusan</b>.', 0);
+        }
 
         return redirect()->route('penugasan_pesawat.show', $request->route('id'))->withMessage('Penugasan Pesawat berjaya dicipta.');
     }
@@ -284,5 +295,68 @@ class PenugasanPesawatController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function lulus($id)
+    {
+        $penugasan_pesawat = $this->penugasan_pesawat->update($id, [
+            'status' => 1
+        ]);
+
+        PermohonanLog::create([
+            'permohonan_id' => $penugasan_pesawat->permohonan_id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Penugasan Pesawat dilulus oleh '
+        ]);
+
+        $permohonan = $this->permohonan->getQuery()->where('id', $penugasan_pesawat->permohonan_id)->with('penugasan_pesawat.pesawat.pegawai')->first();
+
+        $this->sendEmail($permohonan, 'dilulus.', 1, $id);
+
+        return redirect()->route('penugasan_pesawat.show', ['id' => $id])->withMessage('Penugasan Pesawat dilulus.');
+    }
+
+    public function tidak_lulus($id)
+    {
+        $penugasan_pesawat = $this->penugasan_pesawat->update($id, [
+            'status' => 2
+        ]);
+
+        PermohonanLog::create([
+            'permohonan_id' => $penugasan_pesawat->permohonan_id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Penugasan Pesawat tidak dilulus oleh '
+        ]);
+
+        $permohonan = $this->permohonan->getQuery()->where('id', $penugasan_pesawat->permohonan_id)->with('penugasan_pesawat.pesawat.pegawai')->first();
+
+        $this->sendEmail($permohonan, 'tidak dilulus.', 2, $id);
+
+        return redirect()->route('penugasan_pesawat.show', ['id' => $id])->withMessage('Penugasan Pesawat tidak dilulus.');
+    }
+
+    public function sendEmail($permohonan, $message, $status, $id)
+    {
+        $pendaftaran = Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m') .'/'. $permohonan->penugasan[0]->kod_penugasan .'/' . ((int)$permohonan->id + 1000);
+
+        $pgou = User::withRole('pgou')->get();
+        // $kpgou = User::withRole('ketua_pgou')->get();
+
+        foreach ($pgou as $key => $value) {
+            PenugasanEmailJob::dispatch($permohonan, $value, 'Penugasan Pesawat '. $pendaftaran .' ' .$message, $status);
+        }
+
+        // foreach ($kpgou as $key => $value) {
+        //     PenugasanEmailJob::dispatch($permohonan, $value, 'Penugasan Pesawat '. $pendaftaran .' ' .$message, $status);
+        // }
+
+        
+        if($status == 1)
+        {
+            foreach ($permohonan->penugasan_pesawat->pesawat as $key => $pesawat) {
+                BriefEmailJob::dispatch($permohonan, $pesawat->pegawai, 'Penugasan Pesawat '. $pendaftaran .' telah diluluskan, anda ditugaskan untuk melengkapkan Mission Brief ', $pesawat->id);
+            }
+        }
+
     }
 }

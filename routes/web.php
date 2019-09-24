@@ -54,6 +54,9 @@ Route::middleware('auth')->group(function() {
     Route::patch('penugasan_pesawat/{id}', 'PenugasanPesawatController@update')->name('penugasan_pesawat.update')->middleware(['permission:update_penugasan']);
     Route::delete('penugasan_pesawat/{id}', 'PenugasanPesawatController@destroy')->name('penugasan_pesawat.destroy');
 
+    Route::get('penugasan_pesawat/lulus/{id}', 'PenugasanPesawatController@lulus')->name('penugasan_pesawat.lulus')->middleware(['permission:lulus_penugasan']);
+    Route::get('penugasan_pesawat/tidak_lulus/{id}', 'PenugasanPesawatController@tidak_lulus')->name('penugasan_pesawat.tidak_lulus')->middleware(['permission:lulus_penugasan']);
+
     Route::get('permohonan', 'PermohonanController@index')->name('permohonan.index')->middleware(['permission:papar_permohonan']);
     Route::get('permohonan/{permohonan}/edit', 'PermohonanController@edit')->name('permohonan.edit')->middleware(['permission:update_permohonan']);
     Route::get('permohonan/create', 'PermohonanController@create')->name('permohonan.create')->middleware(['permission:create_permohonan']);

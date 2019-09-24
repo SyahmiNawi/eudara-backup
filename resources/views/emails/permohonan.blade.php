@@ -51,6 +51,7 @@
                 Status: Batal
             @endif
             <br>
+            <br>
             Permohonan boleh disemak di bawah:
             <br>
             <br>

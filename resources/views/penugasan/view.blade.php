@@ -49,6 +49,7 @@
 													<td width="20%">{{ $pesawat->pesawat->isy_panggilan }}</td>
 													<td width="20%">{{ $pesawat->pegawai->nama }} </td>
 													<td width="20%">
+													@if($penugasan->status == 1)
 														@if(isset($pesawat->brief))
 															@permission('create_brief')
 															<a href="{{ route('mission_brief.show', $pesawat->id )}}"><button class="btn btn-info">Papar Mission Brief</button></a>
@@ -58,6 +59,7 @@
 															<a href="{{ route('mission_brief.create', $pesawat->id )}}"><button class="btn btn-success">Cipta Mission Brief</button></a>
 															@endpermission
 														@endif
+													@endif
 													</td>
 												</tr>
 											@endforeach
@@ -188,11 +190,25 @@
 						@elseif ($penugasan->permohonan->status == 9)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Batal</h4>
 						@endif
+						<h6 class="card-title">Status Task Order</h6>
+						@if ($penugasan->status == 0)
+						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>
+						@elseif ($penugasan->status == 1)
+						    <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
+						@endif
 	        			<h6 class="card-title">Pemohon</h6>
 					    <h4 class="card-subtitle mb-2 text-muted">{{ $penugasan->permohonan->agensi->nama }} {{ $penugasan->permohonan->negeri->negeri  }}</h4>
 					    <h6 class="card-title">Pegawai Memohon</h6>
 					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $penugasan->permohonan->pemohon->jawatans->kod }} {{$penugasan->permohonan->pemohon->nama }}</h4></a> <!-- link to user profile -->
 					    <hr>
+					    @if($penugasan->status == 0)
+					    <a href="{{ route('penugasan_pesawat.lulus', $penugasan->id) }}">
+					    	<button type="button" class="btn btn-success btn-block">LULUS</button>
+					    </a>
+					    <a href="{{ route('penugasan_pesawat.tidak_lulus', $penugasan->id) }}">
+					    	<button type="button" class="btn btn-danger btn-block">TIDAK LULUS</button>
+					    </a>
+					    @endif
 					    <a href="{{ route('penugasan_pesawat.edit', $penugasan->id) }}">
 					    	<button type="button" class="btn btn-warning btn-block">KEMASKINI PENUGASAN</button>
 					    </a>

@@ -200,7 +200,7 @@
 
 							<div class="form-group">
 								<label>DEP</label>
-								<h4>{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi }}</h4>
+								<h4>{{ isset($tugas_pesawat) ? $tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi : $brief->tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi }}</h4>
 							</div>
 							<div class="form-group">
 								<label>HEIGHT</label>

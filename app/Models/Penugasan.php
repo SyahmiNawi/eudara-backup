@@ -12,7 +12,7 @@ class Penugasan extends Model
     protected $fillable = [
     	'kategori_id',
     	'nama_penugasan',
-    	'kod_penugasan'
+    	'kod_penugasan',
     ];
 
     protected $appends = ['kategori'];
