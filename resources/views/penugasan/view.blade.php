@@ -201,7 +201,15 @@
 					    <h6 class="card-title">Pegawai Memohon</h6>
 					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $penugasan->permohonan->pemohon->jawatans->kod }} {{$penugasan->permohonan->pemohon->nama }}</h4></a> <!-- link to user profile -->
 					    <hr>
-					    @if($penugasan->status == 0)
+					    @php
+					    	$user = Auth::user()->roles[0]->name;
+					    	$show = false;
+					    	if($user == 'kpgou')
+					    	{
+					    		$show = true;
+					    	}
+					    @endphp
+					    @if($penugasan->status == 0 && $show)
 					    <a href="{{ route('penugasan_pesawat.lulus', $penugasan->id) }}">
 					    	<button type="button" class="btn btn-success btn-block">LULUS</button>
 					    </a>
@@ -230,7 +238,7 @@
 	        			<h6 class="card-title">Log</h6>
 	        			@foreach ($logs as $log)
 	        				<p>{{  \Carbon\Carbon::parse($log->created_at)->format('Y/m/d H:i') }}<br>
-	        				<span class="text-muted">{{ $log->message }}{{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
+	        				<span class="text-muted">{{ $log->message }}  {{$log->user->current_role }} {{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
 	        			@endforeach
 	        		</div>
 	        	</div>		        	

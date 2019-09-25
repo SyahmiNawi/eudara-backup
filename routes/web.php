@@ -65,8 +65,8 @@ Route::middleware('auth')->group(function() {
     Route::patch('permohonan/{permohonan}', 'PermohonanController@update')->name('permohonan.update')->middleware(['permission:update_permohonan']);
     Route::delete('permohonan/{permohonan}', 'PermohonanController@destroy')->name('permohonan.destroy');
     
-    Route::get('permohonan/sokong/{permohonan}', 'PermohonanController@sokong')->name('permohonan.sokong')->middleware(['permission:Sokong Permohonan']);
-    Route::get('permohonan/tidak_sokong/{permohonan}', 'PermohonanController@tidak_sokong')->name('permohonan.tidak_sokong')->middleware(['permission:Sokong Permohonan']);
+    Route::get('permohonan/sokong/{permohonan}', 'PermohonanController@sokong')->name('permohonan.sokong')->middleware(['permission:sokong_permohonan']);
+    Route::get('permohonan/tidak_sokong/{permohonan}', 'PermohonanController@tidak_sokong')->name('permohonan.tidak_sokong')->middleware(['permission:sokong_permohonan']);
     Route::get('permohonan/peraku/{permohonan}', 'PermohonanController@peraku')->name('permohonan.peraku')->middleware(['permission:peraku_permohonan']);
     Route::get('permohonan/tidak_peraku/{permohonan}', 'PermohonanController@tidak_peraku')->name('permohonan.tidak_peraku')->middleware(['permission:peraku_permohonan']);
     Route::get('permohonan/lulus/{permohonan}', 'PermohonanController@lulus')->name('permohonan.lulus')->middleware(['permission:lulus_permohonan']);

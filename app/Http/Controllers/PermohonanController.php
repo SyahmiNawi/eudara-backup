@@ -281,7 +281,7 @@ class PermohonanController extends Controller
         )->where('id', $id)->first();
 
         $logs = $this->logs->getQuery()->where('permohonan_id', $permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
-
+        
         return view('permohonan.view', compact('permohonan', 'logs'));
     }
 

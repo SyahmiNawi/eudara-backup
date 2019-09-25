@@ -358,7 +358,7 @@
 	        			<h6 class="card-title">Log</h6>
 	        			@foreach ($logs as $log)
 	        				<p>{{  \Carbon\Carbon::parse($log->created_at)->format('Y/m/d H:i') }}<br>
-	        				<span class="text-muted">{{ $log->message }}{{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
+	        				<span class="text-muted">{{ $log->message }} {{$log->user->current_role }} {{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
 	        			@endforeach
 	        		</div>
 	        	</div>		        	

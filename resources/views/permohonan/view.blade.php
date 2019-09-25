@@ -315,15 +315,38 @@
 					    <h6 class="card-title">Pegawai Memohon</h6>
 					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->pemohon->jawatans->kod }} {{$permohonan->pemohon->nama }}</h4></a>
 					    <hr>
+					    @php
+					    	$user = Auth::user()->roles[0]->name;
+					    	$pemohon = $permohonan->pemohon->roles[0]->name;
+					    	$show = false;
+					    	if($pemohon == 'pgou')
+					    	{
+					    			if($user == 'pujbpm' || $user == 'ketua_cawangan') {
+					    				$show = true;
+					    			}
+					    	} elseif ( $pemohon == 'ppo')
+					    	{
+					    			if($user == 'ketua_ppo' || $user == 'pegawai_ppo') {
+					    				$show = true;
+					    			}
+					    	} elseif ( $pemohon == 'pgo')
+					    	{
+					    			if($user == 'timbalan' || $user == 'pengarah' || $user == 'ppon') {
+					    				$show = true;
+					    			}
+					    	}
+					    @endphp
 					    @permission('sokong_permohonan')
-					    @if($permohonan->status < 1)
-					    	<a href="{{ route('permohonan.sokong', $permohonan->id) }}">
-						    <button type="button" class="btn btn-success btn-block" data-toggle="modal">SOKONG</button>
-					    	</a>
-					    	<a href="{{ route('permohonan.tidak_sokong', $permohonan->id) }}">
-						    <button type="button" class="btn btn-danger btn-block" data-toggle="modal">TIDAK SOKONG</button>
-							</a>
-					    @endif
+						    @if($permohonan->status < 1)
+								@if ($show)
+							    	<a href="{{ route('permohonan.sokong', $permohonan->id) }}">
+								    <button type="button" class="btn btn-success btn-block" data-toggle="modal">SOKONG</button>
+							    	</a>
+							    	<a href="{{ route('permohonan.tidak_sokong', $permohonan->id) }}">
+								    <button type="button" class="btn btn-danger btn-block" data-toggle="modal">TIDAK SOKONG</button>
+									</a>
+								@endif
+						    @endif
 					    @endpermission
 					    @permission('peraku_permohonan')
 					    @if($permohonan->status == 1)
@@ -336,8 +359,16 @@
 					    @endif
 					    @endpermission
 					    @permission('lulus_permohonan')
-					    @if($permohonan->status == 2 || $permohonan->status == 3)
+				    	@if ($permohonan->status == 3 && $user == 'tkp')
 					    	<a href="{{ route('permohonan.lulus', $permohonan->id) }}">
+	        				<button type="button" class="btn btn-success btn-block">LULUS</button>
+	        				</a>
+	        				<a href="{{ route('permohonan.tidak_lulus', $permohonan->id) }}">
+						    <button type="button" class="btn btn-danger btn-block" data-toggle="modal">TIDAK LULUS</button>
+							</a>
+				    	@endif
+					    @if($permohonan->status == 2)
+							<a href="{{ route('permohonan.lulus', $permohonan->id) }}">
 	        				<button type="button" class="btn btn-success btn-block">LULUS</button>
 	        				</a>
 	        				<a href="{{ route('permohonan.tidak_lulus', $permohonan->id) }}">
@@ -460,7 +491,7 @@
 	        			<h6 class="card-title">Log</h6>
 	        			@foreach ($logs as $log)
 	        				<p>{{  \Carbon\Carbon::parse($log->created_at)->format('d/m/Y H:i') }}<br>
-	        				<span class="text-muted">{{ $log->message }}{{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
+	        				<span class="text-muted">{{ $log->message }} {{$log->user->current_role }} {{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
 	        			@endforeach
 	        		</div>
 	        	</div>		        	
