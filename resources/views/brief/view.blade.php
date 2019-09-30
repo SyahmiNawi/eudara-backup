@@ -338,7 +338,7 @@
 					    	<button type="button" class="btn btn-warning btn-block">KEMASKINI MISSION BRIEF</button>
 					    </a>
 					    <a href="{{ route('laporan_udara.show', $brief->id) }}">
-					    	<button type="button" class="btn btn-success btn-block">LAPORAN UDARA</button>
+					    	<button type="button" class="btn btn-success btn-block">LAPORAN UDARA {{ $brief->tugas_pesawat->pesawat->nama_pesawat }}</button>
 					    </a>
 					    <hr>
 					    <a href="{{ route('permohonan.show', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
@@ -352,7 +352,7 @@
 					    <a href="{{ route('maklumbalas.list', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id )}}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Maklumbalas</button>
 						</a>
-						<a href="{{ route('laporan_udara.show', $brief->id) }} ">
+						<a href="{{ route('laporan_udara.list', $brief->id) }} ">
 					    	<button type="button" class="btn btn-defult btn-block btn-sm">Laporan Operasi Udara</button>
 						</a>
 	        		</div>

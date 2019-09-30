@@ -60,7 +60,7 @@
 	        	<div class="collapse ml-4" id="laporan-operasi" style="">
 	          		<ul class="nav">
 	            		<li class="nav-item">
-	              			<a class="nav-link" href="./senarai-laporan-operasi-udara.php">
+	              			<a class="nav-link" href="#">
 	                			<span class="sidebar-normal"><i class="material-icons">wb_cloudy</i> Udara </span>
 	              			</a>
 	            		</li>

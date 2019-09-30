@@ -36,9 +36,25 @@ class LaporanUdaraController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('laporan.udara.form');
+        if ($request->wantsJson()) {
+            return $this->udara->jsGrid($request);
+        }
+        
+        return view('laporan.udara.index');
+    }
+
+    public function list(Request $request)
+    {
+        $brief = $this->brief->getQuery()->where('id', $request->route('id'))->with('tugas_pesawat.penugasan_pesawat.permohonan')->first();
+        $permohonan = $brief->tugas_pesawat->penugasan_pesawat->permohonan;
+
+        if ($request->wantsJson()) {
+            return $this->udara->jsGrid2($request, $request->route('id'));
+        }
+
+        return view('laporan.udara.index_sub', compact('permohonan'));
     }
 
     /**

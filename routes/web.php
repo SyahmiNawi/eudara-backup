@@ -31,12 +31,15 @@ Route::middleware('auth')->group(function() {
     Route::resource('jawatan', 'JawatanController');
     Route::resource('kategori_pengguna', 'KategoriPenggunaController');
 
-     Route::get('maklumbalas', 'MaklumbalasController@index')->name('maklumbalas.index');
-     Route::get('permohonan/{id}/maklumbalas', 'MaklumbalasController@list')->name('maklumbalas.list');
-     Route::get('permohonan/{id}/maklumbalas/ringkasan', 'MaklumbalasController@chart')->name('maklumbalas.chart');
-     Route::get('maklumbalas/ringkasan', 'MaklumbalasController@chartFull')->name('maklumbalas.chartFull');
+    // MAKLUMBALAS
+    Route::get('maklumbalas', 'MaklumbalasController@index')->name('maklumbalas.index');
+    Route::get('permohonan/{id}/maklumbalas', 'MaklumbalasController@list')->name('maklumbalas.list');
+    Route::get('permohonan/{id}/maklumbalas/ringkasan', 'MaklumbalasController@chart')->name('maklumbalas.chart');
+    Route::get('maklumbalas/ringkasan', 'MaklumbalasController@chartFull')->name('maklumbalas.chartFull');
 
-    Route::get('mission_brief/{id}/laporan_udara', 'LaporanUdaraController@index')->name('laporan_udara.index');
+     // LAPORAN UDARA
+    Route::get('laporan_udara', 'LaporanUdaraController@index')->name('laporan_udara.index');
+    Route::get('mission_brief/{id}/laporan_udara', 'LaporanUdaraController@list')->name('laporan_udara.list');
     Route::get('laporan_udara/{id}', 'LaporanUdaraController@edit')->name('laporan_udara.edit');
     Route::get('mission_brief/{id}/laporan_udara/create', 'LaporanUdaraController@create')->name('laporan_udara.create');
     Route::get('mission_brief/{id}/laporan_udara/show', 'LaporanUdaraController@show')->name('laporan_udara.show');
@@ -44,6 +47,7 @@ Route::middleware('auth')->group(function() {
     Route::patch('laporan_udara/{id}', 'LaporanUdaraController@update')->name('laporan_udara.update');
     Route::delete('laporan_udara/{id}', 'LaporanUdaraController@destroy')->name('laporan_udara.destroy');
 
+    // MISSION BRIEF
     Route::get('penugasan_pesawat/{id}/mission_brief', 'BriefController@list')->name('mission_brief.list')->middleware(['permission:papar_brief']);
     Route::get('mission_brief', 'BriefController@index')->name('mission_brief.index')->middleware(['permission:papar_brief']);
     Route::get('mission_brief/{id}', 'BriefController@edit')->name('mission_brief.edit')->middleware(['permission:update_brief']);
@@ -53,6 +57,7 @@ Route::middleware('auth')->group(function() {
     Route::patch('mission_brief/{id}', 'BriefController@update')->name('mission_brief.update')->middleware(['permission:update_brief']);
     Route::delete('mission_brief/{id}', 'BriefController@destroy')->name('mission_brief.destroy');
 
+    // TASK ORDER
     Route::get('penugasan_pesawat', 'PenugasanPesawatController@index')->name('penugasan_pesawat.index')->middleware(['permission:papar_penugasan']);
     Route::get('penugasan_pesawat/{id}', 'PenugasanPesawatController@edit')->name('penugasan_pesawat.edit')->middleware(['permission:update_penugasan']);
     Route::get('permohonan/{id}/penugasan_pesawat/create', 'PenugasanPesawatController@create')->name('penugasan_pesawat.create')->middleware(['permission:create_penugasan']);
@@ -64,6 +69,7 @@ Route::middleware('auth')->group(function() {
     Route::get('penugasan_pesawat/lulus/{id}', 'PenugasanPesawatController@lulus')->name('penugasan_pesawat.lulus')->middleware(['permission:lulus_penugasan']);
     Route::get('penugasan_pesawat/tidak_lulus/{id}', 'PenugasanPesawatController@tidak_lulus')->name('penugasan_pesawat.tidak_lulus')->middleware(['permission:lulus_penugasan']);
 
+    // PERMOHONAN
     Route::get('permohonan', 'PermohonanController@index')->name('permohonan.index')->middleware(['permission:papar_permohonan']);
     Route::get('permohonan/{permohonan}/edit', 'PermohonanController@edit')->name('permohonan.edit')->middleware(['permission:update_permohonan']);
     Route::get('permohonan/create', 'PermohonanController@create')->name('permohonan.create')->middleware(['permission:create_permohonan']);

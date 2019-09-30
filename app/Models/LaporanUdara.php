@@ -20,7 +20,7 @@ class LaporanUdara extends Model
 
     function mission_brief()
     {
-    	return $this->belongsTo(MissionBrief::class, 'mission_brief_id');
+    	return $this->belongsTo(Brief::class, 'mission_brief_id');
     }
 
     function flying_crew()
