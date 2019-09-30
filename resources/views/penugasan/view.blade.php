@@ -229,8 +229,7 @@
 						{{-- <a href="{{ route('casualty_manifest.index', $penugasan->permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Casualty Manifest</button>
 						</a> --}}
-					    <a href="#"><button type="button" class="btn btn-danger btn-block btn-sm">Maklumbalas</button></a>
-					    <a href="#"><button type="button" class="btn btn-danger btn-block btn-sm">Laporan Operasi Udara</button></a>
+					    <a href="{{ route('maklumbalas.list', $penugasan->permohonan->id )}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumbalas</button></a>
 	        		</div>
 	        	</div>
 	        	<div class="card">

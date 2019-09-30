@@ -36,7 +36,6 @@ Route::middleware('auth')->group(function() {
      Route::get('permohonan/{id}/maklumbalas/ringkasan', 'MaklumbalasController@chart')->name('maklumbalas.chart');
      Route::get('maklumbalas/ringkasan', 'MaklumbalasController@chartFull')->name('maklumbalas.chartFull');
 
-    // Route::get('penugasan_pesawat/{id}/mission_brief', 'LaporanUdaraController@list')->name('mission_brief.list');
     Route::get('mission_brief/{id}/laporan_udara', 'LaporanUdaraController@index')->name('laporan_udara.index');
     Route::get('laporan_udara/{id}', 'LaporanUdaraController@edit')->name('laporan_udara.edit');
     Route::get('mission_brief/{id}/laporan_udara/create', 'LaporanUdaraController@create')->name('laporan_udara.create');
