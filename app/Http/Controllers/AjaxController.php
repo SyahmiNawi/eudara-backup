@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use App\Models\Repository\RoleRepository;
 use App\Models\Repository\UserRepository;
 use App\Models\Repository\BriefRepository;
 use App\Models\Repository\PesawatRepository;
 use App\Models\Repository\PermohonanRepository;
+use App\Models\Repository\MaklumbalasRepository;
 use App\Models\Repository\KategoriPenggunaRepository;
 use App\Models\Repository\PenugasanPesawatRepository;
 use App\Models\Repository\PenugasanKategoriRepository;
@@ -24,6 +26,7 @@ class AjaxController extends Controller
     protected $pesawat;
     protected $kategori;
     protected $mission_brief;
+    protected $maklumbalas;
 
     public function __construct( 
         RoleRepository $role,
@@ -33,6 +36,7 @@ class AjaxController extends Controller
         PenugasanPesawatRepository $penugasan_pesawat,
         PesawatRepository $pesawat,
         KategoriPenggunaRepository $kategori,
+        MaklumbalasRepository $maklumbalas,
         BriefRepository $mission_brief
     ) 
     {
@@ -40,6 +44,7 @@ class AjaxController extends Controller
         $this->user = $user;
         $this->pesawat = $pesawat;
         $this->kategori = $kategori;
+        $this->maklumbalas = $maklumbalas;
         $this->mission_brief = $mission_brief;
         $this->permohonan = $permohonan;
         $this->penugasan_kategori = $penugasan_kategori;
@@ -243,5 +248,159 @@ class AjaxController extends Controller
     public function getSupervisorList()
     {
         return $this->role->all();
+    }
+
+    public function getChart(Request $request)
+    {
+        $data['pekerjaan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('pekerjaan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();
+
+        $data['tahap_pekerjaan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('tahap_pekerjaan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();
+
+        $data['responden'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('responden as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get(); 
+
+        $data['jantina'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('jantina as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['umur'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('umur as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();   
+
+        $data['bangsa'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('bangsa as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get(); 
+
+        $data['tempat_tinggal'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('tempat_tinggal as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['jenis_tugasan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('jenis_tugasan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['tahap_pekerjaan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('tahap_pekerjaan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get(); 
+
+        $data['ketepatan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('ketepatan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['taklimat'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('taklimat as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['hospitaliti'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('hospitaliti as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get(); 
+
+        $data['kepantasan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('kepantasan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['keberanian'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('keberanian as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();
+
+        $data['peralatan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('peralatan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['keselamatan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('keselamatan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['tempat_bertugas'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('tempat_bertugas as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['gred'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('gred as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();   
+
+        return $data;
+    }
+
+    public function getChartFull(Request $request)
+    {
+        $data['pekerjaan'] = $this->maklumbalas->getQuery()->select('pekerjaan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();
+
+        $data['tahap_pekerjaan'] = $this->maklumbalas->getQuery()->select('tahap_pekerjaan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();
+
+        $data['responden'] = $this->maklumbalas->getQuery()->select('responden as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get(); 
+
+        $data['jantina'] = $this->maklumbalas->getQuery()->select('jantina as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['umur'] = $this->maklumbalas->getQuery()->select('umur as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();   
+
+        $data['bangsa'] = $this->maklumbalas->getQuery()->select('bangsa as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get(); 
+
+        $data['tempat_tinggal'] = $this->maklumbalas->getQuery()->select('tempat_tinggal as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['jenis_tugasan'] = $this->maklumbalas->getQuery()->select('jenis_tugasan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['tahap_pekerjaan'] = $this->maklumbalas->getQuery()->select('tahap_pekerjaan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get(); 
+
+        $data['ketepatan'] = $this->maklumbalas->getQuery()->select('ketepatan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['taklimat'] = $this->maklumbalas->getQuery()->select('taklimat as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['hospitaliti'] = $this->maklumbalas->getQuery()->select('hospitaliti as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get(); 
+
+        $data['kepantasan'] = $this->maklumbalas->getQuery()->select('kepantasan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['keberanian'] = $this->maklumbalas->getQuery()->select('keberanian as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();
+
+        $data['peralatan'] = $this->maklumbalas->getQuery()->select('peralatan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['keselamatan'] = $this->maklumbalas->getQuery()->select('keselamatan as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['tempat_bertugas'] = $this->maklumbalas->getQuery()->select('tempat_bertugas as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();  
+
+        $data['gred'] = $this->maklumbalas->getQuery()->select('gred as name', DB::raw('count(*) as y'))
+                 ->groupBy('name')
+                 ->get();   
+
+        return $data;
     }
 }

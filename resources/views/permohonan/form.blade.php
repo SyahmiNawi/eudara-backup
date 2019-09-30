@@ -126,7 +126,7 @@
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label class="title">Tarikh Penugasan</label>
-                                                {!! Form::text('tarikh_penugasan', null, ['class' => 'form-control serialize-input', 'id' => 'tarikh_penugasan', 'required' => 'required']) !!}
+                                                <input type="text" name="tarikh_penugasan" class="form-control serialize-input" id="tarikh_penugasan" required="required" value="{{ isset($permohonan) ? \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('d-m-Y') : ''}}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">

@@ -85,7 +85,7 @@
                 type: "control",
             }];
 
-            jsgridTable
+            new CGrid()
                 .setRoute(route)
                 .setField(field)
                 .customInsertData(

@@ -82,7 +82,7 @@
                 type: "date",
             }];
 
-            jsgridTable.setField(fields)
+            new CGrid().setField(fields)
                 .customRowClick(function (args) {
                     let item = args.item;
                     $("#cron_hour").val(item.cron_array.hour);

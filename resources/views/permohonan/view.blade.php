@@ -206,7 +206,7 @@
 	                    <div class="row"><!-- Tarikh & Masa -->
 							<div class="col-md-12"> 
 								<label class="title">8. Tarikh &amp; Masa</label>
-								<h5>{{ $permohonan->tarikh_penugasan }} - {{ $permohonan->masa_penugasan }}</h5>
+								<h5>{{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('d/m/Y') }} - {{ \Carbon\Carbon::parse($permohonan->masa_penugasan)->format('H:i') }}</h5>
 							</div>
 	                    </div>
 	                    <hr>
@@ -350,9 +350,9 @@
 					    @endpermission
 					    @permission('peraku_permohonan')
 					    @if($permohonan->status == 1)
-						    <a href="{{ route('permohonan.peraku', $permohonan->id) }}">
-						    <button type="button" class="btn btn-success btn-block" data-toggle="modal">PERAKU</button>
-							</a>
+						    {{-- <a href="{{ route('permohonan.peraku', $permohonan->id) }}"> --}}
+						    <button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#lulus">PERAKU</button>
+							{{-- </a> --}}
 							<a href="{{ route('permohonan.tidak_peraku', $permohonan->id) }}">
 						    <button type="button" class="btn btn-danger btn-block" data-toggle="modal">TIDAK PERAKU</button>
 							</a>
@@ -399,47 +399,37 @@
 						<div class="modal fade" id="lulus" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
 						  <div class="modal-dialog" role="document">
 						    <div class="modal-content">
+						    {!!  Form::open(['url' => route('permohonan.peraku', $permohonan->id), 'class' => 'form form-need-loading', 'id' => 'form-peraku']) !!}
 						      <div class="modal-header">
-						        <h5 class="modal-title" id="exampleModalLabel"> Sokong / Lulus Permohonan</h5>
+						        <h5 class="modal-title" id="exampleModalLabel"> Peraku Permohonan</h5>
 						        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
 						          <span aria-hidden="true">&times;</span>
 						        </button>
 						      </div>
 						      <div class="modal-body">
 						      	<label>Tindakan PUJBPM : </label>
+						     	@foreach ($pengkalan as $el)
 						     	<div class="form-check form-check-radio form-check-inline">
+						     			{{-- expr --}}
 								  <label class="form-check-label">
-								    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1"> Subang
+								    <input class="form-check-input" type="radio" name="tindakan_pengkalan" value="{{ $el->id }}" > {{ $el->nama }}
 								    <span class="circle">
 								        <span class="check"></span>
 								    </span>
 								  </label>
 								</div>
-								<div class="form-check form-check-radio form-check-inline">
-								  <label class="form-check-label">
-								    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2"> Bertam
-								    <span class="circle">
-								        <span class="check"></span>
-								    </span>
-								  </label>
-								</div>
-								<div class="form-check form-check-radio form-check-inline">
-								  <label class="form-check-label">
-								    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3" value="option3"> Miri
-								    <span class="circle">
-								        <span class="check"></span>
-								    </span>
-								  </label>
-								</div><hr>
+						     	@endforeach
+								<hr>
 								<div class="form-group mt-2">
 								    <label for="exampleFormControlTextarea1">Ulasan :</label>
-								    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+								    <textarea class="form-control" id="exampleFormControlTextarea1" name="ulasan" rows="3"></textarea>
 								</div>
 						      </div>
 						      <div class="modal-footer">
-						        <button type="button" class="btn btn-secondary" data-dismiss="modal">Kembali</button>
-						        <button type="button" class="btn btn-success">Sokong / Lulus</button>
+						        {{-- <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button> --}}
+						        <button type="submit" class="btn btn-success">Peraku</button>
 						      </div>
+						      {{ Form::close() }}
 						    </div>
 						  </div>
 						</div>

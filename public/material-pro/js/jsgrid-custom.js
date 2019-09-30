@@ -8,12 +8,12 @@ $(function () {
     jsGrid.setDefaults("text", {
         _createTextBox: function() {
             return $("<input>").attr("type", "text").attr("class", "form-control input-sm")
-        }
+        },
     });
 
     jsGrid.setDefaults("number", {
         _createTextBox: function() {
-            return $("<input>").attr("type", "number").attr("class", "form-control input-sm")
+            return $("<input>").attr("type", "number").attr("class", "form-control input-sm").attr('step', '0.01').attr('placeholder', '0.00')
         }
     });
 
@@ -64,20 +64,24 @@ $(function () {
                 .attr("type", "text")
                 .attr("class", "form-control input-sm")
                 .bootstrapMaterialDatePicker({
-                format: 'YYYY-MM-DD',
-                time: false,
-            });
+                    format: 'YYYY-MM-DD',
+                    time: false,
+                });
         },
 
         editTemplate: function(value) {
+            let time = {
+                format: 'YYYY-MM-DD',
+                time: false
+            };
+
+            if (value != null) {
+                time.currentDate =  moment()
+            }
             return this._editPicker = $("<input>")
                 .attr("type", "text")
                 .attr("class", "form-control input-sm")
-                .bootstrapMaterialDatePicker({
-                    format: 'YYYY-MM-DD',
-                    time: false,
-                    currentDate: moment(value)
-                });
+                .bootstrapMaterialDatePicker(time);
         },
 
         insertValue: function() {
@@ -154,272 +158,338 @@ $(function () {
             };
         }
     });
-
     jsGrid.fields.date = DateField;
+
+    let UploadField = function(config) {
+        jsGrid.Field.call(this, config);
+    };
+
+    UploadField.prototype = new jsGrid.Field({
+        itemTemplate: function(value) {
+            if (value != null) {
+                if (this.fileType === undefined || this.fileType === 'image') {
+                    let img = $('<img>').attr("class", "img img-responsive").attr('src', value).attr('style', "width: 150px");
+                    return $('<a>').attr('href', value).attr('target', '_blank').append(img);
+                } else {
+                    return $('<a>').attr('href', value).attr('target', '_blank').append("Open File");
+                }
+            }
+            return null;
+        },
+
+        insertTemplate: function(value) {
+            let input = $('<input>').attr('type', 'file');
+            if (this.fileType !== undefined) {
+                input = input.attr('accept', this.fileType);
+            }
+            return this._insertPicker = input;
+        },
+
+        insertValue: function() {
+            return this._insertPicker[0].files.length === 0 ? null : this._insertPicker[0].files[0];
+        },
+
+        editTemplate: function(value) {
+            let parent = $('<div>');
+            let input = $('<input>').attr('type', 'file').attr('style', 'width: inherit;').attr('data-src-exist', value != null ? 1 : 0);
+            let removeBtn = $('<a>').attr('class', 'jsgrid-rm-image-btn pull-right').attr('style', 'line-height: 30px').append($('<i>').attr('class', 'fa fa-close'));
+
+            let img = null;
+            if (value != null) {
+                if (this.fileType === undefined || this.fileType === 'image') {
+                    img = $('<img>').attr("class", "img img-responsive").attr('src', value).attr('style', "width: 150px");
+                    img = $('<a>').attr('href', value).attr('class', 'jsgrid-image-place').attr('target', '_blank').append(img);
+                } else {
+                    img = $('<a>').attr('href', value).attr('target', '_blank').append("Open File");
+                }
+            }
+
+            return this._editPicker = parent.append(input).append(removeBtn).append(img);
+        },
+
+        editValue: function() {
+            let file = this._editPicker.find('input[type=file]');
+            return file[0].files.length === 0 ? file.attr('data-src-exist') : file[0].files[0];
+        },
+    });
+    jsGrid.fields.file = UploadField;
+
+    $('body').on('click', '.jsgrid .jsgrid-edit-row .jsgrid-cell .jsgrid-rm-image-btn', function () {
+        let parent = $(this).parent();
+        parent.find('input[type]').attr('data-src-exist', 0);
+        parent.find('.jsgrid-image-place').remove();
+    });
 });
 
-let jsName;
-let isFilter = true;
-let isInsert = true;
-let isEdit = true;
-let isSorting = true;
-let isPaging = true;
-let isAutoload = true;
-let isPageLoading = true;
-let rowClick = function (args) {this.editItem(args.item);};
-let pageSize = 20;
-let pageIndex = 1;
-let primaryKey = 'id';
-let routes = {};
-let fields = [];
-let editRowClosure = function(item) {let $row = this.rowByItem(item);this._editRow($row);};
-let errorClosure = function (args) {console.log(args);};
-let onItemUpdated = function (args) {console.log(args);};
-let onItemInserted = function (args) {console.log(args);};
-let onItemDeleted = function (args) {console.log(args);};
+let CGrid = function () {
+    this.jsName = null;
+    this.isFilter = true;
+    this.isInsert = true;
+    this.isEdit = true;
+    this.isSorting = true;
+    this.isPaging = true;
+    this.isAutoload = true;
+    this.isPageLoading = true;
+    this.rowClick = function (args) {this.editItem(args.item);};
+    this.pageSize = 20;
+    this.pageIndex = 1;
+    this.page = 1;
+    this.add = 0;
+    this.primaryKeyId = 'id';
+    this.routes = {};
+    this.fields = [];
+    this.editRowClosure = function(item) {let $row = this.rowByItem(item);this._editRow($row);};
+    this.errorClosure = function (args) {console.log(args);};
+    this.onItemUpdated = function (args) {console.log(args);};
+    this.onItemInserted = function (args) {console.log(args);};
+    this.onItemDeleted = function (args) {console.log(args);};
+    this.onClearFilter = function (args) {
+        this._renderGrid();
+    };
 
-let onRowRenderer = function(item, rowIndex) {
-    let $row = $('<tr>');
-    $row.data('cid', item.id);
-    this._renderCells($row, item);
-    return $row;
-};
+    this.callbackData = (data) => {
+        console.log(data);
+    };
 
-let onItemDeleting = function (args) {
-    if (!args.item.deleteConfirmed) {
-        args.cancel = true;
-        let destroyModal = $('#destroy-modal');
-        destroyModal.modal('show');
-        destroyModal.find('#destroy-form').submit(function (e) {
-            e.preventDefault();
-            args.item.deleteConfirmed = true;
-            $(jsName).jsGrid('deleteItem', args.item);
-            destroyModal.modal('hide');
-            finishAjaxFormSpinner();
-        });
+    this.reloadData = () => {
+        $(this.jsName).jsGrid("loadData");
+    };
+
+    this.loadData = (filter) => {
+        localStorage.setItem('report', JSON.stringify(filter));
+        return axios.get(this.routes.get, {
+            params: filter
+        })
+            .then(response => {
+                this.page = response.data.page;
+                this.callbackData(response.data);
+                response.data.data = $.map(response.data.data, (item, itemIndex) => {
+                    this.add = this.page != 1 ?  (this.page * this.pageSize) - this.pageSize : 0;
+                    return $.extend(item, {
+                        indexing: (itemIndex + 1) + this.add
+                    })
+                });
+                return {
+                    data: response.data.data,
+                    itemsCount: response.data.records
+                };
+            }).catch(reason => {
+                $(this.jsName).jsGrid('onError', reason);
+                notifyError(reason.response.data);
+            });
+    };
+
+    this.insertItem = (insertingClient) => {
+        let formData = this.transformToFormData(insertingClient);
+        return axios.post(this.routes.post, formData)
+            .then(function (response) {
+                notifySuccess(response.data.message);
+                this.callbackData(response.data);
+                return response.data.data;
+            }).catch(reason => {
+                $(this.jsName).jsGrid('onError', reason);
+                notifyError(reason.response.data);
+            })
+    };
+
+    this.updateItem = (updatingClient) => {
+        let formData = this.transformToFormData(updatingClient);
+        formData.append('_method', 'PATCH');
+        return axios.post(this.fixUrl(this.routes.update, updatingClient[this.primaryKeyId]), formData)
+            .then(function (response) {
+                notifySuccess(response.data.message);
+                return response.data.data;
+            }).catch(reason => {
+                notifyError(reason.response.data);
+                $(this.jsName).jsGrid('onError', reason);
+            })
+    };
+
+    this.deleteItem = (deletingClient) => {
+        return axios.delete(this.fixUrl(this.routes.delete, deletingClient[this.primaryKeyId]))
+            .then(function (response) {
+                notifySuccess(response.data.message);
+            }).catch(reason =>  {
+                notifyError(reason.response.data);
+                $(this.jsName).jsGrid('onError', reason);
+            })
+    };
+
+    this.fixUrl = (url, id) => {
+        return url.replace(':id', id);
+    };
+
+    this.transformToFormData = (data) => {
+        let formData = new FormData();
+        for ( let key in data ) {
+            if (data.hasOwnProperty(key)) {
+                formData.append(key, data[key]);
+            }
+        }
+
+        return formData;
     }
 };
 
-let onClearFilter = function (args) {
-    this._renderGrid();
-    initFilterBootstrapDate(jsName);
-};
-
-let loadData = function(filter) {
-    return axios.get(routes.get, {
-        params: filter
-    })
-        .then(function (response) {
-            response.data.data = $.map(response.data.data, function(item, itemIndex) {
-
-                page = response.data.page
-                add = response.data.page != 1 ?  (page*pageSize)-pageSize : 0;
-
-                return $.extend(item, {
-                        indexing: (itemIndex + 1) + add
-                })
-            });
-            return {
-
-                data: response.data.data,
-                itemsCount: response.data.records
-            };
-        }).catch(function (reason) {
-            $(jsName).jsGrid('onError', reason);
-            notifyError(reason.response.data);
-        });
-};
-
-let insertItem = function(insertingClient) {
-    return axios.post(routes.post, insertingClient)
-        .then(function (response) {
-            notifySuccess(response.data.message);
-            return response.data.data;
-        }).catch(function (reason) {
-            $(jsName).jsGrid('onError', reason);
-            notifyError(reason.response.data);
-        })
-};
-
-let updateItem = function(updatingClient) {
-    return axios.patch(fixUrl(routes.update, updatingClient[primaryKey]), updatingClient)
-        .then(function (response) {
-            notifySuccess(response.data.message);
-            return response.data.data;
-        }).catch(function (reason) {
-            notifyError(reason.response.data);
-            $(jsName).jsGrid('onError', reason);
-        })
-};
-
-let deleteItem = function(deletingClient) {
-    return axios.delete(fixUrl(routes.delete, deletingClient[primaryKey]))
-        .then(function (response) {
-            notifySuccess(response.data.message);
-        }).catch(function (reason) {
-            notifyError(reason.response.data);
-            $(jsName).jsGrid('onError', reason);
-        })
-};
-
-function fixUrl (url, id) {
-    return url.replace(':id', id);
-}
-
-let jsgridTable = {
+CGrid.prototype = {
     canFilter: function (value) {
-        isFilter = value;
-        return jsgridTable;
+        this.isFilter = value;
+        return this;
     },
     canInsert: function (value) {
-        isInsert = value;
-        return jsgridTable;
+        this.isInsert = value;
+        return this;
     },
     canEdit: function (value) {
-        isEdit = value;
-        return jsgridTable;
+        this.isEdit = value;
+        return this;
     },
     canSorting: function (value) {
-        isSorting = value;
-        return jsgridTable;
+        this.isSorting = value;
+        return this;
     },
     canPaging: function (value) {
-        isPaging = value;
-        return jsgridTable;
+        this.isPaging = value;
+        return this;
     },
     canAutoload: function (value) {
-        isAutoload = value;
-        return jsgridTable;
+        this.isAutoload = value;
+        return this;
     },
     canPageLoading: function (value) {
-        isPageLoading = value;
-        return jsgridTable;
+        this.isPageLoading = value;
+        return this;
     },
     setPageSize: function (value) {
-        pageSize = value;
-        return jsgridTable;
+        this.pageSize = value;
+        return this;
+    },
+    responseData: function (closure) {
+        this.callbackData = closure;
+        return this;
     },
     setPageIndex: function (value) {
-        pageIndex = value;
-        return jsgridTable;
+        this.pageIndex = value;
+        return this;
     },
     setRoute: function (route) {
-        routes = route;
-        return jsgridTable;
+        this.routes = route;
+        return this;
     },
     setField: function (field) {
-        fields = field;
-        return jsgridTable;
+        this.fields = field;
+        return this;
     },
     customloadData: function (closure) {
-        loadData = closure;
-        return jsgridTable;
+        this.loadData = closure;
+        return this;
     },
     customInsertData: function (closure) {
-        insertItem = closure;
-        return jsgridTable;
+        this.insertItem = closure;
+        return this;
     },
     customUpdateData: function (closure) {
-        updateItem = closure;
-        return jsgridTable;
+        this.updateItem = closure;
+        return this;
     },
     customDeleteData: function (closure) {
-        deleteItem = closure;
-        return jsgridTable;
+        this.deleteItem = closure;
+        return this;
     },
     customEditRow: function (closure) {
-        editRowClosure = closure;
-        return jsgridTable;
+        this.editRowClosure = closure;
+        return this;
     },
     customRowClick: function(closure) {
-        rowClick = closure;
-        return jsgridTable;
+        this.rowClick = closure;
+        return this;
     },
     customOnError: function(onError) {
-        errorClosure = onError;
-        return jsgridTable;
+        this.errorClosure = onError;
+        return this;
     },
     customOnItemUpdated: function(method) {
-        onItemUpdated = method;
-        return jsgridTable
+        this.onItemUpdated = method;
+        return this
     },
     customOnItemInserted: function(method) {
-        onItemInserted = method;
-        return jsgridTable
+        this.onItemInserted = method;
+        return this
     },
     customOnItemDeleted: function(method) {
-        onItemDeleted = method;
-        return jsgridTable
-    },
-    customOnItemDeleting: function(method) {
-        onItemDeleting = method;
-        return jsgridTable
-    },
-    customOnRowRenderer: function(method) {
-        onRowRenderer = method;
-        return jsgridTable
+        this.onItemDeleted = method;
+        return this
     },
     customOnClearFilterClick: function(method) {
-        onClearFilter = method;
-        return jsgridTable;
+        this.onClearFilter = method;
+        return this;
     },
     primaryKey: function (value) {
-        primaryKey = value;
-        return jsgridTable;
+        this.primaryKeyId = value;
+        return this;
     },
     init:function (name) {
-        jsName = name;
+        this.jsName = name;
         $(name).jsGrid({
             width: "100%",
-            filtering: isFilter,
-            inserting: isInsert,
-            editing: isEdit,
-            sorting: isSorting,
-            paging: isPaging,
-            autoload: isAutoload,
-            pageLoading: isPageLoading,
-            pageSize: pageSize,
-            pageIndex: pageIndex,
+            filtering: this.isFilter,
+            inserting: this.isInsert,
+            editing: this.isEdit,
+            sorting: this.isSorting,
+            paging: this.isPaging,
+            autoload: this.isAutoload,
+            pageLoading: this.isPageLoading,
+            pageSize: this.pageSize,
+            pageIndex: this.pageIndex,
             noDataContent: "Data Not Available or No Record Exists",
-            editItem: editRowClosure,
-            rowClick: rowClick,
-            onError: errorClosure,
-            rowRenderer: onRowRenderer,
-            onItemDeleting: onItemDeleting,
-            onItemUpdated: onItemUpdated,
-            onItemInserted: onItemInserted,
-            onItemDeleted: onItemDeleted,
-            clearFilter: onClearFilter,
+            editItem: this.editRowClosure,
+            rowClick: this.rowClick,
+            onError: this.errorClosure,
+            rowRenderer: function(item, rowIndex) {
+                let $row = $('<tr>');
+                $row.data('cid', item.id);
+                this._renderCells($row, item);
+                return $row;
+            },
+            onItemDeleting: function (args) {
+                if (!args.item.deleteConfirmed) {
+                    args.cancel = true;
+                    let destroyModal = $('#destroy-modal');
+                    destroyModal.modal('show');
+                    destroyModal.find('#destroy-form').submit(function (e) {
+                        e.preventDefault();
+                        args.item.deleteConfirmed = true;
+                        $(name).jsGrid('deleteItem', args.item);
+                        destroyModal.modal('hide');
+                        finishAjaxFormSpinner();
+                    });
+                }
+            },
+            onItemUpdated: this.onItemUpdated,
+            onItemInserted: this.onItemInserted,
+            onItemDeleted: this.onItemDeleted,
+            clearFilter: this.onClearFilter,
             controller: {
-                loadData: loadData,
-                insertItem: insertItem,
-                updateItem: updateItem,
-                deleteItem: deleteItem,
+                loadData: this.loadData,
+                insertItem: this.insertItem,
+                updateItem: this.updateItem,
+                deleteItem: this.deleteItem
             },
             confirmDeleting: false,
-            fields: fields
+            fields: this.fields
         });
 
-        $(jsName).find('.jsgrid-search-mode-button').click();
-    },
+        $(this.jsName).find('.jsgrid-search-mode-button').click();
+        return this;
+    }
 };
 
-$().ready(function () {
-    if ($(window).width() < 600) {
-        notifyWarning('This Page Use Table Display. For Your Best View, Please View In Larger Screen Size');
-    }
+function startAjaxFormSpinner() {
+    $('.form-need-loading').find('button[type=submit]').addClass('disabled').attr('disabled', true);
+    $('.form-need-loading').find('button[type=submit] .fa-spinner').show();
+}
 
-    $(window).resize(function() {
-        if ($(this).width() < 600) {
-            notifyWarning('This Page Use Table Display. For Your Best View, Please View In Larger Screen Size');
-        }
-    });
-});
-
-function initFilterBootstrapDate(selector) {
-    console.log(selector);
-    $(selector).find('.date-format input').bootstrapMaterialDatePicker({
-        format: 'DD-MM-YYYY',
-        time: false
-    });
+function finishAjaxFormSpinner() {
+    $('.form-need-loading').find('button[type=submit]').removeClass('disabled').attr('disabled', false);
+    $('.form-need-loading').find('button[type=submit] .fa-spinner').hide();
 }

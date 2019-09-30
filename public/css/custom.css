@@ -6,6 +6,7 @@
 
 /*@import url(https://fonts.googleapis.com/css?family=Dosis:300|Lato:300,400,600,700|Roboto+Condensed:300,700|Open+Sans+Condensed:300,600|Open+Sans:400,300,600,700|Maven+Pro:400,700);
 @import url("https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css");
+
 * {
   -moz-box-sizing: border-box;
   -webkit-box-sizing: border-box;
@@ -25,6 +26,7 @@ body {
 a {
   color: #BBB;
 }*/
+@import url("https://cdn.jsdelivr.net/gh/lykmapipo/themify-icons@0.1.2/css/themify-icons.css");
 .set-relative {
   position: relative !important;
 }
@@ -268,4 +270,12 @@ a {
 }
 .label-purple {
     background-color: #9C27B0;
+}
+
+.main-panel-public {
+  position: relative;
+  width: calc(100% - 500px);
+  margin: auto;
+  margin-top: 50px;
+  transition: 0.33s, cubic-bezier(0.685, 0.0473, 0.346, 1);
 }

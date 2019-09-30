@@ -12,6 +12,7 @@
 	<!--     Fonts and icons     -->
 	<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css">
+	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 	<!-- CSS Files -->
 	<link href="{{asset('css/material-dashboard.css?v=2.1.0')}}" rel="stylesheet"/>
 	<link href="{{ asset('material-pro/plugins/toastr/css/toastr.min.css') }}" rel="stylesheet">
@@ -52,7 +53,7 @@
 		</div> <!-- close class main-panel in navbar -->
 	</div> <!-- close class wrapper in header -->
 	@include('layouts.destroy_modal')
-<script src="{{asset('js/core/jquery.min.js')}}"></script>
+<script src="{{ asset('material-pro/js/jquery.min.js') }}"></script>
 <script src="{{asset('js/core/popper.min.js')}}"></script>
 <script src="{{asset('js/core/bootstrap-material-design.min.js')}}"></script>
 <script src="https://unpkg.com/default-passive-events"></script>

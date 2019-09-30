@@ -29,10 +29,13 @@ class Permohonan extends Model
     	'penglibatan_agensi',
     	'maklumat_lain',
         'pemohon_id',
-        'status'
+        'status',
+        'tindakan_pengkalan',
+        'ulasan',
+        'remark'
     ];
 
-    protected $appends = ['file_path'];
+    protected $appends = ['file_path', 'no_permohonan'];
 
     protected $with = ['penugasan'];
 
@@ -59,6 +62,11 @@ class Permohonan extends Model
     public function penumpang()
     {
         return $this->hasMany(Penumpang::class, 'permohonan_id');
+    }
+
+    public function maklumbalas()
+    {
+        return $this->hasMany(Maklumbalas::class, 'permohonan_id');
     }
 
     public function penugasan()
@@ -99,5 +107,10 @@ class Permohonan extends Model
         }
 
         return null;
+    }
+
+    public function getNoPermohonanAttribute($value='')
+    {
+        return \Carbon\Carbon::parse($this->tarikh_penugasan)->format('Y/m') .'/'. $this->penugasan[0]->kod_penugasan .'/'. ($this->id + 1000);
     }
 }

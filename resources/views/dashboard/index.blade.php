@@ -213,7 +213,7 @@
                 }
             }];
 
-            jsgridTable
+            new CGrid()
                 .setRoute(route)
                 .canInsert(false)
                 .canEdit(false)

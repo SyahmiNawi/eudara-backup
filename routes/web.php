@@ -13,6 +13,9 @@
 
 Auth::routes();
 
+Route::get('public/maklumbalas/{id}/create', 'MaklumbalasController@create')->name('maklumbalas.create');
+Route::post('maklumbalas', 'MaklumbalasController@store')->name('maklumbalas.store');
+Route::get('public', 'MaklumbalasController@thanks')->name('maklumbalas.thanks');
 Route::middleware('auth')->group(function() {
 	Route::get('/', function () {
 		return redirect()->route('dashboard.index');
@@ -27,6 +30,11 @@ Route::middleware('auth')->group(function() {
     Route::resource('roles', 'RoleController');
     Route::resource('jawatan', 'JawatanController');
     Route::resource('kategori_pengguna', 'KategoriPenggunaController');
+
+     Route::get('maklumbalas', 'MaklumbalasController@index')->name('maklumbalas.index');
+     Route::get('permohonan/{id}/maklumbalas', 'MaklumbalasController@list')->name('maklumbalas.list');
+     Route::get('permohonan/{id}/maklumbalas/ringkasan', 'MaklumbalasController@chart')->name('maklumbalas.chart');
+     Route::get('maklumbalas/ringkasan', 'MaklumbalasController@chartFull')->name('maklumbalas.chartFull');
 
     // Route::get('penugasan_pesawat/{id}/mission_brief', 'LaporanUdaraController@list')->name('mission_brief.list');
     Route::get('mission_brief/{id}/laporan_udara', 'LaporanUdaraController@index')->name('laporan_udara.index');
@@ -67,7 +75,7 @@ Route::middleware('auth')->group(function() {
     
     Route::get('permohonan/sokong/{permohonan}', 'PermohonanController@sokong')->name('permohonan.sokong')->middleware(['permission:sokong_permohonan']);
     Route::get('permohonan/tidak_sokong/{permohonan}', 'PermohonanController@tidak_sokong')->name('permohonan.tidak_sokong')->middleware(['permission:sokong_permohonan']);
-    Route::get('permohonan/peraku/{permohonan}', 'PermohonanController@peraku')->name('permohonan.peraku')->middleware(['permission:peraku_permohonan']);
+    Route::post('permohonan/peraku/{permohonan}', 'PermohonanController@peraku')->name('permohonan.peraku')->middleware(['permission:peraku_permohonan']);
     Route::get('permohonan/tidak_peraku/{permohonan}', 'PermohonanController@tidak_peraku')->name('permohonan.tidak_peraku')->middleware(['permission:peraku_permohonan']);
     Route::get('permohonan/lulus/{permohonan}', 'PermohonanController@lulus')->name('permohonan.lulus')->middleware(['permission:lulus_permohonan']);
     Route::get('permohonan/tidak_lulus/{permohonan}', 'PermohonanController@tidak_lulus')->name('permohonan.tidak_lulus')->middleware(['permission:lulus_permohonan']);
@@ -108,5 +116,7 @@ Route::middleware('auth')->group(function() {
         Route::get('permission', 'AjaxController@getPermissionList')->name('ajax.app.permission');
         Route::get('permission/{id}', 'AjaxController@getCurrentPermissionList')->name('ajax.app.cpermission');
         Route::get('supervisor', 'AjaxController@getSupervisorList')->name('ajax.app.supervisor');
+        Route::get('getChart/{id}', 'AjaxController@getChart')->name('ajax.app.chart');
+        Route::get('getChartFull', 'AjaxController@getChartFull')->name('ajax.app.chartFull');
     });
 });

@@ -16,7 +16,7 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header card-header-info">
-                        <h4 class="card-title">Keseluruhan Senarai Penugasan Pesawat</h4>
+                        <h4 class="card-title">Penugasan Pesawat</h4>
                         <p class="card-category">-</p>
                     </div>
                     <div class="card-body">
@@ -118,11 +118,41 @@
                     if (value === 0) {
                         return '<button type="button" class="btn btn-danger btn-sm">Baru</button>'
                     } else if (value === 1) {
-                        return '<button type="button" class="btn btn-warning btn-sm">Dalam Semakan</button>'
+                        return '<button type="button" class="btn btn-warning btn-sm">Sokongan</button>'
                     } else if (value === 2) {
-                        return '<button type="button" class="btn btn-success btn-sm">Diluluskan</button>'
-                    } else {
-                        return '<button type="button" class="btn btn-info btn-sm">Selesai</button>'
+                        return '<button type="button" class="btn btn-warning btn-sm">Peraku</button>'
+                    } else if (value === 3) {
+                        return '<button type="button" class="btn btn-warning btn-sm">Lulus TKP(O)</button>'
+                    } else if (value === 4) {
+                        return '<button type="button" class="btn btn-success btn-sm">Lulus</button>'
+                    } else if (value === 5) {
+                        return '<button type="button" class="btn btn-danger btn-sm">Tidak Sokong</button>'
+                    } else if (value === 6) {
+                        return '<button type="button" class="btn btn-danger btn-sm">Tidak Peraku</button>'
+                    } else if (value === 7) {
+                        return '<button type="button" class="btn btn-danger btn-sm">Tidak Lulus</button>'
+                    } else if (value === 8) {
+                        return '<button type="button" class="btn btn-primary btn-sm">Selesai</button>'
+                    } else if (value === 9) {
+                        return '<button type="button" class="btn btn-danger btn-sm">Selesai</button>'
+                    }
+                }
+            },{
+                name: "status",
+                type: "select",
+                title: "Status Penugasan",
+                items: [
+                    {Name: "", Id: null},
+                    {Name: "Baru", Id: 0},
+                    {Name: "Diluluskan", Id: 1},
+                ],
+                valueField: "Id",
+                textField: "Name",
+                itemTemplate: function (value, item) {
+                    if (value === 0) {
+                        return '<button type="button" class="btn btn-danger btn-sm">Baru</button>'
+                    } else if (value === 1) {
+                        return '<button type="button" class="btn btn-danger btn-sm">Tidak Lulus</button>'
                     }
                 }
             },
@@ -149,7 +179,7 @@
                 }
             }];
 
-            jsgridTable
+            new CGrid()
                 .setRoute(route)
                 .canInsert(false)
                 .canEdit(false)

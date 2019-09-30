@@ -190,7 +190,7 @@
 						@elseif ($penugasan->permohonan->status == 9)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Batal</h4>
 						@endif
-						<h6 class="card-title">Status Task Order</h6>
+						<h6 class="card-title">Status Penugasan Pesawat</h6>
 						@if ($penugasan->status == 0)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>
 						@elseif ($penugasan->status == 1)
@@ -204,7 +204,7 @@
 					    @php
 					    	$user = Auth::user()->roles[0]->name;
 					    	$show = false;
-					    	if($user == 'kpgou')
+					    	if($user == 'ketua_pgou')
 					    	{
 					    		$show = true;
 					    	}

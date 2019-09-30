@@ -65,7 +65,7 @@
                 type: "control"
             }];
 
-            jsgridTable.customEditRow(function (item) {
+            new CGrid().customEditRow(function (item) {
                 sessionForm = 'edit';
                 formRevalidateReset();
 

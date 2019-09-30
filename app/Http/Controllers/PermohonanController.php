@@ -7,6 +7,7 @@ use App\Models\Barang;
 use App\Models\Lokasi;
 use App\Models\Pegawai;
 use App\Models\Kasualti;
+use App\Models\Pengkalan;
 use App\Models\Penumpang;
 use Illuminate\Http\Request;
 use App\Models\PermohonanLog;
@@ -87,6 +88,9 @@ class PermohonanController extends Controller
         $user = Auth::user();
         $input = $request->all();
         $input['pemohon_id'] = $user->id;
+        $input['tarikh_penugasan'] = Carbon::parse($input['tarikh_penugasan'])->format('Y-m-d');
+        $input['tarikh_rujukan'] = Carbon::parse($input['tarikh_penugasan'])->format('Y-m-d');
+        $input['masa_penugasan'] = Carbon::parse($input['masa_penugasan'])->format('H:i');
 
         if($request->has('file_rujukan'))
         {
@@ -280,9 +284,11 @@ class PermohonanController extends Controller
             'penugasan_pesawat'
         )->where('id', $id)->first();
 
+        $pengkalan = Pengkalan::all();
+
         $logs = $this->logs->getQuery()->where('permohonan_id', $permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
         
-        return view('permohonan.view', compact('permohonan', 'logs'));
+        return view('permohonan.view', compact('permohonan', 'logs', 'pengkalan'));
     }
 
     /**
@@ -322,6 +328,10 @@ class PermohonanController extends Controller
         {
             $input['penglibatan_agensi'] = null;
         }
+
+        $input['tarikh_penugasan'] = Carbon::parse($input['tarikh_penugasan'])->format('Y-m-d');
+        $input['tarikh_rujukan'] = Carbon::parse($input['tarikh_penugasan'])->format('Y-m-d');
+        $input['masa_penugasan'] = Carbon::parse($input['masa_penugasan'])->format('H:i');
 
         $permohonan = $this->permohonan->update($id, $input);
 
@@ -486,10 +496,12 @@ class PermohonanController extends Controller
         return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan tidak disokong.');
     }
 
-    public function peraku($id)
+    public function peraku(Request $request, $id)
     {
         $permohonan = $this->permohonan->update($id, [
-            'status' => 2
+            'status' => 2,
+            'tindakan_pengkalan' => $request->tindakan_pengkalan ?? null,
+            'ulasan' => $request->ulasan ?? null
         ]);
 
         PermohonanLog::create([
