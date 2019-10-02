@@ -72,71 +72,31 @@
 	         		 </ul>
 	        	</div>
 	      	</li>
-{{-- 	      	<li class="nav-item">
-	        	<a class="nav-link" href="{{ route('penugasan_pesawat.create')}}">
-	          		<i class="material-icons">content_paste</i>
-	          		<p>Penugasan Pesawat WIP</p>
-	        	</a>
-	      	</li>
-	 {{--      	<li class="nav-item">
-	        	<a class="nav-link" href="./senarai-mission-brief.php">
-	          		<i class="material-icons">assignment</i>
-	          		<p>Mission Brief</p>
-	        	</a>
-	      	</li>
-	     	<li class="nav-item">
-	        	<a class="nav-link" href="./senarai-passenger-manifest.php">
-	          		<i class="material-icons">accessibility_new</i>
-	          		<p>Passenger Manifest</p>
-	        	</a>
-	      	</li>
-	      	<li class="nav-item">
-	        	<a class="nav-link" href="./senarai-maklumbalas.php">
-	          		<i class="material-icons">question_answer</i>
-	          		<p>Maklumbalas</p>
-	        	</a>
-	      	</li>
-	      	<li class="nav-item">
-	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan-operasi" aria-expanded="false"> href="./senarai-laporan-operasi-udara.php">
-	          		<i class="material-icons">assessment</i>
-	          		<p>Laporan Operasi <b class="caret"></b></p>
-	        	</a>
-	        	<div class="collapse ml-4" id="laporan-operasi" style="">
-	          		<ul class="nav">
-	            		<li class="nav-item">
-	              			<a class="nav-link" href="./senarai-laporan-operasi-udara.php">
-	                			<span class="sidebar-normal"><i class="material-icons">wb_cloudy</i> Udara </span>
-	              			</a>
-	            		</li>
-		            	<li class="nav-item ">
-		              		<a class="nav-link" href="./laporan-flying-hours.php">
-		                		<span class="sidebar-normal"><i class="material-icons">landscape</i> Darat </span>
-		              		</a>
-		            	</li>
-	         		 </ul>
-	        	</div>
-	      	</li> --}}
-	    
-{{--  			<li class="nav-item">
-	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->
-	          		<i class="material-icons">print</i>
-	          		<p>Laporan <b class="caret"></b></p>
-	       		</a>
-	       		<div class="collapse ml-4" id="laporan" style="">
-	          		<ul class="nav">
-		            	<li class="nav-item">
-		              		<a class="nav-link" href="./laporan.php">
-		                		<span class="sidebar-normal"><i class="material-icons">work</i> Jana </span>
-		              		</a>
-		            	</li>
-		            	<li class="nav-item ">
-		              		<a class="nav-link" href="./laporan-flying-hours.php">
-		                		<span class="sidebar-normal"><i class="material-icons">alarm</i> Flying hours </span>
-		              		</a>
-		            	</li>
-	          		</ul>
-	        	</div>
-	      	</li> --}}
+			<li class="nav-item">
+				<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->
+					<i class="material-icons">print</i>
+					<p>Laporan <b class="caret"></b></p>
+				</a>
+				<div class="collapse ml-4" id="laporan" style="">
+					<ul class="nav">
+{{-- 						<li class="nav-item">
+							<a class="nav-link" href="./laporan.php">
+								<span class="sidebar-normal"><i class="material-icons">work</i> Jana </span>
+							</a>
+						</li> --}}
+						<li class="nav-item">
+							<a class="nav-link" href="{{ route('laporan.statistik') }}">
+								<span class="sidebar-normal"><i class="material-icons">equalizer</i> Statistik </span>
+							</a>
+						</li>
+{{-- 						<li class="nav-item ">
+							<a class="nav-link" href="./laporan-flying-hours.php">
+								<span class="sidebar-normal"><i class="material-icons">alarm</i> Flying hours </span>
+							</a>
+						</li> --}}
+					</ul>
+				</div>
+			</li>
 			@permission('tetapan')
 	      	<li class="nav-item">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->

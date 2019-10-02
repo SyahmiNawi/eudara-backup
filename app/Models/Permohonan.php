@@ -35,7 +35,7 @@ class Permohonan extends Model
         'remark'
     ];
 
-    protected $appends = ['file_path', 'no_permohonan'];
+    protected $appends = ['file_path', 'no_permohonan', 'month', 'year'];
 
     protected $with = ['penugasan'];
 
@@ -112,5 +112,15 @@ class Permohonan extends Model
     public function getNoPermohonanAttribute($value='')
     {
         return \Carbon\Carbon::parse($this->tarikh_penugasan)->format('Y/m') .'/'. $this->penugasan[0]->kod_penugasan .'/'. ($this->id + 1000);
+    }
+
+    public function getYearAttribute($value='')
+    {
+        return \Carbon\Carbon::parse($this->tarikh_penugasan)->format('Y');
+    }
+
+    public function getMonthAttribute($value='')
+    {
+        return \Carbon\Carbon::parse($this->tarikh_penugasan)->format('m');
     }
 }

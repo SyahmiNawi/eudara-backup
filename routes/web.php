@@ -99,6 +99,11 @@ Route::middleware('auth')->group(function() {
     Route::delete('casualty_manifest/{id}', 'KasualtiController@destroy')->name('casualty_manifest.destroy');
 
 
+    Route::prefix('laporan')->group(function () {
+        Route::get('statistik', 'LaporanController@statistik')->name('laporan.statistik');
+        Route::get('statistik/ajax', 'LaporanController@statistikData')->name('ajax.laporan.statistik');
+    });
+
     Route::prefix('scheduler')->group(function () {
         Route::get('/', 'ConfigurationSystemSchedulerController@index')->name('config.scheduler.index');
         Route::patch('{id}/update', 'ConfigurationSystemSchedulerController@update')->name('config.scheduler.update');
