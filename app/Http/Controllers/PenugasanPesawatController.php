@@ -313,7 +313,7 @@ class PenugasanPesawatController extends Controller
 
         $this->sendEmail($permohonan, 'dilulus.', 1, $id);
 
-        return redirect()->route('penugasan_pesawat.show', ['id' => $id])->withMessage('Penugasan Pesawat dilulus.');
+        return redirect()->route('penugasan_pesawat.show', $permohonan->id)->withMessage('Penugasan Pesawat dilulus.');
     }
 
     public function tidak_lulus($id)
