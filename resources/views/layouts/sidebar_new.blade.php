@@ -99,11 +99,11 @@
 			</li>
 			@permission('tetapan')
 	      	<li class="nav-item">
-	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->
+	        	<a class="nav-link collapsed" data-toggle="collapse" href="#tetapan" aria-expanded="false"> <!-- href="./tetapan.php" -->
 	          		<i class="material-icons">print</i>
 	          		<p>Tetapan <b class="caret"></b></p>
 	       		</a>
-	       		<div class="collapse ml-4" id="laporan" style="">
+	       		<div class="collapse ml-4" id="tetapan" style="">
 	          		<ul class="nav">
 		            	<li class="nav-item">
 		              		<a class="nav-link" href="{{ route('jawatan.index') }}">

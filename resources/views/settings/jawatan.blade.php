@@ -61,7 +61,7 @@
                     function(insertingClient) {
                         if(insertingClient.nama != '' && insertingClient.kod != '')
                         {
-                            return axios.post(routes.post, insertingClient)
+                            return axios.post(route.post, insertingClient)
                                 .then(function (response) {
                                     notifySuccess(response.data.message);
                                     return response.data.data;

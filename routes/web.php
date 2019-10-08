@@ -26,6 +26,7 @@ Route::middleware('auth')->group(function() {
     Route::resource('gred', 'GredController');
 	Route::resource('negeri', 'NegeriController');
     Route::resource('pengkalan', 'PengkalanController');
+    Route::resource('pesawat', 'PesawatController');
     Route::resource('users', 'UserController');
     Route::resource('roles', 'RoleController');
     Route::resource('jawatan', 'JawatanController');
