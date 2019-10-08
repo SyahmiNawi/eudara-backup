@@ -12,7 +12,8 @@ class FlyingCrew extends Model
 		'user_id',
         'laporan_udara_id',
         'hour',
-        'mission_date'
+        'mission_date',
+        'type'
     ];
 
     function users()

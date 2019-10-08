@@ -465,7 +465,8 @@ class PermohonanController extends Controller
     public function sokong($id)
     {
         $permohonan = $this->permohonan->update($id, [
-            'status' => 1
+            'status' => 1,
+            'sokong_pegawai_id' => Auth::user()->id
         ]);
 
         PermohonanLog::create([
@@ -501,7 +502,8 @@ class PermohonanController extends Controller
         $permohonan = $this->permohonan->update($id, [
             'status' => 2,
             'tindakan_pengkalan' => $request->tindakan_pengkalan ?? null,
-            'ulasan' => $request->ulasan ?? null
+            'ulasan' => $request->ulasan ?? null,
+            'peraku_pegawai_id' => Auth::user()->id
         ]);
 
         PermohonanLog::create([
@@ -540,7 +542,8 @@ class PermohonanController extends Controller
         {
             if ($mohon->status == 2) {
                 $permohonan = $this->permohonan->update($id, [
-                    'status' => 3
+                    'status' => 3,
+                    'lulus_pegawai_id' => Auth::user()->id
                 ]);
 
                 PermohonanLog::create([
@@ -555,7 +558,8 @@ class PermohonanController extends Controller
 
             } elseif ($mohon->status == 3) {
                 $permohonan = $this->permohonan->update($id, [
-                    'status' => 4
+                    'status' => 4,
+                    'lulus_pegawai_id' => Auth::user()->id
                 ]);
 
                 PermohonanLog::create([
@@ -566,7 +570,8 @@ class PermohonanController extends Controller
             }
         } else {
             $permohonan = $this->permohonan->update($id, [
-                'status' => 4
+                'status' => 4,
+                'lulus_pegawai_id' => Auth::user()->id
             ]);
 
             PermohonanLog::create([

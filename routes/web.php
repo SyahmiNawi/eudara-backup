@@ -102,6 +102,10 @@ Route::middleware('auth')->group(function() {
     Route::prefix('laporan')->group(function () {
         Route::get('statistik', 'LaporanController@statistik')->name('laporan.statistik');
         Route::get('statistik/ajax', 'LaporanController@statistikData')->name('ajax.laporan.statistik');
+        Route::get('flying_hour', 'LaporanController@flyingHour')->name('laporan.flying_hour');
+        Route::get('flying_hour/ajax', 'LaporanController@flyingData')->name('ajax.laporan.flying');
+        Route::get('jana', 'LaporanController@jana')->name('laporan.jana');
+        Route::post('jana/ajax', 'LaporanController@janaData')->name('ajax.laporan.jana');
     });
 
     Route::prefix('scheduler')->group(function () {

@@ -79,21 +79,21 @@
 				</a>
 				<div class="collapse ml-4" id="laporan" style="">
 					<ul class="nav">
-{{-- 						<li class="nav-item">
-							<a class="nav-link" href="./laporan.php">
+						<li class="nav-item">
+							<a class="nav-link" href="{{ route('laporan.jana') }}">
 								<span class="sidebar-normal"><i class="material-icons">work</i> Jana </span>
 							</a>
-						</li> --}}
+						</li>
 						<li class="nav-item">
 							<a class="nav-link" href="{{ route('laporan.statistik') }}">
 								<span class="sidebar-normal"><i class="material-icons">equalizer</i> Statistik </span>
 							</a>
 						</li>
-{{-- 						<li class="nav-item ">
-							<a class="nav-link" href="./laporan-flying-hours.php">
+						<li class="nav-item ">
+							<a class="nav-link" href="{{ route('laporan.flying_hour') }}">
 								<span class="sidebar-normal"><i class="material-icons">alarm</i> Flying hours </span>
 							</a>
-						</li> --}}
+						</li>
 					</ul>
 				</div>
 			</li>

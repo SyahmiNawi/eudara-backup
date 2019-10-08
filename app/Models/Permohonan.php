@@ -29,6 +29,9 @@ class Permohonan extends Model
     	'penglibatan_agensi',
     	'maklumat_lain',
         'pemohon_id',
+        'sokong_pegawai_id',
+        'peraku_pegawai_id',
+        'lulus_pegawai_id',
         'status',
         'tindakan_pengkalan',
         'ulasan',
@@ -97,6 +100,26 @@ class Permohonan extends Model
     public function pemohon()
     {
         return $this->belongsTo(User::class, 'pemohon_id');
+    }
+
+    public function pengkalan()
+    {
+        return $this->belongsTo(Pengkalan::class, 'tindakan_pengkalan');
+    }
+
+    public function penyokong()
+    {
+        return $this->belongsTo(User::class, 'sokong_pegawai_id');
+    }
+
+    public function pelulus()
+    {
+        return $this->belongsTo(User::class, 'lulus_pegawai_id');
+    }
+
+    public function peraku()
+    {
+        return $this->belongsTo(User::class, 'peraku_pegawai_id');
     }
 
     public function getFilePathAttribute()

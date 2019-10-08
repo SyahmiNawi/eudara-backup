@@ -87,16 +87,30 @@ class LaporanUdaraController extends Controller
     {
         $laporan_udara = $this->udara->create($request->all());
 
-        $brief = $this->brief->getQuery()->where('id', $laporan_udara->mission_brief_id)->with('crew')->get();
+        $brief = $this->brief->getQuery()->where('id', $laporan_udara->mission_brief_id)->with('crew', 'tugas_pesawat.pegawai')->first();
+
+
+        $pic = $brief->tugas_pesawat->pegawai->id;
 
         foreach ($brief->crew as $key => $crew) {
-            FlyingCrew::create([
-                'user_id' => $crew->id,
-                'laporan_udara_id' => $laporan_udara->id,
-                'hour' => $laporan_udara->flying_hour,
-                'mission_date' => \Carbon\Carbon::parse($request->date)
-            ]);
+            if($pic != $crew->id)
+            {
+                FlyingCrew::create([
+                    'user_id' => $crew->id,
+                    'laporan_udara_id' => $laporan_udara->id,
+                    'hour' => $laporan_udara->flying_hour,
+                    'mission_date' => \Carbon\Carbon::parse($request->date)
+                ]);
+            }
         }
+
+        FlyingCrew::create([
+            'user_id' => $pic,
+            'laporan_udara_id' => $laporan_udara->id,
+            'hour' => $laporan_udara->flying_hour,
+            'mission_date' => \Carbon\Carbon::parse($request->date),
+            'type' => 1
+        ]);
 
         return redirect()->route('laporan_udara.show', $laporan_udara->mission_brief_id)->withMessage('Laporan Udara berjaya dicipta');
     }
@@ -159,17 +173,30 @@ class LaporanUdaraController extends Controller
     {
         $laporan_udara = $this->udara->update($id, $request->all());
 
-        $brief = $this->brief->getQuery()->where('id', $laporan_udara->mission_brief_id)->with('crew')->first();
+        $brief = $this->brief->getQuery()->where('id', $laporan_udara->mission_brief_id)->with('crew', 'tugas_pesawat.pegawai')->first();
+
+        $pic = $brief->tugas_pesawat->pegawai->id;
 
         FlyingCrew::where('laporan_udara_id', $laporan_udara->id)->delete();
         foreach ($brief->crew as $key => $crew) {
-            FlyingCrew::create([
-                'user_id' => $crew->id,
-                'laporan_udara_id' => $laporan_udara->id,
-                'hour' => $laporan_udara->flying_hour,
-                'mission_date' => \Carbon\Carbon::parse($request->date)
-            ]);
+            if($pic != $crew->id)
+            {
+                FlyingCrew::create([
+                    'user_id' => $crew->id,
+                    'laporan_udara_id' => $laporan_udara->id,
+                    'hour' => $laporan_udara->flying_hour,
+                    'mission_date' => \Carbon\Carbon::parse($request->date)
+                ]);
+            }
         }
+
+        FlyingCrew::create([
+            'user_id' => $pic,
+            'laporan_udara_id' => $laporan_udara->id,
+            'hour' => $laporan_udara->flying_hour,
+            'mission_date' => \Carbon\Carbon::parse($request->date),
+            'type' => 1
+        ]);
 
         return redirect()->route('laporan_udara.show', $laporan_udara->mission_brief_id)->withMessage('Laporan Udara berjaya dikemaskini');
     }

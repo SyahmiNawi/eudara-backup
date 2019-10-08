@@ -2,18 +2,31 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Agensi;
+use App\Models\Negeri;
+use App\Models\Pesawat;
+use App\Models\Pengkalan;
+use App\Models\FlyingCrew;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use App\Models\Repository\RoleRepository;
+use App\Models\Repository\UserRepository;
 use App\Models\Repository\PermohonanRepository;
 
 class LaporanController extends Controller
 {
+	protected $role;
+	protected $user;
 	protected $permohonan;
 
     public function __construct(
-    	PermohonanRepository $permohonan
+    	RoleRepository $role,
+    	PermohonanRepository $permohonan,
+    	UserRepository $user
     ){
         $this->permohonan = $permohonan;
+        $this->role = $role;
+        $this->user = $user;
     }
 
     function statistikData(Request $request)
@@ -90,4 +103,101 @@ class LaporanController extends Controller
     {
     	return view('laporan.statistik.index');
     }
+
+    public function flyingHour() 
+    {
+    	$pilot = $this->user->getQuery()->withRole('pilot')->get();
+    	$aqm = $this->user->getQuery()->withRole('aqm')->get();
+    	$paskub = $this->user->getQuery()->withRole('paskub')->get();
+    	
+    	$merge = $pilot->merge($aqm);
+    	$pegawai = $merge->merge($paskub);
+
+    	return view('laporan.flying.index', compact('pegawai'));
+    }
+
+    public function flyingData(Request $request)
+    {
+    	$start = Carbon::parse($request->start);
+    	$end = Carbon::parse($request->end);
+    	$user = $this->user->getQuery()->with('greds')->where('id', $request->id)->first();
+    	$records = FlyingCrew::with(
+    		'laporan_udara.mission_brief.tugas_pesawat.penugasan_pesawat.permohonan',
+    		'laporan_udara.mission_brief.tugas_pesawat.pesawat'
+    	)->where('user_id', $request->id);
+
+    	if($request->start != '' & $request->end != '')
+    	{
+    		$records = $records->whereBetween('mission_date', [$start, $end]);
+    	} elseif ($request->start != '' & $request->end == '') {
+    		$records = $records->whereDate('mission_date','>=',$start);
+    	} elseif ($request->start == '' & $request->end != '') {
+    		$records = $records->whereDate('mission_date','<=',$end);
+    	} 
+
+    	$records = $records->get();
+
+    	return view('laporan.flying.table', compact('user','records'));
+    }
+
+    public function janaData(Request $request)
+    {
+        $permohonan = $this->permohonan->getQuery();
+
+        if($request->start != null & $request->end != null)
+        {
+            $permohonan = $permohonan->whereBetween('tarikh_penugasan', [$start, $end]);
+        } elseif ($request->start != null & $request->end == null) {
+            $permohonan = $permohonan->whereDate('tarikh_penugasan','>=',$start);
+        } elseif ($request->start == null & $request->end != null) {
+            $permohonan = $permohonan->whereDate('tarikh_penugasan','<=',$end);
+        }
+
+        if(count($request->pesawat) > 0)
+        {
+            $permohonan = $permohonan->whereHas('penugasan_pesawat.pesawat.pesawat', function($query3) use ($request){
+                $query3->whereIn('id', $request->pesawat);
+            });
+        }
+
+        if(count($request->base) > 0)
+        {
+            $permohonan = $permohonan->whereIn('tindakan_pengkalan', $request->base);
+        }
+
+        if(count($request->agensi) > 0)
+        {
+            $permohonan = $permohonan->whereIn('agensi_id', $request->agensi);
+        }
+
+        if(count($request->state) > 0)
+        {
+            $permohonan = $permohonan->whereIn('negeri_id', $request->state);
+        }
+
+        $permohonan = $permohonan->with(['penugasan_pesawat.pesawat.pesawat', 'penugasan_pesawat.pesawat.brief.crew.user', 'penugasan_pesawat.pesawat.pegawai', 'agensi', 'negeri', 'pengkalan', 'peraku'])->get();
+
+        return view('laporan.jana.table', compact('permohonan'));
+
+
+    // 		$permohonan = $this->permohonan->getQuery()
+    // 		->where('tindakan_pengkalan', 1)
+    // 		->where('agensi_id', 1)
+    // 		->where('negeri_id', 1)
+    // 		->whereHas('penugasan_pesawat.pesawat.pesawat', function($query3){
+				// 	$query3->where('id', 3);
+				// })
+    // 		->with(['penugasan_pesawat.pesawat.pesawat', 'penugasan_pesawat.pesawat.brief.crew', 'penugasan_pesawat.pesawat.pegawai'])
+    // 		->get();
+    }
+
+    public function jana()
+    {
+        $bases = Pengkalan::get();
+        $pesawats = Pesawat::get();
+        $agensis = Agensi::get();
+        $negeris = Negeri::get();
+
+        return view('laporan.jana.index', compact('bases', 'pesawats', 'agensis', 'negeris'));
+    }   
 }
