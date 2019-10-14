@@ -1,0 +1,95 @@
+<html>
+<head>
+	<title>Sistem e-Udara | Borang Pengisytiharan Penumpang</title>
+	<style>
+		body {font-family: Arial;}
+		table {
+		 border-collapse: collapse;
+		}
+		button {
+		  background-color: #555555; 
+		  border: none;
+		  color: white;
+		  padding: 15px 32px;
+		  text-align: center;
+		  text-decoration: none;
+		  display: inline-block;
+		  font-size: 16px;
+		}
+	</style>
+</head>
+<body>
+<table width="100%" align="center" cellpadding="16" cellspacing="1">
+	<tr><td colspan="2" align="right"><small>BU-BP6</small></td></tr>
+	<tr>
+		<td><img src="http://www.bomba.gov.my/bomba/resources/user_1/Image/Mengenai%20JBPM/Profile/logo_bomba.png" alt="" width="75px"></td>
+		<td align="center">
+			<h4>BAHAGIAN UDARA<br>JABATAN BOMBA DAN PENYELAMAT MALAYSIA</h4>
+			<h3>PENGISYTIHARAN PENUMPANG</h3>
+		</td>
+	</tr>
+	<tr>
+		<td colspan="2">
+			<table width="90%">
+				<tr>
+					<td><h4 align="center">ISYARAT PANGGILAN : {{ $permohonan->penugasan[0]->kategori }} - {{ $permohonan->penugasan[0]->nama_penugasan }}</h4></td>
+					<td><h4 align="center">TARIKH : {{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('d-m-Y') }}</h4></td>
+				</tr>
+				<tr><td colspan="2"><h4 align="center">Laluan : ?????</h4></td></tr>
+			</table>
+			
+			
+		</td>
+	</tr>
+	<tr>
+		<td colspan="2">
+			<table width="90%" align="center" id="passenger" border="1px" cellpadding="5" cellspacing="1">
+				<thead>
+					<th>BIL.</th>
+					<th>NAMA</th>
+					<th>NO. KP / PASSPORT / NO. BADAN</th>
+					<th>BAGASI (KG)</th>
+				</thead>
+				<tbody>
+					@foreach ( $permohonan->penumpang as $index => $element)
+						<tr>
+							<td>{{ $index + 1 }}</td>
+							<td>{{ $element->nama }}</td>
+							<td>{{ $element->no_kp }}</td>
+							<td>{{ $element->berat }}</td>
+						</tr>
+			        @endforeach
+				</tbody>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td colspan="2">
+			<table width="90%" cellpadding="16">
+				<tr>
+					<td>Disaksikan oleh </td>
+					<td colspan="3">:</td>
+				</tr>
+				<tr>
+					<td width="25%">Nama</td>
+					<td width="25%">:</td>
+					<td width="25%">Tandatangan</td>
+					<td width="25%">:</td>
+				</tr>
+				<tr>
+					<td>Jawatan</td>
+					<td>:</td>
+					<td>Tarikh</td>
+					<td>:</td>
+				</tr>
+			</table>
+		</td>
+		<td></td>
+	</tr>
+</table>
+<script>
+	window.onload = function() { window.print(); }
+</script>
+</body>
+</html>
+

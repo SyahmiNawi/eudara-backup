@@ -114,4 +114,18 @@ class PenumpangController extends Controller
             return response()->success('Penumpang berjaya dipadam.');
         }  
     }
+
+    public function pengisytiharan(Request $request)
+    {
+        $permohonan = $this->permohonan->getQuery()->where('id',$request->route('id'))->with('penugasan', 'penumpang')->first();
+
+        return view('passangers.pengisytiharan', compact('permohonan'));
+    }
+
+    public function pelepasan(Request $request)
+    {
+        $permohonan = $this->permohonan->getQuery()->where('id',$request->route('id'))->with('penugasan', 'penumpang')->first();
+
+        return view('passangers.pelepasan', compact('permohonan'));
+    }
 }

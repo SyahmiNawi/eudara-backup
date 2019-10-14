@@ -22,10 +22,19 @@
                     <div class="card-body">
                         <div id="passengerTable"></div>
                     </div>
+                    <div class="card-footer">
+                        <div>   
+                            <button class="btn btn-info" id="pengisytiharan">Borang Pengisytiharan</button>
+                            <button class="btn btn-info" id="pelepasan">Borang Pelepasan</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+    @php
+        $id = request()->route('id');
+    @endphp
 @endsection
 
 @section('scripts')
@@ -92,7 +101,7 @@
                     function(insertingClient) {
                         if(insertingClient.nama != '')
                         {
-                            return axios.post(routes.post, insertingClient)
+                            return axios.post(route.post, insertingClient)
                                 .then(function (response) {
                                     notifySuccess(response.data.message);
                                     return response.data.data;
@@ -106,6 +115,29 @@
                         }
                     })
                 .init("#passengerTable");
+        });
+
+        $('#pengisytiharan').click(function(){
+            var win = window.open("{{ route('passenger_manifest.pengisytiharan', $id)}}");
+            if (win) {
+                //Browser has allowed it to be opened
+                win.focus();
+            } else {
+                //Browser has blocked it
+                alert('Please allow popups for this website');
+            }
+        });
+
+        $('#pelepasan').click(function(){
+
+            var win2 = window.open("{{ route('passenger_manifest.pelepasan', $id)}}");
+            if (win2) {
+                //Browser has allowed it to be opened
+                win2.focus();
+            } else {
+                //Browser has blocked it
+                alert('Please allow popups for this website');
+            }
         });
 </script>
 @endsection
