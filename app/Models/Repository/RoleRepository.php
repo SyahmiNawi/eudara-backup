@@ -39,7 +39,7 @@ class RoleRepository extends BaseRepository
 
     public function getPermission()
     {
-        $permission = Permission::get();
+        $permission = Permission::orderBy('display_name')->get();
         return $permission;
     }
 

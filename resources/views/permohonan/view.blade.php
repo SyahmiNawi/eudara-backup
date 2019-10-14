@@ -457,23 +457,31 @@
 						<!-- END Modal -->						    
 						<hr>				   
 						@if($permohonan->status == 4) 
+						@permission('papar_penugasan')
 						<a href="{{ route('penugasan_pesawat.show', $permohonan->id)}}">
 							<button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat (Task Order)</button>
 						</a>
+						@endpermission
+						@permission('papar_brief')
 						@if (isset($permohonan->penugasan_pesawat->id))
 							<a href="{{ route('mission_brief.list', $permohonan->penugasan_pesawat->id)}}">
 						    	<button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button>
 							</a>
 						@endif
+						@endpermission
+						@permission('papar_passenger')
 						<a href="{{ route('passenger_manifest.index', $permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button>
 						</a>
+						@endpermission
 						{{-- <a href="{{ route('casualty_manifest.index', $permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Casualty Manifest</button>
 						</a> --}}
+						@permission('maklumbalas')
 						<a href="{{ route('maklumbalas.list', $permohonan->id )}}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Maklumbalas</button>
 						</a>
+						@endpermission
 						@endif
 	        		</div>
 	        	</div>

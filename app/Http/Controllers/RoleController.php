@@ -54,7 +54,7 @@ class RoleController extends Controller
 
         foreach ($arrays as $key => $ar) {
             if (str_contains($key, "role")) {
-                if ($ar != false) {
+                if ($ar == 'true') {
                     $id = explode('_', $key);
                     $permission[] = $id[1];
                 }
@@ -116,7 +116,7 @@ class RoleController extends Controller
 
         foreach ($arrays as $key => $ar) {
             if (str_contains($key, "role")) {
-                if ($ar != false) {
+                if ($ar == 'true') {
                     $id_role = explode('_', $key);
                     $permission[] = $id_role[1];
                 }
@@ -128,7 +128,7 @@ class RoleController extends Controller
             $input['name'] = str_replace(' ', '_' , strtolower($request->name));
             $role = $this->role->update($id, $input);
 
-            \DB::table("permission_role")->where("permission_role.role_id", $id)->delete();
+            \DB::table("permission_role")->where("role_id", $id)->delete();
             
             foreach ($permission as $value) {
                 $role->attachPermission($value);

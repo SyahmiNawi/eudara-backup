@@ -21,32 +21,32 @@ Route::middleware('auth')->group(function() {
 		return redirect()->route('dashboard.index');
 	});
 
-    Route::get('/', 'DashboardController@index')->name('dashboard.index');  
+    Route::get('/', 'DashboardController@index')->name('dashboard.index')->middleware(['permission:dashboard']);  
 
-    Route::resource('gred', 'GredController');
-	Route::resource('negeri', 'NegeriController');
-    Route::resource('pengkalan', 'PengkalanController');
-    Route::resource('pesawat', 'PesawatController');
-    Route::resource('users', 'UserController');
-    Route::resource('roles', 'RoleController');
-    Route::resource('jawatan', 'JawatanController');
+    Route::resource('gred', 'GredController')->middleware(['permission:tetapan']);
+	Route::resource('negeri', 'NegeriController')->middleware(['permission:tetapan']);
+    Route::resource('pengkalan', 'PengkalanController')->middleware(['permission:tetapan']);
+    Route::resource('pesawat', 'PesawatController')->middleware(['permission:tetapan']);
+    Route::resource('users', 'UserController')->middleware(['permission:user']);
+    Route::resource('roles', 'RoleController')->middleware(['permission:roles']);
+    Route::resource('jawatan', 'JawatanController')->middleware(['permission:tetapan']);
     Route::resource('kategori_pengguna', 'KategoriPenggunaController');
 
     // MAKLUMBALAS
-    Route::get('maklumbalas', 'MaklumbalasController@index')->name('maklumbalas.index');
-    Route::get('permohonan/{id}/maklumbalas', 'MaklumbalasController@list')->name('maklumbalas.list');
-    Route::get('permohonan/{id}/maklumbalas/ringkasan', 'MaklumbalasController@chart')->name('maklumbalas.chart');
-    Route::get('maklumbalas/ringkasan', 'MaklumbalasController@chartFull')->name('maklumbalas.chartFull');
+    Route::get('maklumbalas', 'MaklumbalasController@index')->name('maklumbalas.index')->middleware(['permission:maklumbalas']);
+    Route::get('permohonan/{id}/maklumbalas', 'MaklumbalasController@list')->name('maklumbalas.list')->middleware(['permission:maklumbalas']);
+    Route::get('permohonan/{id}/maklumbalas/ringkasan', 'MaklumbalasController@chart')->name('maklumbalas.chart')->middleware(['permission:maklumbalas']);
+    Route::get('maklumbalas/ringkasan', 'MaklumbalasController@chartFull')->name('maklumbalas.chartFull')->middleware(['permission:maklumbalas']);
 
      // LAPORAN UDARA
-    Route::get('laporan_udara', 'LaporanUdaraController@index')->name('laporan_udara.index');
-    Route::get('mission_brief/{id}/laporan_udara', 'LaporanUdaraController@list')->name('laporan_udara.list');
-    Route::get('laporan_udara/{id}', 'LaporanUdaraController@edit')->name('laporan_udara.edit');
-    Route::get('mission_brief/{id}/laporan_udara/create', 'LaporanUdaraController@create')->name('laporan_udara.create');
-    Route::get('mission_brief/{id}/laporan_udara/show', 'LaporanUdaraController@show')->name('laporan_udara.show');
-    Route::post('mission_brief/{id}/laporan_udara', 'LaporanUdaraController@store')->name('laporan_udara.store');
-    Route::patch('laporan_udara/{id}', 'LaporanUdaraController@update')->name('laporan_udara.update');
-    Route::delete('laporan_udara/{id}', 'LaporanUdaraController@destroy')->name('laporan_udara.destroy');
+    Route::get('laporan_udara', 'LaporanUdaraController@index')->name('laporan_udara.index')->middleware(['permission:papar_laporan_udara']);;
+    Route::get('mission_brief/{id}/laporan_udara', 'LaporanUdaraController@list')->name('laporan_udara.list')->middleware(['permission:papar_laporan_udara']);
+    Route::get('laporan_udara/{id}', 'LaporanUdaraController@edit')->name('laporan_udara.edit')->middleware(['permission:update_laporan_udara']);
+    Route::get('mission_brief/{id}/laporan_udara/create', 'LaporanUdaraController@create')->name('laporan_udara.create')->middleware(['permission:create_laporan_udara']);
+    Route::get('mission_brief/{id}/laporan_udara/show', 'LaporanUdaraController@show')->name('laporan_udara.show')->middleware(['permission:papar_laporan_udara']);
+    Route::post('mission_brief/{id}/laporan_udara', 'LaporanUdaraController@store')->name('laporan_udara.store')->middleware(['permission:create_laporan_udara']);
+    Route::patch('laporan_udara/{id}', 'LaporanUdaraController@update')->name('laporan_udara.update')->middleware(['permission:update_laporan_udara']);
+    Route::delete('laporan_udara/{id}', 'LaporanUdaraController@destroy')->name('laporan_udara.destroy')->middleware(['permission:maklumbalas']);
 
     // MISSION BRIEF
     Route::get('penugasan_pesawat/{id}/mission_brief', 'BriefController@list')->name('mission_brief.list')->middleware(['permission:papar_brief']);
@@ -89,10 +89,10 @@ Route::middleware('auth')->group(function() {
 
     // Route::resource('laporan_udara', 'LaporanUdaraController');
     // Route::resource('permohonan/{id}/penugasan_pesawat', 'PenugasanPesawatController');
-    Route::get('permohonan/{id}/passenger_manifest', 'PenumpangController@index')->name('passenger_manifest.index');
-    Route::post('permohonan/{id}/passenger_manifest', 'PenumpangController@store')->name('passenger_manifest.store');
-    Route::patch('passenger_manifest/{id}', 'PenumpangController@update')->name('passenger_manifest.update');
-    Route::delete('passenger_manifest/{id}', 'PenumpangController@destroy')->name('passenger_manifest.destroy');
+    Route::get('permohonan/{id}/passenger_manifest', 'PenumpangController@index')->name('passenger_manifest.index')->middleware(['permission:papar_passenger']);
+    Route::post('permohonan/{id}/passenger_manifest', 'PenumpangController@store')->name('passenger_manifest.store')->middleware(['permission:create_passenger']);
+    Route::patch('passenger_manifest/{id}', 'PenumpangController@update')->name('passenger_manifest.update')->middleware(['permission:update_passenger']);
+    Route::delete('passenger_manifest/{id}', 'PenumpangController@destroy')->name('passenger_manifest.destroy')->middleware(['permission:padam_passenger']);
 
     Route::get('permohonan/{id}/casualty_manifest', 'KasualtiController@index')->name('casualty_manifest.index');
     Route::post('permohonan/{id}/casualty_manifest', 'KasualtiController@store')->name('casualty_manifest.store');
@@ -101,12 +101,12 @@ Route::middleware('auth')->group(function() {
 
 
     Route::prefix('laporan')->group(function () {
-        Route::get('statistik', 'LaporanController@statistik')->name('laporan.statistik');
-        Route::get('statistik/ajax', 'LaporanController@statistikData')->name('ajax.laporan.statistik');
-        Route::get('flying_hour', 'LaporanController@flyingHour')->name('laporan.flying_hour');
-        Route::get('flying_hour/ajax', 'LaporanController@flyingData')->name('ajax.laporan.flying');
-        Route::get('jana', 'LaporanController@jana')->name('laporan.jana');
-        Route::post('jana/ajax', 'LaporanController@janaData')->name('ajax.laporan.jana');
+        Route::get('statistik', 'LaporanController@statistik')->name('laporan.statistik')->middleware(['permission:laporan_statistik']);
+        Route::get('statistik/ajax', 'LaporanController@statistikData')->name('ajax.laporan.statistik')->middleware(['permission:laporan_statistik']);
+        Route::get('flying_hour', 'LaporanController@flyingHour')->name('laporan.flying_hour')->middleware(['permission:laporan_flying']);
+        Route::get('flying_hour/ajax', 'LaporanController@flyingData')->name('ajax.laporan.flying')->middleware(['permission:laporan_flying']);
+        Route::get('jana', 'LaporanController@jana')->name('laporan.jana')->middleware(['permission:laporan_jana']);
+        Route::post('jana/ajax', 'LaporanController@janaData')->name('ajax.laporan.jana')->middleware(['permission:laporan_jana']);
     });
 
     Route::prefix('scheduler')->group(function () {

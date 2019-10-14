@@ -71,7 +71,8 @@ class LaporanUdaraController extends Controller
             'tugas_pesawat.pesawat',
             'tugas_pesawat.pegawai',
             'tugas_pesawat.penugasan_pesawat.permohonan.penugasan',
-            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi'
+            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi',
+            'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan'
         )->first();
 
         return view('laporan.udara.form', compact('id', 'brief'));
@@ -129,7 +130,8 @@ class LaporanUdaraController extends Controller
             'tugas_pesawat.pesawat',
             'tugas_pesawat.pegawai',
             'tugas_pesawat.penugasan_pesawat.permohonan.penugasan',
-            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi'
+            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi',
+            'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan'
         )->first();
 
         if(!isset($brief->laporan_udara->id))
@@ -156,7 +158,8 @@ class LaporanUdaraController extends Controller
             'tugas_pesawat.pesawat',
             'tugas_pesawat.pegawai',
             'tugas_pesawat.penugasan_pesawat.permohonan.penugasan',
-            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi'
+            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi',
+            'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan'
         )->first();
 
         return view('laporan.udara.form', compact('brief'));

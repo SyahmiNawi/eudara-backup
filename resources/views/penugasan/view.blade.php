@@ -209,6 +209,7 @@
 					    		$show = true;
 					    	}
 					    @endphp
+					    @permission('lulus_penugasan')
 					    @if($penugasan->status == 0 && $show)
 					    <a href="{{ route('penugasan_pesawat.lulus', $penugasan->id) }}">
 					    	<button type="button" class="btn btn-success btn-block">LULUS</button>
@@ -217,19 +218,30 @@
 					    	<button type="button" class="btn btn-danger btn-block">TIDAK LULUS</button>
 					    </a>
 					    @endif
+					    @endpermission
+					    @permission('update_penugasan')
 					    <a href="{{ route('penugasan_pesawat.edit', $penugasan->id) }}">
 					    	<button type="button" class="btn btn-warning btn-block">KEMASKINI PENUGASAN</button>
 					    </a>
+					    @endpermission
 					    <hr>
+					    @permission('papar_permohonan')
 					    <a href="{{ route('permohonan.show', $penugasan->permohonan->id) }}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
+					    @endpermission
+					    @permission('papar_brief')
 					    <a href="{{ route('mission_brief.list', $penugasan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button></a>
+					    @endpermission
+					    @permission('papar_passenger')
 					    <a href="{{ route('passenger_manifest.index', $penugasan->permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button>
 						</a>
+						@endpermission
 						{{-- <a href="{{ route('casualty_manifest.index', $penugasan->permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Casualty Manifest</button>
 						</a> --}}
+						@permission('maklumbalas')
 					    <a href="{{ route('maklumbalas.list', $penugasan->permohonan->id )}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumbalas</button></a>
+					    @endpermission
 	        		</div>
 	        	</div>
 	        	<div class="card">

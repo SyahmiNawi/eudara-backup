@@ -46,12 +46,14 @@
 	        	</a>
 	      	</li>
 	      	@endpermission
+	      	@permission('maklumbalas')
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('maklumbalas.index') }}">
 	          		<i class="material-icons">question_answer</i>
 	          		<p>Maklumbalas</p>
 	        	</a>
 	      	</li>
+	      	@endpermission
 	      	<li class="nav-item">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan-operasi" aria-expanded="false">
 	          		<i class="material-icons">assessment</i>
@@ -59,11 +61,13 @@
 	        	</a>
 	        	<div class="collapse ml-4" id="laporan-operasi" style="">
 	          		<ul class="nav">
+	          			@permission('papar_laporan_udara')
 	            		<li class="nav-item">
 	              			<a class="nav-link" href="{{ route('laporan_udara.index') }}">
 	                			<span class="sidebar-normal"><i class="material-icons">wb_cloudy</i> Udara </span>
 	              			</a>
 	            		</li>
+	            		@endpermission
 		            	{{-- <li class="nav-item ">
 		              		<a class="nav-link" href="./laporan-flying-hours.php">
 		                		<span class="sidebar-normal"><i class="material-icons">landscape</i> Darat </span>
@@ -72,6 +76,7 @@
 	         		 </ul>
 	        	</div>
 	      	</li>
+	      	@if(Entrust::can('laporan_jana', true) || Entrust::can('laporan_statistik' ,true) || Entrust::can('laporan_flying', true))
 			<li class="nav-item">
 				<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->
 					<i class="material-icons">print</i>
@@ -79,24 +84,31 @@
 				</a>
 				<div class="collapse ml-4" id="laporan" style="">
 					<ul class="nav">
+						@permission('laporan_jana')
 						<li class="nav-item">
 							<a class="nav-link" href="{{ route('laporan.jana') }}">
 								<span class="sidebar-normal"><i class="material-icons">work</i> Jana </span>
 							</a>
 						</li>
+						@endpermission
+						@permission('laporan_statistik')
 						<li class="nav-item">
 							<a class="nav-link" href="{{ route('laporan.statistik') }}">
 								<span class="sidebar-normal"><i class="material-icons">equalizer</i> Statistik </span>
 							</a>
 						</li>
+						@endpermission
+						@permission('laporan_flying')
 						<li class="nav-item ">
 							<a class="nav-link" href="{{ route('laporan.flying_hour') }}">
 								<span class="sidebar-normal"><i class="material-icons">alarm</i> Flying hours </span>
 							</a>
 						</li>
+						@endpermission
 					</ul>
 				</div>
 			</li>
+			@endif
 			@permission('tetapan')
 	      	<li class="nav-item">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#tetapan" aria-expanded="false"> <!-- href="./tetapan.php" -->

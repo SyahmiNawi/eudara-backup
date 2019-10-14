@@ -119,15 +119,21 @@
                 <div class="card">
                     <div class="card-body">
                         <h6 class="card-title">Pengkalan</h6>
-                        <h4 class="card-subtitle mb-2 text-muted text-success">-</h4>
+                        <h4 class="card-subtitle mb-2 text-muted text-success">{{$brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama ?? '-' }}</h4>
                         <h6 class="card-title">No. Rujukan</h6>
                         <h4 class="card-subtitle mb-2 text-muted text-success">{{\Carbon\Carbon::parse($brief->tugas_pesawat->penugasan_pesawat->permohonan->tarikh_penugasan)->format('Y/m')}}/{{$brief->tugas_pesawat->penugasan_pesawat->permohonan->penugasan[0]->kod_penugasan}}/{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->id + 1000 }}</h4>
                         <h6 class="card-title">Tarikh</h6>
                         <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($brief->tugas_pesawat->penugasan_pesawat->permohonan->tarikh_penugasan)->format('d F Y') }}</h4>
-                        <hr>            
+                        <hr>   
+                        @permission('papar_permohonan')         
                         <a href="{{ route('permohonan.show', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
+                        @endpermission
+                        @permission('papar_penugasan')
                         <a href="{{ route('penugasan_pesawat.show', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat</button></a>
+                        @endpermission
+                        @permission('papar_brief')
                         <a href="{{ route('mission_brief.show', $brief->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button></a>
+                        @endpermission
                     </div>
                 </div>            
             </div>

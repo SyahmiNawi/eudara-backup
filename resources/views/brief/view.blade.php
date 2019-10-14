@@ -334,27 +334,41 @@
 					    <h6 class="card-title">Pegawai Memohon</h6>
 					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->pemohon->jawatans->kod }} {{$brief->tugas_pesawat->penugasan_pesawat->permohonan->pemohon->nama }}</h4></a> <!-- link to user profile -->
 					    <hr>
+					    @permission('update_brief')
 					    <a href="{{ route('mission_brief.edit', $brief->id) }}">
 					    	<button type="button" class="btn btn-warning btn-block">KEMASKINI MISSION BRIEF</button>
 					    </a>
+					    @endpermission
+						@permission('create_laporan_udara')
 					    <a href="{{ route('laporan_udara.show', $brief->id) }}">
 					    	<button type="button" class="btn btn-success btn-block">LAPORAN UDARA {{ $brief->tugas_pesawat->pesawat->nama_pesawat }}</button>
 					    </a>
+					    @endpermission
 					    <hr>
+					    @permission('papar_permohonan')
 					    <a href="{{ route('permohonan.show', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
+					    @endpermission
+					    @permission('papar_penugasan')
 					    <a href="{{ route('penugasan_pesawat.show', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat</button></a>
+					    @endpermission
+					    @permission('papar_passenger')
 					    <a href="{{ route('passenger_manifest.index', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Passenger Manifest</button>
 						</a>
+						@endpermission
 {{-- 						<a href="{{ route('casualty_manifest.index', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id) }}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Casualty Manifest</button>
 						</a> --}}
+						@permission('maklumbalas')
 					    <a href="{{ route('maklumbalas.list', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id )}}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Maklumbalas</button>
 						</a>
+						@endpermission
+						@permission('papar_laporan_udara')
 						<a href="{{ route('laporan_udara.list', $brief->id) }} ">
 					    	<button type="button" class="btn btn-defult btn-block btn-sm">Laporan Operasi Udara</button>
 						</a>
+						@endpermission
 	        		</div>
 	        	</div>
 	        	<div class="card">

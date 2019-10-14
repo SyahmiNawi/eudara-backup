@@ -360,10 +360,14 @@
 					<h6 class="card-title">Pemohon</h6>
 					<h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->agensi->nama }} {{ $permohonan->negeri->negeri }}</h4>
 					<h6 class="card-title">Jenis Tugasan</h6>
-					<h4 class="card-subtitle mb-2 text-muted">Bencana - SAR</h4>
+					<h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->penugasan[0]->nama_penugasan }}</h4>
 					<hr>
+					@permission('papar_permohonan')
 					<a href="{{ route('permohonan.show', $permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
-					    <a href="{{ route('penugasan_pesawat.show', $permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat</button></a>
+					@endpermission
+					@permission('papar_penugasan')
+			    	<a href="{{ route('penugasan_pesawat.show', $permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat</button></a>
+					@endpermission
 				</div>
 			</div>
 		</div>
