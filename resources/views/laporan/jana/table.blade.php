@@ -40,8 +40,6 @@
 								@foreach (	$pesawat->brief->crew as $crew)
 									@if( $crew->user->roles[0]->name == 'pilot')
 										{{ $crew->user->nama ?? '-' }}<br>
-									@else
-										-
 									@endif
 								@endforeach
 							@endforeach
@@ -55,8 +53,6 @@
 								@foreach (	$pesawat->brief->crew as $crew)
 									@if( $crew->user->roles[0]->name == 'aqm')
 										{{ $crew->user->nama ?? '-' }}<br>
-									@else
-										-
 									@endif
 								@endforeach
 							@endforeach
@@ -66,8 +62,6 @@
 								@foreach (	$pesawat->brief->crew as $crew)
 									@if( $crew->user->roles[0]->name == 'paskub')
 										{{ $crew->user->nama ?? '-' }}<br>
-									@else
-										-
 									@endif
 								@endforeach
 							@endforeach
