@@ -114,7 +114,7 @@
 					    <h6 class="card-title">Pegawai Memohon</h6>
 					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->pemohon->jawatans->kod }} {{$permohonan->pemohon->nama }}</h4></a> <!-- link to user profile -->
 					    <hr>
-                        @permohonan('papar_permohonan')
+                        @permission('papar_permohonan')
 					    <a href="{{ route('permohonan.show', $permohonan->id )}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
                         @endpermission
 	        		</div>
