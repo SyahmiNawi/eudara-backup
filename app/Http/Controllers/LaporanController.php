@@ -142,7 +142,7 @@ class LaporanController extends Controller
 
     public function janaData(Request $request)
     {
-        $permohonan = $this->permohonan->getQuery();
+        $permohonan = $this->permohonan->getQuery()->where('status', 4)->has('penugasan_pesawat.pesawat');
 
         if($request->start != null & $request->end != null)
         {
