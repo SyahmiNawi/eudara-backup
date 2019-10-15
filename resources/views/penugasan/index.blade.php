@@ -152,7 +152,7 @@
                     if (value === 0) {
                         return '<button type="button" class="btn btn-danger btn-sm">Baru</button>'
                     } else if (value === 1) {
-                        return '<button type="button" class="btn btn-danger btn-sm">Tidak Lulus</button>'
+                        return '<button type="button" class="btn btn-success btn-sm">Lulus</button>'
                     }
                 }
             },
