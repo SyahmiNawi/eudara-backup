@@ -102,6 +102,7 @@ Route::middleware('auth')->group(function() {
     Route::post('permohonan/{id}/casualty_manifest', 'KasualtiController@store')->name('casualty_manifest.store');
     Route::patch('casualty_manifest/{id}', 'KasualtiController@update')->name('casualty_manifest.update');
     Route::delete('casualty_manifest/{id}', 'KasualtiController@destroy')->name('casualty_manifest.destroy');
+    Route::get('permohonan/{id}/logs', 'PermohonanController@logs')->name('permohonan.logs');
 
 
     Route::prefix('laporan')->group(function () {

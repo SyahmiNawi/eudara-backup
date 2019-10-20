@@ -65,6 +65,14 @@ class PermohonanController extends Controller
         return view('permohonan.index', compact('agensis'));
     }
 
+    public function logs($id)
+    {
+        $permohonan = $this->permohonan->find($id);
+        $logs = $this->logs->getQuery()->where('permohonan_id', $id)->with('user.jawatans')->orderBy('created_at', 'asc')->get();
+
+        return view('laporan.log', compact('permohonan', 'logs'));
+    }
+
     /**
      * Show the form for creating a new resource.
      *
@@ -653,6 +661,7 @@ class PermohonanController extends Controller
         $tkp = User::withRole('tkp')->get();
         $pbu = User::withRole('pbu')->get();
 
+        //disable status check pgou nanti bila live
         if($permohonan->status == 1 || $permohonan->status == 2 || $permohonan->status == 3 || $permohonan->status == 4 || $permohonan->status == 8){
             foreach ($pgou as $key => $value) {
                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);

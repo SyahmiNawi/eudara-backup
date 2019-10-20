@@ -374,6 +374,10 @@
 	        	<div class="card">
 	        		<div class="card-body">
 	        			<h6 class="card-title">Log</h6>
+	        			<div class="text-center">
+	        				<button class="btn btn-positive" id="logs">CETAK</button>
+	        			</div>
+	        			<br>
 	        			@foreach ($logs as $log)
 	        				<p>{{  \Carbon\Carbon::parse($log->created_at)->format('Y/m/d H:i') }}<br>
 	        				<span class="text-muted">{{ $log->message }} {{$log->user->current_role }} {{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
@@ -389,5 +393,15 @@
 {{ Html::script('material-pro/plugins/moment/moment.js') }}
 {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
 <script>
+	$('#logs').click(function(){
+            var win = window.open("{{ route('permohonan.logs', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}");
+            if (win) {
+                //Browser has allowed it to be opened
+                win.focus();
+            } else {
+                //Browser has blocked it
+                alert('Please allow popups for this website');
+            }
+        });
 </script>
 @endsection
