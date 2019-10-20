@@ -337,7 +337,7 @@ class PenugasanPesawatController extends Controller
 
     public function sendEmail($permohonan, $message, $status, $id)
     {
-        $pendaftaran = Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m') .'/'. $permohonan->penugasan[0]->kod_penugasan .'/' . ((int)$permohonan->id + 1000);
+        $pendaftaran = $permohonan->no_permohonan;
 
         $pgou = User::withRole('pgou')->get();
         // $kpgou = User::withRole('ketua_pgou')->get();

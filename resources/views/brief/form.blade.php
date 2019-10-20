@@ -200,7 +200,11 @@
 
 							<div class="form-group">
 								<label>DEP</label>
-								<h4>{{ isset($tugas_pesawat) ? $tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi : $brief->tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi }}</h4>
+								<h4>{{ isset($tugas_pesawat) ?
+								 $tugas_pesawat->penugasan_pesawat->permohonan->pengkalan . ' - ' . $tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi . ' - ' . $tugas_pesawat->penugasan_pesawat->permohonan->pengkalan
+								 : 
+								 $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama . ' - ' . $brief->tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi . ' - ' .  $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama
+								}}</h4>
 							</div>
 							<div class="form-group">
 								<label>HEIGHT</label>
@@ -323,7 +327,7 @@
 				<div class="card-footer">
 					<div class="row">
 						<div class="col">
-							<button type="submit" class="btn btn-success">Hantar</button>
+							<button type="submit" class="btn btn-success">{{ isset($brief) ? 'Kemaskini' : 'Hantar' }}</button>
 						</div>
 					</div>
 				</div>
@@ -334,7 +338,7 @@
 			<div class="card">
 				<div class="card-body">
 					<h6 class="card-title">No. Rujukan</h6>
-					<h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m')}}/{{$permohonan->penugasan[0]->kod_penugasan}}/{{ $permohonan->id + 1000 }}</h4>
+					<h4 class="card-subtitle mb-2 text-muted text-success">{{ $permohonan->no_permohonan }}</h4>
 					<h6 class="card-title">Status</h6>
 					@if ($permohonan->status == 0)
 					    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>

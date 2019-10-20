@@ -62,7 +62,7 @@ class BriefController extends Controller
     public function create(Request $request)
     {
         $id = $request->route('id');
-        $tugas_pesawat = $this->tugas_pesawat->getQuery()->where('id', $id)->with('pesawat', 'penugasan_pesawat.permohonan.lokasi', 'brief')->first();
+        $tugas_pesawat = $this->tugas_pesawat->getQuery()->where('id', $id)->with('pesawat', 'penugasan_pesawat.permohonan.lokasi', 'brief', 'pesawat', 'penugasan_pesawat.permohonan.pengkalan')->first();
 
         if(isset($tugas_pesawat->brief->id)){
             return redirect()->route('mission_brief.show', $tugas_pesawat->id);
@@ -130,7 +130,8 @@ class BriefController extends Controller
             'tugas_pesawat.penugasan_pesawat.permohonan.pemohon',
             'tugas_pesawat.penugasan_pesawat.permohonan.agensi',
             'tugas_pesawat.penugasan_pesawat.permohonan.negeri',
-            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi'
+            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi',
+            'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan'
         )->first();
 
         $logs = $this->logs->getQuery()->where('permohonan_id', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
@@ -146,7 +147,7 @@ class BriefController extends Controller
      */
     public function edit($id)
     {
-        $brief = $this->mission_brief->getQuery()->where('id', $id)->with('tugas_pesawat.penugasan_pesawat.permohonan.lokasi', 'tugas_pesawat.pesawat')->first();
+        $brief = $this->mission_brief->getQuery()->where('id', $id)->with('tugas_pesawat.penugasan_pesawat.permohonan.lokasi', 'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan', 'tugas_pesawat.pesawat')->first();
         $permohonan = $this->permohonan->getQuery()->where('id', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)->with(
             'agensi',
             'negeri',

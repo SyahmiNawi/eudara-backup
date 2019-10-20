@@ -41,6 +41,6 @@ class BriefEmail extends Mailable
         $user->message = $this->message;
         return $this->view('emails.brief', compact('permohonan', 'user', 'id'))
             ->to($this->user->email)
-            ->subject('Mission Brief ' . \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m') .'/'. $permohonan->penugasan[0]->kod_penugasan .'/'. ((int)$permohonan->id + 1000));
+            ->subject('Mission Brief ' . $permohonan->no_permohonan);
     }
 }

@@ -51,8 +51,7 @@
                 type: "text",
                 itemTemplate: function (value, item) {
                     permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat']['permohonan'];
-                    date = permohonan['tarikh_penugasan'];
-                    date = date.slice(0,7).replace('-','/') + '/' + permohonan['penugasan'][0]['kod_penugasan'] + '/' + (permohonan['id'] + 1000);
+                    date = permohonan['no_permohonan'];
                     return date;
                 },
                 sorting: false

@@ -1,4 +1,5 @@
-@extends('layouts.app_new')
+
+******@extends('layouts.app_new')
 
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
@@ -31,6 +32,7 @@
 @section('scripts')
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+    {{ Html::script('material-pro/plugins/moment/moment.js') }}
     <script>
 
         
@@ -51,8 +53,7 @@
                 type: "text",
                 itemTemplate: function (value, item) {
                     permohonan = item['permohonan'];
-                    date = permohonan['tarikh_penugasan'];
-                    date = date.slice(0,7).replace('-','/') + '/' + permohonan['penugasan'][0]['kod_penugasan'] + '/' + (permohonan['id'] + 1000);
+                    date = permohonan['no_permohonan'];
                     return date;
                 },
                 sorting: false
@@ -77,7 +78,7 @@
                 type: "text",
                 itemTemplate: function (value, item) {
                     permohonan = item['permohonan'];
-                    return permohonan['tarikh_penugasan'] + ' / ' + permohonan['masa_penugasan']
+                    return moment(permohonan['tarikh_penugasan'],"YYYY-MM-DD").format("DD-MM-YYYY") + ' / ' + permohonan['masa_penugasan']
                 },
                 sorting: false
             },
@@ -116,25 +117,25 @@
                 textField: "Name",
                 itemTemplate: function (value, item) {
                     if (value === 0) {
-                        return '<button type="button" class="btn btn-danger btn-sm">Baru</button>'
+                        return '<label class="label label-table label-danger">Baru</label>'
                     } else if (value === 1) {
-                        return '<button type="button" class="btn btn-warning btn-sm">Sokongan</button>'
+                        return '<label class="label label-table label-warning">Sokongan</label>'
                     } else if (value === 2) {
-                        return '<button type="button" class="btn btn-warning btn-sm">Peraku</button>'
+                        return '<label class="label label-table label-warning">Peraku</label>'
                     } else if (value === 3) {
-                        return '<button type="button" class="btn btn-warning btn-sm">Lulus TKP(O)</button>'
+                        return '<label class="label label-table label-warning">Lulus TKP(O)</label>'
                     } else if (value === 4) {
-                        return '<button type="button" class="btn btn-success btn-sm">Lulus</button>'
+                        return '<label class="label label-table label-success">Lulus</label>'
                     } else if (value === 5) {
-                        return '<button type="button" class="btn btn-danger btn-sm">Tidak Sokong</button>'
+                        return '<label class="label label-table label-danger">Tidak Sokong</label>'
                     } else if (value === 6) {
-                        return '<button type="button" class="btn btn-danger btn-sm">Tidak Peraku</button>'
+                        return '<label class="label label-table label-danger">Tidak Peraku</label>'
                     } else if (value === 7) {
-                        return '<button type="button" class="btn btn-danger btn-sm">Tidak Lulus</button>'
+                        return '<label class="label label-table label-danger">Tidak Lulus</label>'
                     } else if (value === 8) {
-                        return '<button type="button" class="btn btn-primary btn-sm">Selesai</button>'
+                        return '<label class="label label-table label-primary">Selesai</label>'
                     } else if (value === 9) {
-                        return '<button type="button" class="btn btn-danger btn-sm">Selesai</button>'
+                        return '<label class="label label-table label-danger">Selesai</button>'
                     }
                 }
             },{
@@ -150,9 +151,9 @@
                 textField: "Name",
                 itemTemplate: function (value, item) {
                     if (value === 0) {
-                        return '<button type="button" class="btn btn-danger btn-sm">Baru</button>'
+                        return '<label class="label label-table label-danger">Baru</label>'
                     } else if (value === 1) {
-                        return '<button type="button" class="btn btn-success btn-sm">Lulus</button>'
+                        return '<label class="label label-table label-success">Lulus</label>'
                     }
                 }
             },

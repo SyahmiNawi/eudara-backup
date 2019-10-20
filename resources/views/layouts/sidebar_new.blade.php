@@ -122,11 +122,11 @@
 		                		<span class="sidebar-normal"><i class="material-icons">work</i> Jawatan </span>
 		              		</a>
 		            	</li>
-{{-- 		            	<li class="nav-item">
-		              		<a class="nav-link" href="{{ route('kategori_pengguna.index') }}">
-		                		<span class="sidebar-normal"><i class="material-icons">work</i> Kategori Pengguna </span>
+		            	<li class="nav-item">
+		              		<a class="nav-link" href="{{ route('agensi.index') }}">
+		                		<span class="sidebar-normal"><i class="material-icons">work</i> Agensi </span>
 		              		</a>
-		            	</li> --}}
+		            	</li>
 		            	<li class="nav-item">
 		              		<a class="nav-link" href="{{ route('gred.index') }}">
 		                		<span class="sidebar-normal"><i class="material-icons">work</i> Gred </span>

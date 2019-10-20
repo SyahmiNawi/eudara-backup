@@ -21,7 +21,7 @@
             @elseif ($permohonan->status == 7)
                 <span class="label statuslabel label-danger" style="float: right;">Permohonan Tidak Dilulus</span>
             @elseif ($permohonan->status == 8)
-                <span class="label statuslabel label-danger" style="float: right;">Permohonan Selesai</span>
+                <span class="label statuslabel label-info" style="float: right;">Permohonan Selesai</span>
             @elseif ($permohonan->status == 9)
                 <span class="label statuslabel label-danger" style="float: right;">Permohonan Batal</span>
             @endif
@@ -51,6 +51,10 @@
                 Status: Batal
             @endif
             <br>
+            @if ($permohonan->status >= 5 && $permohonan->status != 8)
+                {{ $permohonan->ulasan }}
+                <br>
+            @endif
             <br>
             Permohonan boleh disemak di bawah:
             <br>

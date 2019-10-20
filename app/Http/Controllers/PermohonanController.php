@@ -10,6 +10,7 @@ use App\Models\Kasualti;
 use App\Models\Pengkalan;
 use App\Models\Penumpang;
 use Illuminate\Http\Request;
+use App\Jobs\LaporanEmailJob;
 use App\Models\PermohonanLog;
 use Illuminate\Support\Carbon;
 use App\Jobs\PermohonanEmailJob;
@@ -427,7 +428,7 @@ class PermohonanController extends Controller
             }
         }
 
-        $pendaftaran = Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m') .'/'. $permohonan->penugasan[0]->kod_penugasan .'/' . ((int)$permohonan->id + 1000);
+        $pendaftaran = $permohonan->no_permohonan;
 
         $pgou = User::withRole('pgou')->get();
         // $kpgou = User::withRole('ketua_pgou')->get();
@@ -480,10 +481,11 @@ class PermohonanController extends Controller
         return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan disokong.');
     }
 
-    public function tidak_sokong($id)
+    public function tidak_sokong(Request $request, $id)
     {
         $permohonan = $this->permohonan->update($id, [
-            'status' => 5
+            'status' => 5,
+            'ulasan' => $request->ulasan_tidaksokong ? 'Permohonan Tidak Sokong: '.$request->ulasan_tidaksokong : null,
         ]);
 
         PermohonanLog::create([
@@ -502,7 +504,7 @@ class PermohonanController extends Controller
         $permohonan = $this->permohonan->update($id, [
             'status' => 2,
             'tindakan_pengkalan' => $request->tindakan_pengkalan ?? null,
-            'ulasan' => $request->ulasan ?? null,
+            'ulasan' => $request->ulasan ? 'Permohonan Diperaku: '.$request->ulasan : null,
             'peraku_pegawai_id' => Auth::user()->id
         ]);
 
@@ -517,10 +519,11 @@ class PermohonanController extends Controller
         return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan diperaku.');
     }
 
-    public function tidak_peraku($id)
+    public function tidak_peraku(Request $request, $id)
     {
         $permohonan = $this->permohonan->update($id, [
-            'status' => 6
+            'status' => 6,
+            'ulasan' => $request->ulasan_tidakperaku ? 'Permohonan Tidak Peraku: '.$request->ulasan_tidakperaku : null,
         ]);
 
         PermohonanLog::create([
@@ -586,10 +589,11 @@ class PermohonanController extends Controller
         return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan lulus.');
     }
 
-    public function tidak_lulus($id)
+    public function tidak_lulus(Request $request, $id)
     {
         $permohonan = $this->permohonan->update($id, [
-            'status' => 7
+            'status' => 7,
+            'ulasan' => $request->ulasan_tidaklulus ? 'Permohonan Tidak Lulus: '.$request->ulasan_tidaklulus : null,
         ]);
 
         PermohonanLog::create([
@@ -603,10 +607,12 @@ class PermohonanController extends Controller
         return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan tidak dilulus.');
     }
 
-    public function batal($id)
+    public function batal(Request $request, $id)
     {
+
         $permohonan = $this->permohonan->update($id, [
-            'status' => 9
+            'status' => 9,
+            'ulasan' => $request->ulasan_batal ? 'Permohonan Dibatal: '.$request->ulasan_batal : null,
         ]);
 
         PermohonanLog::create([
@@ -620,16 +626,34 @@ class PermohonanController extends Controller
         return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan dibatalkan.');
     }
 
+    public function selesai($id)
+    {
+
+        $permohonan = $this->permohonan->update($id, [
+            'status' => 8,
+        ]);
+
+        PermohonanLog::create([
+            'permohonan_id' => $id,
+            'pengguna_id' => Auth::user()->id,
+            'message' => 'Permohonan selesai oleh '
+        ]);
+
+        $this->sendEmail($permohonan, 'selesai.');
+
+        return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan selesai.');
+    }
+
     public function sendEmail($permohonan, $message)
     {
-        $pendaftaran = Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m') .'/'. $permohonan->penugasan[0]->kod_penugasan .'/' . ((int)$permohonan->id + 1000);
+        $pendaftaran = $permohonan->no_permohonan;
 
         $pgou = User::withRole('pgou')->get();
         $kpgou = User::withRole('ketua_pgou')->get();
         $tkp = User::withRole('tkp')->get();
         $pbu = User::withRole('pbu')->get();
 
-        if($permohonan->status == 1 || $permohonan->status == 2 || $permohonan->status == 3 || $permohonan->status == 4){
+        if($permohonan->status == 1 || $permohonan->status == 2 || $permohonan->status == 3 || $permohonan->status == 4 || $permohonan->status == 8){
             foreach ($pgou as $key => $value) {
                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
             }
@@ -653,6 +677,14 @@ class PermohonanController extends Controller
         {
             foreach ($pbu as $key => $value) {
                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
+            }
+        }
+
+        if($permohonan->status == 8) {
+            $mohon = $this->permohonan->getQuery()->where('id', $permohonan->id)->with('penugasan_pesawat.pesawat.pegawai', 'penugasan_pesawat.pesawat.brief' )->first();
+
+            foreach ($mohon->penugasan_pesawat->pesawat as $pesawat) {
+                LaporanEmailJob::dispatch($mohon, $pesawat->pegawai, 'Permohonan '. $pendaftaran .' ' .$message, $pesawat->brief->id);
             }
         }
 

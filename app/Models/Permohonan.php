@@ -134,7 +134,18 @@ class Permohonan extends Model
 
     public function getNoPermohonanAttribute($value='')
     {
-        return \Carbon\Carbon::parse($this->tarikh_penugasan)->format('Y/m') .'/'. $this->penugasan[0]->kod_penugasan .'/'. ($this->id + 1000);
+        $num_length = strlen((string)$this->id);
+        if($num_length == 1){
+            $no = '000' . (string)$this->id;
+        } elseif($num_length == 2){
+            $no = '00' . (string)$this->id;
+        } elseif($num_length == 3){
+            $no = '0' . (string)$this->id;
+        } else {
+            $no = (string)$this->id;
+        }
+
+        return \Carbon\Carbon::parse($this->tarikh_penugasan)->format('Y/m') .'/'. $this->penugasan[0]->kod_penugasan .'/'. $no;
     }
 
     public function getYearAttribute($value='')

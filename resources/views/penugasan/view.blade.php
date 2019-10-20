@@ -167,7 +167,7 @@
 	        	<div class="card">
 	        		<div class="card-body">
 	        			<h6 class="card-title">No. Rujukan</h6>
-					    <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($penugasan->permohonan->tarikh_penugasan)->format('Y/m')}}/{{$penugasan->permohonan->penugasan[0]->kod_penugasan}}/{{ $penugasan->permohonan->id + 1000 }}</h4>
+					    <h4 class="card-subtitle mb-2 text-muted text-success">{{ $penugasan->permohonan->no_permohonan }}</h4>
 					    <h6 class="card-title">Status</h6>
 						@if ($penugasan->permohonan->status == 0)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>
@@ -212,10 +212,10 @@
 					    @permission('lulus_penugasan')
 					    @if($penugasan->status == 0 && $show)
 					    <a href="{{ route('penugasan_pesawat.lulus', $penugasan->id) }}">
-					    	<button type="button" class="btn btn-success btn-block">LULUS</button>
+					    	<button type="button" class="btn btn-success btn-block">PENGESAHAN</button>
 					    </a>
 					    <a href="{{ route('penugasan_pesawat.tidak_lulus', $penugasan->id) }}">
-					    	<button type="button" class="btn btn-danger btn-block">TIDAK LULUS</button>
+					    	<button type="button" class="btn btn-danger btn-block">TIDAK SAH</button>
 					    </a>
 					    @endif
 					    @endpermission

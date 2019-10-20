@@ -51,6 +51,14 @@
                             </div>
                             <div class="col-md-6 mb-3">
                                 <div class="form-group">
+                                    <label>No. Telefon</label>
+                                    <div class="controls">
+                                        <input type="text" id="no_phone" class="form-control serialize-input"  name="no_phone">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
                                     <label for="roles" class="title">Peranan</label>
                                     <select id="roles" name="roles" class="form-control serialize-input roles-list">
                                     </select>
@@ -126,6 +134,9 @@
                                         <option value="Lain-lain">Lain-lain</option>
                                     </select>
                                 </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                
                             </div>
                             <div class="col-md-6 mb-3 password-sections">
                                 <div class="form-group">

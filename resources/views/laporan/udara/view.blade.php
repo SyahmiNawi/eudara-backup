@@ -106,7 +106,7 @@
                         <h6 class="card-title">Pengkalan</h6>
                         <h4 class="card-subtitle mb-2 text-muted text-success">{{$brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama ?? '-' }}</h4>
                         <h6 class="card-title">No. Rujukan</h6>
-                        <h4 class="card-subtitle mb-2 text-muted text-success">{{\Carbon\Carbon::parse($brief->tugas_pesawat->penugasan_pesawat->permohonan->tarikh_penugasan)->format('Y/m')}}/{{$brief->tugas_pesawat->penugasan_pesawat->permohonan->penugasan[0]->kod_penugasan}}/{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->id + 1000 }}</h4>
+                        <h4 class="card-subtitle mb-2 text-muted text-success">{{$brief->tugas_pesawat->penugasan_pesawat->permohonan->no_permohonan }}</h4>
                         <h6 class="card-title">Tarikh</h6>
                         <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($brief->tugas_pesawat->penugasan_pesawat->permohonan->tarikh_penugasan)->format('d F Y') }}</h4>
                         <hr>

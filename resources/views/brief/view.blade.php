@@ -183,7 +183,7 @@
 								<h4>EXECUTION <br><small>ROUTE AND TASK</small></h4>
 								<div class="form-group">
 									<label>DEP : </label>
-									<h4>{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi }}</h4>
+									<h4>{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama . ' - ' . $brief->tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi . ' - ' . $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama }}</h4>
 								</div>
 								<div class="form-group">
 									<label>HEIGHT : </label>
@@ -306,7 +306,7 @@
 	        	<div class="card">
 	        		<div class="card-body">
 	        			<h6 class="card-title">No. Rujukan</h6>
-					    <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($brief->tugas_pesawat->penugasan_pesawat->permohonan->tarikh_penugasan)->format('Y/m')}}/{{$brief->tugas_pesawat->penugasan_pesawat->permohonan->penugasan[0]->kod_penugasan}}/{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->id + 1000 }}</h4>
+					    <h4 class="card-subtitle mb-2 text-muted text-success">{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->no_permohonan }}</h4>
 					    <h6 class="card-title">Status</h6>
 						@if ($brief->tugas_pesawat->penugasan_pesawat->permohonan->status == 0)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>

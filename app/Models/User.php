@@ -27,7 +27,8 @@ class User extends Authenticatable
         'negeri_id',
         'jantina',
         'bangsa',
-        'password'
+        'password',
+        'no_phone'
     ];
 
     protected $with = ['jawatans'];

@@ -38,6 +38,6 @@ class PermohonanEmail extends Mailable
         $user->message = $this->message;
         return $this->view('emails.permohonan', compact('permohonan', 'user'))
             ->to($this->user->email)
-            ->subject('Permohonan Pesawat ' . \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m') .'/'. $permohonan->penugasan[0]->kod_penugasan .'/'. ((int)$permohonan->id + 1000));
+            ->subject('Permohonan Pesawat ' . $permohonan->no_permohonan);
     }
 }

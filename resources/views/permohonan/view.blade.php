@@ -18,6 +18,17 @@
 	                  <p class="card-category">-</p>
 	                </div>
 	                <div class="card-body">
+	                	<div class="text-center">
+	                		@if (isset($permohonan->ulasan))
+	                			<br>	
+	                			@if($permohonan->status >= 5 && $permohonan->status != 8)
+	                			<h4 style="color: red">{{ $permohonan->ulasan }}</h4>
+	                			@else
+	                			<h4 style="color: green">{{ $permohonan->ulasan }}</h4>
+	                			@endif
+	                		@endif
+	                	</div>
+	                	<br>
                 		<div class="row">
 							<div class="col-md-12">
 								<label class="title">1. Permohonan Dari Agensi/Bahagian/Negeri</label>
@@ -287,7 +298,7 @@
     			<div class="card">
 	        		<div class="card-body">
 	        			<h6 class="card-title">No. Rujukan</h6>
-					    <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m')}}/{{$permohonan->penugasan[0]->kod_penugasan}}/{{ $permohonan->id + 1000 }}</h4>
+					    <h4 class="card-subtitle mb-2 text-muted text-success">{{ $permohonan->no_permohonan }}</h4>
 					    <h6 class="card-title">Status</h6>
 					    @if ($permohonan->status == 0)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Baru</h4>
@@ -342,20 +353,14 @@
 							    	<a href="{{ route('permohonan.sokong', $permohonan->id) }}">
 								    <button type="button" class="btn btn-success btn-block" data-toggle="modal">SOKONG</button>
 							    	</a>
-							    	<a href="{{ route('permohonan.tidak_sokong', $permohonan->id) }}">
-								    <button type="button" class="btn btn-danger btn-block" data-toggle="modal">TIDAK SOKONG</button>
-									</a>
+								    <button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#tidak_sokong">TIDAK SOKONG</button>
 								@endif
 						    @endif
 					    @endpermission
 					    @permission('peraku_permohonan')
 					    @if($permohonan->status == 1)
-						    {{-- <a href="{{ route('permohonan.peraku', $permohonan->id) }}"> --}}
 						    <button type="button" class="btn btn-success btn-block" data-toggle="modal" data-target="#lulus">PERAKU</button>
-							{{-- </a> --}}
-							<a href="{{ route('permohonan.tidak_peraku', $permohonan->id) }}">
-						    <button type="button" class="btn btn-danger btn-block" data-toggle="modal">TIDAK PERAKU</button>
-							</a>
+						    <button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#tidak_peraku">TIDAK PERAKU</button>
 					    @endif
 					    @endpermission
 					    @permission('lulus_permohonan')
@@ -375,18 +380,28 @@
 						    <button type="button" class="btn btn-danger btn-block" data-toggle="modal">TIDAK LULUS</button>
 							</a>
 	        			@endif
-	        			@if($permohonan->status == 9)
+{{-- 	        			@if($permohonan->status == 9)
 					    	<a href="{{ route('permohonan.lulus', $permohonan->id) }}">
 	        				<button type="button" class="btn btn-success btn-block">LULUS SEMULA</button>
 	        				</a>
+	        			@endif --}}
+	        			@endpermission
+	        			@permission('selesai_permohonan')
+	        			@php
+	        				$today = \Carbon\Carbon::now();
+	        				$date = \Carbon\Carbon::parse($permohonan->tarikh_penugasan);
+	        			@endphp
+	        			@if($today->gt($date) && $permohonan->status != 8)
+	        			<a href="{{ route('permohonan.selesai', $permohonan->id) }}">
+	        			<button type="button" class="btn btn-primary btn-block" data-toggle="modal">SELESAI PERMOHONAN</button>
+	        			</a>
 	        			@endif
 	        			@endpermission
 					    @permission('batal_permohonan')
 	        			@if($permohonan->status != 9)
-	        			<a href="{{ route('permohonan.batal', $permohonan->id) }}">
-	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal">BATAL PERMOHONAN</button>
-	        			{{-- <button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#sbbBatal">BATAL PERMOHONAN</button> --}}
-	        			</a>
+	        			{{-- <a href="{{ route('permohonan.batal', $permohonan->id) }}"> --}}
+	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#batal">BATAL PERMOHONAN</button>
+	        			{{-- </a> --}}
 	        			@endif
 	        			@endpermission
 	        			@permission('update_permohonan')
@@ -435,28 +450,93 @@
 						</div>
 						<!-- END Modal -->
 						<!-- Modal : TIDAK LULUS / BATAL-->
-						<div class="modal fade" id="sbbBatal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+						<div class="modal fade" id="batal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
 						  <div class="modal-dialog" role="document">
 						    <div class="modal-content">
+						    	{!!  Form::open(['url' => route('permohonan.batal', $permohonan->id), 'class' => 'form form-need-loading', 'id' => 'form-peraku']) !!}
 						      <div class="modal-header">
-						        <h5 class="modal-title" id="exampleModalLabel">Tidak Lulus / Batalkan Permohonan</h5>
+						        <h5 class="modal-title" id="exampleModalLabel">Batal Permohonan</h5>
 						        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
 						          <span aria-hidden="true">&times;</span>
 						        </button>
 						      </div>
 						      <div class="modal-body">
-						        <textarea class="form-control" placeholder="Masukkan sebab tidak lulus / batal permohonan" rows="5"></textarea>
+						        <textarea class="form-control" name="ulasan_batal" placeholder="Masukkan sebab batal permohonan" rows="5"></textarea>
 						      </div>
 						      <div class="modal-footer">
 						        <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-						        <button type="button" class="btn btn-danger">Batal</button>
+						        <button type="submit" class="btn btn-danger">Batal Permohonan</button>
 						      </div>
+						      {{ Form::close() }}
+						    </div>
+						  </div>
+						</div>
+						<div class="modal fade" id="tidak_sokong" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+						  <div class="modal-dialog" role="document">
+						    <div class="modal-content">
+						    	{!!  Form::open(['url' => route('permohonan.tidak_sokong', $permohonan->id), 'class' => 'form form-need-loading', 'id' => 'form-peraku']) !!}
+						      <div class="modal-header">
+						        <h5 class="modal-title" id="exampleModalLabel">Tidak Sokong Permohonan</h5>
+						        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						          <span aria-hidden="true">&times;</span>
+						        </button>
+						      </div>
+						      <div class="modal-body">
+						        <textarea class="form-control" name="ulasan_tidaksokong" placeholder="Masukkan sebab tidak sokong permohonan" rows="5"></textarea>
+						      </div>
+						      <div class="modal-footer">
+						        <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+						        <button type="submit" class="btn btn-danger">Tidak Sokong</button>
+						      </div>
+						      {{ Form::close() }}
+						    </div>
+						  </div>
+						</div>
+						<div class="modal fade" id="tidak_peraku" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+						  <div class="modal-dialog" role="document">
+						    <div class="modal-content">
+						    	{!!  Form::open(['url' => route('permohonan.tidak_peraku', $permohonan->id), 'class' => 'form form-need-loading', 'id' => 'form-peraku']) !!}
+						      <div class="modal-header">
+						        <h5 class="modal-title" id="exampleModalLabel">Tidak Peraku Permohonan</h5>
+						        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						          <span aria-hidden="true">&times;</span>
+						        </button>
+						      </div>
+						      <div class="modal-body">
+						        <textarea class="form-control" name="ulasan_tidakperaku" placeholder="Masukkan sebab tidak peraku permohonan" rows="5"></textarea>
+						      </div>
+						      <div class="modal-footer">
+						        <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+						        <button type="submit" class="btn btn-danger">Tidak Peraku</button>
+						      </div>
+						      {{ Form::close() }}
+						    </div>
+						  </div>
+						</div>
+						<div class="modal fade" id="tidak_lulus" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+						  <div class="modal-dialog" role="document">
+						    <div class="modal-content">
+						    	{!!  Form::open(['url' => route('permohonan.tidak_lulus', $permohonan->id), 'class' => 'form form-need-loading', 'id' => 'form-peraku']) !!}
+						      <div class="modal-header">
+						        <h5 class="modal-title" id="exampleModalLabel">Tidak Lulus Permohonan</h5>
+						        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						          <span aria-hidden="true">&times;</span>
+						        </button>
+						      </div>
+						      <div class="modal-body">
+						        <textarea class="form-control" name="ulasan_tidaklulus" placeholder="Masukkan sebab tidak lulus permohonan" rows="5"></textarea>
+						      </div>
+						      <div class="modal-footer">
+						        <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+						        <button type="submit" class="btn btn-danger">Tidak Lulus</button>
+						      </div>
+						      {{ Form::close() }}
 						    </div>
 						  </div>
 						</div>
 						<!-- END Modal -->						    
 						<hr>				   
-						@if($permohonan->status == 4) 
+						@if($permohonan->status == 4 || $permohonan->status == 8) 
 						@permission('papar_penugasan')
 						<a href="{{ route('penugasan_pesawat.show', $permohonan->id)}}">
 							<button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat (Task Order)</button>

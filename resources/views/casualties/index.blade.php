@@ -17,7 +17,7 @@
                 <div class="card">
                     <div class="card-header card-header-info">
                         <h4 class="card-title">Casualty Manifest</h4>
-                        <p class="card-category">{{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m')}}/{{$permohonan->penugasan[0]->kod_penugasan}}/{{ $permohonan->id + 1000 }}</p>
+                        <p class="card-category">{{ $permohonan->no_permohonan }}</p>
                     </div>
                     <div class="card-body">
                         <div id="casualtyTable"></div>

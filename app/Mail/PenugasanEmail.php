@@ -41,6 +41,6 @@ class PenugasanEmail extends Mailable
         $user->message = $this->message;
         return $this->view('emails.penugasan', compact('permohonan', 'user', 'status'))
             ->to($this->user->email)
-            ->subject('Penugasan Pesawat ' . \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('Y/m') .'/'. $permohonan->penugasan[0]->kod_penugasan .'/'. ((int)$permohonan->id + 1000));
+            ->subject('Penugasan Pesawat ' . $permohonan->no_permohonan);
     }
 }

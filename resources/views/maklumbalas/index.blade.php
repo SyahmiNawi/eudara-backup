@@ -34,6 +34,7 @@
 @section('scripts')
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+    {{ Html::script('material-pro/plugins/moment/moment.js') }}
     <script>
         $().ready(function () {
             let route = {
@@ -52,8 +53,7 @@
                 type: "text",
                 itemTemplate: function (value, item) {
                     permohonan = item['permohonan'];
-                    date = permohonan['tarikh_penugasan'];
-                    date = date.slice(0,7).replace('-','/') + '/' + permohonan['penugasan'][0]['kod_penugasan'] + '/' + (permohonan['id'] + 1000);
+                    date = permohonan['no_permohonan'];
                     return date;
                 },
                 sorting: false
@@ -78,7 +78,7 @@
                 type: "text",
                 itemTemplate: function (value, item) {
                     permohonan = item['permohonan'];
-                    return permohonan['tarikh_penugasan'] + ' / ' + permohonan['masa_penugasan']
+                    return moment(permohonan['tarikh_penugasan'],"YYYY-MM-DD").format("DD-MM-YYYY") + ' / ' + permohonan['masa_penugasan']
                 },
                 sorting: false
             },

@@ -169,8 +169,8 @@
                                 </div>
                                 <div class="col-md-3">
                                     <div class="input-group">
-                                        <label>Muat naik surat rujukan</label>
-                                        {!! Form::file('file_rujukan') !!}
+                                        <label>Surat rujukan (PDF) &nbsp; &nbsp;</label>
+                                        <input name="file_rujukan" id="file_rujukan" type="file" accept="application/pdf" onChange="validate(this.value)">
                                     </div>
                                 </div>
                             </div>
@@ -202,7 +202,7 @@
                     <div class="card-footer">
                         <div class="row">
                             <div class="col">
-                                <button type="submit" class="btn btn-success">Hantar</button>
+                                <button type="submit" class="btn btn-success">{{ isset($permohonan) ? 'Kemaskini' : 'Hantar' }}</button>
                             </div>
                         </div>
                     </div>
@@ -270,6 +270,16 @@
     //     console.log(string);
     //     setDegree(element, string)
     // });
+    function validate(file) {
+        var ext = file.split(".");
+        ext = ext[ext.length-1].toLowerCase();      
+        var arrayExtensions = ["pdf"];
+
+        if (arrayExtensions.lastIndexOf(ext) == -1) {
+            alert("Wrong file type.");
+            $("#file_rujukan").val("");
+        }
+    }
 
 
 

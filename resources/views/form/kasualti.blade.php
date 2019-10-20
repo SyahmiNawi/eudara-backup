@@ -20,6 +20,7 @@
                 <option value="Cina" {{ isset($data->bangsa) ? $data->bangsa == 'Cina' ? 'selected="selected"' : '' : '' }}>Cina</option>
                 <option value="India" {{ isset($data->bangsa) ? $data->bangsa == 'India' ? 'selected="selected"' : '' : '' }}">India</option>
                 <option value="Orang Asli" {{ isset($data->bangsa) ? $data->bangsa == 'Orang Asli' ? 'selected="selected"' : '' : '' }}>Orang Asli</option>
+                <option value="Lain-lain" {{ isset($data->bangsa) ? $data->bangsa == 'Lain-lain' ? 'selected="selected"' : '' : '' }}>Lain-lain</option>
             </select>
         </div>
     </div>
