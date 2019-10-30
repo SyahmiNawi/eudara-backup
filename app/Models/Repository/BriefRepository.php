@@ -26,7 +26,7 @@ class BriefRepository extends BaseRepository
             'tugas_pesawat.penugasan_pesawat.permohonan.pemohon', 
             'tugas_pesawat.penugasan_pesawat.permohonan.lokasi', 
             'tugas_pesawat.pesawat'
-        );
+        )->where('new', 1);
 
         $query = $query->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
 
@@ -42,7 +42,7 @@ class BriefRepository extends BaseRepository
             'tugas_pesawat.penugasan_pesawat.permohonan.pemohon', 
             'tugas_pesawat.penugasan_pesawat.permohonan.lokasi', 
             'tugas_pesawat.pesawat'
-        );
+        )->where('new', 1);
 
         $query = $query->whereHas('tugas_pesawat', function ($query) use ($id) {
             $query->where('penugasan_pesawat_id', $id);

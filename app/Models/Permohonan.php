@@ -47,6 +47,11 @@ class Permohonan extends Model
         return $this->hasOne(PenugasanPesawat::class, 'permohonan_id');
     }
 
+    public function laporan_darat()
+    {
+        return $this->hasOne(LaporanDarat::class, 'permohonan_id');
+    }
+
     public function agensi()
     {
         return $this->belongsTo(Agensi::class, 'agensi_id');

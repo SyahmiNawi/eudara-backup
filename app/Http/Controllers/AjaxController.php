@@ -12,6 +12,7 @@ use App\Models\Repository\BriefRepository;
 use App\Models\Repository\PesawatRepository;
 use App\Models\Repository\PermohonanRepository;
 use App\Models\Repository\MaklumbalasRepository;
+use App\Models\Repository\LaporanDaratRepository;
 use App\Models\Repository\KategoriPenggunaRepository;
 use App\Models\Repository\PenugasanPesawatRepository;
 use App\Models\Repository\PenugasanKategoriRepository;
@@ -27,6 +28,7 @@ class AjaxController extends Controller
     protected $kategori;
     protected $mission_brief;
     protected $maklumbalas;
+    protected $darat;
 
     public function __construct( 
         RoleRepository $role,
@@ -37,11 +39,13 @@ class AjaxController extends Controller
         PesawatRepository $pesawat,
         KategoriPenggunaRepository $kategori,
         MaklumbalasRepository $maklumbalas,
-        BriefRepository $mission_brief
+        BriefRepository $mission_brief,
+        LaporanDaratRepository $darat
     ) 
     {
         $this->role = $role;
         $this->user = $user;
+        $this->darat = $darat;
         $this->pesawat = $pesawat;
         $this->kategori = $kategori;
         $this->maklumbalas = $maklumbalas;
@@ -220,6 +224,62 @@ class AjaxController extends Controller
             return $html;
         }
         return view('form.catatan');
+    }
+
+    public function addMangsa(Request $request)
+    {
+        if($request->id != 0)
+        {
+            $laporan = $this->darat->getQuery()->where('id', $request->id)->with('mangsa')->first();
+            $html = '';
+            foreach($laporan->mangsa as $key => $data) {
+                $html .= (string)View::make('form.mangsa', compact('data'));
+            }
+            return $html;
+        }
+        return view('form.mangsa');
+    }
+
+    public function AddDarat(Request $request)
+    {
+        if($request->id != 0)
+        {
+            $laporan = $this->darat->getQuery()->where('id', $request->id)->with('pegawai')->first();
+            $html = '';
+            foreach($laporan->pegawai as $key => $data) {
+                $html .= (string)View::make('form.pegawai_darat', compact('data'));
+            }
+            return $html;
+        }
+        return view('form.pegawai_darat');
+    }
+
+    public function AddJentera(Request $request)
+    {
+        if($request->id != 0)
+        {
+            $laporan = $this->darat->getQuery()->where('id', $request->id)->with('jentera')->first();
+            $html = '';
+            foreach($laporan->jentera as $key => $data) {
+                $html .= (string)View::make('form.jentera', compact('data'));
+            }
+            return $html;
+        }
+        return view('form.jentera');
+    }
+
+    public function AddPeralatan(Request $request)
+    {
+        if($request->id != 0)
+        {
+            $laporan = $this->darat->getQuery()->where('id', $request->id)->with('peralatan')->first();
+            $html = '';
+            foreach($laporan->peralatan as $key => $data) {
+                $html .= (string)View::make('form.peralatan', compact('data'));
+            }
+            return $html;
+        }
+        return view('form.peralatan');
     }
 
     public function addCrew(Request $request)

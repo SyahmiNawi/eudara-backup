@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Brief;
 use App\Models\Catatan;
 use App\Models\AnakKapal;
 use App\Jobs\BriefEmailJob;
@@ -88,12 +89,16 @@ class PenugasanPesawatController extends Controller
         if($request->pesawat)
         {
             foreach ($request->pesawat as $key => $value) {
-                TugasPesawat::create(
+                $pesawat = TugasPesawat::create(
                     [
                         'penugasan_pesawat_id' => $penugasan_pesawat->id,
                         'pesawat_id' => $request->pesawat[$key],
                         'rujukan_pegawai_id' => $request->rujukan_pegawai[$key]
                     ]);
+
+                $brief = Brief::create([
+                    'tugas_pesawat_id' => $pesawat->id
+                ]);
             }
         }
 
@@ -227,7 +232,7 @@ class PenugasanPesawatController extends Controller
             }
 
             foreach ($request->pesawat as $key => $value) {
-                TugasPesawat::updateOrCreate(
+                $pesawat = TugasPesawat::updateOrCreate(
                     [
                         'id' => $request->pesawat_id[$key]
                     ],
@@ -236,6 +241,14 @@ class PenugasanPesawatController extends Controller
                         'pesawat_id' => $request->pesawat[$key],
                         'rujukan_pegawai_id' => $request->rujukan_pegawai[$key]
                     ]);
+
+                $brief = Brief::where('tugas_pesawat_id', $pesawat->id)->first();
+                if(!isset($brief))
+                {
+                    Brief::create([
+                        'tugas_pesawat_id' => $pesawat->id
+                    ]);
+                }
             }
         } else {
             DB::table('tugas_pesawat')->where('penugasan_pesawat_id', $id)->delete();

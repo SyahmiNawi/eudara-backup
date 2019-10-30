@@ -68,11 +68,13 @@
 	              			</a>
 	            		</li>
 	            		@endpermission
-		            	{{-- <li class="nav-item ">
-		              		<a class="nav-link" href="./laporan-flying-hours.php">
-		                		<span class="sidebar-normal"><i class="material-icons">landscape</i> Darat </span>
-		              		</a>
-		            	</li> --}}
+		            	@permission('papar_laporan_darat')
+	            		<li class="nav-item">
+	              			<a class="nav-link" href="{{ route('laporan_darat.index') }}">
+	                			<span class="sidebar-normal"><i class="material-icons">landscape</i> Darat </span>
+	              			</a>
+	            		</li>
+	            		@endpermission
 	         		 </ul>
 	        	</div>
 	      	</li>

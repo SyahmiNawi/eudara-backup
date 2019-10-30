@@ -88,7 +88,7 @@
 												<td width="5%">{{ $index + 1 }}</td>
 												<td width="15%">{{ $crew->user->roles[0]->display_name }}</td>
 												<td width="30%">{{ $crew->user->nama }} ( {{ $crew->user->jawatans->kod }} )</td>
-												<td width="15%">{{ $crew->user->email }}</td>
+												<td width="15%">{{ $crew->user->no_badan }}</td>
 												<td width="35%">{{ $crew->catatan }}</td>
 											</tr>
 											@endforeach

@@ -51,7 +51,8 @@ class Brief extends Model
         'safety_alt',
         'emergencies',
         'airmanship',
-        'notam'
+        'notam',
+        'new'
     ];
 
     public function tugas_pesawat()

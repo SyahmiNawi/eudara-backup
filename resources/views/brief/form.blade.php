@@ -80,16 +80,37 @@
 						</div>
 					</div>
 					<div class="row">
-						<div class="col-md-12">
-							<h4>AIRCREW</h4>
-							<div class="col-md-12 pl-0 pr-0" id="crew_section">
-
+							<div class="col-md-12">
+								<h4>AIRCREW</h4>
+								<div class="clearfix"> &nbsp;</div>
 							</div>
-							<div class="col-md-12 pl-0">
-								<button type="button" class="btn btn-primary btn-sm" id="add_crew"><i class="material-icons">add</i> Tambah</button>
+							<div class="col-md-12">
+								<div class="table-responsive">
+									<table class="table">
+										<thead>
+											<tr>
+												<th>Bil.</th>
+												<th>Kategori</th>
+												<th>Nama</th>
+												<th>No. Badan</th>
+												<th>Catatan</th>
+											</tr>
+										</thead>
+										<tbody>
+											@foreach ($brief->crew as $index => $crew)
+											<tr>
+												<td width="5%">{{ $index + 1 }}</td>
+												<td width="15%">{{ $crew->user->roles[0]->display_name }}</td>
+												<td width="30%">{{ $crew->user->nama }} ( {{ $crew->user->jawatans->kod }} )</td>
+												<td width="15%">{{ $crew->user->no_badan }}</td>
+												<td width="35%">{{ $crew->catatan }}</td>
+											</tr>
+											@endforeach
+										</tbody>
+									</table>
+								</div>
 							</div>
 						</div>
-					</div>
 					<div class="row">
 						<div class="col-md-12">
 							<h4>AIRCRAFT</h4>
@@ -395,7 +416,7 @@
     $( document ).ready(function() {
     	if(id > 0)
     	{
-	    	addCrew(id);
+	    	// addCrew(id);
     	}
     });
 

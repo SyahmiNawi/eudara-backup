@@ -1,0 +1,136 @@
+@extends('layouts.app_new')
+
+@section('styles')
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    <style type="text/css">
+        select.form-control:not([size]):not([multiple]) {
+          height: 36px !important;
+        }
+    </style>
+@endsection
+
+@section('content')
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header card-header-info">
+                        <h4 class="card-title">Laporan Darat</h4>
+                        <p class="card-category">-</p>
+                    </div>
+                    <div class="card-body">
+                        <div id="daratTable"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('scripts')
+    {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+    {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+    {{ Html::script('material-pro/plugins/moment/moment.js') }}
+    <script>
+
+        
+        $().ready(function () {
+            let route = {
+                get: "{{ route('laporan_darat.index') }}",
+            };
+
+            let field = [{
+                name: "indexing",
+                title: '#',
+                type: 'number',
+                width: '1%',
+                filtering: false,
+            },{
+                name: "rujukan",
+                title: 'No. Rujukan',
+                type: "text",
+                itemTemplate: function (value, item) {
+                    permohonan = item['permohonan'];
+                    date = permohonan['no_permohonan'];
+                    return date;
+                },
+                sorting: false
+            },
+            {
+                name: "permohonan.penugasan",
+                title: 'Penugasan',
+                type: "text",
+                itemTemplate: function (value, item) {
+                    var text = '';
+                    item['permohonan']['penugasan'].forEach(function(entry) {
+                        text = text + entry['nama_penugasan'] + '<br>';
+                    });
+                    return text;
+                },
+                filtering: false,
+                sorting: false
+            },
+            {
+                name: "laporan.permohonan.tarikh_penugasan",
+                title: 'Tarikh / Masa',
+                type: "text",
+                itemTemplate: function (value, item) {
+                    permohonan = item['permohonan'];
+                    return moment(permohonan['tarikh_penugasan'],"YYYY-MM-DD").format("DD-MM-YYYY") + ' / ' + permohonan['masa_penugasan']
+                },
+                sorting: false
+            },
+            {
+                name: "permohonan.lokasi.lokasi",
+                title: 'Lokasi',
+                type: "text",
+                itemTemplate: function (value, item) {
+                    console.log(item);
+                    permohonan = item['permohonan'];
+                    return permohonan['lokasi'][0]['lokasi']
+                },
+                sorting: false
+            },
+            {
+                name: "pemohon",
+                title: 'Pemohon',
+                type: "text",
+                itemTemplate: function (value, item) {
+                    permohonan = item['permohonan'];
+                    return permohonan['agensi']['nama'] + ' ' + permohonan['negeri']['negeri']
+                },
+                sorting: false
+            },
+            {
+                type: "control",
+                deleteButton: false,
+                editButton: false,
+                width: '5%',
+                itemTemplate: function(value, item) {
+                    permohonan = item['permohonan'];
+                    var $result = jsGrid.fields.control.prototype.itemTemplate.apply(this, arguments);
+                    var $myButton = $('<br><div class="dropdown mt-2 mb-2">\
+                              <button class="btn btn-info btn-sm dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">\
+                                Tindakan\
+                              </button>\
+                              <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">\
+                                <a class="dropdown-item" href="permohonan/' + permohonan['id'] +'">Lihat Permohonan</a>\
+                                <a class="dropdown-item" href="permohonan/' + permohonan['id'] +'/laporan_darat/show">Laporan Darat</a>\
+                              </div>\
+                            </div><br>');
+                    return $result.add($myButton);
+                }
+            }];
+
+
+            new CGrid()
+                .setRoute(route)
+                .canInsert(false)
+                .canEdit(false)
+                .canFilter(false)
+                .setField(field)
+                .init("#daratTable");
+        });
+</script>
+@endsection

@@ -49,6 +49,16 @@ Route::middleware('auth')->group(function() {
     Route::patch('laporan_udara/{id}', 'LaporanUdaraController@update')->name('laporan_udara.update')->middleware(['permission:update_laporan_udara']);
     Route::delete('laporan_udara/{id}', 'LaporanUdaraController@destroy')->name('laporan_udara.destroy')->middleware(['permission:maklumbalas']);
 
+    // LAPORAN DARAT
+    Route::get('laporan_darat', 'LaporanDaratController@index')->name('laporan_darat.index')->middleware(['permission:papar_laporan_darat']);;
+    Route::get('permohonan/{id}/laporan_darat', 'LaporanDaratController@list')->name('laporan_darat.list')->middleware(['permission:papar_laporan_darat']);
+    Route::get('laporan_darat/{id}', 'LaporanDaratController@edit')->name('laporan_darat.edit')->middleware(['permission:update_laporan_darat']);
+    Route::get('permohonan/{id}/laporan_darat/create', 'LaporanDaratController@create')->name('laporan_darat.create')->middleware(['permission:create_laporan_darat']);
+    Route::get('permohonan/{id}/laporan_darat/show', 'LaporanDaratController@show')->name('laporan_darat.show')->middleware(['permission:papar_laporan_darat']);
+    Route::post('permohonan/{id}/laporan_darat', 'LaporanDaratController@store')->name('laporan_darat.store')->middleware(['permission:create_laporan_darat']);
+    Route::patch('laporan_darat/{id}', 'LaporanDaratController@update')->name('laporan_darat.update')->middleware(['permission:update_laporan_darat']);
+    Route::delete('laporan_darat/{id}', 'LaporanDaratController@destroy')->name('laporan_darat.destroy')->middleware(['permission:maklumbalas']);
+
     // MISSION BRIEF
     Route::get('penugasan_pesawat/{id}/mission_brief', 'BriefController@list')->name('mission_brief.list')->middleware(['permission:papar_brief']);
     Route::get('mission_brief', 'BriefController@index')->name('mission_brief.index')->middleware(['permission:papar_brief']);
@@ -58,6 +68,9 @@ Route::middleware('auth')->group(function() {
     Route::post('tugas_pesawat/{id}/mission_brief', 'BriefController@store')->name('mission_brief.store')->middleware(['permission:create_brief']);
     Route::patch('mission_brief/{id}', 'BriefController@update')->name('mission_brief.update')->middleware(['permission:update_brief']);
     Route::delete('mission_brief/{id}', 'BriefController@destroy')->name('mission_brief.destroy');
+
+    Route::get('tugas_pesawat/{id}/brief_crew', 'BriefController@crew')->name('mission_brief.crew')->middleware(['permission:crew_brief']);;
+    Route::patch('mission_brief/{id}/brief_crew', 'BriefController@crew_update')->name('mission_brief.crew.update')->middleware(['permission:crew_brief']);;
 
     // TASK ORDER
     Route::get('penugasan_pesawat', 'PenugasanPesawatController@index')->name('penugasan_pesawat.index')->middleware(['permission:papar_penugasan']);
@@ -121,6 +134,10 @@ Route::middleware('auth')->group(function() {
 
     Route::prefix('ajax')->group(function () {
         Route::get('role', 'AjaxController@getRoleList')->name('ajax.app.role');
+        Route::get('jentera_add', 'AjaxController@addJentera')->name('ajax.app.jentera_add');
+        Route::get('mangsa_add', 'AjaxController@addMangsa')->name('ajax.app.mangsa_add');
+        Route::get('peralatan_add', 'AjaxController@addPeralatan')->name('ajax.app.peralatan_add');
+        Route::get('darat_add', 'AjaxController@addDarat')->name('ajax.app.darat_add');
         Route::get('penumpang_add', 'AjaxController@addPenumpang')->name('ajax.app.penumpang_add');
         Route::get('penugasan_add', 'AjaxController@addPenugasan')->name('ajax.app.penugasan_add');
         Route::get('kasualti_add', 'AjaxController@addKasualti')->name('ajax.app.kasualti_add');

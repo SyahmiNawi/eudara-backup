@@ -50,15 +50,18 @@
 													<td width="20%">{{ $pesawat->pegawai->nama }} </td>
 													<td width="20%">
 													@if($penugasan->status == 1)
-														@if(isset($pesawat->brief))
+														@if(isset($pesawat->brief) && $pesawat->brief->new == 1)
 															@permission('create_brief')
-															<a href="{{ route('mission_brief.show', $pesawat->id )}}"><button class="btn btn-info">Papar Mission Brief</button></a>
+															<a href="{{ route('mission_brief.show', $pesawat->id )}}"><button style="width: 200px" class="btn btn-info">Papar Mission Brief</button></a>
 															@endpermission
 														@else 
 															@permission('papar_brief')
-															<a href="{{ route('mission_brief.create', $pesawat->id )}}"><button class="btn btn-success">Cipta Mission Brief</button></a>
+															<a href="{{ route('mission_brief.create', $pesawat->id )}}"><button style="width: 200px" class="btn btn-success">Cipta Mission Brief</button></a>
 															@endpermission
 														@endif
+														@permission('crew_brief')
+														<a href="{{ route('mission_brief.crew', $pesawat->id )}}"><button style="width: 200px" class="btn btn-primary">Urus Crew</button></a>
+														@endpermission
 													@endif
 													</td>
 												</tr>

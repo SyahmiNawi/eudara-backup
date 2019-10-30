@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\FlyingCrew;
 use Illuminate\Http\Request;
+use App\Models\PermohonanLog;
 use App\Models\Repository\LogsRepository;
 use App\Models\Repository\BriefRepository;
 use App\Models\Repository\PermohonanRepository;
@@ -88,7 +89,7 @@ class LaporanUdaraController extends Controller
     {
         $laporan_udara = $this->udara->create($request->all());
 
-        $brief = $this->brief->getQuery()->where('id', $laporan_udara->mission_brief_id)->with('crew', 'tugas_pesawat.pegawai')->first();
+        $brief = $this->brief->getQuery()->where('id', $laporan_udara->mission_brief_id)->with('crew', 'tugas_pesawat.pegawai', 'tugas_pesawat.penugasan_pesawat.permohonan', 'tugas_pesawat.pesawat')->first();
 
 
         $pic = $brief->tugas_pesawat->pegawai->id;
@@ -97,7 +98,7 @@ class LaporanUdaraController extends Controller
             if($pic != $crew->id)
             {
                 FlyingCrew::create([
-                    'user_id' => $crew->id,
+                    'user_id' => $crew->crew_id,
                     'laporan_udara_id' => $laporan_udara->id,
                     'hour' => $laporan_udara->flying_hour,
                     'mission_date' => \Carbon\Carbon::parse($request->date)
@@ -111,6 +112,12 @@ class LaporanUdaraController extends Controller
             'hour' => $laporan_udara->flying_hour,
             'mission_date' => \Carbon\Carbon::parse($request->date),
             'type' => 1
+        ]);
+
+        PermohonanLog::create([
+            'permohonan_id' => $brief->tugas_pesawat->penugasan_pesawat->permohonan->id,
+            'pengguna_id' => \Auth::user()->id,
+            'message' => 'Laporan Udara '. $brief->tugas_pesawat->pesawat->nama_pesawat.' dicipta oleh '
         ]);
 
         return redirect()->route('laporan_udara.show', $laporan_udara->mission_brief_id)->withMessage('Laporan Udara berjaya dicipta');
@@ -139,7 +146,9 @@ class LaporanUdaraController extends Controller
             return redirect()->route('laporan_udara.create', $brief->id);
         }
 
-        return view('laporan.udara.view', compact('id', 'brief'));
+        $logs = $this->logs->getQuery()->where('permohonan_id', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
+
+        return view('laporan.udara.view', compact('id', 'brief', 'logs'));
     }
 
     /**
@@ -162,6 +171,8 @@ class LaporanUdaraController extends Controller
             'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan'
         )->first();
 
+        
+
         return view('laporan.udara.form', compact('brief'));
     }
 
@@ -176,16 +187,15 @@ class LaporanUdaraController extends Controller
     {
         $laporan_udara = $this->udara->update($id, $request->all());
 
-        $brief = $this->brief->getQuery()->where('id', $laporan_udara->mission_brief_id)->with('crew', 'tugas_pesawat.pegawai')->first();
+        $brief = $this->brief->getQuery()->where('id', $laporan_udara->mission_brief_id)->with('crew', 'tugas_pesawat.pegawai', 'tugas_pesawat.penugasan_pesawat.permohonan', 'tugas_pesawat.pesawat')->first();
 
         $pic = $brief->tugas_pesawat->pegawai->id;
-
         FlyingCrew::where('laporan_udara_id', $laporan_udara->id)->delete();
         foreach ($brief->crew as $key => $crew) {
             if($pic != $crew->id)
             {
                 FlyingCrew::create([
-                    'user_id' => $crew->id,
+                    'user_id' => $crew->crew_id,
                     'laporan_udara_id' => $laporan_udara->id,
                     'hour' => $laporan_udara->flying_hour,
                     'mission_date' => \Carbon\Carbon::parse($request->date)
@@ -199,6 +209,12 @@ class LaporanUdaraController extends Controller
             'hour' => $laporan_udara->flying_hour,
             'mission_date' => \Carbon\Carbon::parse($request->date),
             'type' => 1
+        ]);
+
+        PermohonanLog::create([
+            'permohonan_id' => $brief->tugas_pesawat->penugasan_pesawat->permohonan->id,
+            'pengguna_id' => \Auth::user()->id,
+            'message' => 'Laporan Udara '. $brief->tugas_pesawat->pesawat->nama_pesawat.' dikemaskini oleh '
         ]);
 
         return redirect()->route('laporan_udara.show', $laporan_udara->mission_brief_id)->withMessage('Laporan Udara berjaya dikemaskini');

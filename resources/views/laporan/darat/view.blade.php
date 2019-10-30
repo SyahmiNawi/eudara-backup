@@ -1,0 +1,251 @@
+@extends('layouts.app_new')
+
+@section('styles')
+    {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
+    <style type="text/css">
+        .select-control {
+            height: 36px !important;
+        }
+
+        .mt-0 {
+        	margin-top: 0px !important;
+        }
+
+        hr {
+            background-color: black !important;
+        }
+    </style>
+@endsection
+
+@section('content')
+    <div class="container-fluid">
+        <div class="row">
+        	<div class="col-md-9">
+    			<div class="card">
+                    <div class="card-header card-header-primary">
+                        <h4 class="card-title">LAPORAN OPERASI DARAT</h4>
+                        <p class="card-category">-</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col">
+                                    <div class="form-group">
+                                        <label class="title h5">A. PERIHAL TUGAS</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <h6>1. Jenis Tugasan :</h6>
+                                        <h4>{{ $laporan->permohonan->penugasan[0]->kategori }} - {{ $laporan->permohonan->penugasan[0]->nama_penugasan }}</h4>
+                                    </div>
+                                    <div class="form-group">
+                                        <h6>2. Tarikh dan Masa Diterima :</h6>
+                                        <h4>{{ \Carbon\Carbon::parse($laporan->permohonan->tarikh_penugasan)->format('d F Y') }} / {{ $laporan->permohonan->masa_penugasan }}</h4>
+                                    </div>
+                                    <div class="form-group">
+                                        <h6>3. Nama Pemohon / Balai / Negeri :</h6>
+                                        <h4>{{ $laporan->permohonan->pemohon->roles[0]->display_name }} {{ $laporan->permohonan->pemohon->nama }} / {{ $laporan->permohonan->pemohon->negeris->negeri ?? '-' }}</h4>
+                                    </div>
+                                    <div class="form-group">
+                                        <h6>4. Lokasi Kejadian :</h6>
+                                        <h4>{{ $laporan->permohonan->lokasi[0]->lokasi }}</h4>
+                                    </div>
+                                    <div class="form-group"> <!-- 5. Keterangan Operasi -->
+                                        <h6>5. Keterangan Operasi :</h6>
+                                        <p>{{ $laporan->keterangan }}</p>
+                                    </div>
+                                    <hr>
+                                    <div class="form-group">
+                                        <label class="title h5">B. REPORT DETAILS :</label>
+                                    </div>
+                                    <div class="row pb-3">
+                                        <div class="col-md-12">
+                                            <div class="form-group"><!-- 7. Kenderaan Jentera Yang Digunakan : -->
+                                                <h6>1. Kenderaan Jentera Yang Digunakan :</h6>
+                                            </div>
+                                            <div class="col-md-12 pl-0 pr-0">
+                                                <div class="table-responsive">
+                                                    <table class="table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Bil.</th>
+                                                                <th>Jenis</th>
+                                                                <th>Kuantiti</th>
+                                                                <th>Catatan</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @foreach ($laporan->jentera as $index => $data)
+                                                            <tr>
+                                                                <td width="5%">{{ $index + 1 }}</td>
+                                                                <td width="30%">{{ $data->jenis }}</td>
+                                                                <td width="15%">{{ $data->kuantiti }}</td>
+                                                                <td width="55%">{{ $data->catatan }}</td>
+                                                            </tr>
+                                                            @endforeach
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row pb-3">
+                                        <div class="col-md-12">
+                                            <div class="form-group"><!-- 8. Penglibatan Pegawai : -->
+                                                <h6>2. Penglibatan Pegawai :</h6>
+                                            </div>
+                                            <div class="col-md-12 pl-0 pr-0">
+                                                <div class="table-responsive">
+                                                    <table class="table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Bil.</th>
+                                                                <th>Nama</th>
+                                                                <th>Tugas</th>
+                                                                <th>Catatan</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @foreach ($laporan->pegawai as $index => $data)
+                                                            <tr>
+                                                                <td width="5%">{{ $index + 1 }}</td>
+                                                                <td width="35%">{{ $data->nama }}</td>
+                                                                <td width="20%">{{ $data->tugas }}</td>
+                                                                <td width="40%">{{ $data->catatan }}</td>
+                                                            </tr>
+                                                            @endforeach
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="form-group">
+                                        <label class="title h5">C. BUTIRAN MANGSA (Jika Ada)</label>
+                                    </div>
+                                    <div class="row pb-3">
+                                        <div class="col-md-12">
+                                            <div class="col-md-12 pl-0 pr-0">
+                                                <div class="table-responsive">
+                                                    <table class="table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Bil.</th>
+                                                                <th>Nama</th>
+                                                                <th>Jantina</th>
+                                                                <th>Umur</th>
+                                                                <th>Catatan</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @foreach ($laporan->mangsa as $index => $data)
+                                                            <tr>
+                                                                <td width="5%">{{ $index + 1 }}</td>
+                                                                <td width="25%">{{ $data->nama }}</td>
+                                                                <td width="15%">{{ $data->jantina }}</td>
+                                                                <td width="10%">{{ $data->umur }}</td>
+                                                                <td width="45%">{{ $data->catatan }}</td>
+                                                            </tr>
+                                                            @endforeach
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="form-group">
+                                        <label class="title h5">D. PERALATAN YANG DIGUNAKAN :</label>
+                                    </div>
+                                    <div class="row pb-3">
+                                        <div class="col-md-12">
+                                            <div class="col-md-12 pl-0 pr-0">
+                                                <div class="table-responsive">
+                                                    <table class="table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Bil.</th>
+                                                                <th>Peralatan</th>
+                                                                <th>Kuantiti</th>
+                                                                <th>Catatan</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @foreach ($laporan->peralatan as $index => $data)
+                                                            <tr>
+                                                                <td width="5%">{{ $index + 1 }}</td>
+                                                                <td width="30%">{{ $data->peralatan }}</td>
+                                                                <td width="15%">{{ $data->kuantiti }}</td>
+                                                                <td width="55%">{{ $data->catatan }}</td>
+                                                            </tr>
+                                                            @endforeach
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+		        </div>
+	        </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Pengkalan</h6>
+                        <h4 class="card-subtitle mb-2 text-muted text-success">{{$laporan->permohonan->pengkalan->nama ?? '-' }}</h4>
+                        <h6 class="card-title">No. Rujukan</h6>
+                        <h4 class="card-subtitle mb-2 text-muted text-success">{{$laporan->permohonan->no_permohonan }}</h4>
+                        <h6 class="card-title">Tarikh</h6>
+                        <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($laporan->permohonan->tarikh_penugasan)->format('d F Y') }}</h4>
+                        <hr>
+                        @permission('update_laporan_udara')
+                        <a href="{{ route('laporan_darat.edit', $laporan->id) }}">
+                            <button type="button" class="btn btn-warning btn-block">KEMASKINI LAPORAN DARAT</button>
+                        </a>
+                        @endpermission
+                        <hr>
+                        @permission('papar_permohonan')            
+                        <a href="{{ route('permohonan.show', $laporan->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
+                        @endpermission
+                        @permission('papar_penugasan')
+                        <a href="{{ route('penugasan_pesawat.show', $laporan->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat</button></a>
+                        @endpermission
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Log</h6>
+                        <div class="text-center">
+                            <button class="btn btn-positive" id="logs">CETAK</button>
+                        </div>
+                        <br>
+                        @foreach ($logs as $log)
+                            <p>{{  \Carbon\Carbon::parse($log->created_at)->format('Y/m/d H:i') }}<br>
+                            <span class="text-muted">{{ $log->message }}  {{$log->user->current_role }} {{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
+                        @endforeach
+                    </div>
+                </div>            
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('scripts')
+{{ Html::script('material-pro/plugins/moment/moment.js') }}
+{{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
+<script>
+    $('#logs').click(function(){
+            var win = window.open("{{ route('permohonan.logs', $laporan->permohonan->id)}}");
+            if (win) {
+                //Browser has allowed it to be opened
+                win.focus();
+            } else {
+                //Browser has blocked it
+                alert('Please allow popups for this website');
+            }
+        });
+</script>
+@endsection

@@ -207,11 +207,17 @@ class PermissionTableSeeder extends Seeder
          //        'display_name' => 'Passenger Manifest - Padam',
          //        'description' => 'Passenger Manifest - Padam'
          //    ],
+            // [
+            //     'id' => 33,
+            //     'name' => 'selesai_permohonan',
+            //     'display_name' => 'Permohonan - Selesai',
+            //     'description' => 'Permohonan - Selesai'
+            // ],
             [
-                'id' => 33,
-                'name' => 'selesai_permohonan',
-                'display_name' => 'Permohonan - Selesai',
-                'description' => 'Permohonan - Selesai'
+                'id' => 34,
+                'name' => 'crew_brief',
+                'display_name' => 'Mission Brief - Crew',
+                'description' => 'Mission Brief - Crew'
             ]
         ];
 
