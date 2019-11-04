@@ -213,12 +213,18 @@ class PermissionTableSeeder extends Seeder
             //     'display_name' => 'Permohonan - Selesai',
             //     'description' => 'Permohonan - Selesai'
             // ],
+            // [
+            //     'id' => 34,
+            //     'name' => 'crew_brief',
+            //     'display_name' => 'Mission Brief - Crew',
+            //     'description' => 'Mission Brief - Crew'
+            // ]
             [
-                'id' => 34,
-                'name' => 'crew_brief',
-                'display_name' => 'Mission Brief - Crew',
-                'description' => 'Mission Brief - Crew'
-            ]
+                'id' => 35,
+                'name' => 'laporan_sortie',
+                'display_name' => 'Laporan Sortie',
+                'description' => 'Laporan Sortie'
+            ],
         ];
 
         foreach ($permission as $key => $value) {

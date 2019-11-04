@@ -100,7 +100,7 @@
                                 </div>
                                 <div class="form-group"> <!-- 10. Total Sortie -->
                                     <h6>10. Total Sortie :</h6>
-                                    <input type="text" class="form-control" name="sortie" value="{{ $brief->laporan_udara->sortie ?? '' }}">
+                                    <input type="number" class="form-control" name="sortie" value="{{ $brief->laporan_udara->sortie ?? '' }}">
                                 </div>
                             </div>
                         </div>

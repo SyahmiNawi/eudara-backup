@@ -14,22 +14,34 @@
 				</a>
 			</li>
 			@endpermission
-			@permission('create_permohonan')
-	      	<li class="nav-item">
-	        	<a class="nav-link" href="{{ route('permohonan.create') }}">
+			@if(Entrust::can('create_permohonan', true) || Entrust::can('papar_permohonan' ,true))
+			<li class="nav-item">
+	        	<a class="nav-link collapsed" data-toggle="collapse" href="#permohonan_pesawat" aria-expanded="false">
 	          		<i class="material-icons">flight_takeoff</i>
-	          	<p>Permohonan Pesawat</p>
-	        </a>
+	          		<p>Permohonan Pesawat <b class="caret"></b></p>
+	        	</a>
+	        	<div class="collapse ml-4" id="permohonan_pesawat" style="">
+	          		<ul class="nav">
+	          			@permission('create_permohonan')
+				      	<li class="nav-item">
+				        	<a class="nav-link" href="{{ route('permohonan.create') }}">
+				          		<i class="material-icons">flight_takeoff</i>
+				          	<p>Permohonan Baru</p>
+				        </a>
+				      	</li>
+				      	@endpermission
+						@permission('papar_permohonan')
+				      	<li class="nav-item">
+				        	<a class="nav-link" href="{{ route('permohonan.index') }}">
+				          		<i class="material-icons">flight_takeoff</i>
+					          	<p>Seranai Permohonan</p>
+					        </a>
+				      	</li>
+				      	@endpermission
+	         		</ul>
+	        	</div>
 	      	</li>
-	      	@endpermission
-			@permission('papar_permohonan')
-	      	<li class="nav-item">
-	        	<a class="nav-link" href="{{ route('permohonan.index') }}">
-	          		<i class="material-icons">flight_takeoff</i>
-		          	<p>Permohonan</p>
-		        </a>
-	      	</li>
-	      	@endpermission
+	      	@endif
 			@permission('papar_penugasan')
 	      	<li class="nav-item">
 	        	<a class="nav-link" href="{{ route('penugasan_pesawat.index')}}">
@@ -54,6 +66,7 @@
 	        	</a>
 	      	</li>
 	      	@endpermission
+	      	@if(Entrust::can('papar_laporan_udara', true) || Entrust::can('papar_laporan_darat' ,true))
 	      	<li class="nav-item">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan-operasi" aria-expanded="false">
 	          		<i class="material-icons">assessment</i>
@@ -78,7 +91,8 @@
 	         		 </ul>
 	        	</div>
 	      	</li>
-	      	@if(Entrust::can('laporan_jana', true) || Entrust::can('laporan_statistik' ,true) || Entrust::can('laporan_flying', true))
+	      	@endif
+	      	@if(Entrust::can('laporan_jana', true) || Entrust::can('laporan_statistik' ,true) || Entrust::can('laporan_flying', true) || Entrust::can('laporan_sortie', true))
 			<li class="nav-item">
 				<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->
 					<i class="material-icons">print</i>
@@ -97,6 +111,13 @@
 						<li class="nav-item">
 							<a class="nav-link" href="{{ route('laporan.statistik') }}">
 								<span class="sidebar-normal"><i class="material-icons">equalizer</i> Statistik </span>
+							</a>
+						</li>
+						@endpermission
+						@permission('laporan_sortie')
+						<li class="nav-item ">
+							<a class="nav-link" href="{{ route('laporan.sortie') }}">
+								<span class="sidebar-normal"><i class="material-icons">alarm</i> Sortie </span>
 							</a>
 						</li>
 						@endpermission
@@ -148,22 +169,34 @@
 	        	</div>
 	      	</li>
 	      	@endpermission
-			@permission('roles')
+	      	@if(Entrust::can('user', true) || Entrust::can('roles' ,true))
 	      	<li class="nav-item">
-	        	<a class="nav-link" href="{{ route('roles.index') }}">
+	        	<a class="nav-link collapsed" data-toggle="collapse" href="#pengguna" aria-expanded="false"> <!-- href="./tetapan.php" -->
 	          		<i class="material-icons">supervised_user_circle</i>
-	         		<p>Peranan & Akses</p>
-	        	</a>
-	      	</li>
-	      	@endpermission
-			@permission('user')
-	      	<li class="nav-item">
-	        	<a class="nav-link" href="{{ route('users.index') }}">
-	          		<i class="material-icons">supervised_user_circle</i>
-	         		<p>Pengguna</p>
-	        	</a>
-	      	</li>
-	      	@endpermission
+	          		<p>Pengguna <b class="caret"></b></p>
+	       		</a>
+	       		<div class="collapse ml-4" id="pengguna" style="">
+	          		<ul class="nav">
+				      	@permission('user')
+				      	<li class="nav-item">
+				        	<a class="nav-link" href="{{ route('users.index') }}">
+				          		<i class="material-icons">supervised_user_circle</i>
+				         		<p>Senarai Pengguna</p>
+				        	</a>
+				      	</li>
+				      	@endpermission
+						@permission('roles')
+				      	<li class="nav-item">
+				        	<a class="nav-link" href="{{ route('roles.index') }}">
+				          		<i class="material-icons">supervised_user_circle</i>
+				         		<p>Peranan & Akses</p>
+				        	</a>
+				      	</li>
+				      	@endpermission
+				     </ul>
+				</div>
+			</li>
+			@endif
 	      	<li class="nav-item">
 	        	<a class="nav-link btn-logout" href="./index.php">
 	          		<i class="material-icons">exit_to_app</i>

@@ -12,21 +12,25 @@ use Illuminate\Support\Carbon;
 use App\Models\Repository\RoleRepository;
 use App\Models\Repository\UserRepository;
 use App\Models\Repository\PermohonanRepository;
+use App\Models\Repository\LaporanUdaraRepository;
 
 class LaporanController extends Controller
 {
 	protected $role;
 	protected $user;
-	protected $permohonan;
+    protected $permohonan;
+	protected $udara;
 
     public function __construct(
     	RoleRepository $role,
     	PermohonanRepository $permohonan,
-    	UserRepository $user
+    	UserRepository $user,
+        LaporanUdaraRepository $udara
     ){
         $this->permohonan = $permohonan;
         $this->role = $role;
         $this->user = $user;
+        $this->udara = $udara;
     }
 
     function statistikData(Request $request)
@@ -103,6 +107,8 @@ class LaporanController extends Controller
     {
     	return view('laporan.statistik.index');
     }
+
+    
 
     public function flyingHour() 
     {
@@ -200,4 +206,92 @@ class LaporanController extends Controller
 
         return view('laporan.jana.index', compact('bases', 'pesawats', 'agensis', 'negeris'));
     }   
+
+    public function sortie()
+    {
+        return view('laporan.sortie.index');
+    }
+
+    public function sortieData(Request $request)
+    {
+        if($request->type == 1)
+        {
+            $sortie = $this->udara->getQuery()->whereHas('mission_brief.tugas_pesawat.penugasan_pesawat.permohonan', function($query3) use ($request){
+                $query3->whereMonth('tarikh_penugasan', '>=', $request->bulan_mula)->whereMonth('tarikh_penugasan', '<=', $request->bulan_akhir)->whereYear('tarikh_penugasan', $request->tahun);
+            })->get();;
+
+            $penugasans = [
+                ['name' => 'A1', 'value' => false, 'type' => 1],
+                ['name' => 'A2', 'value' => false, 'type' => 1],
+                ['name' => 'A3', 'value' => false, 'type' => 1],
+                ['name' => 'A4', 'value' => false, 'type' => 1],
+                ['name' => 'B1', 'value' => false, 'type' => 2],
+                ['name' => 'B2', 'value' => false, 'type' => 2],
+                ['name' => 'B3', 'value' => false, 'type' => 2],
+                ['name' => 'B4', 'value' => false, 'type' => 2],
+                ['name' => 'C1', 'value' => false, 'type' => 3],
+                ['name' => 'C2', 'value' => false, 'type' => 3],
+                ['name' => 'D1', 'value' => false, 'type' => 4],
+                ['name' => 'D2', 'value' => false, 'type' => 4],
+                ['name' => 'D3', 'value' => false, 'type' => 4],
+                ['name' => 'D4', 'value' => false, 'type' => 4],
+            ];
+
+            $months = [
+                ['month' => '01', 'name' => 'jan'],
+                ['month' => '02', 'name' => 'feb'],
+                ['month' => '03', 'name' => 'mac'],
+                ['month' => '04', 'name' => 'apr'],
+                ['month' => '05', 'name' => 'may'],
+                ['month' => '06', 'name' => 'jun'],
+                ['month' => '07', 'name' => 'jul'],
+                ['month' => '08', 'name' => 'aug'],
+                ['month' => '09', 'name' => 'sep'],
+                ['month' => '10', 'name' => 'oct'],
+                ['month' => '11', 'name' => 'nov'],
+                ['month' => '12', 'name' => 'dec'],
+            ];
+
+            $data = [];
+            foreach ($penugasans as $key => $fi) {
+                foreach ($months as $key2 => $mo) {
+                    $count = 0;
+                    foreach ($sortie as $key3 => $sort) {
+                        if($mo['month'] == $sort->month)
+                        {
+                            if($sort->kod_penugasan == $fi['name'])
+                            {
+                                $count = $count + $sort->sortie;
+                            }
+                        }
+                    }
+                    $data[$key]['name'] = $fi['name'];
+                    $data[$key]['name_small'] = strtolower($fi['name']);
+                    $data[$key]['type'] = $fi['type'];
+                    $data[$key]['month'][$mo['name']] = $count;
+                }
+            }
+
+            return $data;
+        } else {
+            $sortie = $this->udara->getQuery()->whereHas('mission_brief.tugas_pesawat.penugasan_pesawat.permohonan', function($query3) use ($request){
+                $query3->whereYear('tarikh_penugasan', '>=', $request->tahun_mula)->whereYear('tarikh_penugasan', '<=', $request->tahun_akhir);
+            })->get();
+
+            $months = [
+                ['month' => '01', 'name' => 'jan'],
+                ['month' => '02', 'name' => 'feb'],
+                ['month' => '03', 'name' => 'mac'],
+                ['month' => '04', 'name' => 'apr'],
+                ['month' => '05', 'name' => 'may'],
+                ['month' => '06', 'name' => 'jun'],
+                ['month' => '07', 'name' => 'jul'],
+                ['month' => '08', 'name' => 'aug'],
+                ['month' => '09', 'name' => 'sep'],
+                ['month' => '10', 'name' => 'oct'],
+                ['month' => '11', 'name' => 'nov'],
+                ['month' => '12', 'name' => 'dec'],
+            ];
+        }
+    }
 }

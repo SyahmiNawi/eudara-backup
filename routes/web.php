@@ -125,6 +125,8 @@ Route::middleware('auth')->group(function() {
         Route::get('flying_hour/ajax', 'LaporanController@flyingData')->name('ajax.laporan.flying')->middleware(['permission:laporan_flying']);
         Route::get('jana', 'LaporanController@jana')->name('laporan.jana')->middleware(['permission:laporan_jana']);
         Route::post('jana/ajax', 'LaporanController@janaData')->name('ajax.laporan.jana')->middleware(['permission:laporan_jana']);
+        Route::get('sortie', 'LaporanController@sortie')->name('laporan.sortie')->middleware(['permission:laporan_sortie']);;
+        Route::post('sortie/ajax', 'LaporanController@sortieData')->name('ajax.laporan.sortie')->middleware(['permission:laporan_sortie']);;
     });
 
     Route::prefix('scheduler')->group(function () {
