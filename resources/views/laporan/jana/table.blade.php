@@ -20,8 +20,8 @@
 				</tr>
 			</thead>
 			<tbody>
+				@foreach ($permohonan as $index => $mohon)
 				<tr>
-					@foreach ($permohonan as $index => $mohon)
 						<td>{{ $index + 1 }}</td>
 						<td>{{ \Carbon\Carbon::parse($mohon->tarikh_penugasan )->format('d/m/Y') }}<br>{{ $mohon->no_permohonan }}</td>
 						<td>{{ $mohon->pengkalan->nama ?? '-' }}</td>
@@ -68,8 +68,8 @@
 						</td>
 						<td>{{ \Carbon\Carbon::parse($mohon->created_at)->format('d/m/Y')  }}</td>
 						<td>{{ $mohon->peraku->current_role ?? '-' }}</td>
-					@endforeach
 				</tr>
+				@endforeach
 			</tbody>
 		</table>
 	</div>
