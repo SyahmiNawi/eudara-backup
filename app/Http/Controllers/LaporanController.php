@@ -132,12 +132,12 @@ class LaporanController extends Controller
     		'laporan_udara.mission_brief.tugas_pesawat.pesawat'
     	)->where('user_id', $request->id);
 
-    	if($request->start != '' & $request->end != '')
+    	if($request->start != '' && $request->end != '')
     	{
     		$records = $records->whereBetween('mission_date', [$start, $end]);
-    	} elseif ($request->start != '' & $request->end == '') {
+    	} elseif ($request->start != '' && $request->end == '') {
     		$records = $records->whereDate('mission_date','>=',$start);
-    	} elseif ($request->start == '' & $request->end != '') {
+    	} elseif ($request->start == '' && $request->end != '') {
     		$records = $records->whereDate('mission_date','<=',$end);
     	} 
 
@@ -148,14 +148,16 @@ class LaporanController extends Controller
 
     public function janaData(Request $request)
     {
+        $start = Carbon::parse($request->start);
+        $end = Carbon::parse($request->end);
         $permohonan = $this->permohonan->getQuery()->where('status', 4)->has('penugasan_pesawat.pesawat');
 
-        if($request->start != null & $request->end != null)
+        if($request->start != null && $request->end != null)
         {
             $permohonan = $permohonan->whereBetween('tarikh_penugasan', [$start, $end]);
-        } elseif ($request->start != null & $request->end == null) {
+        } elseif ($request->start != null && $request->end == null) {
             $permohonan = $permohonan->whereDate('tarikh_penugasan','>=',$start);
-        } elseif ($request->start == null & $request->end != null) {
+        } elseif ($request->start == null && $request->end != null) {
             $permohonan = $permohonan->whereDate('tarikh_penugasan','<=',$end);
         }
 
@@ -292,6 +294,30 @@ class LaporanController extends Controller
                 ['month' => '11', 'name' => 'nov'],
                 ['month' => '12', 'name' => 'dec'],
             ];
+
+            $year = [];
+
+            for ($i=$request->tahun_mula; $i <= $request->tahun_akhir ; $i++) { 
+                array_push($year, (int)$i);
+            }
+
+            $data = [];
+            foreach ($year as $key => $y) {
+                foreach ($months as $key2 => $m) {
+                    $count = 0;
+                    foreach ($sortie as $key3 => $sort) {
+                        if($m['month'] == $sort->month && $y == $sort->year)
+                        {
+                            $count = $count + $sort->sortie;
+                        }
+                    }
+                    // $data[$y][$m['name']] = $count;
+                    $data[$key]['year'] = $y;
+                    $data[$key]['data'][$m['name']] = $count;
+                }
+            }
+
+            return $data;
         }
     }
 }

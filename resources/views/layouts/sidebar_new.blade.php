@@ -34,7 +34,7 @@
 				      	<li class="nav-item">
 				        	<a class="nav-link" href="{{ route('permohonan.index') }}">
 				          		<i class="material-icons">flight_takeoff</i>
-					          	<p>Seranai Permohonan</p>
+					          	<p>Senarai Permohonan</p>
 					        </a>
 				      	</li>
 				      	@endpermission
