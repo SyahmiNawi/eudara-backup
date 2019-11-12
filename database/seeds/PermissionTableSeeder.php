@@ -12,7 +12,7 @@ class PermissionTableSeeder extends Seeder
      */
     public function run()
     {
-        // \DB::table('permissions')->delete();
+        \DB::table('permissions')->delete();
 
         $permission = [
         	[
