@@ -8,7 +8,6 @@
                 <input id="no_kp"  placeholder="No. Kad Pengenalan - contoh : 123456789012" type="text" class="form-control" name="no_kp" value="{{ old('email') }}" required autofocus>
                 <input id="password" placeholder="Kata Laluan" type="password" class="form-control" name="password" required>
                 <input type="checkbox" id="rememberMe"/>
-                <label for="rememberMe"></label><span>Ingat saya</span>
                 <button type="submit" class="btn btn-primary">Log Masuk</button>
                 <a href="{{ route('password.request') }}">Lupa katalaluan? </a>
             </form>
