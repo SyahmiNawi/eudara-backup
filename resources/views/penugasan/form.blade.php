@@ -51,7 +51,7 @@
 							</div>
 							<div class="col-md-12">
                                  <div class="form-group">
-                                    <h4 class="title">2. Pesawat</h4>
+                                    <h4 class="title">2. Pesawat<span class="red">*</span></h4>
                                 </div>
                             </div>
 							<div class="col-md-12" id="pesawat_section">
