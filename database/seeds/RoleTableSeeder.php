@@ -194,5 +194,15 @@ class RoleTableSeeder extends Seeder
             'created_at' => date('Y-m-d'),
             'updated_at' => date('Y-m-d'),
         ]);
+
+         Role::create([
+            'id' => 19,
+            'name' => 'penyelia_paskub',
+            'display_name' => 'Penyelia PASKUB',
+            'supervisor_id' => null,
+            'description' => 'Penyelia PASKUB',
+            'created_at' => date('Y-m-d'),
+            'updated_at' => date('Y-m-d'),
+        ]);
     }
 }

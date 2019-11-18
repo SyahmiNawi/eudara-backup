@@ -15,10 +15,15 @@
             Permohonan telah selesai, anda dikehendaki untum membuat laporan, laporan boleh dibuat dibawah :
             <br>
             <br>
-            <a href="{{ route('laporan_udara.show', $id) }}" class="btn btn-success" target="_blank" style="text-decoration: none;
+            @if ($type == 1)
+                <a href="{{ route('laporan_udara.show', $id) }}" class="btn btn-success" target="_blank" style="text-decoration: none;
 color: white;">Laporan Udara</a>
-            <a href="#" class="btn btn-success" target="_blank" style="text-decoration: none;
-color: white;">Laporan Darat</a>
+                
+            @endif
+            @if ($type == 2)
+                <a href="{{ route('laporan_darat.show', $permohonan->id) }}" class="btn btn-success" target="_blank" style="text-decoration: none;
+    color: white;">Laporan Darat</a>
+            @endif
         </div>
     </div>
 @endsection

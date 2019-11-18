@@ -3,7 +3,6 @@
         <thead class="text-primary">
             <tr>
             	<th>Tarikh</th>
-            	<th>Jenis</th>
                 <th>Masa</th>
                 <th>Lokasi/Route</th>
                 <th>Pax/Freight</th>
@@ -16,9 +15,6 @@
 						<input type="text" class="form-control serialize-input tarikh_departure" placeholder="dd-mm-yyy" name="tarikh_departure[]" value="{{ $data->tarikh ?? '' }}">
 					</div>
 				</td>
-				<td>
-            		<span>Departure</span>
-            	</td>
             	<td>
             		<div class="form-group mt-0">
 						<input class="form-control masa_departure" type="text" placeholder="D/O" name="departure_do[]" value="{{ $data->departure_do ?? '' }}">
@@ -35,9 +31,6 @@
             	</td>
             </tr>
             <tr>
-            	<td>
-            		<span>Arrival</span>
-            	</td>
             	<td>
             		<div class="form-group mt-0">
 						<input class="form-control masa_departure" type="text" placeholder="D/O"  name="arrival_do[]" value="{{ $data->arrival_do ?? '' }}">

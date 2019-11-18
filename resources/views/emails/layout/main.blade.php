@@ -449,7 +449,7 @@
 <header>
     <div id="title"><br><br>
         <div class="company-logo">
-            <img src="https://i.imgur.com/O2ZGz81.png"/>
+            <img style="width: 200px;" src="https://i.imgur.com/O2ZGz81.png"/>
         </div>
     </div>
 </header>

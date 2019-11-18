@@ -7,7 +7,7 @@
 	<div class="sidebar-wrapper">
 	    <ul class="nav">
 	    	@permission('dashboard')
-			<li class="nav-item">
+			<li class="nav-item {{ (request()->is('/')) ? 'active' : '' }}">
 				<a class="nav-link" href="{{ route('dashboard.index') }}">
 				 	<i class="material-icons">dashboard</i>
 				  	<p>Terkini</p>
@@ -15,7 +15,7 @@
 			</li>
 			@endpermission
 			@if(Entrust::can('create_permohonan', true) || Entrust::can('papar_permohonan' ,true))
-			<li class="nav-item">
+			<li class="nav-item {{ (request()->is('permohonan/create')) ? 'active' : '' || (request()->is('permohonan')) ? 'active' : '' }}">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#permohonan_pesawat" aria-expanded="false">
 	          		<i class="material-icons">flight_takeoff</i>
 	          		<p>Permohonan Pesawat <b class="caret"></b></p>
@@ -23,7 +23,7 @@
 	        	<div class="collapse ml-4" id="permohonan_pesawat" style="">
 	          		<ul class="nav">
 	          			@permission('create_permohonan')
-				      	<li class="nav-item">
+				      	<li class="nav-item {{ (request()->is('permohonan/create')) ? 'active' : '' }}">
 				        	<a class="nav-link" href="{{ route('permohonan.create') }}">
 				          		<i class="material-icons">flight_takeoff</i>
 				          	<p>Permohonan Baru</p>
@@ -31,7 +31,7 @@
 				      	</li>
 				      	@endpermission
 						@permission('papar_permohonan')
-				      	<li class="nav-item">
+				      	<li class="nav-item {{ (request()->is('permohonan')) ? 'active' : '' }}">
 				        	<a class="nav-link" href="{{ route('permohonan.index') }}">
 				          		<i class="material-icons">flight_takeoff</i>
 					          	<p>Senarai Permohonan</p>
@@ -43,7 +43,7 @@
 	      	</li>
 	      	@endif
 			@permission('papar_penugasan')
-	      	<li class="nav-item">
+	      	<li class="nav-item {{ (request()->is('penugasan_pesawat')) ? 'active' : '' }}">
 	        	<a class="nav-link" href="{{ route('penugasan_pesawat.index')}}">
 	          		<i class="material-icons">content_paste</i>
 	          		<p>Penugasan Pesawat</p>
@@ -51,7 +51,7 @@
 	      	</li>
 	      	@endpermission
 			@permission('papar_brief')
-	      	<li class="nav-item">
+	      	<li class="nav-item {{ (request()->is('mission_brief')) ? 'active' : '' }}">
 	        	<a class="nav-link" href="{{ route('mission_brief.index') }}">
 	          		<i class="material-icons">assignment</i>
 	          		<p>Mission Brief</p>
@@ -59,7 +59,7 @@
 	      	</li>
 	      	@endpermission
 	      	@permission('maklumbalas')
-	      	<li class="nav-item">
+	      	<li class="nav-item {{ (request()->is('maklumbalas')) ? 'active' : '' }}">
 	        	<a class="nav-link" href="{{ route('maklumbalas.index') }}">
 	          		<i class="material-icons">question_answer</i>
 	          		<p>Maklumbalas</p>
@@ -67,7 +67,7 @@
 	      	</li>
 	      	@endpermission
 	      	@if(Entrust::can('papar_laporan_udara', true) || Entrust::can('papar_laporan_darat' ,true))
-	      	<li class="nav-item">
+	      	<li class="nav-item {{ (request()->is('laporan_udara')) ? 'active' : '' || (request()->is('laporan_darat')) ? 'active' : '' }}">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan-operasi" aria-expanded="false">
 	          		<i class="material-icons">assessment</i>
 	          		<p>Laporan Operasi <b class="caret"></b></p>
@@ -75,14 +75,14 @@
 	        	<div class="collapse ml-4" id="laporan-operasi" style="">
 	          		<ul class="nav">
 	          			@permission('papar_laporan_udara')
-	            		<li class="nav-item">
+	            		<li class="nav-item {{ (request()->is('laporan_udara')) ? 'active' : '' }}">
 	              			<a class="nav-link" href="{{ route('laporan_udara.index') }}">
 	                			<span class="sidebar-normal"><i class="material-icons">wb_cloudy</i> Udara </span>
 	              			</a>
 	            		</li>
 	            		@endpermission
 		            	@permission('papar_laporan_darat')
-	            		<li class="nav-item">
+	            		<li class="nav-item {{ (request()->is('laporan_darat')) ? 'active' : '' }}">
 	              			<a class="nav-link" href="{{ route('laporan_darat.index') }}">
 	                			<span class="sidebar-normal"><i class="material-icons">landscape</i> Darat </span>
 	              			</a>
@@ -93,7 +93,14 @@
 	      	</li>
 	      	@endif
 	      	@if(Entrust::can('laporan_jana', true) || Entrust::can('laporan_statistik' ,true) || Entrust::can('laporan_flying', true) || Entrust::can('laporan_sortie', true))
-			<li class="nav-item">
+			<li class="nav-item
+				{{ 	(request()->is('laporan/jana')) ? 'active' : '' ||
+					(request()->is('laporan/statistik')) ? 'active' : '' ||
+					(request()->is('laporan/sortie')) ? 'active' : '' ||
+					(request()->is('laporan/flying')) ? 'active' : '' ||
+					(request()->is('laporan/flying_hour')) ? 'active' : ''
+				}}
+			">
 				<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->
 					<i class="material-icons">print</i>
 					<p>Laporan <b class="caret"></b></p>
@@ -101,30 +108,37 @@
 				<div class="collapse ml-4" id="laporan" style="">
 					<ul class="nav">
 						@permission('laporan_jana')
-						<li class="nav-item">
+						<li class="nav-item {{ (request()->is('laporan/jana')) ? 'active' : '' }}">
 							<a class="nav-link" href="{{ route('laporan.jana') }}">
 								<span class="sidebar-normal"><i class="material-icons">work</i> Jana </span>
 							</a>
 						</li>
 						@endpermission
 						@permission('laporan_statistik')
-						<li class="nav-item">
+						<li class="nav-item {{ (request()->is('laporan/statistik')) ? 'active' : '' }}">
 							<a class="nav-link" href="{{ route('laporan.statistik') }}">
 								<span class="sidebar-normal"><i class="material-icons">equalizer</i> Statistik </span>
 							</a>
 						</li>
 						@endpermission
 						@permission('laporan_sortie')
-						<li class="nav-item ">
+						<li class="nav-item {{ (request()->is('laporan/sortie')) ? 'active' : '' }}">
 							<a class="nav-link" href="{{ route('laporan.sortie') }}">
 								<span class="sidebar-normal"><i class="material-icons">alarm</i> Sortie </span>
 							</a>
 						</li>
 						@endpermission
 						@permission('laporan_flying')
-						<li class="nav-item ">
+						<li class="nav-item {{ (request()->is('laporan/flying')) ? 'active' : '' }}">
+							<a class="nav-link" href="{{ route('laporan.fly') }}">
+								<span class="sidebar-normal"><i class="material-icons">flight_takeoff</i>Flying Hours </span>
+							</a>
+						</li>
+						@endpermission
+						@permission('laporan_flying')
+						<li class="nav-item {{ (request()->is('laporan/flying_hour')) ? 'active' : '' }}">
 							<a class="nav-link" href="{{ route('laporan.flying_hour') }}">
-								<span class="sidebar-normal"><i class="material-icons">alarm</i> Flying hours </span>
+								<span class="sidebar-normal"><i class="material-icons">flight_takeoff</i> Crew Flying Hours </span>
 							</a>
 						</li>
 						@endpermission
@@ -133,34 +147,41 @@
 			</li>
 			@endif
 			@permission('tetapan')
-	      	<li class="nav-item">
+	      	<li class="nav-item
+				{{ 	(request()->is('jawatan')) ? 'active' : '' ||
+					(request()->is('agensi')) ? 'active' : '' ||
+					(request()->is('gred')) ? 'active' : '' ||
+					(request()->is('pengkalan')) ? 'active' : '' ||
+					(request()->is('negeri')) ? 'active' : ''
+				}}
+	      	">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#tetapan" aria-expanded="false"> <!-- href="./tetapan.php" -->
 	          		<i class="material-icons">print</i>
 	          		<p>Tetapan <b class="caret"></b></p>
 	       		</a>
 	       		<div class="collapse ml-4" id="tetapan" style="">
-	          		<ul class="nav">
+	          		<ul class="nav {{ (request()->is('jawatan')) ? 'active' : '' }}">
 		            	<li class="nav-item">
 		              		<a class="nav-link" href="{{ route('jawatan.index') }}">
 		                		<span class="sidebar-normal"><i class="material-icons">work</i> Jawatan </span>
 		              		</a>
 		            	</li>
-		            	<li class="nav-item">
+		            	<li class="nav-item {{ (request()->is('agensi')) ? 'active' : '' }}">
 		              		<a class="nav-link" href="{{ route('agensi.index') }}">
 		                		<span class="sidebar-normal"><i class="material-icons">work</i> Agensi </span>
 		              		</a>
 		            	</li>
-		            	<li class="nav-item">
+		            	<li class="nav-item {{ (request()->is('negeri')) ? 'active' : '' }}">
 		              		<a class="nav-link" href="{{ route('gred.index') }}">
 		                		<span class="sidebar-normal"><i class="material-icons">work</i> Gred </span>
 		              		</a>
 		            	</li>
-		            	<li class="nav-item">
+		            	<li class="nav-item {{ (request()->is('pengkalan')) ? 'active' : '' }}">
 		              		<a class="nav-link" href="{{ route('pengkalan.index') }}">
 		                		<span class="sidebar-normal"><i class="material-icons">work</i> Pengkalan </span>
 		              		</a>
 		            	</li>
-		            	<li class="nav-item">
+		            	<li class="nav-item {{ (request()->is('negeri')) ? 'active' : '' }}">
 		              		<a class="nav-link" href="{{ route('negeri.index') }}">
 		                		<span class="sidebar-normal"><i class="material-icons">work</i> Negeri </span>
 		              		</a>
@@ -170,7 +191,11 @@
 	      	</li>
 	      	@endpermission
 	      	@if(Entrust::can('user', true) || Entrust::can('roles' ,true))
-	      	<li class="nav-item">
+	      	<li class="nav-item
+				{{ 	(request()->is('users')) ? 'active' : '' ||
+					(request()->is('roles')) ? 'active' : ''
+				}}
+	      	">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#pengguna" aria-expanded="false"> <!-- href="./tetapan.php" -->
 	          		<i class="material-icons">supervised_user_circle</i>
 	          		<p>Pengguna <b class="caret"></b></p>
@@ -178,7 +203,7 @@
 	       		<div class="collapse ml-4" id="pengguna" style="">
 	          		<ul class="nav">
 				      	@permission('user')
-				      	<li class="nav-item">
+				      	<li class="nav-item {{ (request()->is('users')) ? 'active' : '' }}">
 				        	<a class="nav-link" href="{{ route('users.index') }}">
 				          		<i class="material-icons">supervised_user_circle</i>
 				         		<p>Senarai Pengguna</p>
@@ -186,7 +211,7 @@
 				      	</li>
 				      	@endpermission
 						@permission('roles')
-				      	<li class="nav-item">
+				      	<li class="nav-item {{ (request()->is('roles')) ? 'active' : '' }}">
 				        	<a class="nav-link" href="{{ route('roles.index') }}">
 				          		<i class="material-icons">supervised_user_circle</i>
 				         		<p>Peranan & Akses</p>
@@ -197,6 +222,12 @@
 				</div>
 			</li>
 			@endif
+			<li class="nav-item {{ (request()->is('profil*')) ? 'active' : '' }}">
+	        	<a class="nav-link" href="{{ route('profil.index') }}">
+	          		<i class="material-icons">supervised_user_circle</i>
+	         		<p>Profil</p>
+	        	</a>
+	      	</li>
 	      	<li class="nav-item">
 	        	<a class="nav-link btn-logout" href="./index.php">
 	          		<i class="material-icons">exit_to_app</i>

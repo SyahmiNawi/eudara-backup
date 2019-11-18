@@ -83,7 +83,8 @@ class PenugasanPesawatController extends Controller
     public function store(PenugasanRequest $request)
     {
         $penugasan_pesawat = PenugasanPesawat::create([
-            'permohonan_id' => $request->route('id')
+            'permohonan_id' => $request->route('id'),
+            'laporan_darat' => $request->laporan_darat ? 1 : 0
         ]);
 
         if($request->pesawat)
@@ -220,6 +221,13 @@ class PenugasanPesawatController extends Controller
     public function update(PenugasanRequest $request, $id)
     {
         $penugasan_pesawat = $this->penugasan_pesawat->find($id);
+        if($request->laporan_darat)
+        {
+            $this->penugasan_pesawat->update($id, ['laporan_darat' => 1]);
+        } else {
+            $this->penugasan_pesawat->update($id, ['laporan_darat' => 0]);
+        }
+
 
         if($request->pesawat)
         {

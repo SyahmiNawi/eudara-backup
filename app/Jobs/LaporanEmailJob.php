@@ -18,17 +18,19 @@ class LaporanEmailJob implements ShouldQueue
     protected $user;
     protected $message;
     protected $id;
+    protected $type;
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct($permohonan, $user, $message, $id)
+    public function __construct($permohonan, $user, $message, $id, $type)
     {
         $this->permohonan = $permohonan;
         $this->user = $user;
         $this->message = $message;
         $this->id = $id;
+        $this->type = $type;
     }
 
     /**
@@ -42,7 +44,8 @@ class LaporanEmailJob implements ShouldQueue
             $this->permohonan,
             $this->user,
             $this->message,
-            $this->id
+            $this->id,
+            $this->type
         ));
     }
 }

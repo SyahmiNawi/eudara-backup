@@ -27,7 +27,8 @@ class NegeriSeeder extends Seeder
         	['negeri' => 'Serawak', 'id' => 11],
         	['negeri' => 'Selangor', 'id' => 12],
         	['negeri' => 'Terengganu', 'id' => 13],
-        	['negeri' => 'Wilayah Persekutuan', 'id' => 14]
+            ['negeri' => 'Wilayah Persekutuan', 'id' => 14],
+        	['negeri' => 'Ibu Pejabat', 'id' => 15]
         ];
 
         foreach ($negeri as $key => $value) {

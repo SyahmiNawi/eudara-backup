@@ -28,17 +28,20 @@ class DashboardController extends Controller
             return $this->permohonan->jsGrid($request);
         }
 
+
+        $month = Carbon::now()->format('m');
+        $year = Carbon::now()->format('Y');
         $user = Auth::user();
         if ($user->roles[0]->name == 'pgo' || $user->roles[0]->name == 'ppo') {
-            $data['baru'] = $this->permohonan->getQuery()->where('pemohon_id', $user->id)->where('status', 0)->count();
-            $data['proses'] = $this->permohonan->getQuery()->where('pemohon_id', $user->id)->whereIn('status', [1,2])->count();
-            $data['lulus'] = $this->permohonan->getQuery()->where('pemohon_id', $user->id)->whereIn('status', [3,4])->count();
-            $data['batal'] = $this->permohonan->getQuery()->where('pemohon_id', $user->id)->whereIn('status', [5,6,7,9])->count();
+            $data['baru'] = $this->permohonan->getQuery()->where('pemohon_id', $user->id)->where('status', 0)->whereMonth('tarikh_penugasan', $month)->whereYear('tarikh_penugasan', $year)->count();
+            $data['proses'] = $this->permohonan->getQuery()->where('pemohon_id', $user->id)->whereIn('status', [1,2])->whereMonth('tarikh_penugasan', $month)->whereYear('tarikh_penugasan', $year)->count();
+            $data['lulus'] = $this->permohonan->getQuery()->where('pemohon_id', $user->id)->whereIn('status', [3,4])->whereMonth('tarikh_penugasan', $month)->whereYear('tarikh_penugasan', $year)->count();
+            $data['batal'] = $this->permohonan->getQuery()->where('pemohon_id', $user->id)->whereIn('status', [5,6,7,9])->whereMonth('tarikh_penugasan', $month)->whereYear('tarikh_penugasan', $year)->count();
         } else {
-        	$data['baru'] = $this->permohonan->getQuery()->where('status', 0)->count();
-        	$data['proses'] = $this->permohonan->getQuery()->whereIn('status', [1,2])->count();
-        	$data['lulus'] = $this->permohonan->getQuery()->whereIn('status', [3,4])->count();
-        	$data['batal'] = $this->permohonan->getQuery()->whereIn('status', [5,6,7,9])->count();
+        	$data['baru'] = $this->permohonan->getQuery()->where('status', 0)->whereMonth('tarikh_penugasan', $month)->whereYear('tarikh_penugasan', $year)->count();
+        	$data['proses'] = $this->permohonan->getQuery()->whereIn('status', [1,2])->whereMonth('tarikh_penugasan', $month)->whereYear('tarikh_penugasan', $year)->count();
+        	$data['lulus'] = $this->permohonan->getQuery()->whereIn('status', [3,4])->whereMonth('tarikh_penugasan', $month)->whereYear('tarikh_penugasan', $year)->count();
+        	$data['batal'] = $this->permohonan->getQuery()->whereIn('status', [5,6,7,9])->whereMonth('tarikh_penugasan', $month)->whereYear('tarikh_penugasan', $year)->count();
         }
 
 

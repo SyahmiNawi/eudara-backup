@@ -6,6 +6,10 @@
         .select-control {
             height: 36px !important;
         }
+
+        .red {
+            color: red;
+        }
     </style>
 @endsection
 
@@ -32,13 +36,13 @@
                                 </div>
                                 <div class="col">
                                     <div class="form-group">
-                                        <label for="agensi_id" class="title">Agensi/Bahagian</label>
+                                        <label for="agensi_id" class="title">Agensi/Bahagian<span class="red">*</span></label>
                                         {!! Form::select('agensi_id', isset($agensis) ? $agensis : [], isset($permohonan->agensi_id) ? $permohonan->agensi_id : null, ['class' => 'form-control serialize-input', 'id' => 'agensi_id', 'title' => 'Please Select Agensi', 'required' => 'required']) !!}
                                     </div>
                                 </div>
                                 <div class="col">
                                     <div class="form-group">
-                                        <label>Negeri</label>
+                                        <label>Negeri<span class="red">*</span></label>
                                         {!! Form::select('negeri_id', isset($negeris) ? $negeris : [], isset($permohonan->negeri_id) ? $permohonan->negeri_id : null, ['class' => 'form-control serialize-input', 'id' => 'negeri_id', 'title' => 'Please Select Negeri', 'required' => 'required']) !!}
                                     </div>
                                 </div>
@@ -47,7 +51,7 @@
                             <div class="row"> <!-- Jenis Penugasan -->
                                 <div class="col-md-12">
                                      <div class="form-group">
-                                      <h4 class="title">2. Jenis Penugasan</h4>
+                                      <h4 class="title">2. Jenis Penugasan<span class="red">*</span></h4>
                                     </div>
                                 </div>
                                 <div class="col-md-12" id="penugasan_section">
@@ -95,7 +99,7 @@
                             <br>
                             <div class="row"> <!-- Keterangan Penugasan -->
                                 <div class="col-md-12">
-                                    <h4 class="title" for="keterangan_penugasan">6. Keterangan Penugasan</h4>
+                                    <h4 class="title" for="keterangan_penugasan">6. Keterangan Penugasan<span class="red">*</span></h4>
                                 </div>
                                 <div class="col-md-12">
                                     <div class="form-group">
@@ -106,7 +110,7 @@
                             <br>
                             <div class="row"><!-- Lokasi / Destinasi Penugasan -->
                                 <div class="col-md-12">
-                                    <h4 class="title">7. Lokasi / Destinasi Penugasan:</h4>
+                                    <h4 class="title">7. Lokasi / Destinasi Penugasan<span class="red">*</span></h4>
                                 </div>
                                 <div class="col-md-12"  id="lokasi_section">
                                     
@@ -125,13 +129,13 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label class="title">Tarikh Penugasan</label>
+                                                <label class="title">Tarikh Penugasan<span class="red">*</span></label>
                                                 <input type="text" name="tarikh_penugasan" class="form-control serialize-input" id="tarikh_penugasan" required="required" value="{{ isset($permohonan) ? \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('d-m-Y') : ''}}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label class="title">Masa Penugasan</label>
+                                                <label class="title">Masa Penugasan<span class="red">*</span></label>
                                                 {!! Form::text('masa_penugasan', null, ['class' => 'form-control serialize-input', 'id' => 'masa_penugasan', 'required' => 'required']) !!}
                                             </div>
                                         </div>
@@ -241,6 +245,13 @@
             addPenugasan(0);
             addLokasi(0);
         }
+
+        $('#agensi_id').change(function () {
+            if($(this).val() == 3)
+            {
+                $('#negeri_id').val(15)
+            }
+        });
 
         $('#tarikh_penugasan').bootstrapMaterialDatePicker({
                 format: 'DD-MM-YYYY',

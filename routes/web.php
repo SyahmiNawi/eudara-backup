@@ -21,6 +21,10 @@ Route::middleware('auth')->group(function() {
 		return redirect()->route('dashboard.index');
 	});
 
+    Route::get('profil', 'ProfilController@index')->name('profil.index');
+    Route::get('profil/password', 'ProfilController@password')->name('profil.password');
+    Route::patch('profil/password', 'ProfilController@updatePassword')->name('profile.password.update');
+
     Route::get('/', 'DashboardController@index')->name('dashboard.index')->middleware(['permission:dashboard']);  
 
     Route::resource('gred', 'GredController')->middleware(['permission:tetapan']);
@@ -127,6 +131,8 @@ Route::middleware('auth')->group(function() {
         Route::post('jana/ajax', 'LaporanController@janaData')->name('ajax.laporan.jana')->middleware(['permission:laporan_jana']);
         Route::get('sortie', 'LaporanController@sortie')->name('laporan.sortie')->middleware(['permission:laporan_sortie']);;
         Route::post('sortie/ajax', 'LaporanController@sortieData')->name('ajax.laporan.sortie')->middleware(['permission:laporan_sortie']);;
+        Route::get('flying', 'LaporanController@fly')->name('laporan.fly')->middleware(['permission:laporan_flying']);;
+        Route::post('flying/ajax', 'LaporanController@flyData')->name('ajax.laporan.fly')->middleware(['permission:laporan_flying']);;
     });
 
     Route::prefix('scheduler')->group(function () {

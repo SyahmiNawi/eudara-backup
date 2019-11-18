@@ -14,7 +14,8 @@
     <div class="container-fluid">
     	<div class="row">
     		@php
-    			$month = \Carbon\Carbon::now()->format('F')
+                $month = \Carbon\Carbon::now()->format('F');
+    			$year = \Carbon\Carbon::now()->format('Y');
     		@endphp
     		<div class="col-xl-3 col-lg-6 col-md-6 col-sm-6">
     			<div class="card card-stats">
@@ -27,7 +28,7 @@
     				</div>
     				<div class="card-footer">
     					<div class="stats">
-    						<i class="material-icons">date_range</i> Bagi bulan {{ $month }}
+    						<i class="material-icons">date_range</i> Bagi bulan {{ $month }} {{ $year }}
     					</div>
     				</div>
     			</div>
@@ -43,7 +44,7 @@
     				</div>
     				<div class="card-footer">
     					<div class="stats">
-    						<i class="material-icons">date_range</i> Bagi bulan {{ $month }}
+    						<i class="material-icons">date_range</i> Bagi bulan {{ $month }} {{ $year }}
     					</div>
     				</div>
     			</div>
@@ -59,7 +60,7 @@
     				</div>
     				<div class="card-footer">
     					<div class="stats">
-    						<i class="material-icons">date_range</i> Bagi bulan {{ $month }}
+    						<i class="material-icons">date_range</i> Bagi bulan {{ $month }} {{ $year }}
     					</div>
     				</div>
     			</div>
@@ -75,7 +76,7 @@
     				</div>
     				<div class="card-footer">
     					<div class="stats">
-    						<i class="material-icons">update</i> Bagi bulan {{ $month }}
+    						<i class="material-icons">update</i> Bagi bulan {{ $month }} {{ $year }}
     					</div>
     				</div>
     			</div>

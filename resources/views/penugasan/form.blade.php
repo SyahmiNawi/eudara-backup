@@ -10,6 +10,10 @@
         .mt-0 {
         	margin-top: 0px !important;
         }
+
+        .red {
+            color: red;
+        }
     </style>
 @endsection
 
@@ -34,6 +38,16 @@
 							<div class="col-md-12">
 								<h4>1. Jenis Penugasan</h4>
 								<h3>{{ $permohonan->penugasan[0]->kategori }} - {{ $permohonan->penugasan[0]->nama_penugasan }}</h3>
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input" type="checkbox" name="laporan_darat" {{ isset($penugasan_pesawat) ? $penugasan_pesawat->laporan_darat == 1 ? 'checked' : '' : '' }}>
+                                        Perlukan Laporan Darat
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <br>
 							</div>
 							<div class="col-md-12">
                                  <div class="form-group">
@@ -50,7 +64,7 @@
 						<br>
 						<div class="row"> <!-- Tarikh 2 -->
 							<div class="col-md-12">
-                                <h4>3. Departure / Arrival</h4>
+                                <h4>3. Departure / Arrival<span class="red">*</span></h4>
 							</div>
 							<div class="col-md-12" id="departure_section">
 
@@ -144,7 +158,10 @@
 	    	addPesawat(id);
 	    	addDeparture(id);
 	    	addCatatan(id);
-    	}
+    	} else {
+            addDeparture(0);
+            addPesawat(0);
+        }
     });
 
     function loadDate() {

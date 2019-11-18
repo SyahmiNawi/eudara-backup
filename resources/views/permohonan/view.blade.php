@@ -409,13 +409,6 @@
 	        				<button type="button" class="btn btn-warning btn-block">KEMASKINI PERMOHONAN</button>
 	        			</a>
 	        			@endpermission
-	        			{{-- @if($permohonan->status == 8) --}}
-	        			@permission('create_laporan_darat')
-					    <a href="{{ route('laporan_darat.show', $permohonan->id) }}">
-					    	<button type="button" class="btn btn-success btn-block">LAPORAN DARAT</button>
-					    </a>
-					    @endpermission
-					    {{-- @endif --}}
 						<div class="modal fade" id="lulus" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
 						  <div class="modal-dialog" role="document">
 						    <div class="modal-content">

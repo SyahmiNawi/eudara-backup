@@ -24,7 +24,9 @@ class PenugasanRequest extends FormRequest
     public function rules()
     {
         return [
-            'pesawat_id' => 'required'
+            'pesawat_id' => 'required',
+            'arrival_lokasi' => 'required',
+            'departure_lokasi' => 'required'
         ];
     }
 
@@ -32,6 +34,8 @@ class PenugasanRequest extends FormRequest
     {
         return [
             'pesawat_id.required' => 'Pesawat is required',
+            'arrival_lokasi.required' => 'Lokasi is required',
+            'departure_lokasi.required' => 'Lokasi is required',
         ];
     }
 }

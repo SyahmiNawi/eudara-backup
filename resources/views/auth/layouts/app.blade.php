@@ -84,10 +84,14 @@
         notifySuccess("{{ session()->get('message') }}");
         @endif
 
+        @if (session()->has('status'))
+        notifySuccess("{{ session()->get('status') }}");
+        @endif
+
         @if (isset($errors))
-        @foreach ($errors->all() as $error)
-        notifyError("{{ $error }}");
-        @endforeach
+            @foreach ($errors->all() as $error)
+            notifyError("{{ $error }}");
+            @endforeach
         @endif
 
         $(".preloader").fadeOut();

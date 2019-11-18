@@ -22,6 +22,7 @@
 		            		<div class="col-md-12">
 								<label class="title">1. Jenis Penugasan</label>
 								<h3>{{ $penugasan->permohonan->penugasan[0]->kategori }} - {{ $penugasan->permohonan->penugasan[0]->nama_penugasan }}</h3>
+								<h4>{{ $penugasan->laporan_darat == 1? 'Laporan Darat Diperlukan' : 'Tiada Laporan Darat' }}</h4>
 							</div>
 		            	</div>
 		            	<hr>
@@ -82,7 +83,6 @@
 										<thead>
 											<tr>
 								            	<th>Tarikh</th>
-								            	<th>Jenis</th>
 								                <th>Masa</th>
 								                <th>Lokasi/Route</th>
 								                <th>Pax/Freight</th>
@@ -94,9 +94,6 @@
 												<td rowspan="2" class="align-top">
 										      		{{ $departure_arrival->tarikh }}
 												</td>
-												<td>
-								            		<span>Departure</span>
-								            	</td>
 								            	<td>
 								            		 <span>Door Open  : {{ $departure_arrival->departure_do }}</span><br>
 								            		 <span>Door Close : {{ $departure_arrival->departure_dc }}</span>
@@ -109,9 +106,6 @@
 								            	</td>
 											</tr>
 											<tr>
-												<td>
-								            		<span>Arrival</span>
-								            	</td>
 								            	<td>
 								            		 <span>Door Open  : {{ $departure_arrival->arrival_do }}</span><br>
 								            		 <span>Door Close : {{ $departure_arrival->arrival_dc }}</span>
@@ -227,6 +221,13 @@
 					    	<button type="button" class="btn btn-warning btn-block">KEMASKINI PENUGASAN</button>
 					    </a>
 					    @endpermission
+					    @if($penugasan->permohonan->status == 8 && $penugasan->laporan_darat == 1)
+	        			@permission('create_laporan_darat')
+					    <a href="{{ route('laporan_darat.show', $penugasan->permohonan->id) }}">
+					    	<button type="button" class="btn btn-success btn-block">LAPORAN DARAT</button>
+					    </a>
+					    @endpermission
+					    @endif
 					    <hr>
 					    @permission('papar_permohonan')
 					    <a href="{{ route('permohonan.show', $penugasan->permohonan->id) }}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>

@@ -14,6 +14,7 @@ class PenugasanPesawat extends Model
 
     protected $fillable = [
     	'permohonan_id',
+        'laporan_darat',
         'status'
     ];
 

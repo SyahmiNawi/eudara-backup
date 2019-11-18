@@ -149,7 +149,7 @@ class BriefController extends Controller
      */
     public function edit($id)
     {
-        $brief = $this->mission_brief->getQuery()->where('id', $id)->with('tugas_pesawat.penugasan_pesawat.permohonan.lokasi', 'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan', 'tugas_pesawat.pesawat', 'crew')->first();
+        $brief = $this->mission_brief->getQuery()->where('id', $id)->with('tugas_pesawat.penugasan_pesawat.permohonan.lokasi', 'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan', 'tugas_pesawat.pesawat', 'crew', 'tugas_pesawat.penugasan_pesawat.departure_arrival')->first();
         $permohonan = $this->permohonan->getQuery()->where('id', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)->with(
             'agensi',
             'negeri',
