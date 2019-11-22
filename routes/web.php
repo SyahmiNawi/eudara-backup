@@ -164,4 +164,7 @@ Route::middleware('auth')->group(function() {
         Route::get('getChart/{id}', 'AjaxController@getChart')->name('ajax.app.chart');
         Route::get('getChartFull', 'AjaxController@getChartFull')->name('ajax.app.chartFull');
     });
+
+    Route::get('test', 'TestController@index')->name('test.index');
+    Route::post('test', 'TestController@send')->name('test.send');
 });
