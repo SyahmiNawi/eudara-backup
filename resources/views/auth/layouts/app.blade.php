@@ -41,7 +41,7 @@
         }
 
         html { 
-            background: url("{{ asset('img/login.jpg') }}") no-repeat center bottom fixed; 
+            background: url("{{ asset('img/login_2.jpg') }}") no-repeat center bottom fixed; 
             -webkit-background-size: cover;
             -moz-background-size: cover;
             -o-background-size: cover;
