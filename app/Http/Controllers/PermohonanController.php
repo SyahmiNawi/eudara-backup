@@ -265,8 +265,8 @@ class PermohonanController extends Controller
 
         PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan anda telah dihantar.');
             
-        $user = Auth::user();
-        $supervisors = User::withRole($user->roles[0]->supervisors->name)->get();
+        // $user = Auth::user();
+        // $supervisors = User::withRole($user->roles[0]->supervisors->name)->get();
 
         return redirect()->route('permohonan.index')->withMessage('Permohonan berjaya dicipta.');
     }
