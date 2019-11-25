@@ -153,6 +153,7 @@ Route::middleware('auth')->group(function() {
         Route::get('catatan_add', 'AjaxController@addCatatan')->name('ajax.app.catatan_add');
         Route::get('departure_add', 'AjaxController@addDeparture')->name('ajax.app.departure_add');
         Route::get('user_cat', 'AjaxController@getUserCat')->name('ajax.app.user_cat');
+        Route::get('flight_add', 'AjaxController@addFlight')->name('ajax.app.flight_add');
         Route::get('crew_add', 'AjaxController@addCrew')->name('ajax.app.crew_add');
         Route::get('barang_add', 'AjaxController@addBarang')->name('ajax.app.barang_add');
         Route::get('lokasi_add', 'AjaxController@addLokasi')->name('ajax.app.lokasi_add');

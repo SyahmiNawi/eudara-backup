@@ -102,6 +102,38 @@
                                     <h6>10. Total Sortie :</h6>
                                     <input type="number" class="form-control" name="sortie" value="{{ $brief->laporan_udara->sortie ?? '' }}">
                                 </div>
+                                <br>
+                                <div class="form-group">
+                                    <label class="title h5">B. FLIGHT DETAIL</label>
+                                    <div class="col-md-12 pl-0 pr-0" id="detail_section">
+
+                                    </div>
+                                    <div class="col-md-12 pl-0">
+                                        <button type="button" class="btn btn-primary btn-sm" id="add_detail"><i class="material-icons">add</i> Tambah</button>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="form-group">
+                                    <label class="title h5">C. OPERATION DETAIL</label>
+                                </div>
+                                <div class="form-group">
+                                    <textarea class="form-control" rows="5" name="operation_detail">{{ $brief->laporan_udara->operation_detail ?? '' }}</textarea>
+                                </div>
+                                <br>
+                                <div class="form-group">
+                                    <label class="title h5">D. SURVIVOR DETAIL (if any)</label>
+                                </div>
+                                <div class="form-group">
+                                    <a class="btn btn-positive" style="width: 400px;" href="{{ route('passenger_manifest.index', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}">PASSENGER MANIFEST
+                                    </a>
+                                </div>
+                                <br>
+                                <div class="form-group">
+                                    <label class="title h5">E. OTHERS</label>
+                                </div>
+                                <div class="form-group">
+                                    <textarea class="form-control" rows="5" name="others">{{ $brief->laporan_udara->others ?? '' }}</textarea>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -145,5 +177,49 @@
 {{ Html::script('material-pro/plugins/moment/moment.js') }}
 {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
 <script>
+    let route = {
+            addFlight: "{{ route('ajax.app.flight_add') }}"
+        };
+
+    let id = {{ $brief->laporan_udara->id ?? 0 }};
+
+    $( document ).ready(function() {
+        if(id > 0)
+        {
+            addFlight(id);
+        }
+    });
+
+    $( "#add_detail" ).click(function() {
+        addFlight(0);
+    });
+
+    function addFlight(permohonan){
+        axios.get(route.addFlight + '?id=' + permohonan)
+            .then(function(response) {
+                $('#detail_section').append(response.data);
+                loadDate();
+                loadTime();
+            });
+    }
+
+    $('.container-fluid').on('click', '.delete-icon', function () {
+        $(this).closest('.set-relative').remove();
+    });
+
+    function loadDate() {
+        $('.tarikh_departure').bootstrapMaterialDatePicker({
+                format: 'DD-MM-YYYY',
+                time: false
+            });
+    }
+
+    function loadTime() {
+        $('.masa_departure').bootstrapMaterialDatePicker({
+                format: 'HH:mm',
+                date: false,
+                time: true
+            });
+    }
 </script>
 @endsection

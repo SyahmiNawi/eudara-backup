@@ -361,15 +361,15 @@ class PenugasanPesawatController extends Controller
         $pendaftaran = $permohonan->no_permohonan;
 
         $pgou = User::withRole('pgou')->get();
-        // $kpgou = User::withRole('ketua_pgou')->get();
+        $kpgou = User::withRole('ketua_pgou')->get();
 
         foreach ($pgou as $key => $value) {
             PenugasanEmailJob::dispatch($permohonan, $value, 'Penugasan Pesawat '. $pendaftaran .' ' .$message, $status);
         }
 
-        // foreach ($kpgou as $key => $value) {
-        //     PenugasanEmailJob::dispatch($permohonan, $value, 'Penugasan Pesawat '. $pendaftaran .' ' .$message, $status);
-        // }
+        foreach ($kpgou as $key => $value) {
+            PenugasanEmailJob::dispatch($permohonan, $value, 'Penugasan Pesawat '. $pendaftaran .' ' .$message, $status);
+        }
 
         
         if($status == 1)

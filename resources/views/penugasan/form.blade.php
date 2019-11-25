@@ -41,7 +41,7 @@
                                 <div class="form-check">
                                     <label class="form-check-label">
                                         <input class="form-check-input" type="checkbox" name="laporan_darat" {{ isset($penugasan_pesawat) ? $penugasan_pesawat->laporan_darat == 1 ? 'checked' : '' : '' }}>
-                                        Perlukan Laporan Darat
+                                        Operasi Darat Diperlukan?
                                         <span class="form-check-sign">
                                             <span class="check"></span>
                                         </span>

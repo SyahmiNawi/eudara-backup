@@ -95,6 +95,58 @@
                                     <h6>10. Total Sortie :</h6>
                                     {{ $brief->laporan_udara->sortie ?? '-' }}
                                 </div>
+                                <br>
+                                <div class="form-group">
+                                    <label class="title h5">B. FLIGHT DETAIL</label>
+                                    <div class="col-md-12 pl-0 pr-0">
+                                        <table class="table">
+                                            <thead class="text-primary">
+                                                <tr>
+                                                    <th>Actual Date of Departure</th>
+                                                    <th>Actual Time of Departure</th>
+                                                    <th>Flight Time</th>
+                                                    <th>Route</th>
+                                                    <th>No. of Pax</th>
+                                                    <th>Freight</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            @foreach ($brief->laporan_udara->flight as $element)
+                                                <tr>
+                                                    <td>{{ $element->actual_date }}</td>
+                                                    <td>{{ $element->actual_time }}</td>
+                                                    <td>{{ $element->flight_time }}</td>
+                                                    <td>{{ $element->route }}</td>
+                                                    <td>{{ $element->pax }}</td>
+                                                    <td>{{ $element->freight_detail }}</td>
+                                                </tr>
+                                            @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="title h5">C. OPERATION DETAIL</label>
+                                </div>
+                                <div class="form-group">
+                                    <p>{{ $brief->laporan_udara->operation_detail ?? '' }}</p>
+                                </div>
+                                <br>
+                                <div class="form-group">
+                                    <label class="title h5">D. SURVIVOR DETAIL (if any)</label>
+                                </div>
+                                <div class="form-group">
+                                    <a class="btn btn-positive" style="width: 400px;" href="{{ route('passenger_manifest.index', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}">PASSENGER MANIFEST
+                                    </a>
+                                </div>
+                                <br>
+                                <div class="form-group">
+                                    <label class="title h5">E. OTHERS</label>
+                                </div>
+                                <div class="form-group">
+                                    <p>{{ $brief->laporan_udara->others ?? '' }}</p>
+                                </div>
+                                <br>
                             </div>
                         </div>
                     </div>

@@ -13,6 +13,7 @@ use App\Models\Repository\PesawatRepository;
 use App\Models\Repository\PermohonanRepository;
 use App\Models\Repository\MaklumbalasRepository;
 use App\Models\Repository\LaporanDaratRepository;
+use App\Models\Repository\LaporanUdaraRepository;
 use App\Models\Repository\KategoriPenggunaRepository;
 use App\Models\Repository\PenugasanPesawatRepository;
 use App\Models\Repository\PenugasanKategoriRepository;
@@ -40,12 +41,14 @@ class AjaxController extends Controller
         KategoriPenggunaRepository $kategori,
         MaklumbalasRepository $maklumbalas,
         BriefRepository $mission_brief,
-        LaporanDaratRepository $darat
+        LaporanDaratRepository $darat,
+        LaporanUdaraRepository $udara
     ) 
     {
         $this->role = $role;
         $this->user = $user;
         $this->darat = $darat;
+        $this->udara = $udara;
         $this->pesawat = $pesawat;
         $this->kategori = $kategori;
         $this->maklumbalas = $maklumbalas;
@@ -280,6 +283,20 @@ class AjaxController extends Controller
             return $html;
         }
         return view('form.peralatan');
+    }
+
+    public function AddFlight(Request $request)
+    {
+        if($request->id != 0)
+        {
+            $laporan = $this->udara->getQuery()->where('id', $request->id)->with('flight')->first();
+            $html = '';
+            foreach($laporan->flight as $key => $data) {
+                $html .= (string)View::make('form.flight_detail', compact('data'));
+            }
+            return $html;
+        }
+        return view('form.flight_detail');
     }
 
     public function addCrew(Request $request)

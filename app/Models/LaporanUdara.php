@@ -15,7 +15,9 @@ class LaporanUdara extends Model
     	'civ',
     	'freight',
     	'flying_hour',
-    	'sortie'
+    	'sortie',
+        'operation_detail',
+        'others'
     ];
 
     protected $appends = ['tarikh_penugasan', 'month', 'year', 'kod_penugasan'];
@@ -28,6 +30,11 @@ class LaporanUdara extends Model
     function flying_crew()
     {
     	return $this->hasMany(FlyingCrew::class);
+    }
+
+    function flight()
+    {
+        return $this->hasMany(FlightDetail::class);
     }
 
     public function getTarikhPenugasanAttribute()

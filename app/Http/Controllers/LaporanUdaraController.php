@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\FlyingCrew;
+use App\Models\FlightDetail;
 use Illuminate\Http\Request;
 use App\Models\PermohonanLog;
+use Illuminate\Support\Facades\DB;
 use App\Models\Repository\LogsRepository;
 use App\Models\Repository\BriefRepository;
 use App\Models\Repository\PermohonanRepository;
@@ -106,6 +108,22 @@ class LaporanUdaraController extends Controller
             }
         }
 
+        if($request->actual_date)
+        {
+            foreach ($request->actual_date as $key => $value) {
+                FlightDetail::create(
+                    [
+                        'laporan_udara_id' => $laporan_udara->id,
+                        'actual_date' => $request->actual_date[$key],
+                        'actual_time' => $request->actual_time[$key],
+                        'flight_time' => $request->flight_time[$key],
+                        'route' => $request->route[$key],
+                        'pax' => $request->pax[$key],
+                        'freight_detail' => $request->freight_detail[$key]
+                    ]);
+            }
+        }
+
         FlyingCrew::create([
             'user_id' => $pic,
             'laporan_udara_id' => $laporan_udara->id,
@@ -132,7 +150,7 @@ class LaporanUdaraController extends Controller
     public function show($id)
     {
         $brief = $this->brief->getQuery()->where('id', $id)->with(
-            'laporan_udara',
+            'laporan_udara.flight',
             'crew.user',
             'tugas_pesawat.pesawat',
             'tugas_pesawat.pegawai',
@@ -210,6 +228,24 @@ class LaporanUdaraController extends Controller
             'mission_date' => \Carbon\Carbon::parse($request->date),
             'type' => 1
         ]);
+
+
+        if($request->actual_date)
+        {
+            DB::table('flight_detail')->where('laporan_udara_id', $laporan_udara->id)->delete();
+            foreach ($request->actual_date as $key => $value) {
+                FlightDetail::create(
+                    [
+                        'laporan_udara_id' => $laporan_udara->id,
+                        'actual_date' => $request->actual_date[$key],
+                        'actual_time' => $request->actual_time[$key],
+                        'flight_time' => $request->flight_time[$key],
+                        'route' => $request->route[$key],
+                        'pax' => $request->pax[$key],
+                        'freight_detail' => $request->freight_detail[$key]
+                    ]);
+            }
+        }
 
         PermohonanLog::create([
             'permohonan_id' => $brief->tugas_pesawat->penugasan_pesawat->permohonan->id,
