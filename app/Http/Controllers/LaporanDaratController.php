@@ -96,7 +96,7 @@ class LaporanDaratController extends Controller
         }
 
         if($request->peralatan){
-            foreach ($request->jenis as $key => $value) {
+            foreach ($request->peralatan as $key => $value) {
                 Peralatan::create(
                     [
                         'laporan_darat_id' => $laporan->id,
@@ -108,7 +108,7 @@ class LaporanDaratController extends Controller
         }
 
         if($request->nama_pegawai){
-            foreach ($request->jenis as $key => $value) {
+            foreach ($request->nama_pegawai as $key => $value) {
                 PegawaiDarat::create(
                     [
                         'laporan_darat_id' => $laporan->id,
@@ -120,7 +120,7 @@ class LaporanDaratController extends Controller
         }
 
         if($request->nama_mangsa){
-            foreach ($request->jenis as $key => $value) {
+            foreach ($request->nama_mangsa as $key => $value) {
                 Mangsa::create(
                     [
                         'laporan_darat_id' => $laporan->id,
@@ -216,7 +216,7 @@ class LaporanDaratController extends Controller
 
         if($request->peralatan){
             DB::table('peralatan')->where('laporan_darat_id', $laporan->id)->delete();
-            foreach ($request->jenis as $key => $value) {
+            foreach ($request->peralatan as $key => $value) {
                 Peralatan::create(
                     [
                         'laporan_darat_id' => $laporan->id,
@@ -229,7 +229,7 @@ class LaporanDaratController extends Controller
 
         if($request->nama_pegawai){
             DB::table('pegawai_darat')->where('laporan_darat_id', $laporan->id)->delete();
-            foreach ($request->jenis as $key => $value) {
+            foreach ($request->nama_pegawai as $key => $value) {
                 PegawaiDarat::create(
                     [
                         'laporan_darat_id' => $laporan->id,
@@ -242,7 +242,7 @@ class LaporanDaratController extends Controller
 
         if($request->nama_mangsa){
             DB::table('mangsa')->where('laporan_darat_id', $laporan->id)->delete();
-            foreach ($request->jenis as $key => $value) {
+            foreach ($request->nama_mangsa as $key => $value) {
                 Mangsa::create(
                     [
                         'laporan_darat_id' => $laporan->id,

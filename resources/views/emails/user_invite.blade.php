@@ -13,7 +13,7 @@
                 <tr>
                     <td style="font-weight: bold">No KP</td>
                     <td>:</td>
-                    <td>{{ $input['email'] }}</td>
+                    <td>{{ $input['no_kp'] }}</td>
                 </tr>
                 <tr>
                     <td style="font-weight: bold">Password</td>
