@@ -201,13 +201,13 @@
                         <h6 class="card-title">Tarikh</h6>
                         <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($laporan->permohonan->tarikh_penugasan)->format('d F Y') }}</h4>
                         <hr>
-                        @permission('update_laporan_udara')
+                        @permission('update_laporan_darat')
                         <a href="{{ route('laporan_darat.edit', $laporan->id) }}">
                             <button type="button" class="btn btn-warning btn-block">KEMASKINI LAPORAN DARAT</button>
                         </a>
                         @endpermission
                         <hr>
-                        @permission('papar_permohonan')            
+                        @permission('papar_permohonan')
                         <a href="{{ route('permohonan.show', $laporan->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
                         @endpermission
                         @permission('papar_penugasan')
@@ -227,7 +227,7 @@
                             <span class="text-muted">{{ $log->message }}  {{$log->user->current_role }} {{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
                         @endforeach
                     </div>
-                </div>            
+                </div>
             </div>
         </div>
     </div>
