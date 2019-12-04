@@ -51,7 +51,7 @@
                                     </div>
                                     <div class="form-group"> <!-- 5. Keterangan Operasi -->
                                         <h6>5. Keterangan Operasi :</h6>
-                                        <p>{{ $laporan->keterangan }}</p>
+                                        <p>{!! $laporan->keterangan !!}</p>
                                     </div>
                                     <hr>
                                     <div class="form-group">

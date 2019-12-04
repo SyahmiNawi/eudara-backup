@@ -26,6 +26,8 @@
                         <div>   
                             <button class="btn btn-info" id="pengisytiharan">Borang Pengisytiharan</button>
                             <button class="btn btn-info" id="pelepasan">Borang Pelepasan</button>
+                            <button class="btn btn-info" id="pengisytiharan_en">Borang Pengisytiharan (ENG)</button>
+                            <button class="btn btn-info" id="pelepasan_en">Borang Pelepasan (ENG)</button>
                         </div>
                     </div>
                 </div>
@@ -131,6 +133,29 @@
         $('#pelepasan').click(function(){
 
             var win2 = window.open("{{ route('passenger_manifest.pelepasan', $id)}}");
+            if (win2) {
+                //Browser has allowed it to be opened
+                win2.focus();
+            } else {
+                //Browser has blocked it
+                alert('Please allow popups for this website');
+            }
+        });
+
+        $('#pengisytiharan_en').click(function(){
+            var win = window.open("{{ route('passenger_manifest.pengisytiharan_en', $id)}}");
+            if (win) {
+                //Browser has allowed it to be opened
+                win.focus();
+            } else {
+                //Browser has blocked it
+                alert('Please allow popups for this website');
+            }
+        });
+
+        $('#pelepasan_en').click(function(){
+
+            var win2 = window.open("{{ route('passenger_manifest.pelepasan_en', $id)}}");
             if (win2) {
                 //Browser has allowed it to be opened
                 win2.focus();

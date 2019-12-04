@@ -25,7 +25,7 @@
                         <p class="h5">1. Pekerjaan</p>
                         <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                            <input class="form-check-input" type="radio" name="pekerjaan" value="Kakitangan Kerajaan"> Kakitangan Kerajaan
+                            <input class="form-check-input" type="radio" name="pekerjaan" value="Kakitangan Kerajaan" required> Kakitangan Kerajaan
                             <span class="circle">
                                 <span class="check"></span>
                             </span>
@@ -60,7 +60,7 @@
                         <p class="h5">2. Tahap Pekerjaan</p>
                         <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                            <input class="form-check-input" type="radio" name="tahap_pekerjaan" value="Pengurusan"> Pengurusan
+                            <input class="form-check-input" type="radio" name="tahap_pekerjaan" value="Pengurusan" required> Pengurusan
                             <span class="circle">
                                 <span class="check"></span>
                             </span>
@@ -87,7 +87,7 @@
                         <p class="h5">3. Responden</p>
                         <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                            <input class="form-check-input" type="radio" name="responden" value="Kasualti"> Kasualti
+                            <input class="form-check-input" type="radio" name="responden" value="Kasualti" required> Kasualti
                             <span class="circle">
                                 <span class="check"></span>
                             </span>
@@ -131,7 +131,7 @@
                         <p class="h5">4. Jantina</p>
                         <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                            <input class="form-check-input" type="radio" name="jantina" value="Lelaki"> Lelaki
+                            <input class="form-check-input" type="radio" name="jantina" value="Lelaki" required> Lelaki
                             <span class="circle">
                                 <span class="check"></span>
                             </span>
@@ -150,7 +150,7 @@
                         <p class="h5">5. Umur</p>
                         <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                            <input class="form-check-input" type="radio" name="umur" value="18 tahun dan kebawah"> 18 tahun dan kebawah
+                            <input class="form-check-input" type="radio" name="umur" value="18 tahun dan kebawah" required> 18 tahun dan kebawah
                             <span class="circle">
                                 <span class="check"></span>
                             </span>
@@ -177,7 +177,7 @@
                         <p class="h5">6. Bangsa</p>
                         <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                            <input class="form-check-input" type="radio" name="bangsa" value="Melayu"> Melayu
+                            <input class="form-check-input" type="radio" name="bangsa" value="Melayu" required> Melayu
                             <span class="circle">
                                 <span class="check"></span>
                             </span>
@@ -212,7 +212,7 @@
                         <p class="h5">7. Tempat Tinggal</p>
                         <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                            <input class="form-check-input" type="radio" name="tempat_tinggal" value="Bandar"> Bandar
+                            <input class="form-check-input" type="radio" name="tempat_tinggal" value="Bandar" required> Bandar
                             <span class="circle">
                                 <span class="check"></span>
                             </span>
@@ -231,7 +231,7 @@
                         <p class="h5">8. Jenis Tugasan</p>
                         <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                            <input class="form-check-input" type="radio" name="jenis_tugasan" value="Kecemasan"> Kecemasan
+                            <input class="form-check-input" type="radio" name="jenis_tugasan" value="Kecemasan" required> Kecemasan
                             <span class="circle">
                                 <span class="check"></span>
                             </span>
@@ -264,7 +264,7 @@
                         <div class="col-md-4 text-center">
                             <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                                <input class="form-check-input" type="radio" name="ketepatan" value="1">1 
+                                <input class="form-check-input" type="radio" name="ketepatan" value="1" required>1 
                                 <span class="circle">
                                     <span class="check"></span>
                                 </span>
@@ -313,7 +313,7 @@
                         <div class="col-md-4 text-center">
                             <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                                <input class="form-check-input" type="radio" name="taklimat" value="1">1 
+                                <input class="form-check-input" type="radio" name="taklimat" value="1" required>1 
                                 <span class="circle">
                                     <span class="check"></span>
                                 </span>
@@ -362,7 +362,7 @@
                         <div class="col-md-4 text-center">
                             <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                                <input class="form-check-input" type="radio" name="hospitaliti" value="1">1 
+                                <input class="form-check-input" type="radio" name="hospitaliti" value="1" required>1 
                                 <span class="circle">
                                     <span class="check"></span>
                                 </span>
@@ -411,7 +411,7 @@
                         <div class="col-md-4 text-center">
                             <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                                <input class="form-check-input" type="radio" name="kepantasan" value="1">1 
+                                <input class="form-check-input" type="radio" name="kepantasan" value="1" required>1 
                                 <span class="circle">
                                     <span class="check"></span>
                                 </span>
@@ -460,7 +460,7 @@
                         <div class="col-md-4 text-center">
                             <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                                <input class="form-check-input" type="radio" name="keberanian" value="1">1 
+                                <input class="form-check-input" type="radio" name="keberanian" value="1" required>1 
                                 <span class="circle">
                                     <span class="check"></span>
                                 </span>
@@ -509,7 +509,7 @@
                         <div class="col-md-4 text-center">
                             <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                                <input class="form-check-input" type="radio" name="peralatan" value="1">1 
+                                <input class="form-check-input" type="radio" name="peralatan" value="1" required>1 
                                 <span class="circle">
                                     <span class="check"></span>
                                 </span>
@@ -556,7 +556,7 @@
                         <div>
                         <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                            <input class="form-check-input" type="radio" name="keselamatan" value="Ya"> Ya
+                            <input class="form-check-input" type="radio" name="keselamatan" value="Ya" required> Ya
                             <span class="circle">
                                 <span class="check"></span>
                             </span>
@@ -575,7 +575,7 @@
                             <hr>
                         <p class="h5">Cadangan Penambahbaikan Pengoperasian Udara JBPM</p>
                         </div>
-                        <div> <textarea class="form-control" rows="5" name="cadangan"></textarea> </div>
+                        <div> <textarea class="form-control" rows="5" name="cadangan" required></textarea> </div>
                     </div>
                 </div><!-- Card BODY end -->
                 </div>
@@ -589,7 +589,7 @@
                         <p class="h5">1. Tempat Bertugas</p>
                         <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                            <input class="form-check-input" type="radio" name="tempat_bertugas" value="KPKT"> KPKT
+                            <input class="form-check-input" type="radio" name="tempat_bertugas" value="KPKT" required> KPKT
                             <span class="circle">
                                 <span class="check"></span>
                             </span>
@@ -616,7 +616,7 @@
                         <p class="h5">2. Gred</p>
                         <div class="form-check form-check-radio form-check-inline">
                             <label class="form-check-label">
-                            <input class="form-check-input" type="radio" name="gred" value="Pengurusan Tertinggi"> Pengurusan Tertinggi
+                            <input class="form-check-input" type="radio" name="gred" value="Pengurusan Tertinggi" required> Pengurusan Tertinggi
                             <span class="circle">
                                 <span class="check"></span>
                             </span>

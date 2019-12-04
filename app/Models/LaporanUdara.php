@@ -10,6 +10,7 @@ class LaporanUdara extends Model
 
     protected $fillable = [
     	'mission_brief_id',
+        'bomba',
     	'mil',
     	'pol',
     	'civ',

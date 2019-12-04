@@ -18,17 +18,7 @@
 	                  <p class="card-category">-</p>
 	                </div>
 	                <div class="card-body">
-	                	<div class="text-center">
-	                		@if (isset($permohonan->ulasan))
-	                			<br>	
-	                			@if($permohonan->status >= 5 && $permohonan->status != 8)
-	                			<h4 style="color: red">{{ $permohonan->ulasan }}</h4>
-	                			@else
-	                			<h4 style="color: green">{{ $permohonan->ulasan }}</h4>
-	                			@endif
-	                		@endif
-	                	</div>
-	                	<br>
+	                	
                 		<div class="row">
 							<div class="col-md-12">
 								<label class="title">1. Permohonan Dari Agensi/Bahagian/Negeri</label>
@@ -59,6 +49,48 @@
 		                    </div>
 						</div>
 						<hr>
+						<div class="row">
+							<div class="col-md-12">
+								<label class="title">4. Bilangan Kasualti</label>
+							</div>
+							<div class="col-md-12">
+								<div class="table-responsive">
+									<table class="table">
+										<thead>
+											<tr>
+												<th>Bil.</th>
+												<th>Nama</th>
+												<th>No. KP</th>
+												<th>Bangsa</th>
+												<th>Jantina</th>
+												<th>Keadaan</th>
+												<th>Berat</th>
+											</tr>
+										</thead>
+										@php $berat_kasualti = 0 @endphp
+										<tbody>
+											@foreach ($permohonan->kasualti as $index => $data)
+												<tr>
+												<td width="5%">{{ $index + 1 }}</td>
+												<td width="20%">{{ $data->nama }}</td>
+												<td width="20%">{{ $data->no_kp }}</td>
+												<td width="15%">{{ $data->bangsa }}</td>
+												<td width="15%">{{ $data->jantina }}</td>
+												<td width="15%">{{ $data->keadaan }}</td>
+												<td width="10%">{{ $data->berat }}</td>
+												@php $berat_kasualti = $berat_kasualti + $data->berat @endphp
+											</tr>
+											@endforeach
+											<tr>
+												<td colspan="6" class="text-right">Jumlah berat</td>
+												<td>{{ $berat_kasualti }} kg</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>									
+	                    </div>
+	                    <hr>
 						<div class="row">
 							<div class="col-md-12">
 								<label class="title">3. Bilangan Penumpang/Pengiring</label>
@@ -94,48 +126,6 @@
 											<tr>
 												<td colspan="5" class="text-right">Jumlah berat</td>
 												<td>{{ $berat_penumpang }} Kg</td>
-											</tr>
-										</tbody>
-									</table>
-								</div>
-							</div>									
-	                    </div>
-	                    <hr>
-	                    <div class="row">
-							<div class="col-md-12">
-								<label class="title">4. Bilangan Kasualti</label>
-							</div>
-							<div class="col-md-12">
-								<div class="table-responsive">
-									<table class="table">
-										<thead>
-											<tr>
-												<th>Bil.</th>
-												<th>Nama</th>
-												<th>No. KP</th>
-												<th>Bangsa</th>
-												<th>Jantina</th>
-												<th>Keadaan</th>
-												<th>Berat</th>
-											</tr>
-										</thead>
-										@php $berat_kasualti = 0 @endphp
-										<tbody>
-											@foreach ($permohonan->kasualti as $index => $data)
-												<tr>
-												<td width="5%">{{ $index + 1 }}</td>
-												<td width="20%">{{ $data->nama }}</td>
-												<td width="20%">{{ $data->no_kp }}</td>
-												<td width="15%">{{ $data->bangsa }}</td>
-												<td width="15%">{{ $data->jantina }}</td>
-												<td width="15%">{{ $data->keadaan }}</td>
-												<td width="10%">{{ $data->berat }}</td>
-												@php $berat_kasualti = $berat_kasualti + $data->berat @endphp
-											</tr>
-											@endforeach
-											<tr>
-												<td colspan="6" class="text-right">Jumlah berat</td>
-												<td>{{ $berat_kasualti }} kg</td>
 											</tr>
 										</tbody>
 									</table>
@@ -180,7 +170,7 @@
 	                    <div class="row">
 							<div class="col-md-12">
 								<label class="title">6. Keterangan Penugasan</label>
-								<h5>{{ $permohonan->keterangan_penugasan }}</h5>
+								<h5>{!! $permohonan->keterangan_penugasan !!}</h5>
 							</div>
 	                    </div>
 	                    <hr>
@@ -258,7 +248,7 @@
 	                    		<label class="title">10. Lain-lain Maklumat</label>
 	                    	</div>
 	                    	<div class="col-md-12">
-								<h5>{{ $permohonan->maklumat_lain }}</h5>
+								<h5>{!! $permohonan->maklumat_lain !!}</h5>
 							</div>
 	                    </div>
 	                    <hr>
@@ -311,7 +301,7 @@
 						@elseif ($permohonan->status == 4)
 						    <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
 						@elseif ($permohonan->status == 5)
-						    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Sokongan</h4>
+						    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Disokong</h4>
 						@elseif ($permohonan->status == 6)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Peraku</h4>
 						@elseif ($permohonan->status == 7)
@@ -321,6 +311,14 @@
 						@elseif ($permohonan->status == 9)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Batal</h4>
 						@endif
+                		@if (isset($permohonan->ulasan))
+						<h6 class="card-title">Ulasan</h6>
+	            			@if($permohonan->status >= 5 && $permohonan->status != 8)
+	            			<h4 style="color: red">{{ $permohonan->ulasan }}</h4>
+	            			@else
+	            			<h4 style="color: green">{{ $permohonan->ulasan }}</h4>
+	            			@endif
+                		@endif
 						<h6 class="card-title">Pemohon</h6>
 						<h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->agensi->nama }} {{ $permohonan->negeri->negeri  }}</h4>
 					    <h6 class="card-title">Pegawai Memohon</h6>

@@ -88,7 +88,7 @@
 						@elseif ($brief->tugas_pesawat->penugasan_pesawat->permohonan->status == 4)
 						    <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
 						@elseif ($brief->tugas_pesawat->penugasan_pesawat->permohonan->status == 5)
-						    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Sokongan</h4>
+						    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Disokong</h4>
 						@elseif ($brief->tugas_pesawat->penugasan_pesawat->permohonan->status == 6)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Peraku</h4>
 						@elseif ($brief->tugas_pesawat->penugasan_pesawat->permohonan->status == 7)

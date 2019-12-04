@@ -52,7 +52,7 @@
                                 </div>
                                 <div class="form-group"> <!-- 5. Keterangan Operasi -->
                                     <h6>5. Keterangan Operasi :</h6>
-                                    <textarea class="form-control" rows="3" name="keterangan">{{ $permohonan->laporan_darat->keterangan ?? '' }}</textarea>
+                                    <textarea class="form-control" rows="3" name="keterangan" id="keterangan">{{ $permohonan->laporan_darat->keterangan ?? '' }}</textarea>
                                 </div>
                                 <div class="form-group">
                                     <label class="title h5">B. REPORT DETAILS :</label>
@@ -153,6 +153,8 @@
 @section('scripts')
 {{ Html::script('material-pro/plugins/moment/moment.js') }}
 {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
+{{ Html::script('js/tinymce/js/tinymce/tinymce.min.js') }}
+{{ Html::script('scripts/tinymce.js') }}
 <script>
     let route = {
                 addMangsa: "{{ route('ajax.app.mangsa_add') }}",
@@ -163,6 +165,8 @@
 
     let id = {{ $permohonan->laporan_darat->id ?? 0 }};
     $( document ).ready(function() {
+        editor_config.selector = '#keterangan';
+        tinymce.init(editor_config);  
         if(id != 0)
         {
             addMangsa(id);

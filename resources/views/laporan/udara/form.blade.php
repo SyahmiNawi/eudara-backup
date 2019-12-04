@@ -77,15 +77,19 @@
                                             <h6>7. Pax Detail :</h6>
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
+                                        <label>Bomba</label>
+                                        <input type="text" class="form-control" name="bomba" value="{{ $brief->laporan_udara->bomba ?? '' }}">
+                                    </div>
+                                    <div class="col-md-3">
                                         <label>MIL</label>
                                         <input type="text" class="form-control" name="mil" value="{{ $brief->laporan_udara->mil ?? '' }}">
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <label>POL</label>
                                         <input type="text" class="form-control" name="pol" value="{{ $brief->laporan_udara->pol ?? '' }}">
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <label>CIV</label>
                                         <input type="text" class="form-control" name="civ" value="{{ $brief->laporan_udara->civ ?? '' }}">
                                     </div>                        
@@ -117,7 +121,7 @@
                                     <label class="title h5">C. OPERATION DETAIL</label>
                                 </div>
                                 <div class="form-group">
-                                    <textarea class="form-control" rows="5" name="operation_detail">{{ $brief->laporan_udara->operation_detail ?? '' }}</textarea>
+                                    <textarea class="form-control" rows="5" name="operation_detail" id="operation_detail">{{ $brief->laporan_udara->operation_detail ?? '' }}</textarea>
                                 </div>
                                 <br>
                                 <div class="form-group">
@@ -132,7 +136,7 @@
                                     <label class="title h5">E. OTHERS</label>
                                 </div>
                                 <div class="form-group">
-                                    <textarea class="form-control" rows="5" name="others">{{ $brief->laporan_udara->others ?? '' }}</textarea>
+                                    <textarea class="form-control" rows="5" name="others" id="others">{{ $brief->laporan_udara->others ?? '' }}</textarea>
                                 </div>
                             </div>
                         </div>
@@ -176,6 +180,8 @@
 @section('scripts')
 {{ Html::script('material-pro/plugins/moment/moment.js') }}
 {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
+{{ Html::script('js/tinymce/js/tinymce/tinymce.min.js') }}
+{{ Html::script('scripts/tinymce.js') }}
 <script>
     let route = {
             addFlight: "{{ route('ajax.app.flight_add') }}"
@@ -184,6 +190,8 @@
     let id = {{ $brief->laporan_udara->id ?? 0 }};
 
     $( document ).ready(function() {
+        editor_config.selector = '#operation_detail, #others';
+        tinymce.init(editor_config);  
         if(id > 0)
         {
             addFlight(id);

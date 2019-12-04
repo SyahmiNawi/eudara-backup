@@ -114,6 +114,8 @@ Route::middleware('auth')->group(function() {
     Route::delete('passenger_manifest/{id}', 'PenumpangController@destroy')->name('passenger_manifest.destroy')->middleware(['permission:padam_passenger']);
     Route::get('permohonan/{id}/pengisytiharan', 'PenumpangController@pengisytiharan')->name('passenger_manifest.pengisytiharan');
     Route::get('permohonan/{id}/pelepasan', 'PenumpangController@pelepasan')->name('passenger_manifest.pelepasan');
+    Route::get('permohonan/{id}/pengisytiharan_en', 'PenumpangController@pengisytiharan_en')->name('passenger_manifest.pengisytiharan_en');
+    Route::get('permohonan/{id}/pelepasan_en', 'PenumpangController@pelepasan_en')->name('passenger_manifest.pelepasan_en');
 
     Route::get('permohonan/{id}/casualty_manifest', 'KasualtiController@index')->name('casualty_manifest.index');
     Route::post('permohonan/{id}/casualty_manifest', 'KasualtiController@store')->name('casualty_manifest.store');

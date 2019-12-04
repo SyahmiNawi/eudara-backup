@@ -74,7 +74,7 @@ class MaklumbalasController extends Controller
      */
     public function store(Request $request)
     {
-    	$permohonan = $this->permohonan->getQuery()->where('id', $request->permohonan_id)->where('status', 4)->with('maklumbalas', 'penumpang')->first();
+    	$permohonan = $this->permohonan->getQuery()->where('id', $request->permohonan_id)->where('status', 8)->with('maklumbalas', 'penumpang')->first();
         
     	if(!isset($permohonan))
     	{

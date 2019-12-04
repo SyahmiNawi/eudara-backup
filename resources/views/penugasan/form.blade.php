@@ -113,7 +113,7 @@
                         @elseif ($permohonan->status == 4)
                             <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
                         @elseif ($permohonan->status == 5)
-                            <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Sokongan</h4>
+                            <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Disokong</h4>
                         @elseif ($permohonan->status == 6)
                             <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Peraku</h4>
                         @elseif ($permohonan->status == 7)
@@ -141,6 +141,8 @@
 @section('scripts')
 {{ Html::script('material-pro/plugins/moment/moment.js') }}
 {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
+{{ Html::script('js/tinymce/js/tinymce/tinymce.min.js') }}
+{{ Html::script('scripts/tinymce.js') }}
 <script>
 	let route = {
                 addPesawat: "{{ route('ajax.app.pesawat_add') }}",
@@ -157,7 +159,7 @@
     	{
 	    	addPesawat(id);
 	    	addDeparture(id);
-	    	addCatatan(id);
+            addCatatan(id);
     	} else {
             addDeparture(0);
             addPesawat(0);
@@ -180,6 +182,7 @@
 	}
 
 	$('.container-fluid').on('click', '.delete-icon', function () {
+        
         $(this).closest('.set-relative').remove();
     });
 
@@ -208,6 +211,7 @@
     });
 
     $( "#add_catatan" ).click(function() {
+        // tinymce.remove();  
         addCatatan(0);
     });
 
@@ -247,6 +251,10 @@
         axios.get(route.addCatatan + '?id=' + permohonan)
             .then(function(response) {
                 $('#catatan_section').append(response.data);
+                // setTimeout(function(){ 
+                //     editor_config.selector = '.catatan';
+                //     tinymce.init(editor_config);  
+                // }, 3000)
             });
     }
 

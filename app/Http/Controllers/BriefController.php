@@ -114,7 +114,7 @@ class BriefController extends Controller
             'message' => 'Mission Brief ' . $tugas_pesawat->pesawat->nama_pesawat . ' dicipta oleh '
         ]);
 
-        return redirect()->route('penugasan_pesawat.show', $tugas_pesawat->penugasan_pesawat->permohonan_id)->withMessage('Mission Brief berjaya dicipta');
+        return redirect()->route('mission_brief.show', $tugas_pesawat->id)->withMessage('Mission Brief berjaya dicipta');
     }
 
     /**
@@ -133,7 +133,8 @@ class BriefController extends Controller
             'tugas_pesawat.penugasan_pesawat.permohonan.agensi',
             'tugas_pesawat.penugasan_pesawat.permohonan.negeri',
             'tugas_pesawat.penugasan_pesawat.permohonan.lokasi',
-            'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan'
+            'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan',
+            'tugas_pesawat.penugasan_pesawat.departure_arrival'
         )->first();
 
         $logs = $this->logs->getQuery()->where('permohonan_id', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
@@ -195,7 +196,7 @@ class BriefController extends Controller
             'message' => 'Mission Brief ' . $mission_brief->tugas_pesawat->pesawat->nama_pesawat . ' dikemaskini oleh '
         ]);
 
-        return redirect()->route('penugasan_pesawat.show', $mission_brief->tugas_pesawat->penugasan_pesawat->permohonan_id)->withMessage('Mission Brief berjaya diubah');
+        return redirect()->route('mission_brief.show', $mission_brief->tugas_pesawat->id)->withMessage('Mission Brief berjaya diubah');
     }
 
     /**

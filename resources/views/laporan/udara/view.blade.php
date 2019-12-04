@@ -70,15 +70,19 @@
                                             <h6>7. Pax Detail :</h6>
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
+                                        <label>Bomba</label><br>
+                                        {{ $brief->laporan_udara->bomba ?? '-' }}
+                                    </div>
+                                    <div class="col-md-3">
                                         <label>MIL</label><br>
                                         {{ $brief->laporan_udara->mil ?? '-' }}
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <label>POL</label><br>
                                         {{ $brief->laporan_udara->pol ?? '-' }}
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <label>CIV</label><br>
                                         {{ $brief->laporan_udara->civ ?? '-' }}
                                     </div>                        
@@ -129,7 +133,7 @@
                                     <label class="title h5">C. OPERATION DETAIL</label>
                                 </div>
                                 <div class="form-group">
-                                    <p>{{ $brief->laporan_udara->operation_detail ?? '' }}</p>
+                                    <p>{!! $brief->laporan_udara->operation_detail ?? '' !!}</p>
                                 </div>
                                 <br>
                                 <div class="form-group">
@@ -144,7 +148,7 @@
                                     <label class="title h5">E. OTHERS</label>
                                 </div>
                                 <div class="form-group">
-                                    <p>{{ $brief->laporan_udara->others ?? '' }}</p>
+                                    <p>{!! $brief->laporan_udara->others ?? '' !!}</p>
                                 </div>
                                 <br>
                             </div>

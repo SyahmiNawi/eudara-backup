@@ -117,15 +117,27 @@ class PenumpangController extends Controller
 
     public function pengisytiharan(Request $request)
     {
-        $permohonan = $this->permohonan->getQuery()->where('id',$request->route('id'))->with('penugasan', 'penumpang')->first();
-
+        $permohonan = $this->permohonan->getQuery()->where('id',$request->route('id'))->with('penugasan', 'penumpang', 'penugasan_pesawat.departure_arrival', 'penugasan_pesawat.pesawat.pesawat')->first();
         return view('passangers.pengisytiharan', compact('permohonan'));
     }
 
     public function pelepasan(Request $request)
     {
-        $permohonan = $this->permohonan->getQuery()->where('id',$request->route('id'))->with('penugasan', 'penumpang')->first();
+        $permohonan = $this->permohonan->getQuery()->where('id',$request->route('id'))->with('penugasan', 'penumpang', 'penumpang', 'penugasan_pesawat.departure_arrival', 'penugasan_pesawat.pesawat.pesawat')->first();
 
         return view('passangers.pelepasan', compact('permohonan'));
+    }
+
+    public function pengisytiharan_en(Request $request)
+    {
+        $permohonan = $this->permohonan->getQuery()->where('id',$request->route('id'))->with('penugasan', 'penumpang', 'penugasan_pesawat.departure_arrival', 'penugasan_pesawat.pesawat.pesawat')->first();
+        return view('passangers.pengisytiharan_en', compact('permohonan'));
+    }
+
+    public function pelepasan_en(Request $request)
+    {
+        $permohonan = $this->permohonan->getQuery()->where('id',$request->route('id'))->with('penugasan', 'penumpang', 'penumpang', 'penugasan_pesawat.departure_arrival', 'penugasan_pesawat.pesawat.pesawat')->first();
+
+        return view('passangers.pelepasan_en', compact('permohonan'));
     }
 }

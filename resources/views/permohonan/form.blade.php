@@ -60,6 +60,18 @@
  
                             </div>
                             <br>
+                            <div class="row"> <!-- Bilangan Kasualti -->
+                                <div class="col-md-12">
+                                    <h4 class="title">4. Bilangan Kasualti</h4>
+                                </div>
+                                <div class="col-md-12"  id="kasualti_section">
+                                    
+                                </div>
+                                <div class="col">
+                                    <button type="button" class="btn btn-primary btn-sm" id="add_kasualti"><i class="material-icons">add</i> Tambah</button>
+                                </div>
+                            </div>
+                            <br>
                             <div class="row"> <!-- Bilangan Penumpang/Pengiring -->
                                 <div class="col-md-12">
                                     <h4 class="title">3. Bilangan Penumpang/Pengiring</h4>
@@ -70,18 +82,6 @@
                                 
                                 <div class="col">
                                     <button type="button" class="btn btn-primary btn-sm" id="add_penumpang"><i class="material-icons">add</i> Tambah</button>
-                                </div>
-                            </div>
-                            <br>
-                            <div class="row"> <!-- Bilangan Kasualti -->
-                                <div class="col-md-12">
-                                    <h4 class="title">4. Bilangan Kasualti</h4>
-                                </div>
-                                <div class="col-md-12"  id="kasualti_section">
-                                    
-                                </div>
-                                <div class="col">
-                                    <button type="button" class="btn btn-primary btn-sm" id="add_kasualti"><i class="material-icons">add</i> Tambah</button>
                                 </div>
                             </div>
                             <br>
@@ -220,6 +220,8 @@
 @section('scripts')
 {{ Html::script('material-pro/plugins/moment/moment.js') }}
 {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
+{{ Html::script('js/tinymce/js/tinymce/tinymce.min.js') }}
+{{ Html::script('scripts/tinymce.js') }}
 <script>
     let route = {
                 addPenumpang: "{{ route('ajax.app.penumpang_add') }}",
@@ -232,6 +234,8 @@
 
     let id = {{ $permohonan->id ?? 0 }};
     $( document ).ready(function() {
+        editor_config.selector = '#maklumat_lain, #keterangan_penugasan';
+        tinymce.init(editor_config);  
         if(id != 0)
         {
             addPenugasan(id);

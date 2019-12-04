@@ -32,10 +32,27 @@
 		<td colspan="2">
 			<table width="90%">
 				<tr>
-					<td><h4 align="center">ISYARAT PANGGILAN : {{ $permohonan->penugasan[0]->kategori }} - {{ $permohonan->penugasan[0]->nama_penugasan }}</h4></td>
+					@php
+						$pesawat = '';
+						foreach ($permohonan->penugasan_pesawat->pesawat as $element) {
+							$pesawat = $pesawat . $element->pesawat->isy_panggilan . ' ';
+						}
+					@endphp
+					<td><h4 align="center">ISYARAT PANGGILAN : {{ $pesawat }}</h4></td>
 					<td><h4 align="center">TARIKH : {{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('d-m-Y') }}</h4></td>
 				</tr>
-				<tr><td colspan="2"><h4 align="center">Laluan : ?????</h4></td></tr>
+				<tr>
+					@php
+						$lokasi = '';
+						foreach ($permohonan->penugasan_pesawat->departure_arrival as $key => $value) {
+							$lokasi = $lokasi . ' - ' . $value->departure_lokasi . ' - ' . $value->arrival_lokasi;
+						}
+					@endphp
+					<td colspan="2"><h4 align="center">Laluan : {{ 
+								 $permohonan->pengkalan->nama . $lokasi . ' - ' .  $permohonan->pengkalan->nama
+								}}</h4>
+					</td>
+				</tr>
 			</table>
 			
 			

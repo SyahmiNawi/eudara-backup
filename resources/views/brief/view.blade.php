@@ -173,7 +173,7 @@
 							<div class="col-md-12">
 								<div class="form-group">
 									<label>OTHERS : </label>
-									<span>{{ $brief->ground }}</span>
+									<span>{!! $brief->ground !!}</span>
 								</div>
 							</div>
 						</div>
@@ -181,9 +181,17 @@
 						<div class="row">
 							<div class="col-md-6">
 								<h4>EXECUTION <br><small>ROUTE AND TASK</small></h4>
+								@php
+									$lokasi = '';
+									foreach ($brief->tugas_pesawat->penugasan_pesawat->departure_arrival as $key => $value) {
+										$lokasi = $lokasi . ' - ' . $value->departure_lokasi . ' - ' . $value->arrival_lokasi;
+									}
+							@endphp
 								<div class="form-group">
 									<label>DEP : </label>
-									<h4>{{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama . ' - ' . $brief->tugas_pesawat->penugasan_pesawat->permohonan->lokasi[0]->lokasi . ' - ' . $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama }}</h4>
+									<h4>{{ 
+									 $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama . $lokasi . ' - ' .  $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama
+									}}</h4>
 								</div>
 								<div class="form-group">
 									<label>HEIGHT : </label>
@@ -283,19 +291,19 @@
 							<div class="col-md-12">
 								<div class="form-group">
 									<label>EMERGENCIES : </label>
-									<span>{{ $brief->emergencies }}</span>
+									<span>{!! $brief->emergencies !!}</span>
 								</div>
 							</div>
 							<div class="col-md-12">
 								<div class="form-group">
 									<label>AIRMANSHIP : </label>
-									<span>{{ $brief->airmanship }}</span>
+									<span>{!! $brief->airmanship !!}</span>
 								</div>
 							</div>
 							<div class="col-md-12">
 								<div class="form-group">
 									<label>NOTAM : </label>
-									<span>{{ $brief->notam }}</span>
+									<span>{!! $brief->notam !!}</span>
 								</div>
 							</div>
 						</div>					
@@ -319,7 +327,7 @@
 						@elseif ($brief->tugas_pesawat->penugasan_pesawat->permohonan->status == 4)
 						    <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
 						@elseif ($brief->tugas_pesawat->penugasan_pesawat->permohonan->status == 5)
-						    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Sokongan</h4>
+						    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Disokong</h4>
 						@elseif ($brief->tugas_pesawat->penugasan_pesawat->permohonan->status == 6)
 						    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Peraku</h4>
 						@elseif ($brief->tugas_pesawat->penugasan_pesawat->permohonan->status == 7)

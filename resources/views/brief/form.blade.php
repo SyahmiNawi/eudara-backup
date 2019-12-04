@@ -43,10 +43,7 @@
 						<div class="col-md-6">
 							<div class="form-group">
 								<label>S/Wind</label>
-								<select class="form-control select-control" name="s_wind">
-									<option value="-" selected>- Sila Pilih -</option>
-									<option value="Calm" {{ isset($brief->s_wind) ? $brief->s_wind == 'Calm' ? 'selected="selected"' : '' : '' }}>Calm</option>
-								</select>
+								<input type="text" class="form-control" name="s_wind" value="{{ $brief->s_wind ?? '' }}">
 							</div>
 							<div class="form-group">
 								<label>VIS</label>
@@ -58,10 +55,7 @@
 							</div>
 							<div class="form-group">
 								<label>WX</label>
-								<select class="form-control select-control" name="wx">
-									<option value="-" selected>- Sila Pilih -</option>
-									<option value="Clear" {{ isset($brief->wx) ? $brief->wx == 'Clear' ? 'selected="selected"' : '' : '' }}>Clear</option>
-								</select>
+								<input type="text" class="form-control" name="wx" value="{{ $brief->wx ?? '' }}">
 							</div>
 						</div>
 						<div class="col-md-6">
@@ -131,10 +125,7 @@
 							</div>
 							<div class="form-group">
 								<label>ROLE</label>
-								<select class="form-control select-control" name="role">
-									<option value="-" selected>- Sila Pilih -</option>
-									<option value="Mercy Flight" {{ isset($brief->role) ? $brief->role == 'Mercy Flight' ? 'selected="selected"' : '' : '' }}>Mercy Flight</option>
-								</select>
+								<input type="text" class="form-control" name="role" value="{{ $brief->role ?? '' }}">
 							</div>
 						</div>
 						<div class="col-md-6">
@@ -144,17 +135,11 @@
 							</div>
 							<div class="form-group">
 								<label>N/STOP KIT</label>
-								<select class="form-control select-control" name="nstop_kit">
-									<option value="-" selected>- Sila Pilih -</option>
-									<option value="Prepared" {{ isset($brief->nstop_kit) ? $brief->nstop_kit == 'Prepared' ? 'selected="selected"' : '' : '' }}>Prepared</option>
-								</select>
+								<input type="text" class="form-control" name="nstop_kit" value="{{ $brief->nstop_kit ?? '' }}">
 							</div>
 							<div class="form-group">
 								<label>TRAVELLER</label>
-								<select class="form-control select-control" name="traveller">
-									<option value="-" selected>- Sila Pilih -</option>
-									<option value="Prepared" {{ isset($brief->traveller) ? $brief->traveller == 'Prepared' ? 'selected="selected"' : '' : '' }}>Prepared</option>
-								</select>
+								<input type="text" class="form-control" name="traveller" value="{{ $brief->traveller ?? '' }}">
 							</div>
 						</div>
 					</div>
@@ -164,31 +149,19 @@
 							<div class="clearfix"> &nbsp;</div>
 							<div class="form-group">
 								<label>TASK SHEET</label>
-								<select class="form-control select-control" name="task_sheet">
-									<option value="-" selected>- Sila Pilih -</option>
-									<option value="Prepared" {{ isset($brief->task_sheet) ? $brief->task_sheet == 'Prepared' ? 'selected="selected"' : '' : '' }}>Prepared</option>
-								</select>
+								<input type="text" class="form-control" name="task_sheet" value="{{ $brief->task_sheet ?? '' }}">
 							</div>
 							<div class="form-group">
 								<label>MAPS</label>
-								<select class="form-control select-control" name="maps">
-									<option value="-" selected>- Sila Pilih -</option>
-									<option value="Prepared" {{ isset($brief->maps) ? $brief->maps == 'Prepared' ? 'selected="selected"' : '' : '' }}>Prepared</option>
-								</select>
+								<input type="text" class="form-control" name="maps" value="{{ $brief->maps ?? '' }}">
 							</div>
 							<div class="form-group">
 								<label>LOG CARD</label>
-								<select class="form-control select-control" name="log_cards">
-									<option value="-" selected>- Sila Pilih -</option>
-									<option value="Prepared" {{ isset($brief->log_cards) ? $brief->log_cards == 'Prepared' ? 'selected="selected"' : '' : '' }}>Prepared</option>
-								</select>
+								<input type="text" class="form-control" name="log_cards" value="{{ $brief->log_cards ?? '' }}">
 							</div>
 							<div class="form-group">
 								<label>F/PLAN</label>
-								<select class="form-control select-control" name="f_plan">
-									<option value="-" selected>- Sila Pilih -</option>
-									<option value="Prepared" {{ isset($brief->f_plan) ? $brief->f_plan == 'Prepared' ? 'selected="selected"' : '' : '' }}>Summited</option>
-								</select>
+								<input type="text" class="form-control" name="f_plan" value="{{ $brief->f_plan ?? '' }}">
 							</div>
 						</div>
 						<div class="col-md-6">
@@ -200,18 +173,15 @@
 							</div>
 							<div class="form-group">
 								<label>AIR</label>
-								<select class="form-control select-control" name="air">
-									<option value="-" selected>- Sila Pilih -</option>
-									<option value="Prepared" {{ isset($brief->air) ? $brief->air == 'Prepared' ? 'selected="selected"' : '' : '' }}>SVC</option>
-								</select>
+								<input type="text" class="form-control" name="air" value="{{ $brief->air ?? '' }}">
 							</div>
 						</div>
 					</div>
 					<div class="row">
 						<div class="col-md-12">
 							<div class="form-group">
-								<label>OTHERS</label>
-								<textarea class="form-control" rows="3" name="others">{{ $brief->others ?? '' }}</textarea>
+								<label>OTHERS</label><br>
+								<textarea class="form-control" rows="3" name="others" id="others">{{ $brief->others ?? '' }}</textarea>
 							</div>
 						</div>
 					</div>
@@ -326,24 +296,24 @@
 					<div class="row">
 						<div class="col-md-12">
 							<div class="form-group">
-								<label>EMERGENCIES</label>
-								<textarea class="form-control" rows="3" name="emergencies">{{ $brief->emergencies ?? '' }}</textarea>
+								<label>EMERGENCIES</label><br>
+								<textarea class="form-control" rows="3" name="emergencies" id="emergencies">{{ $brief->emergencies ?? '' }}</textarea>
 							</div>
 						</div>
 					</div>
 					<div class="row">
 						<div class="col-md-12">
 							<div class="form-group">
-								<label>AIRMANSHIP</label>
-								<textarea class="form-control" rows="3" name="airmanship">{{ $brief->airmanship ?? '' }}</textarea>
+								<label>AIRMANSHIP</label><br>
+								<textarea class="form-control" rows="3" name="airmanship" id="airmanship">{{ $brief->airmanship ?? '' }}</textarea>
 							</div>
 						</div>
 					</div>
 					<div class="row">
 						<div class="col-md-12">
 							<div class="form-group">
-								<label>NOTAM</label>
-								<textarea class="form-control" rows="3" name="notam">{{ $brief->notam ?? '' }}</textarea>
+								<label>NOTAM</label><br>
+								<textarea class="form-control" rows="3" name="notam" id="notam">{{ $brief->notam ?? '' }}</textarea>
 							</div>
 						</div>
 					</div>
@@ -375,7 +345,7 @@
 					@elseif ($permohonan->status == 4)
 					    <h4 class="card-subtitle mb-2 text-muted text-success">Lulus</h4>
 					@elseif ($permohonan->status == 5)
-					    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Sokongan</h4>
+					    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Disokong</h4>
 					@elseif ($permohonan->status == 6)
 					    <h4 class="card-subtitle mb-2 text-muted text-danger">Tidak Peraku</h4>
 					@elseif ($permohonan->status == 7)
@@ -406,6 +376,8 @@
 @section('scripts')
 {{ Html::script('material-pro/plugins/moment/moment.js') }}
 {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
+{{ Html::script('js/tinymce/js/tinymce/tinymce.min.js') }}
+{{ Html::script('scripts/tinymce.js') }}
 <script>
 	let route = {
             getUserCat: "{{ route('ajax.app.user_cat') }}",
@@ -417,6 +389,8 @@
     console.log(id);
 
     $( document ).ready(function() {
+    	editor_config.selector = '#airmanship, #emergencies, #notam, #others';
+        tinymce.init(editor_config);  
     	if(id > 0)
     	{
 	    	// addCrew(id);

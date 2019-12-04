@@ -21,7 +21,7 @@
 					<input class="form-control masa_departure" type="text" name="actual_time[]" value="{{ $data->actual_time ?? '' }}">
             	</td>
                 <td class="align-top">
-                    <input class="form-control" type="number" name="flight_time[]" value="{{ $data->flight_time ?? '' }}">
+                    <input class="form-control" type="number" step="0.01" name="flight_time[]" value="{{ $data->flight_time ?? '' }}">
                 </td>
             	<td class="align-top">
             		<input class="form-control" type="text" name="route[]" value="{{ $data->route ?? '' }}">

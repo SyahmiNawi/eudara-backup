@@ -30,7 +30,13 @@
 	</tr>
 	<tr>
 		<td colspan="2">
-			<h4 align="center">ISYARAT PANGGILAN : {{ $permohonan->penugasan[0]->kategori }} - {{ $permohonan->penugasan[0]->nama_penugasan }}</h4>
+			@php
+				$pesawat = '';
+				foreach ($permohonan->penugasan_pesawat->pesawat as $element) {
+					$pesawat = $pesawat . $element->pesawat->isy_panggilan . ' ';
+				}
+			@endphp
+			<h4 align="center">ISYARAT PANGGILAN : {{ $pesawat }}</h4>
 			<p align="justify">Adalah saya dengan rela hati sebagai balasan kepada keizinan yang diberikan kepada saya untuk melakukan penerbangan dengan pesawat udara yang dikendalikan oleh atau bagi pihak Jabatan Bomba dan Penyelamat Malaysia, dengan ini mengaku dan sanggup dengan tidak berubah-ubah bagi pihak diri saya, waris saya, wasit saya, pentadbir harta saya atau waris saya yang lain di sisi undang-undang akan melepaskan segala tuntutan, tindakan undang-undang dan guaman dari apa-apa jenis jua pun terhadap Kerajaan Malaysia, pihak kedua-duanya di atas apa-apa kecederaan atau kematian saya di dalam penerbangan yang tersebut yang menyebabkan secara langsung atau tidak langsung bencana, hilang upaya atau apa-apa kecederaan pada tubuh badan saya atau kerosakan ke atas harta benda saya yang mungkin ditanggung oleh saya disebabkan oleh penerbangan yang saya lakukan dengan mana-mana pesawat udara yang dikendalikan seperti tersebut.</p>
 		</td>
 	</tr>
