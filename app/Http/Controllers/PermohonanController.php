@@ -711,4 +711,20 @@ class PermohonanController extends Controller
 
         PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan '.$pendaftaran.' ' .$message);
     }
+
+    function print($id)
+    {
+        $permohonan = $this->permohonan->getQuery()->with(
+            'penumpang',
+            'kasualti',
+            'pegawai',
+            'penyokong',
+            'pelulus',
+            'peraku',
+            'lokasi',
+            'barang'
+        )->where('id', $id)->first();
+
+        return view('permohonan.print', compact('permohonan'));
+    }
 }

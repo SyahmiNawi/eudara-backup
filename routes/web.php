@@ -87,6 +87,7 @@ Route::middleware('auth')->group(function() {
 
     Route::get('penugasan_pesawat/lulus/{id}', 'PenugasanPesawatController@lulus')->name('penugasan_pesawat.lulus')->middleware(['permission:lulus_penugasan']);
     Route::get('penugasan_pesawat/tidak_lulus/{id}', 'PenugasanPesawatController@tidak_lulus')->name('penugasan_pesawat.tidak_lulus')->middleware(['permission:lulus_penugasan']);
+    Route::get('penugasan_pesawat/{id}/print', 'PenugasanPesawatController@print')->name('penugasan_pesawat.print');
 
     // PERMOHONAN
     Route::get('permohonan', 'PermohonanController@index')->name('permohonan.index')->middleware(['permission:papar_permohonan']);
@@ -105,6 +106,7 @@ Route::middleware('auth')->group(function() {
     Route::get('permohonan/lulus/{permohonan}', 'PermohonanController@lulus')->name('permohonan.lulus')->middleware(['permission:lulus_permohonan']);
     Route::post('permohonan/tidak_lulus/{permohonan}', 'PermohonanController@tidak_lulus')->name('permohonan.tidak_lulus')->middleware(['permission:lulus_permohonan']);
     Route::post('permohonan/batal/{permohonan}', 'PermohonanController@batal')->name('permohonan.batal')->middleware(['permission:batal_permohonan']);
+    Route::get('permohonan/{permohonan}/print', 'PermohonanController@print')->name('permohonan.print');
 
     // Route::resource('laporan_udara', 'LaporanUdaraController');
     // Route::resource('permohonan/{id}/penugasan_pesawat', 'PenugasanPesawatController');

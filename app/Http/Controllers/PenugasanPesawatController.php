@@ -84,7 +84,8 @@ class PenugasanPesawatController extends Controller
     {
         $penugasan_pesawat = PenugasanPesawat::create([
             'permohonan_id' => $request->route('id'),
-            'laporan_darat' => $request->laporan_darat ? 1 : 0
+            'laporan_darat' => $request->laporan_darat ? 1 : 0,
+            'cipta_pegawai_id' => Auth::user()->id
         ]);
 
         if($request->pesawat)
@@ -321,7 +322,8 @@ class PenugasanPesawatController extends Controller
     public function lulus($id)
     {
         $penugasan_pesawat = $this->penugasan_pesawat->update($id, [
-            'status' => 1
+            'status' => 1,
+            'sah_pegawai_id' => Auth::user()->id,
         ]);
 
         PermohonanLog::create([
@@ -340,7 +342,8 @@ class PenugasanPesawatController extends Controller
     public function tidak_lulus($id)
     {
         $penugasan_pesawat = $this->penugasan_pesawat->update($id, [
-            'status' => 2
+            'status' => 2,
+            'sah_pegawai_id' => Auth::user()->id,
         ]);
 
         PermohonanLog::create([
@@ -379,5 +382,21 @@ class PenugasanPesawatController extends Controller
             }
         }
 
+    }
+
+    function print($id)
+    {
+        $penugasan = $this->penugasan_pesawat->getQuery()->with(
+            'pesawat.pesawat',
+            'pesawat.pegawai',
+            'pesawat.brief.crew.user',
+            'permohonan.pengkalan',
+            'departure_arrival',
+            'catatan',
+            'cipta_pegawai',
+            'sah_pegawai'
+        )->where('id',$id)->first();
+        
+        return view('penugasan.print', compact('penugasan'));
     }
 }

@@ -51,7 +51,7 @@
 						<hr>
 						<div class="row">
 							<div class="col-md-12">
-								<label class="title">4. Bilangan Kasualti</label>
+								<label class="title">3. Bilangan Kasualti</label>
 							</div>
 							<div class="col-md-12">
 								<div class="table-responsive">
@@ -93,7 +93,7 @@
 	                    <hr>
 						<div class="row">
 							<div class="col-md-12">
-								<label class="title">3. Bilangan Penumpang/Pengiring</label>
+								<label class="title">4. Bilangan Penumpang/Pengiring</label>
 							</div>
 							<div class="col-md-12">
 								<div class="table-responsive">
@@ -397,9 +397,9 @@
 	        			@endpermission
 					    @permission('batal_permohonan')
 	        			@if($permohonan->status != 9)
-	        			{{-- <a href="{{ route('permohonan.batal', $permohonan->id) }}"> --}}
+	        			<a href="{{ route('permohonan.batal', $permohonan->id) }}">
 	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#batal">BATAL PERMOHONAN</button>
-	        			{{-- </a> --}}
+	        			</a>
 	        			@endif
 	        			@endpermission
 	        			@permission('update_permohonan')
@@ -407,6 +407,9 @@
 	        				<button type="button" class="btn btn-warning btn-block">KEMASKINI PERMOHONAN</button>
 	        			</a>
 	        			@endpermission
+	        			<a href="{{ route('permohonan.print', $permohonan->id) }}" target="_blank">
+	        				<button type="button" class="btn btn-info btn-block">CETAK</button>
+	        			</a>
 						<div class="modal fade" id="lulus" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
 						  <div class="modal-dialog" role="document">
 						    <div class="modal-content">

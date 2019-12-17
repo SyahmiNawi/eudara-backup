@@ -15,7 +15,9 @@ class PenugasanPesawat extends Model
     protected $fillable = [
     	'permohonan_id',
         'laporan_darat',
-        'status'
+        'status',
+        'cipta_pegawai_id',
+        'sah_pegawai_id'
     ];
 
     public function permohonan()
@@ -36,5 +38,15 @@ class PenugasanPesawat extends Model
     public function catatan()
     {
         return $this->hasMany(Catatan::class, 'penugasan_pesawat_id');
+    }
+
+    function cipta_pegawai()
+    {
+        return $this->belongsTo(User::class, 'cipta_pegawai_id');
+    }
+
+    function sah_pegawai()
+    {
+        return $this->belongsTo(User::class, 'sah_pegawai_id');
     }
 }

@@ -62,7 +62,7 @@
                             <br>
                             <div class="row"> <!-- Bilangan Kasualti -->
                                 <div class="col-md-12">
-                                    <h4 class="title">4. Bilangan Kasualti</h4>
+                                    <h4 class="title">3. Bilangan Kasualti</h4>
                                 </div>
                                 <div class="col-md-12"  id="kasualti_section">
                                     
@@ -74,7 +74,7 @@
                             <br>
                             <div class="row"> <!-- Bilangan Penumpang/Pengiring -->
                                 <div class="col-md-12">
-                                    <h4 class="title">3. Bilangan Penumpang/Pengiring</h4>
+                                    <h4 class="title">4. Bilangan Penumpang/Pengiring</h4>
                                 </div>
                                 <div class="col-md-12"  id="penumpang_section">
                                     

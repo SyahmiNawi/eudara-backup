@@ -228,6 +228,9 @@
 					    </a>
 					    @endpermission
 					    @endif
+					    <a href="{{ route('penugasan_pesawat.print', $penugasan->id) }}" target="_blank">
+	        				<button type="button" class="btn btn-info btn-block">CETAK</button>
+	        			</a>
 					    <hr>
 					    @permission('papar_permohonan')
 					    <a href="{{ route('permohonan.show', $penugasan->permohonan->id) }}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
