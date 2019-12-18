@@ -206,7 +206,7 @@
                         <td class="data_value a2 data_sep" id="a2_sep">0</td>
                         <td class="data_value a2 data_oct" id="a2_oct">0</td>
                         <td class="data_value a2 data_nov" id="a2_nov">0</td>
-                        <td class="data_value a2 data_nov" id="a2_dec">0</td>
+                        <td class="data_value a2 data_dec" id="a2_dec">0</td>
                         <td class="data_value font-weight-bold" id="a2_total">0</td>
                         </tr>
                         <tr>
@@ -222,7 +222,7 @@
                         <td class="data_value a3 data_sep" id="a3_sep">0</td>
                         <td class="data_value a3 data_oct" id="a3_oct">0</td>
                         <td class="data_value a3 data_nov" id="a3_nov">0</td>
-                        <td class="data_value a3 data_nov" id="a3_dec">0</td>
+                        <td class="data_value a3 data_dec" id="a3_dec">0</td>
                         <td class="data_value font-weight-bold" id="a3_total">0</td>
                         </tr>
                         <tr>
@@ -238,7 +238,7 @@
                         <td class="data_value a4 data_sep" id="a4_sep">0</td>
                         <td class="data_value a4 data_oct" id="a4_oct">0</td>
                         <td class="data_value a4 data_nov" id="a4_nov">0</td>
-                        <td class="data_value a4 data_nov" id="a4_dec">0</td>
+                        <td class="data_value a4 data_dec" id="a4_dec">0</td>
                         <td class="data_value font-weight-bold" id="a4_total">0</td>
                         </tr>
                         <tr>
@@ -255,7 +255,7 @@
                         <td class="data_value b1 data_sep" id="b1_sep">0</td>
                         <td class="data_value b1 data_oct" id="b1_oct">0</td>
                         <td class="data_value b1 data_nov" id="b1_nov">0</td>
-                        <td class="data_value b1 data_nov" id="b1_dec">0</td>
+                        <td class="data_value b1 data_dec" id="b1_dec">0</td>
                         <td class="data_value font-weight-bold" id="b1_total">0</td>
                         </tr>
                         <tr>
@@ -271,7 +271,7 @@
                         <td class="data_value b2 data_sep" id="b2_sep">0</td>
                         <td class="data_value b2 data_oct" id="b2_oct">0</td>
                         <td class="data_value b2 data_nov" id="b2_nov">0</td>
-                        <td class="data_value b2 data_nov" id="b2_dec">0</td>
+                        <td class="data_value b2 data_dec" id="b2_dec">0</td>
                         <td class="data_value font-weight-bold" id="b2_total">0</td>
                         </tr>
                         <tr>
@@ -287,7 +287,7 @@
                         <td class="data_value b3 data_sep" id="b3_sep">0</td>
                         <td class="data_value b3 data_oct" id="b3_oct">0</td>
                         <td class="data_value b3 data_nov" id="b3_nov">0</td>
-                        <td class="data_value b3 data_nov" id="b3_dec">0</td>
+                        <td class="data_value b3 data_dec" id="b3_dec">0</td>
                         <td class="data_value font-weight-bold" id="b3_total">0</td>
                         </tr>
                         <tr>
@@ -303,7 +303,7 @@
                         <td class="data_value b4 data_sep" id="b4_sep">0</td>
                         <td class="data_value b4 data_oct" id="b4_oct">0</td>
                         <td class="data_value b4 data_nov" id="b4_nov">0</td>
-                        <td class="data_value b4 data_nov" id="b4_dec">0</td>
+                        <td class="data_value b4 data_dec" id="b4_dec">0</td>
                         <td class="data_value font-weight-bold" id="b4_total">0</td>
                         </tr>
                         <tr>
@@ -320,7 +320,7 @@
                         <td class="data_value c1 data_sep" id="c1_sep">0</td>
                         <td class="data_value c1 data_oct" id="c1_oct">0</td>
                         <td class="data_value c1 data_nov" id="c1_nov">0</td>
-                        <td class="data_value c1 data_nov" id="c1_dec">0</td>
+                        <td class="data_value c1 data_dec" id="c1_dec">0</td>
                         <td class="data_value font-weight-bold" id="c1_total">0</td>
                         </tr>
                         <tr>
@@ -336,7 +336,7 @@
                         <td class="data_value c2 data_sep" id="c2_sep">0</td>
                         <td class="data_value c2 data_oct" id="c2_oct">0</td>
                         <td class="data_value c2 data_nov" id="c2_nov">0</td>
-                        <td class="data_value c2 data_nov" id="c2_dec">0</td>
+                        <td class="data_value c2 data_dec" id="c2_dec">0</td>
                         <td class="data_value font-weight-bold" id="c2_total">0</td>
                         </tr>
                         <tr>
@@ -353,7 +353,7 @@
                         <td class="data_value d1 data_sep" id="d1_sep">0</td>
                         <td class="data_value d1 data_oct" id="d1_oct">0</td>
                         <td class="data_value d1 data_nov" id="d1_nov">0</td>
-                        <td class="data_value d1 data_nov" id="d1_dec">0</td>
+                        <td class="data_value d1 data_dec" id="d1_dec">0</td>
                         <td class="data_value font-weight-bold" id="d1_total">0</td>
                         </tr>
                         <tr>
@@ -369,7 +369,7 @@
                         <td class="data_value d2 data_sep" id="d2_sep">0</td>
                         <td class="data_value d2 data_oct" id="d2_oct">0</td>
                         <td class="data_value d2 data_nov" id="d2_nov">0</td>
-                        <td class="data_value d2 data_nov" id="d2_dec">0</td>
+                        <td class="data_value d2 data_dec" id="d2_dec">0</td>
                         <td class="data_value font-weight-bold" id="d2_total">0</td>
                         </tr>
                         <tr>
@@ -385,7 +385,7 @@
                         <td class="data_value d3 data_sep" id="d3_sep">0</td>
                         <td class="data_value d3 data_oct" id="d3_oct">0</td>
                         <td class="data_value d3 data_nov" id="d3_nov">0</td>
-                        <td class="data_value d3 data_nov" id="d3_dec">0</td>
+                        <td class="data_value d3 data_dec" id="d3_dec">0</td>
                         <td class="data_value font-weight-bold" id="d3_total">0</td>
                         </tr>
                         <tr>
@@ -401,7 +401,7 @@
                         <td class="data_value d4 data_sep" id="d4_sep">0</td>
                         <td class="data_value d4 data_oct" id="d4_oct">0</td>
                         <td class="data_value d4 data_nov" id="d4_nov">0</td>
-                        <td class="data_value d4 data_nov" id="d4_dec">0</td>
+                        <td class="data_value d4 data_dec" id="d4_dec">0</td>
                         <td class="data_value font-weight-bold" id="d4_total">0</td>
                         </tr>
                         <tr>
@@ -690,6 +690,7 @@
             console.log(line);
 
             $.each(response.data[0].month, function( index, value ) {
+                console.log(index);
                 sum = 0;
                 $('.data_'+index).each(function(){
                     sum += parseFloat(this.innerHTML);
