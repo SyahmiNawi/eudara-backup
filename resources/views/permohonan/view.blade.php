@@ -397,9 +397,7 @@
 	        			@endpermission
 					    @permission('batal_permohonan')
 	        			@if($permohonan->status != 9)
-	        			<a href="{{ route('permohonan.batal', $permohonan->id) }}">
 	        			<button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#batal">BATAL PERMOHONAN</button>
-	        			</a>
 	        			@endif
 	        			@endpermission
 	        			@permission('update_permohonan')
@@ -452,7 +450,7 @@
 						<div class="modal fade" id="batal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
 						  <div class="modal-dialog" role="document">
 						    <div class="modal-content">
-						    	{!!  Form::open(['url' => route('permohonan.batal', $permohonan->id), 'class' => 'form form-need-loading', 'id' => 'form-peraku']) !!}
+						    	{!!  Form::open(['url' => route('permohonan.batal', $permohonan->id), 'class' => 'form form-need-loading', 'id' => 'form-peraku', 'method' => 'post']) !!}
 						      <div class="modal-header">
 						        <h5 class="modal-title" id="exampleModalLabel">Batal Permohonan</h5>
 						        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
