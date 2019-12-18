@@ -150,7 +150,7 @@ class LaporanController extends Controller
     {
         $start = Carbon::parse($request->start);
         $end = Carbon::parse($request->end);
-        $permohonan = $this->permohonan->getQuery()->where('status', 4)->has('penugasan_pesawat.pesawat');
+        $permohonan = $this->permohonan->getQuery()->where('status', 4)->orWhere('status', 8)->has('penugasan_pesawat.pesawat');
 
         if($request->start != null && $request->end != null)
         {
