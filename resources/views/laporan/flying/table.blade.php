@@ -24,9 +24,9 @@
 				</tr>
 			</thead>
 			<tbody>
-					@foreach ($records as $index => $record)
+				@php $total = 0; @endphp
+				@foreach ($records as $index => $record)
 				<tr>
-					@php $total = 0; @endphp
 						<td width="5%">{{ $index + 1 }}</td>
 						<td width="15%">{{ $record->laporan_udara->mission_brief->tugas_pesawat->penugasan_pesawat->permohonan->no_permohonan }}</td>
 						<td width="25%">{{ $record->laporan_udara->mission_brief->tugas_pesawat->penugasan_pesawat->permohonan->penugasan[0]->nama_penugasan }}</td>
@@ -38,7 +38,7 @@
 							$total = $total + $record->hour;
 						@endphp
 				</tr>
-					@endforeach
+				@endforeach
 				<tr>
 					<td colspan="6" class="text-right">Jumlah Flying Hours</td>
 					<td>{{ $total }}</td>
