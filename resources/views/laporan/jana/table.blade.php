@@ -40,15 +40,17 @@
 							@endif
 						</td>
 						<td>
-							@foreach ($mohon->penugasan_pesawat->pesawat as $pesawat)
-								@foreach (	$pesawat->brief->crew as $crew)
-								@if (isset($crew->user->roles[0]))
-									@if( $crew->user->roles[0]->name == 'pilot')
-										{{ $crew->user->nama ?? '-' }}<br>
+							@if (isset($mohon->penugasan_pesawat->pesawat))
+								@foreach ($mohon->penugasan_pesawat->pesawat as $pesawat)
+									@foreach (	$pesawat->brief->crew as $crew)
+									@if (isset($crew->user->roles[0]))
+										@if( $crew->user->roles[0]->name == 'pilot')
+											{{ $crew->user->nama ?? '-' }}<br>
+										@endif
 									@endif
-								@endif
+									@endforeach
 								@endforeach
-							@endforeach
+							@endif
 						</td>
 						<td>{{ $mohon->penugasan[0]->kategori ?? '-' }}  - {{ $mohon->penugasan[0]->nama_penugasan ?? '-' }}</td>
 						<td>{{ $mohon->agensi->nama ?? '-' }}</td>
