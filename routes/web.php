@@ -85,8 +85,8 @@ Route::middleware('auth')->group(function() {
     Route::patch('penugasan_pesawat/{id}', 'PenugasanPesawatController@update')->name('penugasan_pesawat.update')->middleware(['permission:update_penugasan']);
     Route::delete('penugasan_pesawat/{id}', 'PenugasanPesawatController@destroy')->name('penugasan_pesawat.destroy');
 
-    Route::post('penugasan_pesawat/lulus/{id}', 'PenugasanPesawatController@lulus')->name('penugasan_pesawat.lulus')->middleware(['permission:lulus_penugasan']);
-    Route::post('penugasan_pesawat/tidak_lulus/{id}', 'PenugasanPesawatController@tidak_lulus')->name('penugasan_pesawat.tidak_lulus')->middleware(['permission:lulus_penugasan']);
+    Route::get('penugasan_pesawat/lulus/{id}', 'PenugasanPesawatController@lulus')->name('penugasan_pesawat.lulus')->middleware(['permission:lulus_penugasan']);
+    Route::get('penugasan_pesawat/tidak_lulus/{id}', 'PenugasanPesawatController@tidak_lulus')->name('penugasan_pesawat.tidak_lulus')->middleware(['permission:lulus_penugasan']);
     Route::get('penugasan_pesawat/{id}/print', 'PenugasanPesawatController@print')->name('penugasan_pesawat.print');
 
     // PERMOHONAN
@@ -98,12 +98,12 @@ Route::middleware('auth')->group(function() {
     Route::patch('permohonan/{permohonan}', 'PermohonanController@update')->name('permohonan.update')->middleware(['permission:update_permohonan']);
     Route::delete('permohonan/{permohonan}', 'PermohonanController@destroy')->name('permohonan.destroy');
     
-    Route::post('permohonan/sokong/{permohonan}', 'PermohonanController@sokong')->name('permohonan.sokong')->middleware(['permission:sokong_permohonan']);
-    Route::post('permohonan/selesai/{permohonan}', 'PermohonanController@selesai')->name('permohonan.selesai')->middleware(['permission:selesai_permohonan']);
+    Route::get('permohonan/sokong/{permohonan}', 'PermohonanController@sokong')->name('permohonan.sokong')->middleware(['permission:sokong_permohonan']);
+    Route::get('permohonan/selesai/{permohonan}', 'PermohonanController@selesai')->name('permohonan.selesai')->middleware(['permission:selesai_permohonan']);
     Route::post('permohonan/tidak_sokong/{permohonan}', 'PermohonanController@tidak_sokong')->name('permohonan.tidak_sokong')->middleware(['permission:sokong_permohonan']);
     Route::post('permohonan/peraku/{permohonan}', 'PermohonanController@peraku')->name('permohonan.peraku')->middleware(['permission:peraku_permohonan']);
     Route::post('permohonan/tidak_peraku/{permohonan}', 'PermohonanController@tidak_peraku')->name('permohonan.tidak_peraku')->middleware(['permission:peraku_permohonan']);
-    Route::post('permohonan/lulus/{permohonan}', 'PermohonanController@lulus')->name('permohonan.lulus')->middleware(['permission:lulus_permohonan']);
+    Route::get('permohonan/lulus/{permohonan}', 'PermohonanController@lulus')->name('permohonan.lulus')->middleware(['permission:lulus_permohonan']);
     Route::post('permohonan/tidak_lulus/{permohonan}', 'PermohonanController@tidak_lulus')->name('permohonan.tidak_lulus')->middleware(['permission:lulus_permohonan']);
     Route::post('permohonan/batal/{permohonan}', 'PermohonanController@batal')->name('permohonan.batal')->middleware(['permission:batal_permohonan']);
     Route::get('permohonan/{permohonan}/print', 'PermohonanController@print')->name('permohonan.print');

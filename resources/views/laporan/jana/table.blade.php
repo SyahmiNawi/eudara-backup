@@ -26,14 +26,18 @@
 						<td>{{ \Carbon\Carbon::parse($mohon->tarikh_penugasan )->format('d/m/Y') }}<br>{{ $mohon->no_permohonan }}</td>
 						<td>{{ $mohon->pengkalan->nama ?? '-' }}</td>
 						<td>
-							@foreach ($mohon->penugasan_pesawat->pesawat as $pesawat)
-								{{ $pesawat->pesawat->nama_pesawat ?? '-' }}<br>
-							@endforeach
+							@if (isset($mohon->penugasan_pesawat->pesawat))
+								@foreach ($mohon->penugasan_pesawat->pesawat as $pesawat)
+									{{ $pesawat->pesawat->nama_pesawat ?? '-' }}<br>
+								@endforeach
+							@endif
 						</td>
 						<td>
-							@foreach ($mohon->penugasan_pesawat->pesawat as $pesawat)
-								{{ $pesawat->pegawai->nama ?? '-' }}<br>
-							@endforeach
+							@if (isset($mohon->penugasan_pesawat->pesawat))
+								@foreach ($mohon->penugasan_pesawat->pesawat as $pesawat)
+									{{ $pesawat->pegawai->nama ?? '-' }}<br>
+								@endforeach
+							@endif
 						</td>
 						<td>
 							@foreach ($mohon->penugasan_pesawat->pesawat as $pesawat)
@@ -51,6 +55,7 @@
 						<td>{{ $mohon->negeri->negeri ?? '-' }}</td>
 						<td>-</td>
 						<td>
+							@if (isset($mohon->penugasan_pesawat->pesawat))
 							@foreach ($mohon->penugasan_pesawat->pesawat as $pesawat)
 								@foreach (	$pesawat->brief->crew as $crew)
 									@if (isset($crew->user->roles[0]))
@@ -60,8 +65,10 @@
 									@endif
 								@endforeach
 							@endforeach
+							@endif
 						</td>
 						<td>
+							@if (isset($mohon->penugasan_pesawat->pesawat))
 							@foreach ($mohon->penugasan_pesawat->pesawat as $pesawat)
 								@foreach (	$pesawat->brief->crew as $crew)
 									@if (isset($crew->user->roles[0]))
@@ -71,6 +78,7 @@
 									@endif
 								@endforeach
 							@endforeach
+							@endif
 						</td>
 						<td>{{ \Carbon\Carbon::parse($mohon->created_at)->format('d/m/Y')  }}</td>
 						<td>{{ $mohon->peraku->current_role ?? '-' }}</td>
