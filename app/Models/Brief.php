@@ -52,7 +52,8 @@ class Brief extends Model
         'emergencies',
         'airmanship',
         'notam',
-        'new'
+        'new',
+        'kemaskini_pegawai_id'
     ];
 
     public function tugas_pesawat()

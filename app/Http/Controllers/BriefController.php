@@ -173,6 +173,7 @@ class BriefController extends Controller
     {
         $input = $request->all();
         $input['new'] = 1;
+        $input['kemaskini_pegawai_id'] = Auth::user()->id;
         $brief = $this->mission_brief->update($id, $input);
 
         // if($request->crew_id)
