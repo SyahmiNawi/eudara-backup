@@ -29,6 +29,7 @@ class Brief extends Model
         'log_cards',
         'f_plan',
         'ground',
+        'air',
         'others',
         'height',
         'eet',
@@ -69,5 +70,10 @@ class Brief extends Model
     public function laporan_udara()
     {
         return $this->hasOne(LaporanUdara::class, 'mission_brief_id');
+    }
+
+    public function pegawai()
+    {
+        return $this->belongsTo(User::class, 'kemaskini_pegawai_id');
     }
 }

@@ -75,6 +75,7 @@ Route::middleware('auth')->group(function() {
 
     Route::get('tugas_pesawat/{id}/brief_crew', 'BriefController@crew')->name('mission_brief.crew')->middleware(['permission:crew_brief']);;
     Route::patch('mission_brief/{id}/brief_crew', 'BriefController@crew_update')->name('mission_brief.crew.update')->middleware(['permission:crew_brief']);;
+        Route::get('mission_brief/{id}/print', 'BriefController@print')->name('mission_brief.print');
 
     // TASK ORDER
     Route::get('penugasan_pesawat', 'PenugasanPesawatController@index')->name('penugasan_pesawat.index')->middleware(['permission:papar_penugasan']);

@@ -20,7 +20,7 @@
 	                <div class="card-body">
 						<div class="row">
 							<div class="col-md-12">
-								<h4><span class="font-weight-bold">TARIKH</span> : {{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->tarikh_penugasan }}</h4>
+								<h4><span class="font-weight-bold">TARIKH</span> : {{ \Carbon\Carbon::parse($brief->tugas_pesawat->penugasan_pesawat->permohonan->tarikh_penugasan)->format('d-m-Y') }}</h4>
 								<h4><span class="font-weight-bold">AIM</span> :</h4>
 								<span>{{ $brief->aim }}</span>
 							</div>						
@@ -173,7 +173,7 @@
 							<div class="col-md-12">
 								<div class="form-group">
 									<label>OTHERS : </label>
-									<span>{!! $brief->ground !!}</span>
+									<span>{!! $brief->others !!}</span>
 								</div>
 							</div>
 						</div>
@@ -352,6 +352,9 @@
 					    	<button type="button" class="btn btn-success btn-block">LAPORAN UDARA {{ $brief->tugas_pesawat->pesawat->nama_pesawat }}</button>
 					    </a>
 					    @endpermission
+					    <a href="{{ route('mission_brief.print', $brief->id) }}" target="_blank">
+	        				<button type="button" class="btn btn-info btn-block">CETAK</button>
+	        			</a>
 					    <hr>
 					    @permission('papar_permohonan')
 					    <a href="{{ route('permohonan.show', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>

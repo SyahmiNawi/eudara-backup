@@ -248,4 +248,24 @@ class BriefController extends Controller
 
         return redirect()->route('penugasan_pesawat.show', $request->permohonan)->withMessage('Crew Dikemaskini');
     }
+
+    public function print($id)
+    {
+        $brief = $this->mission_brief->getQuery()->where('id', $id)->with(
+            'crew',
+            'pegawai',
+            'tugas_pesawat.pesawat',
+            'tugas_pesawat.pegawai',
+            'tugas_pesawat.penugasan_pesawat.permohonan.penugasan',
+            'tugas_pesawat.penugasan_pesawat.permohonan.pemohon',
+            'tugas_pesawat.penugasan_pesawat.permohonan.agensi',
+            'tugas_pesawat.penugasan_pesawat.permohonan.negeri',
+            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi',
+            'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan',
+            'tugas_pesawat.penugasan_pesawat.departure_arrival'
+        )->first();
+
+        // return $brief;
+        return view('brief.print', compact('brief'));
+    }
 }
