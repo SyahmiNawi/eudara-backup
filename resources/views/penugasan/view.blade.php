@@ -60,10 +60,10 @@
 															<a href="{{ route('mission_brief.create', $pesawat->id )}}"><button style="width: 200px" class="btn btn-success">Cipta Mission Brief</button></a>
 															@endpermission
 														@endif
-														@permission('crew_brief')
-														<a href="{{ route('mission_brief.crew', $pesawat->id )}}"><button style="width: 200px" class="btn btn-primary">Urus Crew</button></a>
-														@endpermission
 													@endif
+													@permission('crew_brief')
+													<a href="{{ route('mission_brief.crew', $pesawat->id )}}"><button style="width: 200px" class="btn btn-primary">Urus Crew</button></a>
+													@endpermission
 													</td>
 												</tr>
 											@endforeach
@@ -91,7 +91,7 @@
 										<tbody>
 											@foreach ($penugasan->departure_arrival as $departure_arrival)
 											<tr>
-												<td rowspan="2" class="align-top">
+												<td class="align-top">
 										      		{{ $departure_arrival->tarikh }}
 												</td>
 								            	<td>
@@ -103,18 +103,6 @@
 								            	</td>
 								            	<td>
 								            		<span>{{ $departure_arrival->departure_pax }}</span>
-								            	</td>
-											</tr>
-											<tr>
-								            	<td>
-								            		 <span>Door Open  : {{ $departure_arrival->arrival_do }}</span><br>
-								            		 <span>Door Close : {{ $departure_arrival->arrival_dc }}</span>
-								            	</td>
-								            	<td>
-								            		<span>{{ $departure_arrival->arrival_lokasi }}</span>
-								            	</td>
-								            	<td>
-								            		<span>{{ $departure_arrival->arrival_pax }}</span>
 								            	</td>
 											</tr>
 											@endforeach

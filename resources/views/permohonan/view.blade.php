@@ -215,32 +215,41 @@
 	                    	<div class="col-md-12">
 	                    		<label class="title">9. Maklumat Tambahan (Jika ada) :</label>
 	                    	</div>
-	                    	<div class="col-md-3">
-								<div class="form-group">
-									<label>No. Rujukan Surat</label>
-									<h5>{{ $permohonan->rujukan_surat }}</h5>
+	                    	@if ($permohonan->rujukan_surat == null && $permohonan->tarikh_rujukan == null && !isset($permohonan->penglibatan->nama) && $permohonan->file_path == null)
+	                    		<div class="col-md-12">
+									<div class="form-group">
+										<label>-</label>
+									</div>
 								</div>
-							</div>
-							<div class="col-md-3">
-								<div class="form-group">
-									<label>Tarikh</label>
-									<h5>{{ $permohonan->tarikh_rujukan }}</h5>
+	                    	@else
+		                    	<div class="col-md-3">
+									<div class="form-group">
+										<label>No. Rujukan Surat</label>
+										<h5>{{ $permohonan->rujukan_surat }}</h5>
+									</div>
 								</div>
-							</div>
-							<div class="col-md-3">
-								<div class="form-group">
-									<label>Penglibatan Agensi Lain</label>
-									<h5>{{ $permohonan->penglibatan->nama ?? '-' }}</h5>
+								<div class="col-md-3">
+									<div class="form-group">
+										<label>Tarikh</label>
+										<h5>{{ $permohonan->tarikh_rujukan }}</h5>
+									</div>
 								</div>
-							</div>
-							<div class="col-md-3">
-								<div class="form-group">
-									<label>Surat Rujukan</label><br>
-									<a href="{{ $permohonan->file_path }}">
-										<button type="button" class="btn btn-sm btn-danger">{{ $permohonan->file_rujukan }}</button>
-									</a>
+								<div class="col-md-3">
+									<div class="form-group">
+										<label>Penglibatan Agensi Lain</label>
+										<h5>{{ $permohonan->penglibatan->nama ?? '-' }}</h5>
+									</div>
 								</div>
-	                    	</div>
+								<div class="col-md-3">
+									<div class="form-group">
+										<label>Surat Rujukan</label><br>
+										<a href="{{ $permohonan->file_path }}">
+											<button type="button" class="btn btn-sm btn-danger">Lihat</button>
+										</a>
+										<label>{{ $permohonan->file_rujukan }}</label>
+									</div>
+		                    	</div>
+	                    	@endif
 	                    </div>
 	                    <hr>
 	                    <div class="row"> <!-- Lain-lain Maklumat -->
@@ -366,17 +375,13 @@
 					    	<a href="{{ route('permohonan.lulus', $permohonan->id) }}">
 	        				<button type="button" class="btn btn-success btn-block">LULUS</button>
 	        				</a>
-	        				<a href="{{ route('permohonan.tidak_lulus', $permohonan->id) }}">
-						    <button type="button" class="btn btn-danger btn-block" data-toggle="modal">TIDAK LULUS</button>
-							</a>
+						    <button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#tidak_lulus">TIDAK LULUS</button>
 				    	@endif
 					    @if($permohonan->status == 2)
 							<a href="{{ route('permohonan.lulus', $permohonan->id) }}">
 	        				<button type="button" class="btn btn-success btn-block">LULUS</button>
 	        				</a>
-	        				<a href="{{ route('permohonan.tidak_lulus', $permohonan->id) }}">
-						    <button type="button" class="btn btn-danger btn-block" data-toggle="modal">TIDAK LULUS</button>
-							</a>
+						    <button type="button" class="btn btn-danger btn-block" data-toggle="modal" data-target="#tidak_lulus">TIDAK LULUS</button>
 	        			@endif
 {{-- 	        			@if($permohonan->status == 9)
 					    	<a href="{{ route('permohonan.lulus', $permohonan->id) }}">

@@ -107,8 +107,8 @@
                                             <thead class="text-primary">
                                                 <tr>
                                                     <th>Actual Date of Departure</th>
-                                                    <th>Actual Time of Departure</th>
-                                                    <th>Flight Time</th>
+                                                    <th>Actual Date of Arrival</th>
+                                                    <th>Flight Hour</th>
                                                     <th>Route</th>
                                                     <th>No. of Pax</th>
                                                     <th>Freight</th>

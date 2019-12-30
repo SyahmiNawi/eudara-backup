@@ -78,11 +78,8 @@
 								@foreach ($penugasan->departure_arrival as $element)
 									<tr style="text-align: center;">
 										<td>{{ $element->tarikh }}</td>
-										<td>D/C : {{ $element->departure_dc }}<br>D/O : {{ $element->departure_do }}<hr>D/C : {{ $element->arrival_dc }}<br>D/O : {{ $element->arrival_do }}</td>
-										<td>{{ $penugasan->permohonan->pengkalan->nama . ' - ' . 
-										$element->departure_lokasi . ' - ' . 
-										$element->arrival_lokasi . ' - ' . 
-										$penugasan->permohonan->pengkalan->nama}}</td>
+										<td>D/C : {{ $element->departure_dc }}<br>D/O : {{ $element->departure_do }}</td>
+										<td>{{ $element->departure_lokasi }}</td>
 										<td>{{$element->departure_pax }}<hr>{{$element->arrival_pax }}</td>
 									</tr>
 								@endforeach

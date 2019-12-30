@@ -25,7 +25,6 @@ class UserRequest extends BaseFormRequest
             case 'POST':
                 return [
                     'nama' => 'required',
-                    'nama_panggilan' => 'required',
                     'jawatan_id' => 'required',
                     'email' => 'required|email|unique:users,email',
                     'roles' => 'required',
@@ -35,7 +34,6 @@ class UserRequest extends BaseFormRequest
             case 'PATCH':
                 return [
                     'nama' => 'required',
-                    'nama_panggilan' => 'required',
                     'jawatan_id' => 'required',
                     'email' => 'required|email|unique:users,email,'.$this->id,
                     'roles' => 'required',

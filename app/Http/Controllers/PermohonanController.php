@@ -98,7 +98,7 @@ class PermohonanController extends Controller
         $input = $request->all();
         $input['pemohon_id'] = $user->id;
         $input['tarikh_penugasan'] = Carbon::parse($input['tarikh_penugasan'])->format('Y-m-d');
-        $input['tarikh_rujukan'] = Carbon::parse($input['tarikh_penugasan'])->format('Y-m-d');
+        $input['tarikh_rujukan'] = $input['tarikh_rujukan'] != null ? Carbon::parse($input['tarikh_penugasan'])->format('Y-m-d') : null;
         $input['masa_penugasan'] = Carbon::parse($input['masa_penugasan'])->format('H:i');
 
         if($request->has('file_rujukan'))
@@ -339,7 +339,7 @@ class PermohonanController extends Controller
         }
 
         $input['tarikh_penugasan'] = Carbon::parse($input['tarikh_penugasan'])->format('Y-m-d');
-        $input['tarikh_rujukan'] = Carbon::parse($input['tarikh_penugasan'])->format('Y-m-d');
+        $input['tarikh_rujukan'] = $input['tarikh_rujukan'] != null ? Carbon::parse($input['tarikh_penugasan'])->format('Y-m-d') : null;
         $input['masa_penugasan'] = Carbon::parse($input['masa_penugasan'])->format('H:i');
 
         $permohonan = $this->permohonan->update($id, $input);

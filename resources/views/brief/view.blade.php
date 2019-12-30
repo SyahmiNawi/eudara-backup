@@ -83,9 +83,16 @@
 											</tr>
 										</thead>
 										<tbody>
+											<tr>
+												<td width="5%">1</td>
+												<td width="15%">PIC</td>
+												<td width="30%">{{ $brief->tugas_pesawat->pegawai->nama ?? '-' }} ( {{ $brief->tugas_pesawat->pegawai->jawatans->kod }} )</td>
+												<td width="15%">{{ $brief->tugas_pesawat->pegawai->no_badan }}</td>
+												<td width="35%">-</td>
+											</tr>
 											@foreach ($brief->crew as $index => $crew)
 											<tr>
-												<td width="5%">{{ $index + 1 }}</td>
+												<td width="5%">{{ $index + 2 }}</td>
 												<td width="15%">{{ $crew->user->roles[0]->display_name }}</td>
 												<td width="30%">{{ $crew->user->nama }} ( {{ $crew->user->jawatans->kod }} )</td>
 												<td width="15%">{{ $crew->user->no_badan }}</td>
@@ -184,14 +191,12 @@
 								@php
 									$lokasi = '';
 									foreach ($brief->tugas_pesawat->penugasan_pesawat->departure_arrival as $key => $value) {
-										$lokasi = $lokasi . ' - ' . $value->departure_lokasi . ' - ' . $value->arrival_lokasi;
+										$lokasi = $lokasi . ($key != 0 ? ' - ' : '') . $value->departure_lokasi;
 									}
-							@endphp
+								@endphp
 								<div class="form-group">
 									<label>DEP : </label>
-									<h4>{{ 
-									 $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama . $lokasi . ' - ' .  $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama
-									}}</h4>
+									<h4>{{ $lokasi }}</h4>
 								</div>
 								<div class="form-group">
 									<label>HEIGHT : </label>
@@ -373,11 +378,6 @@
 						@permission('maklumbalas')
 					    <a href="{{ route('maklumbalas.list', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id )}}">
 					    	<button type="button" class="btn btn-default btn-block btn-sm">Maklumbalas</button>
-						</a>
-						@endpermission
-						@permission('papar_laporan_udara')
-						<a href="{{ route('laporan_udara.list', $brief->id) }} ">
-					    	<button type="button" class="btn btn-defult btn-block btn-sm">Laporan Operasi Udara</button>
 						</a>
 						@endpermission
 	        		</div>

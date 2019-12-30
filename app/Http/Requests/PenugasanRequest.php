@@ -26,7 +26,6 @@ class PenugasanRequest extends FormRequest
         return [
             'pesawat_id' => 'required',
             'rujukan_pegawai' => 'required',
-            'arrival_lokasi' => 'required',
             'departure_lokasi' => 'required'
         ];
     }
@@ -35,7 +34,6 @@ class PenugasanRequest extends FormRequest
     {
         return [
             'pesawat_id.required' => 'Pesawat is required',
-            'arrival_lokasi.required' => 'Lokasi is required',
             'rujukan_pegawai.required' => 'Pegawai Rujukan is required',
             'departure_lokasi.required' => 'Lokasi is required',
         ];

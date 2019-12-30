@@ -217,15 +217,14 @@
 
     function loadDate() {
         $('.tarikh_departure').bootstrapMaterialDatePicker({
-                format: 'DD-MM-YYYY',
-                time: false
+                format: 'DD-MM-YYYY HH:mm',
+                time: true
             });
     }
 
     function loadTime() {
         $('.masa_departure').bootstrapMaterialDatePicker({
-                format: 'HH:mm',
-                date: false,
+                format: 'DD-MM-YYYY HH:mm',
                 time: true
             });
     }

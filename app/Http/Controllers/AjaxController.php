@@ -301,8 +301,8 @@ class AjaxController extends Controller
 
     public function addCrew(Request $request)
     {
-        $kategoris = $this->role->all();
-        // $kategoris = $this->role->getQuery()->whereIn('id',[16,17,18])->get();
+        // $kategoris = $this->role->all();
+        $kategoris = $this->role->getQuery()->whereIn('id',[16,17,18,19])->get();
         if($request->id != 0)
         {
             $mission_brief = $this->mission_brief->getQuery()->where('id', $request->id)->with('crew.user.roles')->first();

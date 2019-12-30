@@ -20,7 +20,6 @@
       <div class="form-group">
         <h4>Untuk Perhatian</h4>
         <select class="form-control" id="exampleFormControlSelect1" name="rujukan_pegawai[]">
-            <option> - Sila Pilih -</option>
           	@foreach ($users as $user)
           		<option value="{{ $user->id }}" {{ isset($data->rujukan_pegawai_id) ? $data->rujukan_pegawai_id == $user->id ? 'selected="selected"' : '' : '' }}>{{ $user->nama }}</option>
           	@endforeach

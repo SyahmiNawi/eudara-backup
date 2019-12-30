@@ -150,7 +150,7 @@ class Permohonan extends Model
             $no = (string)$this->id;
         }
 
-        return \Carbon\Carbon::parse($this->tarikh_penugasan)->format('Y/m') .'/'. $this->penugasan[0]->kod_penugasan .'/'. $no;
+        return \Carbon\Carbon::parse($this->created_at)->format('Y/m') .'/'. $this->penugasan[0]->kod_penugasan .'/'. $no;
     }
 
     public function getYearAttribute($value='')

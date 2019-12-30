@@ -59,7 +59,19 @@
 						<td></td>
 						<td></td>
 					</tr>
+					@php
+						$numbering = $index + 2;
+					@endphp
 		        @endforeach
+		        @for ( $i = 0; $i < 5; $i++ )
+					<tr>
+						<td>{{ $numbering + $i }}</td>
+						<td></td>
+						<td></td>
+						<td></td>
+						<td></td>
+					</tr>
+		        @endfor
 				</tbody>
 			</table>
 		</td>

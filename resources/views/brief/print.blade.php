@@ -155,16 +155,14 @@
 						@php
 							$lokasi = '';
 							foreach ($brief->tugas_pesawat->penugasan_pesawat->departure_arrival as $key => $value) {
-								$lokasi = $lokasi . ' - ' . $value->departure_lokasi . ' - ' . $value->arrival_lokasi;
+								$lokasi = $lokasi . ($key != 0 ? ' - ' : '') . $value->departure_lokasi;
 							}
 						@endphp
 						<p><span style="font-weight:bold;">EXECUTION</span><br>ROUTE AND TASK</p>
 						<table width="100%" align="center" cellpadding="1" cellspacing="1">
 							<tr>
 								<td width="50%">DEP</td>
-								<td>: {{ 
-									 $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama . $lokasi . ' - ' .  $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama
-									}}</td>
+								<td>: {{ $lokasi }}</td>
 							</tr>
 							<tr>
 								<td>HEIGHT</td>
