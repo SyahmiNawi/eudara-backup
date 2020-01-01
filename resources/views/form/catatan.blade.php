@@ -1,11 +1,5 @@
-<div class="row pr-5">
-	<div class="col-md-12">
-		<div class="form-group">
-			<label for="textar">Maklumat</label><br>
-			<textarea class="form-control catatan" rows="5" id="catatan" name="catatan[]">{{ $data->catatan ?? '' }}</textarea>
-			<br>
-		</div>
-	</div>
+<br>
+<div class="row pr-5 set-relative">
 	<div class="col-md-3">
 		<div class="form-group">
 		    <label for="kpd">Maklumat KPD</label>
@@ -34,4 +28,3 @@
         <i class="material-icons" style="color: #f0300b">delete</i>
     </a>
 </div>
-<br>

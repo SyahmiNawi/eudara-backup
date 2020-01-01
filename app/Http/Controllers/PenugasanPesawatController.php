@@ -84,6 +84,7 @@ class PenugasanPesawatController extends Controller
     {
         $penugasan_pesawat = PenugasanPesawat::create([
             'permohonan_id' => $request->route('id'),
+            'maklumat' => $request->maklumat,
             'laporan_darat' => $request->laporan_darat ? 1 : 0,
             'cipta_pegawai_id' => Auth::user()->id
         ]);
@@ -123,13 +124,12 @@ class PenugasanPesawatController extends Controller
             }
         }
 
-        if($request->catatan)
+        if($request->maklumat_kpd)
         {
-            foreach ($request->catatan as $key => $value) {
+            foreach ($request->maklumat_kpd as $key => $value) {
                 Catatan::create(
                     [
                         'penugasan_pesawat_id' => $penugasan_pesawat->id,
-                        'catatan' => $request->catatan[$key],
                         'maklumat_kpd' => $request->maklumat_kpd[$key],
                         'penerima' => $request->penerima[$key],
                         'kwt' => $request->kwt[$key],
@@ -224,9 +224,9 @@ class PenugasanPesawatController extends Controller
         $penugasan_pesawat = $this->penugasan_pesawat->find($id);
         if($request->laporan_darat)
         {
-            $this->penugasan_pesawat->update($id, ['laporan_darat' => 1]);
+            $this->penugasan_pesawat->update($id, ['laporan_darat' => 1, 'maklumat' => $request->maklumat]);
         } else {
-            $this->penugasan_pesawat->update($id, ['laporan_darat' => 0]);
+            $this->penugasan_pesawat->update($id, ['laporan_darat' => 0, 'maklumat' => $request->maklumat]);
         }
 
 
@@ -283,14 +283,13 @@ class PenugasanPesawatController extends Controller
             }
         }
 
-        if($request->catatan)
+        if($request->maklumat_kpd)
         {
             DB::table('catatan')->where('penugasan_pesawat_id', $id)->delete();
-            foreach ($request->catatan as $key => $value) {
+            foreach ($request->maklumat_kpd as $key => $value) {
                 Catatan::create(
                     [
                         'penugasan_pesawat_id' => $id,
-                        'catatan' => $request->catatan[$key],
                         'maklumat_kpd' => $request->maklumat_kpd[$key],
                         'penerima' => $request->penerima[$key],
                         'kwt' => $request->kwt[$key],

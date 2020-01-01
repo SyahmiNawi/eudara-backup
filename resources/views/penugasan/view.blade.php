@@ -116,11 +116,11 @@
 	                    	<div class="col-md-8">
 	                    		<label class="title">4. Catatan</label>
 	                    	</div>
-	                    	@foreach ($penugasan->catatan as $catatan)
 							<div class="col-md-12">
 								<label class="title">Maklumat</label>
-								<h5>{{ $catatan->catatan }}</h5>
+	                    		<p>{!!$penugasan->maklumat!!}</p>
 							</div>
+							<br>
 	                    	<div class="col-md-12">
 								<div class="table-responsive">
 									<table class="table">
@@ -133,17 +133,18 @@
 											</tr>
 										</thead>
 										<tbody>
+	                    					@foreach ($penugasan->catatan as $catatan)
 											<tr>
 												<td>{{ $catatan->maklumat_kpd }}</td>
 												<td>{{ $catatan->penerima }}</td>
 												<td>{{ $catatan->kwt }}</td>
 												<td>{{ $catatan->diberitahu }}</td>
 											</tr>
+											@endforeach
 										</tbody>
 									</table>
 								</div>
 							</div>
-							@endforeach
 	                    </div>
 	                </div>
     			</div>

@@ -16,6 +16,7 @@ class PenugasanPesawat extends Model
     	'permohonan_id',
         'laporan_darat',
         'status',
+        'maklumat',
         'cipta_pegawai_id',
         'sah_pegawai_id'
     ];

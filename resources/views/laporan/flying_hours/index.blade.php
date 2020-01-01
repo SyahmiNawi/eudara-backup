@@ -42,7 +42,7 @@
                         $current = date("Y");
                         // $current = 2021;
                         $years = [];
-                        for ($i=2017; $i <= $current ; $i++) { 
+                        for ($i=2019; $i <= $current ; $i++) { 
                            array_push($years, $i);
                         }
                     @endphp
@@ -875,42 +875,11 @@
         ];
 
         runCounterNumber('.counter-number-later');
-        let chart = new Chartist.Line('.campaign', {
+        let chart = new Chartist.Bar('.campaign', {
             labels: month
             , series: series
         }, {
-            low: 0,
-            showArea: true,
-            fullWidth: true,
-            plugins: [
-                Chartist.plugins.tooltip(),
-            ],
-            axisY: {
-                onlyInteger: true
-            },
-        });
-        chart.on('draw', function (ctx) {
-            if (ctx.type === 'area') {
-                ctx.element.attr({
-                    x1: ctx.x1 + 0.001
-                });
-            }
-        });
-        chart.on('created', function (ctx) {
-            let defs = ctx.svg.elem('defs');
-            defs.elem('linearGradient', {
-                id: 'gradient',
-                x1: 0,
-                y1: 1,
-                x2: 0,
-                y2: 0
-            }).elem('stop', {
-                offset: 0,
-                'stop-color': 'rgba(255, 255, 255, 1)'
-            }).parent().elem('stop', {
-                offset: 1,
-                'stop-color': 'rgba(38, 198, 218, 1)'
-            });
+            seriesBarDistance: 10
         });
 
         runAnimation([chart]);
@@ -922,42 +891,11 @@
         console.log(series);
 
         runCounterNumber('.counter-number-later');
-        let chart = new Chartist.Line('.campaign2', {
+        let chart = new Chartist.Bar('.campaign2', {
             labels: month
             , series: series
         }, {
-            low: 0,
-            showArea: true,
-            fullWidth: true,
-            plugins: [
-                Chartist.plugins.tooltip(),
-            ],
-            axisY: {
-                onlyInteger: true
-            },
-        });
-        chart.on('draw', function (ctx) {
-            if (ctx.type === 'area') {
-                ctx.element.attr({
-                    x1: ctx.x1 + 0.001
-                });
-            }
-        });
-        chart.on('created', function (ctx) {
-            let defs = ctx.svg.elem('defs');
-            defs.elem('linearGradient', {
-                id: 'gradient',
-                x1: 0,
-                y1: 1,
-                x2: 0,
-                y2: 0
-            }).elem('stop', {
-                offset: 0,
-                'stop-color': 'rgba(255, 255, 255, 1)'
-            }).parent().elem('stop', {
-                offset: 1,
-                'stop-color': 'rgba(38, 198, 218, 1)'
-            });
+            seriesBarDistance: 10
         });
 
         runAnimation([chart]);

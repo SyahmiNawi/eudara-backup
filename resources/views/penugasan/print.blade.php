@@ -90,10 +90,9 @@
 				<tr>
 					<td style="font-weight:bold;" colspan="2">CATATAN</td>
 				</tr>
-				@foreach ($penugasan->catatan as $element)
 					<tr>
 						<td colspan="2">
-							{{ $element->catatan }}
+							{!! $penugasan->maklumat !!}
 						</td>
 					</tr>
 					<tr>
@@ -108,17 +107,18 @@
 									</tr>
 								</thead>
 								<tbody>
+									@foreach ($penugasan->catatan as $element)
 									<tr>
 										<td>{{ $element->maklumat_kpd }}</td>
 										<td>{{ $element->penerima }}</td>
 										<td>{{ $element->kwt }}</td>
 										<td>{{ $element->diberitahu }}</td>
 									</tr>
+									@endforeach
 								</tbody>
 							</table>
 						</td>
 					</tr>
-				@endforeach
 				<tr>
 					<td><p style="font-weight:bold;">DISEDIAKAN OLEH :</p>
 					<p>

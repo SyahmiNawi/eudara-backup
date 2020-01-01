@@ -78,6 +78,11 @@
 							<div class="col-md-12">
 								<h4>4. Catatan</h4>
 							</div>
+                            <div class="col-md-12">
+                                {!! Form::textarea('maklumat', null, ['class' => 'form-control serialize-input','rows' => 3, 'id' => 'maklumat']) !!}
+                            </div>
+                            <br>
+                            <br>
 							<div class="col-md-12" id="catatan_section">
 
 							</div>
@@ -155,6 +160,8 @@
     let id = {{ $penugasan_pesawat->id ?? 0 }};
     console.log(id);
     $( document ).ready(function() {
+        editor_config.selector = '#maklumat';
+        tinymce.init(editor_config);  
     	if(id > 0)
     	{
 	    	addPesawat(id);
