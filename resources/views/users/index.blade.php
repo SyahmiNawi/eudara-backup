@@ -112,6 +112,7 @@
                 sessionForm = 'edit';
                 formRevalidateReset();
                 loadRoles(sessionForm, item['id']);
+                console.log(item);
                 userModal.find('.serialize-input').each(function (index) {
                     if ((this).id === 'password' || (this).id === 'password-confirm') {
                         $(this).val(item.fake_password);
@@ -180,7 +181,6 @@
                     axios.get(url)
                         .then(function(response) {
                             currentRole = response.data.id;
-                            console.log(currentRole);
                         });
                 } else {
                     $('.password-sections').hide();
@@ -191,7 +191,7 @@
                         let roleList = '';
                         let roles = response.data;
                         $.each(roles, function( key, value ){
-                            if(key == currentRole){
+                            if(parseInt(key) == parseInt(currentRole)){
                                 roleList += '<option value="' + key + '" selected>' + value + '</option>';
                             }else
                             {

@@ -115,7 +115,7 @@
                               <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">\
                                 <a class="dropdown-item" href="permohonan/' + permohonan['id'] +'">Lihat Permohonan</a>\
                                 <a class="dropdown-item" href="permohonan/' + permohonan['id'] +'/penugasan_pesawat/show">Penugasan Pesawat</a>\
-                                <a class="dropdown-item" href="mission_brief/' + item['tugas_pesawat']['id'] +'/mission_brief/show">Mission Brief</a>\
+                                <a class="dropdown-item" href="tugas_pesawat/' + item['tugas_pesawat']['id'] +'/mission_brief/show">Mission Brief</a>\
                               </div>\
                             </div><br>');
                     return $result.add($myButton);
