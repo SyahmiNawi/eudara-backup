@@ -25,8 +25,14 @@ class PenugasanPesawatRepository extends BaseRepository
             'permohonan.negeri', 
             'permohonan.pemohon', 
             'permohonan.lokasi',
-            'pesawat'
+            'pesawat.pegawai'
         );
+
+        if ($request->pilot) {
+            $query = $query->whereHas('pesawat.pegawai', function ($query) use ($request) {
+                $query->where('nama', "LIKE", "%$request->pilot%");
+            });
+        }
 
         $query = $query->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
 

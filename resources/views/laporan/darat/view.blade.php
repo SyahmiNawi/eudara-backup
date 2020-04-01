@@ -213,6 +213,8 @@
                         @permission('papar_penugasan')
                         <a href="{{ route('penugasan_pesawat.show', $laporan->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat</button></a>
                         @endpermission
+                        <hr>
+                        <a href="{{ route('laporan_darat.cetak', $laporan->permohonan_id )}}" target="_blank"><button type="button" class="btn btn-info btn-block">CETAK<div class="ripple-container"></div></button></a>
                     </div>
                 </div>
                 <div class="card">

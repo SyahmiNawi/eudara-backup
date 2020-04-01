@@ -181,6 +181,8 @@
                         @permission('papar_brief')
                         <a href="{{ route('mission_brief.show', $brief->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button></a>
                         @endpermission
+                        <hr>
+                        <a href="{{ route('laporan_udara.cetak', $brief->id) }}" target="_blank"><button type="button" class="btn btn-info btn-block">CETAK<div class="ripple-container"></div></button></a>
                     </div>
                 </div> 
                 <div class="card">

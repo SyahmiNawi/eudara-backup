@@ -273,4 +273,20 @@ class LaporanDaratController extends Controller
     {
         //
     }
+
+    function cetak($id)
+    {
+        $laporan = $this->darat->getQuery()->where('permohonan_id', $id)->with(
+            'jentera',
+            'mangsa',
+            'pegawai',
+            'peralatan',
+            'permohonan.penugasan',
+            'permohonan.lokasi',
+            'permohonan.pengkalan',
+            'permohonan.pemohon.negeris'
+        )->first();
+
+        return view('laporan.darat.cetak', compact('laporan'));
+    }
 }

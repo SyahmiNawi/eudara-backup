@@ -1,4 +1,4 @@
-
+ss
 ******@extends('layouts.app_new')
 
 @section('styles')
@@ -45,12 +45,14 @@
                 name: "indexing",
                 title: '#',
                 type: 'number',
+                filtering: false,
                 width: '1%',
                 filtering: false,
             },{
                 name: "rujukan",
                 title: 'No. Rujukan',
                 type: "text",
+                filtering: false,
                 itemTemplate: function (value, item) {
                     permohonan = item['permohonan'];
                     date = permohonan['no_permohonan'];
@@ -62,6 +64,7 @@
                 name: "permohonan.penugasan",
                 title: 'Penugasan',
                 type: "text",
+                filtering: false,
                 itemTemplate: function (value, item) {
                     var text = '';
                     item['permohonan']['penugasan'].forEach(function(entry) {
@@ -76,6 +79,7 @@
                 name: "tugas_pesawat.penugasan_pesawat.permohonan.tarikh_penugasan",
                 title: 'Tarikh / Masa',
                 type: "text",
+                filtering: false,
                 itemTemplate: function (value, item) {
                     permohonan = item['permohonan'];
                     return moment(permohonan['tarikh_penugasan'],"YYYY-MM-DD").format("DD-MM-YYYY") + ' / ' + permohonan['masa_penugasan']
@@ -86,6 +90,7 @@
                 name: "permohonan.lokasi.lokasi",
                 title: 'Lokasi',
                 type: "text",
+                filtering: false,
                 itemTemplate: function (value, item) {
                     console.log(item);
                     permohonan = item['permohonan'];
@@ -97,15 +102,32 @@
                 name: "tugas_pesawat.penugasan_pesawat.permohonan.agensi.nama",
                 title: 'Pemohon',
                 type: "text",
+                filtering: false,
                 itemTemplate: function (value, item) {
                     permohonan = item['permohonan'];
                     return permohonan['agensi']['nama'] + ' ' + permohonan['negeri']['negeri']
                 },
                 sorting: false
-            },{
+            },
+            {
+                name: "pilot",
+                title: 'PIC',
+                type: "text",
+                itemTemplate: function (value, item) {
+                    if(item['pesawat'][0] != null)
+                    {
+                        return item['pesawat'][0]['pegawai']['nama'];
+                    } else {
+                        return '-';
+                    }
+                },
+                sorting: false
+            },
+            {
                 name: "permohonan.status",
                 type: "select",
                 title: "Status Permohonan",
+                filtering: false,
                 items: [
                     {Name: "", Id: null},
                     {Name: "Baru", Id: 0},
@@ -147,6 +169,7 @@
                     {Name: "Baru", Id: 0},
                     {Name: "Diluluskan", Id: 1},
                 ],
+                filtering: false,
                 valueField: "Id",
                 textField: "Name",
                 itemTemplate: function (value, item) {
@@ -184,7 +207,6 @@
                 .setRoute(route)
                 .canInsert(false)
                 .canEdit(false)
-                .canFilter(false)
                 .setField(field)
                 .init("#penugasanTable");
         });

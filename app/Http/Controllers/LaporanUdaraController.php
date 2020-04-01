@@ -266,4 +266,19 @@ class LaporanUdaraController extends Controller
     {
         //
     }
+
+    function cetak($id)
+    {
+        $brief = $this->brief->getQuery()->where('id', $id)->with(
+            'laporan_udara',
+            'crew.user',
+            'tugas_pesawat.pesawat',
+            'tugas_pesawat.pegawai',
+            'tugas_pesawat.penugasan_pesawat.permohonan.penugasan',
+            'tugas_pesawat.penugasan_pesawat.permohonan.lokasi',
+            'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan'
+        )->first();
+        
+        return view('laporan.udara.cetak', compact('brief'));
+    }
 }

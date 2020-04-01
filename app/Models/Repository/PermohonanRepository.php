@@ -46,7 +46,7 @@ class PermohonanRepository extends BaseRepository
             $query = $query->where('penugasan', "LIKE", "%$request->penugasan%");
         }
 
-        if ($request->status) {
+        if ($request->status != '') {
             $query = $query->where('status', $request->status);
         }
 
