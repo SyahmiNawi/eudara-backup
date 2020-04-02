@@ -199,7 +199,7 @@
                     } else if (value === 8) {
                         return '<label class="label label-table label-primary">Selesai</label>'
                     } else if (value === 9) {
-                        return '<label class="label label-table label-danger">Selesai</button>'
+                        return '<label class="label label-table label-danger">Batal</button>'
                     }
                 }
             },{
