@@ -32,7 +32,7 @@
 			<table width="50%" align="center" cellpadding="12" cellspacing="1">
 				<tr>
 					<td style="font-weight:bold;">PANGKALAN</td>
-					<td>: {{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama }}</td>
+					<td>: {{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama ?? '-' }}</td>
 				</tr>
 				<tr>
 					<td style="font-weight:bold;">NO. RUJUKAN</td>
@@ -72,7 +72,7 @@
 				</tr>
 				<tr>
 					<td style="font-weight:bold;">5. List of Crews</td>
-					<td>{crew}
+					<td>
 						<table width="100%" align="center" cellpadding="5" cellspacing="1" >
                           <tbody>
                             @foreach ($brief->crew as $crew)

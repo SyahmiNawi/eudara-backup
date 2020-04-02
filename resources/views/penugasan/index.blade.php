@@ -92,7 +92,6 @@ ss
                 type: "text",
                 filtering: false,
                 itemTemplate: function (value, item) {
-                    console.log(item);
                     permohonan = item['permohonan'];
                     return permohonan['lokasi'][0]['lokasi']
                 },
@@ -114,12 +113,17 @@ ss
                 title: 'PIC',
                 type: "text",
                 itemTemplate: function (value, item) {
-                    if(item['pesawat'][0] != null)
-                    {
-                        return item['pesawat'][0]['pegawai']['nama'];
-                    } else {
-                        return '-';
-                    }
+                    let pic = ''
+                    jQuery.each(item['pesawat'], function(i, val) {
+                        if(item['pesawat'][i] != null)
+                        {
+                            pic = pic + item['pesawat'][i]['pegawai']['nama'] + '<br>';
+                        } else {
+                            pic = '-';
+                        }
+                    });
+
+                    return pic;
                 },
                 sorting: false
             },
