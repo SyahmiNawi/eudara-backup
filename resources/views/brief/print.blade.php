@@ -63,25 +63,15 @@
 						<p style="font-weight:bold;padding: 3px 0 0;">AIRCREW</p>
 						<table width="100%" align="center" cellpadding="1" cellspacing="1">
 							<tr>
-								<td>CALL SIGN</td>
-								<td>: {call_sign}</td>
+								<td width="50%">CREW</td>
+								<td>: {{ $brief->tugas_pesawat->pegawai->nama ?? '-' }} ( {{ $brief->tugas_pesawat->pegawai->jawatans->kod }} )</td>
 							</tr>
-							<tr>
-								<td>CREW</td>
-								<td>: {crew}</td>
-							</tr>
-							<tr>
-								<td>&nbsp;</td>
-								<td>: {crew}</td>
-							</tr>
-							<tr>
-								<td>&nbsp;</td>
-								<td>: {crew}</td>
-							</tr>
-							<tr>
-								<td>&nbsp;</td>
-								<td>: {crew}</td>
-							</tr>
+							@foreach ($brief->crew as $index => $crew)
+								<tr>
+									<td>&nbsp;</td>
+									<td>: {{ $crew->user->nama }} ( {{ $crew->user->jawatans->kod }} )</td>
+								</tr>
+							@endforeach
 						</table>
 						<p style="font-weight:bold;padding: 3px 0 0;">AIRCRAFT</p>
 						<table width="100%" align="center" cellpadding="1" cellspacing="1">

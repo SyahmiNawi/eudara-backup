@@ -175,7 +175,7 @@
                     {Name: "Tidak Peraku", Id: 6},
                     {Name: "Tidak Lulus", Id: 7},
                     {Name: "Selesai", Id: 8},
-                    {Name: "Batal", Id: 6},
+                    {Name: "Batal", Id: 9},
                 ],
                 valueField: "Id",
                 textField: "Name",

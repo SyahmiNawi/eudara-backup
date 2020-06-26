@@ -95,8 +95,8 @@
 										      		{{ $departure_arrival->tarikh }}
 												</td>
 								            	<td>
+								            		<span>Door Close : {{ $departure_arrival->departure_dc }}</span>
 								            		 <span>Door Open  : {{ $departure_arrival->departure_do }}</span><br>
-								            		 <span>Door Close : {{ $departure_arrival->departure_dc }}</span>
 								            	</td>
 								            	<td>
 								            		<span>{{ $departure_arrival->departure_lokasi }}</span>

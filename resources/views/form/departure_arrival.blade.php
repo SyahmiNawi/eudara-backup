@@ -16,11 +16,11 @@
 					</div>
 				</td>
             	<td>
+                    <div class="form-group">
+                        <input class="form-control masa_departure" type="text" placeholder="D/C" name="departure_dc[]" value="{{ $data->departure_dc ?? '' }}">
+                    </div>
             		<div class="form-group mt-0">
 						<input class="form-control masa_departure" type="text" placeholder="D/O" name="departure_do[]" value="{{ $data->departure_do ?? '' }}">
-					</div>
-					<div class="form-group">
-						<input class="form-control masa_departure" type="text" placeholder="D/C" name="departure_dc[]" value="{{ $data->departure_dc ?? '' }}">
 					</div>
             	</td>
             	<td class="align-top">
