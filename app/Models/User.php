@@ -7,6 +7,7 @@ use App\Models\Negeri;
 use App\Models\Jawatan;
 use App\Models\Pengkalan;
 use App\Models\KategoriPengguna;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Notifications\Notifiable;
 use Zizaco\Entrust\Traits\EntrustUserTrait;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -40,6 +41,22 @@ class User extends Authenticatable
     protected $appends = [
         'fake_password', 'current_role'
     ];
+
+    public function sendPasswordResetNotification($token){
+        // $this->notify(new MyCustomResetPasswordNotification($token)); <--- remove this, use Mail instead like below
+
+        $data = [
+            $this->email
+        ];
+
+        Mail::send('emails.reset-password', [
+            'name'      => $this->nama,
+            'reset_url'     => route('password.reset', ['token' => $token]),
+        ], function($message) use($data){
+            $message->subject('Lupa Kata Laluan');
+            $message->to($data[0]);
+        });
+    }
 
     public function greds()
     {

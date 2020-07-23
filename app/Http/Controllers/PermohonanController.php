@@ -209,9 +209,9 @@ class PermohonanController extends Controller
         $role = $user->roles[0]->name;
 
         if($role == 'pgo') {
-            $timbalan = User::withRole('timbalan')->get();
-            $pengarah = User::withRole('pengarah')->get();
-            $ppon = User::withRole('ppon')->get();
+            $timbalan = User::withRole('timbalan')->where('negeri_id', $user->negeri_id)->get();
+            $pengarah = User::withRole('pengarah')->where('negeri_id', $user->negeri_id)->get();
+            $ppon = User::withRole('ppon')->where('negeri_id', $user->negeri_id)->get();
 
             foreach ($timbalan as $key => $value) {
                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
