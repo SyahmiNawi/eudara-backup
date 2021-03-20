@@ -23,7 +23,7 @@
         	<div class="col-md-9">
     			<div class="card">
                     <div class="card-header card-header-primary">
-                        <h4 class="card-title">LAPORAN OPERASI DARAT</h4>
+                        <h4 class="card-title">LAPORAN PASKUB</h4>
                         <p class="card-category">-</p>
                     </div>
                     <div class="card-body">

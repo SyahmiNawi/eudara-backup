@@ -29,10 +29,20 @@ trait JsGridTrait
 
     public function getData($query)
     {
-        $data['page'] = $query->currentPage();
-        $data['total'] = $query->lastPage();
-        $data['records'] = $query->total();
+        $data['page'] = $query->currentPage() ?? null;
+        $data['total'] = $query->lastPage() ?? null;
+        $data['records'] = $query->total() ?? null;
         $data['data'] = $query->items();
+
+        return $data;
+    }
+
+    public function getDataCustom($query)
+    {
+        $data['page'] = null;
+        $data['total'] = null;
+        $data['records'] = null;
+        $data['data'] = $query;
 
         return $data;
     }

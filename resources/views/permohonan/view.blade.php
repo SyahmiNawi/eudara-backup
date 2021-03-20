@@ -51,7 +51,7 @@
 						<hr>
 						<div class="row">
 							<div class="col-md-12">
-								<label class="title">3. Bilangan Kasualti</label>
+								<label class="title">3. Bilangan Kasualti (Mangsa / Pesakit)</label>
 							</div>
 							<div class="col-md-12">
 								<div class="table-responsive">

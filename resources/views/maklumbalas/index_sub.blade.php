@@ -42,7 +42,7 @@
         
         $().ready(function () {
             let route = {
-                get: "{{ route('maklumbalas.index') }}",
+                get: "{{ route('maklumbalas.list', $permohonan->id) }}",
             };
 
             let field = [{

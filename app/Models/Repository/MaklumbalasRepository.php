@@ -21,7 +21,9 @@ class MaklumbalasRepository extends BaseRepository
     {
         $query = $this->getQuery();
 
-        $query = $query->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
+        $query = $query->where('permohonan_id', $request['permohonan_id']);
+
+        $query = $query->orderBy('created_at', 'desc')->paginate(100);
 
         return $this->getData($query);
     }

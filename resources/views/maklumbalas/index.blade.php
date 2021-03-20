@@ -38,7 +38,7 @@
     <script>
         $().ready(function () {
             let route = {
-                get: "{{ route('penugasan_pesawat.index') }}",
+                get: "{{ route('maklumbalas.index') }}",
             };
 
             let field = [{
@@ -48,23 +48,18 @@
                 width: '1%',
                 filtering: false,
             },{
-                name: "rujukan",
-                title: 'No. Rujukan',
+                name: "no_permohonan",
+                title: 'No. Permohonan',
                 type: "text",
-                itemTemplate: function (value, item) {
-                    permohonan = item['permohonan'];
-                    date = permohonan['no_permohonan'];
-                    return date;
-                },
                 sorting: false
             },
             {
-                name: "permohonan.penugasan",
+                name: "penugasan",
                 title: 'Penugasan',
                 type: "text",
                 itemTemplate: function (value, item) {
                     var text = '';
-                    item['permohonan']['penugasan'].forEach(function(entry) {
+                    item['penugasan'].forEach(function(entry) {
                         text = text + entry['nama_penugasan'] + '<br>';
                     });
                     return text;
@@ -73,37 +68,30 @@
                 sorting: false
             },
             {
-                name: "tugas_pesawat.penugasan_pesawat.permohonan.tarikh_penugasan",
+                name: "tarikh_penugasan",
                 title: 'Tarikh / Masa',
                 type: "text",
-                itemTemplate: function (value, item) {
-                    permohonan = item['permohonan'];
-                    return moment(permohonan['tarikh_penugasan'],"YYYY-MM-DD").format("DD-MM-YYYY") + ' / ' + permohonan['masa_penugasan']
-                },
                 sorting: false
             },
             {
-                name: "permohonan.lokasi.lokasi",
+                name: "lokasi",
                 title: 'Lokasi',
                 type: "text",
                 itemTemplate: function (value, item) {
-                    console.log(item);
-                    permohonan = item['permohonan'];
-                    return permohonan['lokasi'][0]['lokasi']
+                    return item['lokasi'][0]['lokasi']
                 },
                 sorting: false
             },
             {
-                name: "tugas_pesawat.penugasan_pesawat.permohonan.agensi.nama",
-                title: 'Pemohon',
+                name: "maklumbalas",
+                title: 'Jumlah Maklumbalas',
                 type: "text",
                 itemTemplate: function (value, item) {
-                    permohonan = item['permohonan'];
-                    return permohonan['agensi']['nama'] + ' ' + permohonan['negeri']['negeri']
+                    return Object.keys(item.maklumbalas).length
                 },
                 sorting: false
             },{
-                name: "permohonan.status",
+                name: "status",
                 type: "select",
                 title: "Status Permohonan",
                 items: [
@@ -145,17 +133,15 @@
                 editButton: false,
                 width: '5%',
                 itemTemplate: function(value, item) {
-                    permohonan = item['permohonan'];
-                    pesawat = item['pesawat'];
                     var $result = jsGrid.fields.control.prototype.itemTemplate.apply(this, arguments);
                     var $myButton = $('<br><div class="dropdown mt-1 mb-1">\
                               <button class="btn btn-info btn-sm dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">\
                                 Tindakan\
                               </button>\
                               <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">\
-                                <a class="dropdown-item" href="permohonan/' + permohonan['id'] +'">Lihat Permohonan</a>\
-                                <a class="dropdown-item" href="permohonan/' + permohonan['id'] +'/maklumbalas">Senarai Maklumbalas</a>\
-                                <a class="dropdown-item" href="public/maklumbalas/' + permohonan['id'] +'/create">Tambah Maklumbalas</a>\
+                                <a class="dropdown-item" href="permohonan/' + item['id'] +'">Lihat Permohonan</a>\
+                                <a class="dropdown-item" href="permohonan/' + item['id'] +'/maklumbalas">Senarai Maklumbalas</a>\
+                                <a class="dropdown-item" href="public/maklumbalas/' + item['id'] +'/create">Tambah Maklumbalas</a>\
                               </div>\
                             </div><br>');
                     return $result.add($myButton);

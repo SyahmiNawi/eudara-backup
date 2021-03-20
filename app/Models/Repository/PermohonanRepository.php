@@ -55,5 +55,42 @@ class PermohonanRepository extends BaseRepository
         return $this->getData($query);
     }
 
+    public function jsGrid2($request)
+    {
+        $query = $this->getQuery()->with('maklumbalas', 'lokasi');
+        $user = \Auth::user();
+
+        if ($request->agensi_id) {
+            $query = $query->where('agensi_id', $request->agensi_id);
+        }
+
+        if ($user->roles[0]->name == 'pgo' || $user->roles[0]->name == 'ppo') {
+            $query = $query->where('pemohon_id', $user->id);
+        }
+
+        if ($request->tarikh_penugasan) {
+            $query = $query->where('tarikh_penugasan', "LIKE", "%$request->tarikh_penugasan%");
+        }
+
+        if ($request->lokasi) {
+            $query = $query->where('lokasi', "LIKE", "%$request->lokasi%");
+        }
+
+        if ($request->ketegori_penugasan) {
+            $query = $query->where('ketegori_penugasan', "LIKE", "%$request->ketegori_penugasan%");
+        }
+
+        if ($request->penugasan) {
+            $query = $query->where('penugasan', "LIKE", "%$request->penugasan%");
+        }
+
+        if ($request->status != '') {
+            $query = $query->where('status', $request->status);
+        }
+
+        $query = $query->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
+
+        return $this->getData($query);
+    }
 
 }

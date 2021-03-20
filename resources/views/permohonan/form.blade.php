@@ -62,7 +62,7 @@
                             <br>
                             <div class="row"> <!-- Bilangan Kasualti -->
                                 <div class="col-md-12">
-                                    <h4 class="title">3. Bilangan Kasualti</h4>
+                                    <h4 class="title">3. Bilangan Kasualti (Mangsa / Pesakit)</h4>
                                 </div>
                                 <div class="col-md-12"  id="kasualti_section">
                                     

@@ -46,7 +46,7 @@
 		</td>
 	</tr>
 	<tr>
-		<td align="center" colspan="2"><h3>LAPORAN OPERASI DARAT</h3></td>
+		<td align="center" colspan="2"><h3>LAPORAN PASKUB</h3></td>
 	</tr>
 	<tr>
 		<td colspan="2">

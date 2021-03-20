@@ -25,7 +25,7 @@
                         {!!  Form::open(['url' => route('laporan_darat.store', $id), 'class' => 'form form-need-loading', 'id' => 'form-laporan_darat']) !!}
                     @endif
                     <div class="card-header card-header-primary">
-                        <h4 class="card-title">LAPORAN OPERASI DARAT</h4>
+                        <h4 class="card-title">LAPORAN PASKUB</h4>
                         <p class="card-category">Sila Penuhkan Ruangan Dibawah</p>
                     </div>
                     <div class="card-body">

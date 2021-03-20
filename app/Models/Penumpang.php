@@ -17,8 +17,15 @@ class Penumpang extends Model
     	'berat',
     ];
 
+    protected $appends = ['type'];
+
     public function permohonan()
     {
     	return $this->belongsTo(Permohonan::class);
+    }
+
+    public function getTypeAttribute()
+    {
+        return 'Penumpang';
     }
 }

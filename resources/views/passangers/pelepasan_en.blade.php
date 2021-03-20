@@ -51,16 +51,31 @@
 					<th>TARIKH</th>
 				</thead>
 				<tbody>
+				@php
+					$numbering = 1;
+				@endphp
 				@foreach ( $permohonan->penumpang as $index => $element)
 					<tr>
-						<td>{{ $index + 1 }}</td>
+						<td>{{ $numbering }}</td>
 						<td>{{ $element->nama }}</td>
 						<td>{{ $element->no_kp }}</td>
 						<td></td>
 						<td></td>
 					</tr>
 					@php
-						$numbering = $index + 2;
+						$numbering++;
+					@endphp
+		        @endforeach
+		        @foreach ( $permohonan->kasualti as $index => $element)
+					<tr>
+						<td>{{ $numbering }}</td>
+						<td>{{ $element->nama }}</td>
+						<td>{{ $element->no_kp }}</td>
+						<td></td>
+						<td></td>
+					</tr>
+					@php
+						$numbering++;
 					@endphp
 		        @endforeach
 		        @for ( $i = 0; $i < 5; $i++ )

@@ -48,9 +48,7 @@
 							$lokasi = $lokasi . ' - ' . $value->departure_lokasi . ' - ' . $value->arrival_lokasi;
 						}
 					@endphp
-					<td colspan="2"><h4 align="center">Laluan : {{ 
-								 $permohonan->pengkalan->nama . $lokasi . ' - ' .  $permohonan->pengkalan->nama
-								}}</h4>
+					<td colspan="2"><h4 align="center">Laluan : {{$lokasi}}</h4>
 					</td>
 				</tr>
 			</table>
@@ -68,15 +66,29 @@
 					<th>BAGASI (KG)</th>
 				</thead>
 				<tbody>
+					@php
+							$numbering = 1;
+					@endphp
 					@foreach ( $permohonan->penumpang as $index => $element)
 						<tr>
-							<td>{{ $index + 1 }}</td>
-							<td>{{ $element->nama }}</td>
+							<td>{{ $numbering }}</td>
+							<td>{{ $element->nama ?? '-' }}</td>
 							<td>{{ $element->no_kp }}</td>
 							<td>{{ $element->berat }}</td>
 						</tr>
 						@php
-							$numbering = $index + 2;
+							$numbering++;
+						@endphp
+			        @endforeach
+			        @foreach ( $permohonan->kasualti as $index => $element)
+						<tr>
+							<td>{{ $numbering }}</td>
+							<td>{{ $element->nama ?? '-' }}</td>
+							<td>{{ $element->no_kp }}</td>
+							<td>{{ $element->berat }}</td>
+						</tr>
+						@php
+							$numbering++;
 						@endphp
 			        @endforeach
 			        @for ( $i = 0; $i < 5; $i++ )

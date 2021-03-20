@@ -27,7 +27,7 @@ class MaklumbalasController extends Controller
     public function index(Request $request)
     {
     	if ($request->wantsJson()) {
-            return $this->maklumbalas->jsGrid($request);
+            return $this->permohonan->jsGrid2($request);
         }
 
         return view('maklumbalas.index');
@@ -35,7 +35,12 @@ class MaklumbalasController extends Controller
 
     public function list(Request $request)
     {
-    	$permohonan = $this->permohonan->where('id', $request->route('id'))->first();
+        $data = $request->all();
+        $data['permohonan_id'] = $request->route('id');
+        if ($request->wantsJson()) {
+            return $this->maklumbalas->jsGrid($data);
+        }
+        $permohonan = $this->permohonan->where('id', $request->route('id'))->first();
 
     	return view('maklumbalas.index_sub', compact('permohonan'));
     }

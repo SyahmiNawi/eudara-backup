@@ -89,16 +89,20 @@
                 valueField: "Id",
                 textField: "Name",
             },{
+                name: "type",
+                title: 'Jenis',
+                type: "text",
+            },{
                 name: "berat",
                 title: 'Berat',
                 type: "text",
-            },{
-                type: "control",
             }];
 
             new CGrid()
                 .setRoute(route)
                 .setField(field)
+                .canInsert(false)
+                .canFilter(false)
                 .customInsertData(
                     function(insertingClient) {
                         if(insertingClient.nama != '')
