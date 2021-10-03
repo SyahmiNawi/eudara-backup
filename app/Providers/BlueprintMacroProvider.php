@@ -19,9 +19,9 @@ class BlueprintMacroProvider extends ServiceProvider
     {
         MigrationBlueprint::registerMacros();
         ResponseBlueprint::registerMacros();
-        RequestBlueprint::registerMacros();
-        FeatureBlueprint::registerMacros();
-        }
+        // RequestBlueprint::registerMacros();
+        // FeatureBlueprint::registerMacros();
+    }
 
     /**
      * Register services.
