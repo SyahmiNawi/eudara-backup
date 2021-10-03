@@ -15,7 +15,7 @@
 			</li>
 			@endpermission
 			@if(Entrust::can('create_permohonan', true) || Entrust::can('papar_permohonan' ,true))
-			<li class="nav-item {{ (request()->is('permohonan/create')) ? 'active' : '' || (request()->is('permohonan')) ? 'active' : '' }}">
+			<li class="nav-item {{ ((request()->is('permohonan/create')) ? 'active' : '') || ((request()->is('permohonan')) ? 'active' : '') }}">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#permohonan_pesawat" aria-expanded="false">
 	          		<i class="material-icons">flight_takeoff</i>
 	          		<p>Permohonan Pesawat <b class="caret"></b></p>
@@ -67,7 +67,7 @@
 	      	</li>
 	      	@endpermission
 	      	@if(Entrust::can('papar_laporan_udara', true) || Entrust::can('papar_laporan_darat' ,true))
-	      	<li class="nav-item {{ (request()->is('laporan_udara')) ? 'active' : '' || (request()->is('laporan_darat')) ? 'active' : '' }}">
+	      	<li class="nav-item {{ ((request()->is('laporan_udara')) ? 'active' : '') || ((request()->is('laporan_darat')) ? 'active' : '') }}">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#laporan-operasi" aria-expanded="false">
 	          		<i class="material-icons">assessment</i>
 	          		<p>Laporan Operasi <b class="caret"></b></p>
@@ -94,11 +94,11 @@
 	      	@endif
 	      	@if(Entrust::can('laporan_jana', true) || Entrust::can('laporan_statistik' ,true) || Entrust::can('laporan_flying', true) || Entrust::can('laporan_sortie', true))
 			<li class="nav-item
-				{{ 	(request()->is('laporan/jana')) ? 'active' : '' ||
-					(request()->is('laporan/statistik')) ? 'active' : '' ||
-					(request()->is('laporan/sortie')) ? 'active' : '' ||
-					(request()->is('laporan/flying')) ? 'active' : '' ||
-					(request()->is('laporan/flying_hour')) ? 'active' : ''
+				{{ 	((request()->is('laporan/jana')) ? 'active' : '' ) ||
+					((request()->is('laporan/statistik')) ? 'active' : '' ) ||
+					((request()->is('laporan/sortie')) ? 'active' : '' ) ||
+					((request()->is('laporan/flying')) ? 'active' : '' ) ||
+					((request()->is('laporan/flying_hour')) ? 'active' : '' )
 				}}
 			">
 				<a class="nav-link collapsed" data-toggle="collapse" href="#laporan" aria-expanded="false"> <!-- href="./laporan.php" -->
@@ -148,11 +148,11 @@
 			@endif
 			@permission('tetapan')
 	      	<li class="nav-item
-				{{ 	(request()->is('jawatan')) ? 'active' : '' ||
-					(request()->is('agensi')) ? 'active' : '' ||
-					(request()->is('gred')) ? 'active' : '' ||
-					(request()->is('pengkalan')) ? 'active' : '' ||
-					(request()->is('negeri')) ? 'active' : ''
+				{{ 	((request()->is('jawatan')) ? 'active' : '' )||
+					((request()->is('agensi')) ? 'active' : '' )||
+					((request()->is('gred')) ? 'active' : '' )||
+					((request()->is('pengkalan')) ? 'active' : '' )||
+					((request()->is('negeri')) ? 'active' : '' )
 				}}
 	      	">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#tetapan" aria-expanded="false"> <!-- href="./tetapan.php" -->
@@ -192,8 +192,8 @@
 	      	@endpermission
 	      	@if(Entrust::can('user', true) || Entrust::can('roles' ,true))
 	      	<li class="nav-item
-				{{ 	(request()->is('users')) ? 'active' : '' ||
-					(request()->is('roles')) ? 'active' : ''
+				{{ 	((request()->is('users')) ? 'active' : '') ||
+					((request()->is('roles')) ? 'active' : '')
 				}}
 	      	">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#pengguna" aria-expanded="false"> <!-- href="./tetapan.php" -->
