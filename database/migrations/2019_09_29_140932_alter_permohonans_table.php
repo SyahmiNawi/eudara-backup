@@ -14,9 +14,9 @@ class AlterPermohonansTable extends Migration
     public function up()
     {
         Schema::table('permohonan', function (Blueprint $table) {
-            $table->date('tarikh_penugasan')->change();
-            $table->time('masa_penugasan')->change();
-            $table->date('tarikh_rujukan')->change();
+            $table->date('tarikh_penugasan')->charset(null)->change();
+            $table->time('masa_penugasan')->charset(null)->change();
+            $table->date('tarikh_rujukan')->charset(null)->change();
         });
     }
 
