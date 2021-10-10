@@ -11,7 +11,7 @@
 	<meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
 	<!--     Fonts and icons     -->
 	<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />
-	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 	<!-- CSS Files -->
 	<link href="{{asset('css/material-dashboard.css?v=2.1.0')}}" rel="stylesheet"/>
@@ -60,7 +60,7 @@
 <script src="{{asset('js/plugins/perfect-scrollbar.jquery.min.js')}}"></script>
 <!-- Place this tag in your head or just before your close body tag. -->
 <script async defer src="https://buttons.github.io/buttons.js"></script>
-<!--  Google Maps Plugin    
+<!--  Google Maps Plugin
 <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY_HERE"></script>-->
 <!-- Chartist JS -->
 <script src="{{asset('js/plugins/chartist.min.js')}}"></script>
@@ -94,4 +94,3 @@
 </body>
 </html>
 
-	

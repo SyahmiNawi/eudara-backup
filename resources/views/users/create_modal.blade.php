@@ -57,10 +57,10 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-12 mb-3">
                                 <div class="form-group">
                                     <label for="roles" class="title">Peranan</label>
-                                    <select id="roles" name="roles" class="form-control serialize-input roles-list">
+                                    <select id="roles" multiple name="roles[]" class="form-control serialize-input roles-list" style="height: 100px">
                                     </select>
                                 </div>
                             </div>
@@ -135,9 +135,6 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-6 mb-3">
-                                
-                            </div>
                             <div class="col-md-6 mb-3 password-sections">
                                 <div class="form-group">
                                     <label>Password</label>
@@ -164,3 +161,4 @@
         </form>
     </div>
 </div>
+

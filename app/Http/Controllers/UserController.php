@@ -30,7 +30,7 @@ class UserController extends Controller
     protected $pengkalan;
 
     public function __construct(
-        UserRepository $userRepository, 
+        UserRepository $userRepository,
         JawatanRepository $jawatan,
         RoleRepository $role,
         NegeriRepository $negeri,
@@ -101,7 +101,8 @@ class UserController extends Controller
         $input['password'] = $password;
         Mail::send(new UserMail($input));
 
-        $user->attachRole($request->roles);
+        $roles = explode(",",$request->roles);
+        $user->attachRoles($roles);
 
         if ($request->wantsJson()) {
             return response()->success('User Created!', $user);
@@ -156,7 +157,8 @@ class UserController extends Controller
         $user = $this->userRepository->update($id, $input);
 
         \DB::table('role_user')->where('user_id', $user->id)->delete();
-        $user->attachRole($request->roles);
+        $roles = explode(",",$request->roles);
+        $user->attachRoles($roles);
 
         if ($request->wantsJson()) {
             return response()->success('User Updated!', $user);
@@ -194,7 +196,7 @@ class UserController extends Controller
     {
         $current_password = Auth::user()->password;
 
-        if(Hash::check($request->password, $current_password)) {           
+        if(Hash::check($request->password, $current_password)) {
 
             $this->userRepository->update(Auth::User()->id, [
                 'password' => Hash::make($request->newpassword),
@@ -203,7 +205,7 @@ class UserController extends Controller
 
             return redirect()->route('password.edit')->withMessage('Password has been successfully updated');
         } else {
-            return redirect()->route('password.edit')->withErrors('Please enter correct current password');    
+            return redirect()->route('password.edit')->withErrors('Please enter correct current password');
         }
     }
 }

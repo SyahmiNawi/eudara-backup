@@ -71,10 +71,14 @@
                 valueField: "Id",
                 textField: "Name",
                 itemTemplate: function (value, item) {
-                    console.log(item);
                     if(item['roles']['length'] > 0)
                     {
-                        return item['roles'][0]['display_name'];
+                        let temp = '';
+                        for (let i = 0; i < item['roles']['length']; i++) {
+                            temp += item['roles'][i]['display_name'] + "<br>";
+                        }
+
+                        return temp;
                     }
 
                     return '-';
@@ -111,8 +115,7 @@
             new CGrid().customEditRow(function (item) {
                 sessionForm = 'edit';
                 formRevalidateReset();
-                loadRoles(sessionForm, item['id']);
-                console.log(item);
+                loadRoles(sessionForm, item['roles']);
                 userModal.find('.serialize-input').each(function (index) {
                     if ((this).id === 'password' || (this).id === 'password-confirm') {
                         $(this).val(item.fake_password);
@@ -139,7 +142,7 @@
                 isError = false;
                 startAjaxFormSpinner();
                 insertItem($(this));
-                
+
             });
 
             $("#editing-modal").on("hidden.bs.modal", function(){
@@ -158,40 +161,40 @@
             function finishForm() {
                 $('#userTable').jsGrid('loadData');
                 finishAjaxFormSpinner();
-                userModal.modal('hide');
             }
 
             function insertItem(array) {
                 let item = getDataFromInArray(array);
-                console.log(item);
                 $('#userTable').jsGrid(sessionForm === 'create' ? 'insertItem' : 'updateItem', item);
+                userModal.modal('hide');
             }
             function formRevalidateReset() {
                 validationInput.jqBootstrapValidation('destroy');
                 validationInput.jqBootstrapValidation();
             }
 
-            function loadRoles(sessionForm, id){
+            function loadRoles(sessionForm, roles){
                 $('.roles-list').empty();
-                let currentRole = '';
+                let currentRole = [];
                 if(sessionForm === 'edit') {
                     $('.password-sections').show();
-                    let url = route.crole;
-                    url = url.replace(':id', id);
-                    axios.get(url)
-                        .then(function(response) {
-                            currentRole = response.data.id;
-                        });
+
+                    console.log(roles.length);
+                    for (let i = 0; i < roles.length; i++) {
+                        currentRole.push(roles[i]['id'])
+                    }
                 } else {
                     $('.password-sections').hide();
                 }
 
                 axios.get(route.role)
                     .then(function(response) {
+
                         let roleList = '';
                         let roles = response.data;
                         $.each(roles, function( key, value ){
-                            if(parseInt(key) == parseInt(currentRole)){
+                            if(currentRole.indexOf(parseInt(key)) > -1)
+                            {
                                 roleList += '<option value="' + key + '" selected>' + value + '</option>';
                             }else
                             {
