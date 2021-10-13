@@ -23,7 +23,7 @@
 								<h4><span class="font-weight-bold">TARIKH</span> : {{ \Carbon\Carbon::parse($brief->tugas_pesawat->penugasan_pesawat->permohonan->tarikh_penugasan)->format('d-m-Y') }}</h4>
 								<h4><span class="font-weight-bold">AIM</span> :</h4>
 								<span>{{ $brief->aim }}</span>
-							</div>						
+							</div>
 	                    </div>
 	                    <hr>
 	                    <div class="row">
@@ -62,7 +62,7 @@
 									<label>RWY : </label>
 									<span>{{ $brief->rwy }}</span>
 								</div>
-							</div>					
+							</div>
 	                    </div>
 	                    <hr>
 	                    <div class="row">
@@ -85,18 +85,22 @@
 										<tbody>
 											<tr>
 												<td width="5%">1</td>
-												<td width="15%">PIC</td>
+												<td width="20%">PIC</td>
 												<td width="30%">{{ $brief->tugas_pesawat->pegawai->nama ?? '-' }} ( {{ $brief->tugas_pesawat->pegawai->jawatans->kod }} )</td>
 												<td width="15%">{{ $brief->tugas_pesawat->pegawai->no_badan }}</td>
-												<td width="35%">-</td>
+												<td width="30%">-</td>
 											</tr>
 											@foreach ($brief->crew as $index => $crew)
 											<tr>
 												<td width="5%">{{ $index + 2 }}</td>
-												<td width="15%">{{ $crew->user->roles[0]->display_name }}</td>
+												<td width="20%">
+                                                    @foreach ($crew->user->roles as $index => $role)
+                                                        {{ ($index > 0? ', ' : '') . $role->display_name }}
+                                                    @endforeach
+                                                </td>
 												<td width="30%">{{ $crew->user->nama }} ( {{ $crew->user->jawatans->kod }} )</td>
 												<td width="15%">{{ $crew->user->no_badan }}</td>
-												<td width="35%">{{ $crew->catatan }}</td>
+												<td width="30%">{{ $crew->catatan }}</td>
 											</tr>
 											@endforeach
 										</tbody>
@@ -143,7 +147,7 @@
 								</div>
 							</div>
 						</div>
-						<hr>	
+						<hr>
 						<div class="row">
 							<div class="col-md-6">
 								<h4>PREPARATION</h4>
@@ -184,7 +188,7 @@
 								</div>
 							</div>
 						</div>
-						<hr>	
+						<hr>
 						<div class="row">
 							<div class="col-md-6">
 								<h4>EXECUTION <br><small>ROUTE AND TASK</small></h4>
@@ -232,7 +236,7 @@
 								</div>
 							</div>
 						</div>
-						<hr>	
+						<hr>
 						<div class="row">
 							<div class="col-md-6">
 								<h4>A.U.W CALCULATION</h4>
@@ -291,7 +295,7 @@
 								</div>
 							</div>
 						</div>
-						<hr>	
+						<hr>
 						<div class="row">
 							<div class="col-md-12">
 								<div class="form-group">
@@ -311,7 +315,7 @@
 									<span>{!! $brief->notam !!}</span>
 								</div>
 							</div>
-						</div>					
+						</div>
 	                </div>
     			</div>
     		</div>
@@ -394,7 +398,7 @@
 	        				<span class="text-muted">{{ $log->message }} {{$log->user->current_role }} {{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
 	        			@endforeach
 	        		</div>
-	        	</div>		        	
+	        	</div>
     		</div>
     	</div>
     </div>

@@ -93,18 +93,22 @@
 										<tbody>
 											<tr>
 												<td width="5%">1</td>
-												<td width="15%">PIC</td>
+												<td width="20%">PIC</td>
 												<td width="30%">{{ $brief->tugas_pesawat->pegawai->nama ?? '-' }} ( {{ $brief->tugas_pesawat->pegawai->jawatans->kod }} )</td>
 												<td width="15%">{{ $brief->tugas_pesawat->pegawai->no_badan }}</td>
-												<td width="35%">-</td>
+												<td width="30%">-</td>
 											</tr>
 											@foreach ($brief->crew as $index => $crew)
 											<tr>
 												<td width="5%">{{ $index + 2 }}</td>
-												<td width="15%">{{ $crew->user->roles[0]->display_name }}</td>
+												<td width="20%">
+                                                    @foreach ($crew->user->roles as $index => $role)
+                                                        {{ ($index > 0? ', ' : '') . $role->display_name }}
+                                                    @endforeach
+                                                </td>
 												<td width="30%">{{ $crew->user->nama }} ( {{ $crew->user->jawatans->kod }} )</td>
 												<td width="15%">{{ $crew->user->no_badan }}</td>
-												<td width="35%">{{ $crew->catatan }}</td>
+												<td width="30%">{{ $crew->catatan }}</td>
 											</tr>
 											@endforeach
 										</tbody>
@@ -395,7 +399,7 @@
 
     $( document ).ready(function() {
     	editor_config.selector = '#airmanship, #emergencies, #notam, #others';
-        tinymce.init(editor_config);  
+        tinymce.init(editor_config);
     	if(id > 0)
     	{
 	    	// addCrew(id);
