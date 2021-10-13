@@ -5,8 +5,8 @@
             <select class="form-control select-control" id="crew_select">
                 <option> - Sila Pilih - </option>
         		@foreach ($kategoris as $kategori)
-                    <option value="{{ $kategori->name }}" 
-                        {{ isset($data->user->roles[0]->name) ? $data->user->roles[0]->name == $kategori->name ? 'selected="selected"' : '' : '' }}>
+                    <option value="{{ $kategori->name }}"
+                        {{ isset($user_role) ? $user_role == $kategori->name ? 'selected="selected"' : '' : '' }}>
                         {{ $kategori->display_name }}</option>
                     {{-- expr --}}
                 @endforeach
@@ -19,10 +19,10 @@
             <select class="form-control select-control nama" id="nama">
                 @if(isset($user_list))
                     @foreach ( $user_list as $user)
-                        <option value="{{ $user->id }}" data-badan="{{ $user->email }}" 
+                        <option value="{{ $user->id }}" data-badan="{{ $user->email }}"
                         {{ isset($data->crew_id) ? $data->crew_id == $user->id ? 'selected="selected"' : '' : '' }}>
                         {{ $user->nama }} ( {{ $user->jawatans->kod }} )</option>
-                    @endforeach 
+                    @endforeach
                 @endif
         	</select>
         </div>
@@ -40,7 +40,7 @@
             <input type="text" class="form-control" name="catatan_crew[]" value="{{ $data->catatan ?? '' }}">
         </div>
     </div>
-    <a class="delete-icon" rel="tooltip" title="Padam">   
+    <a class="delete-icon" rel="tooltip" title="Padam">
         <i class="material-icons" style="color: #f0300b">delete</i>
     </a>
 </div>

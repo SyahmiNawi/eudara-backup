@@ -31,7 +31,7 @@ class AjaxController extends Controller
     protected $maklumbalas;
     protected $darat;
 
-    public function __construct( 
+    public function __construct(
         RoleRepository $role,
         UserRepository $user,
         PermohonanRepository $permohonan,
@@ -43,7 +43,7 @@ class AjaxController extends Controller
         BriefRepository $mission_brief,
         LaporanDaratRepository $darat,
         LaporanUdaraRepository $udara
-    ) 
+    )
     {
         $this->role = $role;
         $this->user = $user;
@@ -301,15 +301,26 @@ class AjaxController extends Controller
 
     public function addCrew(Request $request)
     {
-        // $kategoris = $this->role->all();
         $kategoris = $this->role->getQuery()->whereIn('id',[16,17,18,19])->get();
+
         if($request->id != 0)
         {
+            $role_array = [];
+            foreach ($kategoris as $key => $value) {
+                array_push($role_array,$value->name);
+            }
+
             $mission_brief = $this->mission_brief->getQuery()->where('id', $request->id)->with('crew.user.roles')->first();
             $html = '';
+
             foreach($mission_brief->crew as $key => $data) {
-                $user_list = $this->user->getQuery()->withRole($data->user->roles[0]->name)->with('jawatans')->get();
-                $html .= (string)View::make('form.anak_kapal', compact('kategoris', 'data', 'user_list'));
+                $user_role = '';
+                foreach($data->user->roles as $key => $role){
+                    if(in_array($role->name, $role_array)) $user_role = $role->name;
+                }
+
+                $user_list = $this->user->getQuery()->withRole($user_role)->with('jawatans')->get();
+                $html .= (string)View::make('form.anak_kapal', compact('kategoris', 'data', 'user_list', 'user_role'));
             }
             return $html;
         }
@@ -339,47 +350,47 @@ class AjaxController extends Controller
 
         $data['responden'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('responden as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get(); 
+                 ->get();
 
         $data['jantina'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('jantina as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['umur'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('umur as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();   
+                 ->get();
 
         $data['bangsa'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('bangsa as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get(); 
+                 ->get();
 
         $data['tempat_tinggal'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('tempat_tinggal as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['jenis_tugasan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('jenis_tugasan as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['tahap_pekerjaan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('tahap_pekerjaan as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get(); 
+                 ->get();
 
         $data['ketepatan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('ketepatan as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['taklimat'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('taklimat as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['hospitaliti'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('hospitaliti as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get(); 
+                 ->get();
 
         $data['kepantasan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('kepantasan as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['keberanian'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('keberanian as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
@@ -387,19 +398,19 @@ class AjaxController extends Controller
 
         $data['peralatan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('peralatan as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['keselamatan'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('keselamatan as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['tempat_bertugas'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('tempat_bertugas as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['gred'] = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->select('gred as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();   
+                 ->get();
 
         return $data;
     }
@@ -416,47 +427,47 @@ class AjaxController extends Controller
 
         $data['responden'] = $this->maklumbalas->getQuery()->select('responden as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get(); 
+                 ->get();
 
         $data['jantina'] = $this->maklumbalas->getQuery()->select('jantina as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['umur'] = $this->maklumbalas->getQuery()->select('umur as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();   
+                 ->get();
 
         $data['bangsa'] = $this->maklumbalas->getQuery()->select('bangsa as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get(); 
+                 ->get();
 
         $data['tempat_tinggal'] = $this->maklumbalas->getQuery()->select('tempat_tinggal as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['jenis_tugasan'] = $this->maklumbalas->getQuery()->select('jenis_tugasan as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['tahap_pekerjaan'] = $this->maklumbalas->getQuery()->select('tahap_pekerjaan as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get(); 
+                 ->get();
 
         $data['ketepatan'] = $this->maklumbalas->getQuery()->select('ketepatan as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['taklimat'] = $this->maklumbalas->getQuery()->select('taklimat as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['hospitaliti'] = $this->maklumbalas->getQuery()->select('hospitaliti as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get(); 
+                 ->get();
 
         $data['kepantasan'] = $this->maklumbalas->getQuery()->select('kepantasan as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['keberanian'] = $this->maklumbalas->getQuery()->select('keberanian as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
@@ -464,19 +475,19 @@ class AjaxController extends Controller
 
         $data['peralatan'] = $this->maklumbalas->getQuery()->select('peralatan as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['keselamatan'] = $this->maklumbalas->getQuery()->select('keselamatan as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['tempat_bertugas'] = $this->maklumbalas->getQuery()->select('tempat_bertugas as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();  
+                 ->get();
 
         $data['gred'] = $this->maklumbalas->getQuery()->select('gred as name', DB::raw('count(*) as y'))
                  ->groupBy('name')
-                 ->get();   
+                 ->get();
 
         return $data;
     }

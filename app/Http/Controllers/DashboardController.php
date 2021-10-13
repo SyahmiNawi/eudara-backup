@@ -32,7 +32,13 @@ class DashboardController extends Controller
         $month = Carbon::now()->format('m');
         $year = Carbon::now()->format('Y');
         $user = Auth::user();
-        if ($user->roles[0]->name == 'pgo' || $user->roles[0]->name == 'ppo') {
+
+        $data = [];
+        foreach ($user->roles as $key => $value) {
+            array_push($data,$value->name);
+        }
+
+        if ((in_array("pgo", $data)) || (in_array("ppo", $data))) {
             $data['baru'] = $this->permohonan->getQuery()->where('pemohon_id', $user->id)->where('status', 0)->whereMonth('tarikh_penugasan', $month)->whereYear('tarikh_penugasan', $year)->count();
             $data['proses'] = $this->permohonan->getQuery()->where('pemohon_id', $user->id)->whereIn('status', [1,2])->whereMonth('tarikh_penugasan', $month)->whereYear('tarikh_penugasan', $year)->count();
             $data['lulus'] = $this->permohonan->getQuery()->where('pemohon_id', $user->id)->whereIn('status', [3,4])->whereMonth('tarikh_penugasan', $month)->whereYear('tarikh_penugasan', $year)->count();

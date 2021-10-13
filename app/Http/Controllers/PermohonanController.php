@@ -206,9 +206,12 @@ class PermohonanController extends Controller
             'message' => 'Permohonan dicipta oleh '
         ]);
 
-        $role = $user->roles[0]->name;
+        $data = [];
+        foreach ($user->roles as $key => $value) {
+            array_push($data,$value->name);
+        }
 
-        if($role == 'pgo') {
+        if(in_array("pgo", $data)) {
             $timbalan = User::withRole('timbalan')->where('negeri_id', $user->negeri_id)->get();
             $pengarah = User::withRole('pengarah')->where('negeri_id', $user->negeri_id)->get();
             $ppon = User::withRole('ppon')->where('negeri_id', $user->negeri_id)->get();
@@ -228,7 +231,7 @@ class PermohonanController extends Controller
 
         }
 
-        if($role == 'ppo') {
+        if(in_array("ppo", $data)) {
             $ketua_ppo = User::withRole('ketua_ppo')->get();
             $pegawai_ppo = User::withRole('pegawai_ppo')->get();
             foreach ($ketua_ppo as $key => $value) {
@@ -241,7 +244,7 @@ class PermohonanController extends Controller
             }
         }
 
-        if($role == 'pgou') {
+        if(in_array("pgou", $data)) {
             $pujbpm = User::withRole('pujbpm')->get();
             $ketua_cawangan = User::withRole('ketua_cawangan')->get();
             foreach ($pujbpm as $key => $value) {
@@ -264,9 +267,6 @@ class PermohonanController extends Controller
         }
 
         PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan anda telah dihantar.');
-            
-        // $user = Auth::user();
-        // $supervisors = User::withRole($user->roles[0]->supervisors->name)->get();
 
         return redirect()->route('permohonan.index')->withMessage('Permohonan berjaya dicipta.');
     }
@@ -296,7 +296,7 @@ class PermohonanController extends Controller
         $pengkalan = Pengkalan::all();
 
         $logs = $this->logs->getQuery()->where('permohonan_id', $permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
-        
+
         return view('permohonan.view', compact('permohonan', 'logs', 'pengkalan'));
     }
 
@@ -549,7 +549,7 @@ class PermohonanController extends Controller
     {
         $mohon = $this->permohonan->getQuery()->where('id', $id)->with('penugasan')->first();
 
-        if($mohon->penugasan[0]->kategori_id == 3 || $mohon->penugasan[0]->kategori_id == 4) 
+        if($mohon->penugasan[0]->kategori_id == 3 || $mohon->penugasan[0]->kategori_id == 4)
         {
             if ($mohon->status == 2) {
                 $permohonan = $this->permohonan->update($id, [
