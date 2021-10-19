@@ -13,6 +13,7 @@ class Penugasan extends Model
     	'kategori_id',
     	'nama_penugasan',
     	'kod_penugasan',
+        'active'
     ];
 
     protected $appends = ['kategori'];

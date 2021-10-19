@@ -25,6 +25,10 @@ class PenugasanKategoriRepository extends BaseRepository
             $query = $query->where('penugasan_kategori', "LIKE", "%$request->penugasan_kategori%");
         }
 
+        if ($request->kod) {
+            $query = $query->where('kod', "LIKE", "%$request->kod%");
+        }
+
         $query = $query->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
 
         return $this->getData($query);

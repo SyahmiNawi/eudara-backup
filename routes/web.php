@@ -25,7 +25,7 @@ Route::middleware('auth')->group(function() {
     Route::get('profil/password', 'ProfilController@password')->name('profil.password');
     Route::patch('profil/password', 'ProfilController@updatePassword')->name('profile.password.update');
 
-    Route::get('/', 'DashboardController@index')->name('dashboard.index')->middleware(['permission:dashboard']);  
+    Route::get('/', 'DashboardController@index')->name('dashboard.index')->middleware(['permission:dashboard']);
 
     Route::resource('gred', 'GredController')->middleware(['permission:tetapan']);
     Route::resource('agensi', 'AgensiController')->middleware(['permission:tetapan']);
@@ -35,6 +35,8 @@ Route::middleware('auth')->group(function() {
     Route::resource('users', 'UserController')->middleware(['permission:user']);
     Route::resource('roles', 'RoleController')->middleware(['permission:roles']);
     Route::resource('jawatan', 'JawatanController')->middleware(['permission:tetapan']);
+    Route::resource('penugasan', 'PenugasanController')->middleware(['permission:tetapan']);
+    Route::resource('penugasan_kategori', 'PenugasanKategoriController')->middleware(['permission:tetapan']);
     Route::resource('kategori_pengguna', 'KategoriPenggunaController');
 
     // MAKLUMBALAS
@@ -100,7 +102,7 @@ Route::middleware('auth')->group(function() {
     Route::post('permohonan', 'PermohonanController@store')->name('permohonan.store')->middleware(['permission:create_permohonan']);
     Route::patch('permohonan/{permohonan}', 'PermohonanController@update')->name('permohonan.update')->middleware(['permission:update_permohonan']);
     Route::delete('permohonan/{permohonan}', 'PermohonanController@destroy')->name('permohonan.destroy');
-    
+
     Route::get('permohonan/sokong/{permohonan}', 'PermohonanController@sokong')->name('permohonan.sokong')->middleware(['permission:sokong_permohonan']);
     Route::get('permohonan/selesai/{permohonan}', 'PermohonanController@selesai')->name('permohonan.selesai')->middleware(['permission:selesai_permohonan']);
     Route::post('permohonan/tidak_sokong/{permohonan}', 'PermohonanController@tidak_sokong')->name('permohonan.tidak_sokong')->middleware(['permission:sokong_permohonan']);

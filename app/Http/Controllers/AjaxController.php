@@ -161,7 +161,9 @@ class AjaxController extends Controller
 
     public function addPenugasan(Request $request)
     {
-        $penugasans = $this->penugasan_kategori->with('penugasan')->get();
+        $penugasans = $this->penugasan_kategori->with(['penugasan' => function ($query) {
+            $query->where('active', 1);
+        }])->get();
 
         if($request->id != 0)
         {

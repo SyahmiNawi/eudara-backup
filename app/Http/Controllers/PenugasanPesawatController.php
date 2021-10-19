@@ -170,7 +170,7 @@ class PenugasanPesawatController extends Controller
             'penugasan',
             'penugasan_pesawat'
         )->first();
-        
+
         if(isset($permohonan->penugasan_pesawat->id))
         {
             $penugasan = $this->penugasan_pesawat->getQuery()->where('permohonan_id', $request->route('id'))->with(
@@ -233,7 +233,7 @@ class PenugasanPesawatController extends Controller
         if($request->pesawat)
         {
             $pesawat = DB::table('tugas_pesawat')->where('penugasan_pesawat_id', $id)->pluck('id');
-            
+
             foreach ($pesawat as $key => $value) {
                 if(!in_array($value, $request->pesawat_id)){
                     $pesawat = DB::table('tugas_pesawat')->where('id', $value)->delete();
@@ -275,10 +275,10 @@ class PenugasanPesawatController extends Controller
                         'departure_dc' => $request->departure_dc[$key],
                         'departure_lokasi' => $request->departure_lokasi[$key],
                         'departure_pax' => $request->departure_pax[$key],
-                        'arrival_do' => $request->arrival_do[$key],
-                        'arrival_dc' => $request->arrival_dc[$key],
-                        'arrival_lokasi' => $request->arrival_lokasi[$key],
-                        'arrival_pax' => $request->arrival_pax[$key]
+                        // 'arrival_do' => $request->arrival_do[$key],
+                        // 'arrival_dc' => $request->arrival_dc[$key],
+                        // 'arrival_lokasi' => $request->arrival_lokasi[$key],
+                        // 'arrival_pax' => $request->arrival_pax[$key]
                     ]);
             }
         }
@@ -373,7 +373,7 @@ class PenugasanPesawatController extends Controller
             PenugasanEmailJob::dispatch($permohonan, $value, 'Penugasan Pesawat '. $pendaftaran .' ' .$message, $status);
         }
 
-        
+
         if($status == 1)
         {
             foreach ($permohonan->penugasan_pesawat->pesawat as $key => $pesawat) {
@@ -395,7 +395,7 @@ class PenugasanPesawatController extends Controller
             'cipta_pegawai',
             'sah_pegawai'
         )->where('id',$id)->first();
-        
+
         return view('penugasan.print', compact('penugasan'));
     }
 }

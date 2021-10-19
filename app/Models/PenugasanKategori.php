@@ -9,7 +9,7 @@ class PenugasanKategori extends Model
 {
     protected $table = 'penugasan_kategori';
 
-    protected $fillable = ['penugasan_kategori'];
+    protected $fillable = ['penugasan_kategori','kod'];
 
     public function penugasan()
     {

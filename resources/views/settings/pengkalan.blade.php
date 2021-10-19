@@ -17,7 +17,7 @@
                 <div class="card">
                     <div class="card-header card-header-info">
                         <h4 class="card-title">Tetapan Pengkalan</h4>
-                        <p class="card-category">Tetapan Pengkalan Pengguna Sistem</p>
+                        <p class="card-category">Tetapan Pengkalan Sistem</p>
                     </div>
                     <div class="card-body">
                         <div id="pengkalanTable"></div>

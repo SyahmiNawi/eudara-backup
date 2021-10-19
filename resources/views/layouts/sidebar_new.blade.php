@@ -152,7 +152,9 @@
 					((request()->is('agensi')) ? 'active' : '' )||
 					((request()->is('gred')) ? 'active' : '' )||
 					((request()->is('pengkalan')) ? 'active' : '' )||
-					((request()->is('negeri')) ? 'active' : '' )
+					((request()->is('negeri')) ? 'active' : '' ) ||
+                    ((request()->is('penugasan')) ? 'active' : '' )||
+                    ((request()->is('penugasan_kategori')) ? 'active' : '' )
 				}}
 	      	">
 	        	<a class="nav-link collapsed" data-toggle="collapse" href="#tetapan" aria-expanded="false"> <!-- href="./tetapan.php" -->
@@ -160,8 +162,18 @@
 	          		<p>Tetapan <b class="caret"></b></p>
 	       		</a>
 	       		<div class="collapse ml-4" id="tetapan" style="">
-	          		<ul class="nav {{ (request()->is('jawatan')) ? 'active' : '' }}">
-		            	<li class="nav-item">
+	          		<ul class="nav">
+                        <li class="nav-item {{ (request()->is('penugasan')) ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('penugasan.index') }}">
+                              <span class="sidebar-normal"><i class="material-icons">work</i> Penugasan </span>
+                            </a>
+                        </li>
+                        <li class="nav-item {{ (request()->is('penugasan_kategori')) ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('penugasan_kategori.index') }}">
+                            <span class="sidebar-normal"><i class="material-icons">work</i> Penugasan Kategori </span>
+                            </a>
+                        </li>
+		            	<li class="nav-item {{ (request()->is('jawatan')) ? 'active' : '' }}">
 		              		<a class="nav-link" href="{{ route('jawatan.index') }}">
 		                		<span class="sidebar-normal"><i class="material-icons">work</i> Jawatan </span>
 		              		</a>

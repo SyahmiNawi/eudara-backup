@@ -55,9 +55,9 @@
                                     </div>
                                 </div>
                                 <div class="col-md-12" id="penugasan_section">
-                                    
+
                                 </div>
- 
+
                             </div>
                             <br>
                             <div class="row"> <!-- Bilangan Kasualti -->
@@ -65,7 +65,7 @@
                                     <h4 class="title">3. Bilangan Kasualti (Mangsa / Pesakit)</h4>
                                 </div>
                                 <div class="col-md-12"  id="kasualti_section">
-                                    
+
                                 </div>
                                 <div class="col">
                                     <button type="button" class="btn btn-primary btn-sm" id="add_kasualti"><i class="material-icons">add</i> Tambah</button>
@@ -77,9 +77,9 @@
                                     <h4 class="title">4. Bilangan Penumpang/Pengiring</h4>
                                 </div>
                                 <div class="col-md-12"  id="penumpang_section">
-                                    
+
                                 </div>
-                                
+
                                 <div class="col">
                                     <button type="button" class="btn btn-primary btn-sm" id="add_penumpang"><i class="material-icons">add</i> Tambah</button>
                                 </div>
@@ -90,7 +90,7 @@
                                     <h4 class="title">5. Maklumat Barang</h4>
                                 </div>
                                 <div class="col-md-12"  id="barang_section">
-                                    
+
                                 </div>
                                 <div class="col">
                                     <button type="button" class="btn btn-primary btn-sm" id="add_barang"><i class="material-icons">add</i> Tambah</button>
@@ -113,7 +113,7 @@
                                     <h4 class="title">7. Lokasi / Destinasi Penugasan<span class="red">*</span></h4>
                                 </div>
                                 <div class="col-md-12"  id="lokasi_section">
-                                    
+
                                 </div>
                                 <div class="col">
                                     <button type="button" class="btn btn-primary btn-sm" id="add_lokasi"><i class="material-icons">add</i> Tambah</button>
@@ -173,7 +173,7 @@
                                 </div>
                                 <div class="col-md-3">
                                     <div class="input-group">
-                                        <label>Surat rujukan (PDF) &nbsp; &nbsp;</label>
+                                        <label>Surat rujukan (PDF - Maksimun saiz 2MB) &nbsp; &nbsp;</label>
                                         <input name="file_rujukan" id="file_rujukan" type="file" accept="application/pdf" onChange="validate(this.value)">
                                     </div>
                                 </div>
@@ -195,7 +195,7 @@
                                     <h4 class="title">11. Pegawai Di Lokasi / Operasi Untuk Dihubungi :</h4>
                                 </div>
                                 <div class="col-md-12"  id="pegawai_section">
-                                    
+
                                 </div>
                                 <div class="col">
                                     <button type="button" class="btn btn-primary btn-sm" id="add_pegawai"><i class="material-icons">add</i> Tambah</button>
@@ -235,7 +235,7 @@
     let id = {{ $permohonan->id ?? 0 }};
     $( document ).ready(function() {
         editor_config.selector = '#maklumat_lain, #keterangan_penugasan';
-        tinymce.init(editor_config);  
+        tinymce.init(editor_config);
         if(id != 0)
         {
             addPenugasan(id);
@@ -244,7 +244,7 @@
             addBarang(id);
             addLokasi(id);
             addPegawai(id);
-        } else 
+        } else
         {
             addPenugasan(0);
             addLokasi(0);
@@ -287,7 +287,7 @@
     // });
     function validate(file) {
         var ext = file.split(".");
-        ext = ext[ext.length-1].toLowerCase();      
+        ext = ext[ext.length-1].toLowerCase();
         var arrayExtensions = ["pdf"];
 
         if (arrayExtensions.lastIndexOf(ext) == -1) {

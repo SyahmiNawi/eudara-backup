@@ -57,7 +57,6 @@ class PermohonanController extends Controller
     public function index(Request $request)
     {
         $agensis = $this->agensi->getJsGridCategory();
-
         if ($request->wantsJson()) {
             return $this->permohonan->jsGrid($request);
         }

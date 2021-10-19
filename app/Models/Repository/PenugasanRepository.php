@@ -21,12 +21,20 @@ class PenugasanRepository extends BaseRepository
     {
         $query = $this->getQuery();
 
+        if ($request->kategori_id) {
+            $query = $query->where('kategori_id', $request->kategori_id);
+        }
+
         if ($request->nama_penugasan) {
             $query = $query->where('nama_penugasan', "LIKE", "%$request->nama_penugasan%");
         }
 
         if ($request->kod_penugasan) {
             $query = $query->where('kod_penugasan', "LIKE", "%$request->kod_penugasan%");
+        }
+
+        if ($request->active != '') {
+            $query = $query->where('active', $request->active);
         }
 
         $query = $query->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
