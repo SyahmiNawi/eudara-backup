@@ -34,7 +34,7 @@
     {{ Html::script('material-pro/plugins/moment/moment.js') }}
     <script>
 
-        
+
         $().ready(function () {
             let route = {
                 get: "{{ route('laporan_darat.index') }}",
@@ -46,6 +46,7 @@
                 type: 'number',
                 width: '1%',
                 filtering: false,
+                sorting: false
             },{
                 name: "rujukan",
                 title: 'No. Rujukan',
@@ -55,10 +56,11 @@
                     date = permohonan['no_permohonan'];
                     return date;
                 },
-                sorting: false
+                sorting: false,
+                filtering: false
             },
             {
-                name: "permohonan.penugasan",
+                name: "penugasan",
                 title: 'Penugasan',
                 type: "text",
                 itemTemplate: function (value, item) {
@@ -72,12 +74,22 @@
                 sorting: false
             },
             {
-                name: "laporan.permohonan.tarikh_penugasan",
-                title: 'Tarikh / Masa',
+                name: "tarikh_penugasan",
+                title: 'Tarikh',
                 type: "text",
                 itemTemplate: function (value, item) {
                     permohonan = item['permohonan'];
-                    return moment(permohonan['tarikh_penugasan'],"YYYY-MM-DD").format("DD-MM-YYYY") + ' / ' + permohonan['masa_penugasan']
+                    return permohonan['tarikh_penugasan']
+                },
+                sorting: false
+            },
+            {
+                name: "masa_penugasan",
+                title: 'Masa',
+                type: "text",
+                itemTemplate: function (value, item) {
+                    permohonan = item['permohonan'];
+                    return permohonan['masa_penugasan']
                 },
                 sorting: false
             },
@@ -86,19 +98,19 @@
                 title: 'Lokasi',
                 type: "text",
                 itemTemplate: function (value, item) {
-                    console.log(item);
                     permohonan = item['permohonan'];
                     return permohonan['lokasi'][0]['lokasi']
                 },
-                sorting: false
+                sorting: false,
+                filtering: false
             },
             {
-                name: "pemohon",
+                name: "agensi",
                 title: 'Pemohon',
                 type: "text",
                 itemTemplate: function (value, item) {
                     permohonan = item['permohonan'];
-                    return permohonan['agensi']['nama'] + ' ' + permohonan['negeri']['negeri']
+                    return permohonan['agensi']['nama']
                 },
                 sorting: false
             },
@@ -128,7 +140,6 @@
                 .setRoute(route)
                 .canInsert(false)
                 .canEdit(false)
-                .canFilter(false)
                 .setField(field)
                 .init("#daratTable");
         });

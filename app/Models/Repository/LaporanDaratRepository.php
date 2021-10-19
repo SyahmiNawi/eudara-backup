@@ -20,12 +20,30 @@ class LaporanDaratRepository extends BaseRepository
     public function jsGrid($request)
     {
         $query = $this->getQuery()->with(
-            'permohonan.penugasan', 
-            'permohonan.agensi', 
-            'permohonan.negeri', 
-            'permohonan.pemohon', 
+            'permohonan.penugasan',
+            'permohonan.agensi',
+            'permohonan.negeri',
+            'permohonan.pemohon',
             'permohonan.lokasi'
         );
+
+        if ($request->tarikh_penugasan != '') {
+            $query = $query->whereHas('permohonan', function ($query) use ($request) {
+                $query->where('tarikh_penugasan', "LIKE", "%$request->tarikh_penugasan%");
+            });
+        }
+
+        if ($request->masa_penugasan != '') {
+            $query = $query->whereHas('permohonan', function ($query) use ($request) {
+                $query->where('masa_penugasan', "LIKE", "%$request->masa_penugasan%");
+            });
+        }
+
+        if ($request->agensi != '') {
+            $query = $query->whereHas('permohonan.agensi', function ($query) use ($request) {
+                $query->where('nama', "LIKE", "%$request->agensi%");
+            });
+        }
 
         $query = $query->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
 

@@ -33,7 +33,7 @@
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
     <script>
 
-        
+
         $().ready(function () {
             let route = {
                 get: "{{ route('laporan_udara.index') }}",
@@ -45,8 +45,9 @@
                 type: 'number',
                 width: '1%',
                 filtering: false,
+                sorting: false
             },{
-                name: "aim",
+                name: "no_rujukan",
                 title: 'No. Rujukan',
                 type: "text",
                 itemTemplate: function (value, item) {
@@ -54,32 +55,49 @@
                     date = permohonan['no_permohonan'];
                     return date;
                 },
+                filtering: false,
                 sorting: false
             },
             {
-                name: "mission_brief.tugas_pesawat.pesawat.isy_panggilan",
+                name: "isy_panggilan",
                 title: 'Isyarat Panggilan',
                 type: "text",
-                sorting: false
+                sorting: false,
+                itemTemplate: function (value, item) {
+                    return item['mission_brief']['tugas_pesawat']['pesawat']['isy_panggilan']
+                }
             },
             {
-                name: "mission_brief.tugas_pesawat.pesawat.nama_pesawat",
+                name: "nama_pesawat",
                 title: 'Pesawat',
                 type: "text",
-                sorting: false
+                sorting: false,
+                itemTemplate: function (value, item) {
+                    return item['mission_brief']['tugas_pesawat']['pesawat']['nama_pesawat']
+                }
             },
             {
-                name: "tugas_pesawat.penugasan_pesawat.permohonan.tarikh_penugasan",
-                title: 'Tarikh / Masa',
+                name: "tarikh_penugasan",
+                title: 'Tarikh',
                 type: "text",
                 itemTemplate: function (value, item) {
                     permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat']['permohonan'];
-                    return permohonan['tarikh_penugasan'] + ' / ' + permohonan['masa_penugasan']
+                    return permohonan['tarikh_penugasan']
                 },
                 sorting: false
             },
             {
-                name: "tugas_pesawat.penugasan_pesawat.permohonan.lokasi.lokasi",
+                name: "masa_penugasan",
+                title: 'Masa',
+                type: "text",
+                itemTemplate: function (value, item) {
+                    permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat']['permohonan'];
+                    return permohonan['masa_penugasan']
+                },
+                sorting: false
+            },
+            {
+                name: "lokasi",
                 title: 'Lokasi',
                 type: "text",
                 itemTemplate: function (value, item) {
@@ -87,14 +105,15 @@
                     return permohonan['lokasi'][0]['lokasi']
                 },
                 sorting: false
+                filtering: false,
             },
             {
-                name: "tugas_pesawat.penugasan_pesawat.permohonan.agensi.nama",
+                name: "agensi",
                 title: 'Pemohon',
                 type: "text",
                 itemTemplate: function (value, item) {
                     permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat']['permohonan'];
-                    return permohonan['agensi']['nama'] + ' ' + permohonan['negeri']['negeri']
+                    return permohonan['agensi']['nama']
                 },
                 sorting: false
             },
@@ -126,7 +145,6 @@
                 .setRoute(route)
                 .canInsert(false)
                 .canEdit(false)
-                .canFilter(false)
                 .setField(field)
                 .init("#udaraTable");
         });
