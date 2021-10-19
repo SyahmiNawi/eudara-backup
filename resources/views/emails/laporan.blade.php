@@ -18,11 +18,11 @@
             @if ($type == 1)
                 <a href="{{ route('laporan_udara.show', $id) }}" class="btn btn-success" target="_blank" style="text-decoration: none;
 color: white;">Laporan Udara</a>
-                
+
             @endif
             @if ($type == 2)
                 <a href="{{ route('laporan_darat.show', $permohonan->id) }}" class="btn btn-success" target="_blank" style="text-decoration: none;
-    color: white;">Laporan Darat</a>
+    color: white;">Laporan Pasukan Khas Udara</a>
             @endif
         </div>
     </div>

@@ -56,7 +56,7 @@ Route::middleware('auth')->group(function() {
     Route::delete('laporan_udara/{id}', 'LaporanUdaraController@destroy')->name('laporan_udara.destroy')->middleware(['permission:maklumbalas']);
     Route::get('laporan_udara/cetak/{id}', 'LaporanUdaraController@cetak')->name('laporan_udara.cetak');
 
-    // LAPORAN DARAT
+    // LAPORAN PASUKAN KHAS UDARA
     Route::get('laporan_darat', 'LaporanDaratController@index')->name('laporan_darat.index')->middleware(['permission:papar_laporan_darat']);;
     Route::get('permohonan/{id}/laporan_darat', 'LaporanDaratController@list')->name('laporan_darat.list')->middleware(['permission:papar_laporan_darat']);
     Route::get('laporan_darat/{id}', 'LaporanDaratController@edit')->name('laporan_darat.edit')->middleware(['permission:update_laporan_darat']);

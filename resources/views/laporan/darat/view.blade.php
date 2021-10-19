@@ -203,7 +203,7 @@
                         <hr>
                         @permission('update_laporan_darat')
                         <a href="{{ route('laporan_darat.edit', $laporan->id) }}">
-                            <button type="button" class="btn btn-warning btn-block">KEMASKINI LAPORAN DARAT</button>
+                            <button type="button" class="btn btn-warning btn-block">KEMASKINI LAPORAN PASUKAN KHAS UDARA</button>
                         </a>
                         @endpermission
                         <hr>

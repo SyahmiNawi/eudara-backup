@@ -22,7 +22,7 @@
 		            		<div class="col-md-12">
 								<label class="title">1. Jenis Penugasan</label>
 								<h3>{{ $penugasan->permohonan->penugasan[0]->kategori }} - {{ $penugasan->permohonan->penugasan[0]->nama_penugasan }}</h3>
-								<h4>{{ $penugasan->laporan_darat == 1? 'Laporan Darat Diperlukan' : 'Tiada Laporan Darat' }}</h4>
+								<h4>{{ $penugasan->laporan_darat == 1? 'Laporan Pasukan Khas Udara Diperlukan' : 'Tiada Laporan Pasukan Khas Udara' }}</h4>
 							</div>
 		            	</div>
 		            	<hr>
@@ -55,7 +55,7 @@
 															@permission('create_brief')
 															<a href="{{ route('mission_brief.show', $pesawat->id )}}"><button style="width: 200px" class="btn btn-info">Papar Mission Brief</button></a>
 															@endpermission
-														@else 
+														@else
 															@permission('papar_brief')
 															<a href="{{ route('mission_brief.create', $pesawat->id )}}"><button style="width: 200px" class="btn btn-success">Cipta Mission Brief</button></a>
 															@endpermission
@@ -70,7 +70,7 @@
 										</tbody>
 									</table>
 								</div>
-							</div>									
+							</div>
 	                    </div>
 	                    <hr>
 	                    <div class="row">
@@ -109,7 +109,7 @@
 										</tbody>
 									</table>
 								</div>
-							</div>									
+							</div>
 	                    </div>
 	                    <hr>
 	                    <div class="row">
@@ -213,7 +213,7 @@
 					    @if($penugasan->permohonan->status == 8 && $penugasan->laporan_darat == 1)
 	        			@permission('create_laporan_darat')
 					    <a href="{{ route('laporan_darat.show', $penugasan->permohonan->id) }}">
-					    	<button type="button" class="btn btn-success btn-block">LAPORAN DARAT</button>
+					    	<button type="button" class="btn btn-success btn-block">LAPORAN PASUKAN KHAS UDARA</button>
 					    </a>
 					    @endpermission
 					    @endif
@@ -252,7 +252,7 @@
 	        				<span class="text-muted">{{ $log->message }}  {{$log->user->current_role }} {{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
 	        			@endforeach
 	        		</div>
-	        	</div>		        	
+	        	</div>
     		</div>
     	</div>
     </div>

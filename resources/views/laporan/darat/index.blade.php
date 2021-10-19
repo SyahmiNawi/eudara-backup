@@ -16,7 +16,7 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header card-header-info">
-                        <h4 class="card-title">Laporan Darat</h4>
+                        <h4 class="card-title">Laporan Pasukan Khas Udara</h4>
                         <p class="card-category">-</p>
                     </div>
                     <div class="card-body">
@@ -128,7 +128,7 @@
                               </button>\
                               <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">\
                                 <a class="dropdown-item" href="permohonan/' + permohonan['id'] +'">Lihat Permohonan</a>\
-                                <a class="dropdown-item" href="permohonan/' + permohonan['id'] +'/laporan_darat/show">Laporan Darat</a>\
+                                <a class="dropdown-item" href="permohonan/' + permohonan['id'] +'/laporan_darat/show">Laporan Pasukan Khas Udara</a>\
                               </div>\
                             </div><br>');
                     return $result.add($myButton);

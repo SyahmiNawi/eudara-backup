@@ -40,13 +40,13 @@ class LaporanDaratController extends Controller
         if ($request->wantsJson()) {
             return $this->darat->jsGrid($request);
         }
-        
+
         return view('laporan.darat.index');
     }
 
     public function list()
     {
-        
+
     }
 
     /**
@@ -135,10 +135,10 @@ class LaporanDaratController extends Controller
         PermohonanLog::create([
             'permohonan_id' => $id,
             'pengguna_id' => \Auth::user()->id,
-            'message' => 'Laporan Darat dicipta oleh '
+            'message' => 'Laporan Pasukan Khas Udara dicipta oleh '
         ]);
 
-        return redirect()->route('laporan_darat.show', $id)->withMessage('Laporan Darat berjaya dicipta');
+        return redirect()->route('laporan_darat.show', $id)->withMessage('Laporan Pasukan Khas Udara berjaya dicipta');
     }
 
     /**
@@ -257,10 +257,10 @@ class LaporanDaratController extends Controller
         PermohonanLog::create([
             'permohonan_id' => $laporan->permohonan_id,
             'pengguna_id' => \Auth::user()->id,
-            'message' => 'Laporan Darat dikemaskini oleh '
+            'message' => 'Laporan Pasukan Khas Udara dikemaskini oleh '
         ]);
 
-        return redirect()->route('laporan_darat.show', $laporan->permohonan_id)->withMessage('Laporan Darat berjaya dikemaskini');
+        return redirect()->route('laporan_darat.show', $laporan->permohonan_id)->withMessage('Laporan Pasukan Khas Udara berjaya dikemaskini');
     }
 
     /**

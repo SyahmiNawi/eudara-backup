@@ -84,7 +84,7 @@
 		            	@permission('papar_laporan_darat')
 	            		<li class="nav-item {{ (request()->is('laporan_darat')) ? 'active' : '' }}">
 	              			<a class="nav-link" href="{{ route('laporan_darat.index') }}">
-	                			<span class="sidebar-normal"><i class="material-icons">landscape</i> PASKUB </span>
+	                			<span class="sidebar-normal"><i class="material-icons">landscape</i> Khas Udara </span>
 	              			</a>
 	            		</li>
 	            		@endpermission

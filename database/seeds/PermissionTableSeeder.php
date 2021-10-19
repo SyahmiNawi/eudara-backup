@@ -144,20 +144,20 @@ class PermissionTableSeeder extends Seeder
             [
                 'id' => 22,
                 'name' => 'create_laporan_darat',
-                'display_name' => 'Laporan Darat - Cipta',
-                'description' => 'Laporan Darat - Cipta'
+                'display_name' => 'Laporan Pasukan Khas Udara - Cipta',
+                'description' => 'Laporan Pasukan Khas Udara - Cipta'
             ],
             [
                 'id' => 23,
                 'name' => 'update_laporan_darat',
-                'display_name' => 'Laporan Darat - Kemaskini',
-                'description' => 'Laporan Darat - Kemaskini'
+                'display_name' => 'Laporan Pasukan Khas Udara - Kemaskini',
+                'description' => 'Laporan Pasukan Khas Udara - Kemaskini'
             ],
             [
                 'id' => 24,
                 'name' => 'papar_laporan_darat',
-                'display_name' => 'Laporan Darat - Papar',
-                'description' => 'Laporan Darat - Papar'
+                'display_name' => 'Laporan Pasukan Khas Udara - Papar',
+                'description' => 'Laporan Pasukan Khas Udara - Papar'
             ],
             [
                 'id' => 25,

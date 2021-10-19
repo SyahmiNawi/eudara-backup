@@ -648,7 +648,7 @@ class PermohonanController extends Controller
 
         $this->sendEmail($permohonan, 'selesai.');
 
-        //send email untuk laporan darat udara
+        //send email untuk Laporan Pasukan Khas Udara udara
 
         return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan selesai.');
     }
