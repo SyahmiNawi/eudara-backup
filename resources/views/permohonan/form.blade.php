@@ -52,6 +52,7 @@
                                 <div class="col-md-12">
                                      <div class="form-group">
                                       <h4 class="title">2. Jenis Penugasan<span class="red">*</span></h4>
+                                      <p class="red" style="font-size: 12px">Penugasan C atau D hanya boleh dilakukan 3 hari sebelum tarikh penerbangan</p>
                                     </div>
                                 </div>
                                 <div class="col-md-12" id="penugasan_section">

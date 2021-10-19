@@ -22,6 +22,7 @@ use App\Models\Repository\LogsRepository;
 use App\Models\Repository\UserRepository;
 use App\Models\Repository\AgensiRepository;
 use App\Models\Repository\NegeriRepository;
+use App\Models\Repository\PenugasanRepository;
 use App\Models\Repository\PermohonanRepository;
 use App\Models\Repository\PenugasanKategoriRepository;
 
@@ -33,6 +34,7 @@ class PermohonanController extends Controller
     protected $negeri;
 	protected $permohonan;
 	protected $penugasan_kategori;
+	protected $penugasan;
 
     public function __construct(
         AgensiRepository $agensi,
@@ -40,7 +42,8 @@ class PermohonanController extends Controller
     	LogsRepository $logs,
         NegeriRepository $negeri,
     	PermohonanRepository $permohonan,
-    	PenugasanKategoriRepository $penugasan_kategori
+    	PenugasanKategoriRepository $penugasan_kategori,
+    	PenugasanRepository $penugasan
     ){
         $this->agensi = $agensi;
         $this->user = $user;
@@ -48,6 +51,7 @@ class PermohonanController extends Controller
         $this->negeri = $negeri;
         $this->permohonan = $permohonan;
         $this->penugasan_kategori = $penugasan_kategori;
+        $this->penugasan = $penugasan;
     }
     /**
      * Display a listing of the resource.
@@ -93,6 +97,17 @@ class PermohonanController extends Controller
      */
     public function store(PermohonanRequest $request)
     {
+        //checking if penugasan C & D need 3 days to apply
+        $penugasan = $this->penugasan->getQuery()->where('id', $request->penugasan[0])->first()->kategori_id;
+        if($penugasan == 3 || $penugasan == 4)
+        {
+            $permohonan_date = Carbon::createFromTimeString($request->tarikh_penugasan . ' ' . $request->masa_penugasan);
+            $now = Carbon::now();
+            if($now->diffInDays($permohonan_date) < 3 ){
+                return redirect()->back()->withInput()->withMessage('Penugasan C atau D hanya boleh dilakukan 3 hari sebelum tarikh penerbangan');;
+            }
+        }
+
         $user = Auth::user();
         $input = $request->all();
         $input['pemohon_id'] = $user->id;
