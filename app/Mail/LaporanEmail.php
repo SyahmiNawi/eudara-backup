@@ -42,7 +42,6 @@ class LaporanEmail extends Mailable
         $id = $this->id;
         $type = $this->type;
         $user->message = $this->message;
-        \Log::info($this->user->email);
         return $this->view('emails.laporan', compact('permohonan', 'user', 'id', 'type'))
             ->to($this->user->email)
             ->subject('Laporan Permohonan Pesawat ' . $permohonan->no_permohonan);
