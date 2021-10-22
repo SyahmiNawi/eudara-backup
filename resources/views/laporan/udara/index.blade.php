@@ -104,7 +104,7 @@
                     permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat']['permohonan'];
                     return permohonan['lokasi'][0]['lokasi']
                 },
-                sorting: false
+                sorting: false,
                 filtering: false,
             },
             {

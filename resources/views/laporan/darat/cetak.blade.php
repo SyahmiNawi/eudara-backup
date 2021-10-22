@@ -8,7 +8,7 @@
 		 font-size: 0.9em;
 		}
 		button {
-		  background-color: #555555; 
+		  background-color: #555555;
 		  border: none;
 		  color: white;
 		  padding: 15px 25px;
@@ -19,7 +19,7 @@
 		}
 		#table-border table, #table-border th, #table-border td {
 			border: 1px solid black;
-		} 
+		}
 	</style>
 </head>
 <body>
@@ -64,7 +64,11 @@
 				</tr>
 				<tr>
 					<td style="font-weight:bold;">3. Nama Pemohon / Balai / Negeri</td>
-					<td>{{ $laporan->permohonan->pemohon->roles[0]->display_name }} {{ $laporan->permohonan->pemohon->nama }} / {{ $laporan->permohonan->pemohon->negeris->negeri ?? '-' }}</td>
+					<td>
+                        @foreach ($laporan->permohonan->pemohon->roles as $index => $role)
+                            {{ ($index > 0? ', ' : '') . $role->display_name }}
+                        @endforeach
+                        {{ $laporan->permohonan->pemohon->nama }} / {{ $laporan->permohonan->pemohon->negeris->negeri ?? '-' }}</td>
 				</tr>
 				<tr>
 					<td style="font-weight:bold;">4. Lokasi Kejadian</td>

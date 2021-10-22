@@ -18,7 +18,7 @@
 	                  <p class="card-category">-</p>
 	                </div>
 	                <div class="card-body">
-	                	
+
                 		<div class="row">
 							<div class="col-md-12">
 								<label class="title">1. Permohonan Dari Agensi/Bahagian/Negeri</label>
@@ -88,7 +88,7 @@
 										</tbody>
 									</table>
 								</div>
-							</div>									
+							</div>
 	                    </div>
 	                    <hr>
 						<div class="row">
@@ -130,7 +130,7 @@
 										</tbody>
 									</table>
 								</div>
-							</div>									
+							</div>
 	                    </div>
 	                    <hr>
 	                    <div class="row">
@@ -164,7 +164,7 @@
 										</tbody>
 									</table>
 								</div>
-							</div>	
+							</div>
 	                    </div>
 	                    <hr>
 	                    <div class="row">
@@ -205,7 +205,7 @@
 						</div>
 						<hr>
 	                    <div class="row"><!-- Tarikh & Masa -->
-							<div class="col-md-12"> 
+							<div class="col-md-12">
 								<label class="title">8. Tarikh &amp; Masa</label>
 								<h5>{{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('d/m/Y') }} - {{ \Carbon\Carbon::parse($permohonan->masa_penugasan)->format('H:i') }}</h5>
 							</div>
@@ -334,24 +334,34 @@
 					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $permohonan->pemohon->jawatans->kod }} {{$permohonan->pemohon->nama }}</h4></a>
 					    <hr>
 					    @php
-					    	$user = Auth::user()->roles[0]->name;
-					    	$pemohon = $permohonan->pemohon->roles[0]->name;
+
+                            $user = [];
+                            foreach (Auth::user()->roles as $key => $value) {
+                                array_push($user,$value->name);
+                            }
+
+                            $pemohon = [];
+                            foreach ($permohonan->pemohon->roles as $key => $value) {
+                                array_push($pemohon,$value->name);
+                            }
+
 					    	$show = false;
 					    	if($pemohon == 'pgou')
+					    	if(in_array("pgou", $pemohon))
 					    	{
-					    			if($user == 'pujbpm' || $user == 'ketua_cawangan') {
-					    				$show = true;
-					    			}
-					    	} elseif ( $pemohon == 'ppo')
+                                if((in_array("pujbpm", $pemohon)) || (in_array("ketua_cawangan", $pemohon))) {
+                                    $show = true;
+                                }
+					    	} elseif (in_array("ppo", $pemohon))
 					    	{
-					    			if($user == 'ketua_ppo' || $user == 'pegawai_ppo') {
-					    				$show = true;
-					    			}
-					    	} elseif ( $pemohon == 'pgo')
+                                if((in_array("ketua_ppo", $pemohon)) || (in_array("pegawai_ppo", $pemohon))) {
+                                    $show = true;
+                                }
+					    	} elseif (in_array("pgo", $pemohon))
 					    	{
-					    			if($user == 'timbalan' || $user == 'pengarah' || $user == 'ppon') {
-					    				$show = true;
-					    			}
+                                if((in_array("timbalan", $pemohon)) || (in_array("pengarah", $pemohon)) || (in_array("ppon", $pemohon))) {
+                                    $show = true;
+                                }
 					    	}
 					    @endphp
 					    @permission('sokong_permohonan')
@@ -536,9 +546,9 @@
 						    </div>
 						  </div>
 						</div>
-						<!-- END Modal -->						    
-						<hr>				   
-						@if($permohonan->status == 4 || $permohonan->status == 8) 
+						<!-- END Modal -->
+						<hr>
+						@if($permohonan->status == 4 || $permohonan->status == 8)
 						@permission('papar_penugasan')
 						<a href="{{ route('penugasan_pesawat.show', $permohonan->id)}}">
 							<button type="button" class="btn btn-default btn-block btn-sm">Penugasan Pesawat (Task Order)</button>
@@ -579,7 +589,7 @@
 	        				<span class="text-muted">{{ $log->message }} {{$log->user->current_role }} {{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
 	        			@endforeach
 	        		</div>
-	        	</div>		        	
+	        	</div>
     		</div>
     	</div>
     </div>

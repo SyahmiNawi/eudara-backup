@@ -22,6 +22,8 @@ class TestController extends Controller
 
     public function index()
     {
+        $user = Auth::user();
+        dd($user->hasRole('superadmin'));
         $mission_brief = $this->data->getQuery()->where('id', 20)->with('crew.user.roles')->first();
         $kategoris = $this->role->getQuery()->whereIn('id',[16,17,18,19])->get();
 

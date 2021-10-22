@@ -7,7 +7,12 @@
 					<td>IC: {{ $user->no_kp }}</td>
 					<td>No. Badan: {{ $user->no_badan ?? '-' }}</td>
 					<td>Jawatan: {{ $user->jawatans->kid }}</td>
-					<td>Ketegori: {{ $user->roles[0]->display_name }}</td>
+					<td>Ketegori:
+                        <td>
+                        @foreach ($user->roles as $index => $role)
+                            {{ ($index > 0? ', ' : '') . $role->display_name }}
+                        @endforeach
+                    </td>
 				</tr>
 			</tbody>
 		</table>

@@ -44,7 +44,7 @@ class LaporanUdaraController extends Controller
         if ($request->wantsJson()) {
             return $this->udara->jsGrid($request);
         }
-        
+
         return view('laporan.udara.index');
     }
 
@@ -138,6 +138,8 @@ class LaporanUdaraController extends Controller
             'message' => 'Laporan Udara '. $brief->tugas_pesawat->pesawat->nama_pesawat.' dicipta oleh '
         ]);
 
+
+
         return redirect()->route('laporan_udara.show', $laporan_udara->mission_brief_id)->withMessage('Laporan Udara berjaya dicipta');
     }
 
@@ -189,7 +191,7 @@ class LaporanUdaraController extends Controller
             'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan'
         )->first();
 
-        
+
 
         return view('laporan.udara.form', compact('brief'));
     }
@@ -278,7 +280,7 @@ class LaporanUdaraController extends Controller
             'tugas_pesawat.penugasan_pesawat.permohonan.lokasi',
             'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan'
         )->first();
-        
+
         return view('laporan.udara.cetak', compact('brief'));
     }
 }

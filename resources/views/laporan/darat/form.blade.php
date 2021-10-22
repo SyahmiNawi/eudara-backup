@@ -44,7 +44,11 @@
                                 </div>
                                 <div class="form-group">
                                     <h6>3. Nama Pemohon / Balai / Negeri :</h6>
-                                    <h4>{{ $permohonan->pemohon->roles[0]->display_name }} {{ $permohonan->pemohon->nama }} / {{ $permohonan->pemohon->negeris->negeri ?? '-' }}</h4>
+                                    <h4>
+                                        @foreach ($permohonan->pemohon->roles as $index => $role)
+                                            {{ ($index > 0? ', ' : '') . $role->display_name }}
+                                        @endforeach
+                                        {{ $permohonan->pemohon->nama }} / {{ $permohonan->pemohon->negeris->negeri ?? '-' }}</h4>
                                 </div>
                                 <div class="form-group">
                                     <h6>4. Lokasi Kejadian :</h6>
@@ -63,7 +67,7 @@
                                             <h6>1. Kenderaan Jentera Yang Digunakan :</h6>
                                         </div>
                                         <div class="col-md-12 pl-0 pr-0" id="jentera_section">
-                                            
+
                                         </div>
                                         <div class="col-md-12 pl-0">
                                             <br>
@@ -77,21 +81,21 @@
                                             <h6>2. Penglibatan Pegawai :</h6>
                                         </div>
                                         <div class="col-md-12 pl-0 pr-0" id="pegawai_section">
-                                            
+
                                         </div>
                                         <div class="col-md-12 pl-0">
                                             <br>
                                             <button type="button" class="btn btn-primary btn-sm" id="add_pegawai"><i class="material-icons">add</i> Tambah</button>
                                         </div>
                                     </div>
-                                </div>  
+                                </div>
                                 <div class="form-group">
                                     <label class="title h5">C. BUTIRAN MANGSA (Jika Ada)</label>
                                 </div>
                                 <div class="row pb-3">
                                     <div class="col-md-12">
                                         <div class="col-md-12 pl-0 pr-0" id="mangsa_section">
-                                                
+
                                         </div>
                                         <div class="col-md-12 pl-0">
                                             <br>
@@ -105,7 +109,7 @@
                                 <div class="row pb-3">
                                     <div class="col-md-12">
                                         <div class="col-md-12 pl-0 pr-0" id="peralatan_section">
-                                                
+
                                         </div>
                                         <div class="col-md-12 pl-0">
                                             <br>
@@ -135,8 +139,8 @@
                         <h4 class="card-subtitle mb-2 text-muted text-success">{{$permohonan->no_permohonan }}</h4>
                         <h6 class="card-title">Tarikh</h6>
                         <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('d F Y') }}</h4>
-                        <hr>   
-                        @permission('papar_permohonan')         
+                        <hr>
+                        @permission('papar_permohonan')
                         <a href="{{ route('permohonan.show', $permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
                         @endpermission
                         @permission('papar_penugasan')
@@ -144,7 +148,7 @@
                         @endpermission
                     </div>
                 </div>
-                         
+
             </div>
         </div>
     </div>
@@ -166,7 +170,7 @@
     let id = {{ $permohonan->laporan_darat->id ?? 0 }};
     $( document ).ready(function() {
         editor_config.selector = '#keterangan';
-        tinymce.init(editor_config);  
+        tinymce.init(editor_config);
         if(id != 0)
         {
             addMangsa(id);

@@ -8,7 +8,7 @@
 		 font-size: 0.9em;
 		}
 		button {
-		  background-color: #555555; 
+		  background-color: #555555;
 		  border: none;
 		  color: white;
 		  padding: 15px 25px;
@@ -19,7 +19,7 @@
 		}
 		#table-border table, #table-border th, #table-border td {
 			border: 1px solid black;
-		} 
+		}
 	</style>
 </head>
 <body>
@@ -78,7 +78,11 @@
                             @foreach ($brief->crew as $crew)
                                 <tr>
                                     <td>{{ $crew->user->jawatans->kod }} {{ $crew->user->nama }}</td>
-                                    <td>{{ $crew->user->roles[0]->display_name }}</td>
+                                    <td>
+                                        @foreach ($crew->user->roles as $index => $role)
+                                            {{ ($index > 0? ', ' : '') . $role->display_name }}
+                                        @endforeach
+                                    </td>
                                 </tr>
                             @endforeach
                           </tbody>
@@ -169,7 +173,7 @@
 				<tr>
 					<td colspan="2">{!! $brief->laporan_udara->others ?? '' !!}</td>
 				</tr>
-{{-- 
+{{--
 				<tr>
 					<td colspan="2">
 						<table width="100%" align="center" cellpadding="5" cellspacing="1" >

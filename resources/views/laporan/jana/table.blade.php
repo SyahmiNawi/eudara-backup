@@ -44,7 +44,7 @@
 								@foreach ($mohon->penugasan_pesawat->pesawat as $pesawat)
 									@foreach (	$pesawat->brief->crew as $crew)
 									@if (isset($crew->user->roles[0]))
-										@if( $crew->user->roles[0]->name == 'pilot')
+										@if( $crew->user->hasRole('pilot'))
 											{{ $crew->user->nama ?? '-' }}<br>
 										@endif
 									@endif
@@ -61,7 +61,7 @@
 							@foreach ($mohon->penugasan_pesawat->pesawat as $pesawat)
 								@foreach (	$pesawat->brief->crew as $crew)
 									@if (isset($crew->user->roles[0]))
-										@if( $crew->user->roles[0]->name == 'aqm')
+										@if( $crew->user->hasRole('aqm'))
 											{{ $crew->user->nama ?? '-' }}<br>
 										@endif
 									@endif
@@ -74,7 +74,7 @@
 							@foreach ($mohon->penugasan_pesawat->pesawat as $pesawat)
 								@foreach (	$pesawat->brief->crew as $crew)
 									@if (isset($crew->user->roles[0]))
-										@if( $crew->user->roles[0]->name == 'paskub')
+										@if( $crew->user->hasRole('paskub'))
 											{{ $crew->user->nama ?? '-' }}<br>
 										@endif
 									@endif

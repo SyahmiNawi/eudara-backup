@@ -188,9 +188,13 @@
 					    <a href="#"><h4 class="card-subtitle mb-2 text-muted">{{ $penugasan->permohonan->pemohon->jawatans->kod }} {{$penugasan->permohonan->pemohon->nama }}</h4></a> <!-- link to user profile -->
 					    <hr>
 					    @php
-					    	$user = Auth::user()->roles[0]->name;
+					    	$user = Auth::user();
+                            $data = [];
+                            foreach ($user->roles as $key => $value) {
+                                array_push($data,$value->name);
+                            }
 					    	$show = false;
-					    	if($user == 'ketua_pgou')
+                            if ((in_array("ketua_pgou", $data))) {
 					    	{
 					    		$show = true;
 					    	}

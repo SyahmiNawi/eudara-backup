@@ -43,7 +43,11 @@
                                     </div>
                                     <div class="form-group">
                                         <h6>3. Nama Pemohon / Balai / Negeri :</h6>
-                                        <h4>{{ $laporan->permohonan->pemohon->roles[0]->display_name }} {{ $laporan->permohonan->pemohon->nama }} / {{ $laporan->permohonan->pemohon->negeris->negeri ?? '-' }}</h4>
+                                        <h4>
+                                            @foreach ($laporan->permohonan->pemohon->roles as $index => $role)
+                                                {{ ($index > 0? ', ' : '') . $role->display_name }}
+                                            @endforeach
+                                            {{ $laporan->permohonan->pemohon->nama }} / {{ $laporan->permohonan->pemohon->negeris->negeri ?? '-' }}</h4>
                                     </div>
                                     <div class="form-group">
                                         <h6>4. Lokasi Kejadian :</h6>

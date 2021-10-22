@@ -27,7 +27,10 @@
                     @php
                         $user = Auth::user();
                     @endphp
-                    <a class="nav-link">{{ $user->roles[0]->display_name ?? '' }} {{ $user->nama }}&nbsp&nbsp
+                    <a class="nav-link">
+                        @foreach ($user->roles as $index => $role)
+                            {{ ($index > 0? ', ' : '') . $role->display_name }}
+                        @endforeach {{ $user->nama }}&nbsp&nbsp
                         <i class="material-icons">person</i>
                         <p class="d-lg-none d-md-block">
                             Account

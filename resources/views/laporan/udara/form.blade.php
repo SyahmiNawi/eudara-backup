@@ -60,7 +60,11 @@
                                                 @foreach ($brief->crew as $crew)
                                                     <tr>
                                                         <td>{{ $crew->user->jawatans->kod }} {{ $crew->user->nama }}</td>
-                                                        <td>{{ $crew->user->roles[0]->display_name }}</td>
+                                                        <td>
+                                                            @foreach ($crew->user->roles as $index => $role)
+                                                                {{ ($index > 0? ', ' : '') . $role->display_name }}
+                                                            @endforeach
+                                                        </td>
                                                     </tr>
                                                 @endforeach
                                             </tbody>
@@ -92,8 +96,8 @@
                                     <div class="col-md-3">
                                         <label>CIV</label>
                                         <input type="text" class="form-control" name="civ" value="{{ $brief->laporan_udara->civ ?? '' }}">
-                                    </div>                        
-                                </div>  
+                                    </div>
+                                </div>
                                 <div class="form-group"> <!-- 8. Freight Detail : -->
                                     <h6>8. Freight Detail :</h6>
                                     <input type="text" class="form-control" name="freight" value="{{ $brief->laporan_udara->freight ?? '' }}">
@@ -160,8 +164,8 @@
                         <h4 class="card-subtitle mb-2 text-muted text-success">{{$brief->tugas_pesawat->penugasan_pesawat->permohonan->no_permohonan }}</h4>
                         <h6 class="card-title">Tarikh</h6>
                         <h4 class="card-subtitle mb-2 text-muted text-success">{{ \Carbon\Carbon::parse($brief->tugas_pesawat->penugasan_pesawat->permohonan->tarikh_penugasan)->format('d F Y') }}</h4>
-                        <hr>   
-                        @permission('papar_permohonan')         
+                        <hr>
+                        @permission('papar_permohonan')
                         <a href="{{ route('permohonan.show', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
                         @endpermission
                         @permission('papar_penugasan')
@@ -171,7 +175,7 @@
                         <a href="{{ route('mission_brief.show', $brief->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Mission Brief</button></a>
                         @endpermission
                     </div>
-                </div>            
+                </div>
             </div>
         </div>
     </div>
@@ -191,7 +195,7 @@
 
     $( document ).ready(function() {
         editor_config.selector = '#operation_detail, #others';
-        tinymce.init(editor_config);  
+        tinymce.init(editor_config);
         if(id > 0)
         {
             addFlight(id);

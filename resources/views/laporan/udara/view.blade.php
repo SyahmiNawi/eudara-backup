@@ -53,7 +53,11 @@
                                                 @foreach ($brief->crew as $crew)
                                                     <tr>
                                                         <td>{{ $crew->user->jawatans->kod }} {{ $crew->user->nama }}</td>
-                                                        <td>{{ $crew->user->roles[0]->display_name }}</td>
+                                                        <td>
+                                                            @foreach ($crew->user->roles as $index => $role)
+                                                                {{ ($index > 0? ', ' : '') . $role->display_name }}
+                                                            @endforeach
+                                                        </td>
                                                     </tr>
                                                 @endforeach
                                             </tbody>
@@ -85,8 +89,8 @@
                                     <div class="col-md-3">
                                         <label>CIV</label><br>
                                         {{ $brief->laporan_udara->civ ?? '-' }}
-                                    </div>                        
-                                </div>  
+                                    </div>
+                                </div>
                                 <div class="form-group"> <!-- 8. Freight Detail : -->
                                     <h6>8. Freight Detail :</h6>
                                     {{ $brief->laporan_udara->freight ?? '-' }}
@@ -172,7 +176,7 @@
                         </a>
                         @endpermission
                         <hr>
-                        @permission('papar_permohonan')            
+                        @permission('papar_permohonan')
                         <a href="{{ route('permohonan.show', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)}}"><button type="button" class="btn btn-default btn-block btn-sm">Maklumat Permohonan</button></a>
                         @endpermission
                         @permission('papar_penugasan')
@@ -184,7 +188,7 @@
                         <hr>
                         <a href="{{ route('laporan_udara.cetak', $brief->id) }}" target="_blank"><button type="button" class="btn btn-info btn-block">CETAK<div class="ripple-container"></div></button></a>
                     </div>
-                </div> 
+                </div>
                 <div class="card">
                     <div class="card-body">
                         <h6 class="card-title">Log</h6>
@@ -197,7 +201,7 @@
                             <span class="text-muted">{{ $log->message }}  {{$log->user->current_role }} {{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
                         @endforeach
                     </div>
-                </div>              
+                </div>
             </div>
         </div>
     </div>

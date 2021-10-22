@@ -21,12 +21,18 @@ class PermohonanRepository extends BaseRepository
     {
         $query = $this->getQuery()->with('penugasan', 'agensi', 'negeri', 'pemohon', 'lokasi');
         $user = \Auth::user();
+        $data = [];
+        foreach ($user->roles as $key => $value) {
+            array_push($data,$value->name);
+        }
 
         if ($request->agensi_id) {
             $query = $query->where('agensi_id', $request->agensi_id);
         }
 
-        if ($user->roles[0]->name == 'pgo' || $user->roles[0]->name == 'ppo') {
+
+
+        if ((in_array("pgo", $data)) || (in_array("ppo", $data)) ) {
             $query = $query->where('pemohon_id', $user->id);
         }
 
@@ -64,7 +70,7 @@ class PermohonanRepository extends BaseRepository
             $query = $query->where('agensi_id', $request->agensi_id);
         }
 
-        if ($user->roles[0]->name == 'pgo' || $user->roles[0]->name == 'ppo') {
+        if ((in_array("pgo", $data)) || (in_array("ppo", $data)) ) {
             $query = $query->where('pemohon_id', $user->id);
         }
 
