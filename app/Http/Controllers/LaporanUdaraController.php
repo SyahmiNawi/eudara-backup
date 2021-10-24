@@ -144,7 +144,7 @@ class LaporanUdaraController extends Controller
         $kpgou = User::withRole('ketua_pgou')->get();
         $permohonan = $brief->tugas_pesawat->penugasan_pesawat->permohonan;
         foreach ($kpgou as $key => $value) {
-            LaporanSiapEmailJob::dispatch($permohonan, $value, 'Laporan Udara bagi permohonan '.$permohonan->no_permohonan, $laporan_udara->id, \Auth::user());
+            LaporanSiapEmailJob::dispatch($permohonan, $value, 'Laporan Udara bagi permohonan '.$permohonan->no_permohonan, $laporan_udara->id, \Auth::user(), 1);
         }
 
         return redirect()->route('laporan_udara.show', $laporan_udara->mission_brief_id)->withMessage('Laporan Udara berjaya dicipta');

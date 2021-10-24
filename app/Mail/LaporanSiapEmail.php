@@ -16,18 +16,20 @@ class LaporanSiapEmail extends Mailable
     protected $message;
     protected $id;
     protected $created_by;
+    protected $type;
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct($permohonan, $user, $message, $id, $created_by)
+    public function __construct($permohonan, $user, $message, $id, $created_by, $type)
     {
         $this->permohonan = $permohonan;
         $this->user = $user;
         $this->message = $message;
         $this->id = $id;
         $this->created_by = $created_by;
+        $this->type = $type;
     }
 
     /**
@@ -41,8 +43,9 @@ class LaporanSiapEmail extends Mailable
         $permohonan = $this->permohonan;
         $id = $this->id;
         $created_by = $this->created_by;
+        $type = $this->type;
         $user->message = $this->message;
-        return $this->view('emails.laporan_dibuat', compact('permohonan', 'user', 'id', 'created_by'))
+        return $this->view('emails.laporan_dibuat', compact('permohonan', 'user', 'id', 'created_by','type'))
             ->to($this->user->email)
             ->subject('Laporan Udara Permohonan Pesawat ' . $permohonan->no_permohonan);
     }

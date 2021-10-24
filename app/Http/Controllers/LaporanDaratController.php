@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Models\Mangsa;
 use App\Models\Jentera;
 use App\Models\Peralatan;
 use App\Models\PegawaiDarat;
 use Illuminate\Http\Request;
 use App\Models\PermohonanLog;
+use App\Jobs\LaporanSiapEmailJob;
 use Illuminate\Support\Facades\DB;
 use App\Models\Repository\LogsRepository;
 use App\Models\Repository\PermohonanRepository;
@@ -137,6 +139,13 @@ class LaporanDaratController extends Controller
             'pengguna_id' => \Auth::user()->id,
             'message' => 'Laporan Pasukan Khas Udara dicipta oleh '
         ]);
+
+        //email ke ketua pgou pilot dah isi laporan udara
+        $kpgou = User::withRole('ketua_pgou')->get();
+        $permohonan = $this->permohonan->getQuery()->where('id', $id)->first();
+        foreach ($kpgou as $key => $value) {
+            LaporanSiapEmailJob::dispatch($permohonan, $value, 'Laporan Operasi Khas Udara bagi permohonan '.$permohonan->no_permohonan, $laporan->id, \Auth::user(), 2);
+        }
 
         return redirect()->route('laporan_darat.show', $id)->withMessage('Laporan Pasukan Khas Udara berjaya dicipta');
     }
