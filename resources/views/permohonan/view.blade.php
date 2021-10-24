@@ -399,12 +399,7 @@
 	        			@endif --}}
 	        			@endpermission
 	        			@permission('selesai_permohonan')
-	        			@php
-	        				$today = \Carbon\Carbon::now();
-	        				$date = \Carbon\Carbon::parse($permohonan->tarikh_penugasan);
-	        			@endphp
-                        {{$today->gt($date)}}
-	        			@if($today->gt($date) && $permohonan->status != 8)
+	        			@if($show_selesai)
 	        			<a href="{{ route('permohonan.selesai', $permohonan->id) }}">
 	        			<button type="button" class="btn btn-primary btn-block" data-toggle="modal">SELESAI PERMOHONAN</button>
 	        			</a>

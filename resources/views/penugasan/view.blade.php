@@ -218,7 +218,7 @@
 					    	<button type="button" class="btn btn-warning btn-block">KEMASKINI PENUGASAN</button>
 					    </a>
 					    @endpermission
-					    @if($penugasan->permohonan->status == 8 && $penugasan->laporan_darat == 1)
+					    @if($penugasan->permohonan->status == 4 && $penugasan->laporan_darat == 1)
 	        			@permission('create_laporan_darat')
 					    <a href="{{ route('laporan_darat.show', $penugasan->permohonan->id) }}">
 					    	<button type="button" class="btn btn-success btn-block">LAPORAN PASUKAN KHAS UDARA</button>

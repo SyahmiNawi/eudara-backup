@@ -304,14 +304,65 @@ class PermohonanController extends Controller
             'pegawai',
             'pemohon',
             'penglibatan',
-            'penugasan_pesawat'
+            'penugasan_pesawat.pesawat.brief.laporan_udara',
+            'laporan_darat'
         )->where('id', $id)->first();
 
+        //check laporan udara dan khas udara sudah disisi atau belum untuk papar butang selesai
+        //____________________________________________________________________________________
+        $laporan_udara_array[] = null;
+        $laporan_udara = null;
+        if(isset($permohonan->penugasan_pesawat))
+        {
+            foreach ($permohonan->penugasan_pesawat->pesawat as $key => $pesawat) {
+                if(isset($pesawat->brief) && isset($pesawat->brief->laporan_udara))
+                {
+                    $laporan_udara_array[$key] = true;
+                } else {
+                    $laporan_udara_array[$key] = false;
+                }
+            }
+        }
+
+        if(in_array(null, $laporan_udara_array))
+        {
+            $laporan_udara = false;
+        } else {
+            if(in_array(false, $laporan_udara_array))
+            {
+                $laporan_udara = false;
+            } else {
+                $laporan_udara = true;
+            }
+        }
+
+        $laporan_khas = null;
+        if(isset($permohonan->penugasan_pesawat) && $permohonan->penugasan_pesawat->laporan_darat == 1)
+        {
+            if(isset($permohonan->laporan_darat))
+            {
+                $laporan_khas = true;
+            }
+            else {
+                $laporan_khas = false;
+            }
+        }
+        // dd($laporan_khas);
+        $show_selesai = false;
+
+        if($laporan_khas === null){
+            $show_selesai = $laporan_udara;
+        } else {
+            if($laporan_udara && $laporan_khas) $show_selesai = true;
+            else $show_selesai = false;
+        }
+
+        //____________________________________________________________________________________
         $pengkalan = Pengkalan::all();
 
         $logs = $this->logs->getQuery()->where('permohonan_id', $permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
 
-        return view('permohonan.view', compact('permohonan', 'logs', 'pengkalan'));
+        return view('permohonan.view', compact('permohonan', 'logs', 'pengkalan', 'show_selesai'));
     }
 
     /**
