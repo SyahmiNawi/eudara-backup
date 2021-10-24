@@ -138,7 +138,7 @@ class LaporanUdaraController extends Controller
             'message' => 'Laporan Udara '. $brief->tugas_pesawat->pesawat->nama_pesawat.' dicipta oleh '
         ]);
 
-
+        //email ke ketua pgou pilot dah isi laporan udara
 
         return redirect()->route('laporan_udara.show', $laporan_udara->mission_brief_id)->withMessage('Laporan Udara berjaya dicipta');
     }

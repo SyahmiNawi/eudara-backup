@@ -346,8 +346,7 @@
                             }
 
 					    	$show = false;
-					    	if($pemohon == 'pgou')
-					    	if(in_array("pgou", $pemohon))
+					    	if(in_array("pgou", $pemohon) || (in_array("bahagian_udara", $data)))
 					    	{
                                 if((in_array("pujbpm", $pemohon)) || (in_array("ketua_cawangan", $pemohon))) {
                                     $show = true;

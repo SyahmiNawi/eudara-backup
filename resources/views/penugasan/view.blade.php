@@ -194,7 +194,7 @@
                                 array_push($data,$value->name);
                             }
 					    	$show = false;
-                            if ((in_array("ketua_pgou", $data))) {
+                            if ((in_array("ketua_pgou", $data)))
 					    	{
 					    		$show = true;
 					    	}

@@ -42,7 +42,7 @@ class PenumpangController extends Controller
      */
     public function create()
     {
-        
+
     }
 
     /**
@@ -112,7 +112,7 @@ class PenumpangController extends Controller
 
         if ($request->wantsJson()) {
             return response()->success('Penumpang berjaya dipadam.');
-        }  
+        }
     }
 
     public function pengisytiharan(Request $request)

@@ -116,10 +116,6 @@ class PenugasanPesawatController extends Controller
                         'departure_dc' => $request->departure_dc[$key],
                         'departure_lokasi' => $request->departure_lokasi[$key],
                         'departure_pax' => $request->departure_pax[$key],
-                        'arrival_do' => $request->arrival_do[$key],
-                        'arrival_dc' => $request->arrival_dc[$key],
-                        'arrival_lokasi' => $request->arrival_lokasi[$key],
-                        'arrival_pax' => $request->arrival_pax[$key]
                     ]);
             }
         }
@@ -275,10 +271,6 @@ class PenugasanPesawatController extends Controller
                         'departure_dc' => $request->departure_dc[$key],
                         'departure_lokasi' => $request->departure_lokasi[$key],
                         'departure_pax' => $request->departure_pax[$key],
-                        // 'arrival_do' => $request->arrival_do[$key],
-                        // 'arrival_dc' => $request->arrival_dc[$key],
-                        // 'arrival_lokasi' => $request->arrival_lokasi[$key],
-                        // 'arrival_pax' => $request->arrival_pax[$key]
                     ]);
             }
         }

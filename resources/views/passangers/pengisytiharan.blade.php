@@ -7,7 +7,7 @@
 		 border-collapse: collapse;
 		}
 		button {
-		  background-color: #555555; 
+		  background-color: #555555;
 		  border: none;
 		  color: white;
 		  padding: 15px 32px;
@@ -34,9 +34,14 @@
 				<tr>
 					@php
 						$pesawat = '';
-						foreach ($permohonan->penugasan_pesawat->pesawat as $element) {
-							$pesawat = $pesawat . $element->pesawat->isy_panggilan . ' ';
-						}
+                        if(isset($permohonan->penugasan_pesawat->pesawat))
+                        {
+                            foreach ($permohonan->penugasan_pesawat->pesawat as $element) {
+							    $pesawat = $pesawat . $element->pesawat->isy_panggilan . ' ';
+						    }
+                        } else {
+                            $pesawat = '-';
+                        }
 					@endphp
 					<td><h4 align="center">ISYARAT PANGGILAN : {{ $pesawat }}</h4></td>
 					<td><h4 align="center">TARIKH : {{ \Carbon\Carbon::parse($permohonan->tarikh_penugasan)->format('d-m-Y') }}</h4></td>
@@ -44,16 +49,21 @@
 				<tr>
 					@php
 						$lokasi = '';
-						foreach ($permohonan->penugasan_pesawat->departure_arrival as $key => $value) {
-							$lokasi = $lokasi . ' - ' . $value->departure_lokasi . ' - ' . $value->arrival_lokasi;
-						}
+                        if(isset($permohonan->penugasan_pesawat->pesawat))
+                        {
+                            foreach ($permohonan->penugasan_pesawat->departure_arrival as $key => $value) {
+                                $lokasi = $lokasi . ' - ' . $value->departure_lokasi . ' - ' . $value->arrival_lokasi;
+                            }
+                        } else {
+                            $lokasi = '-';
+                        }
 					@endphp
 					<td colspan="2"><h4 align="center">Laluan : {{$lokasi}}</h4>
 					</td>
 				</tr>
 			</table>
-			
-			
+
+
 		</td>
 	</tr>
 	<tr>
@@ -63,6 +73,7 @@
 					<th>BIL.</th>
 					<th>NAMA</th>
 					<th>NO. KP / PASSPORT / NO. BADAN</th>
+					<th>JENIS</th>
 					<th>BAGASI (KG)</th>
 				</thead>
 				<tbody>
@@ -74,6 +85,7 @@
 							<td>{{ $numbering }}</td>
 							<td>{{ $element->nama ?? '-' }}</td>
 							<td>{{ $element->no_kp }}</td>
+							<td>{{ $element->type }}</td>
 							<td>{{ $element->berat }}</td>
 						</tr>
 						@php
@@ -85,6 +97,7 @@
 							<td>{{ $numbering }}</td>
 							<td>{{ $element->nama ?? '-' }}</td>
 							<td>{{ $element->no_kp }}</td>
+                            <td>{{ $element->type }}</td>
 							<td>{{ $element->berat }}</td>
 						</tr>
 						@php
@@ -94,6 +107,7 @@
 			        @for ( $i = 0; $i < 5; $i++ )
 						<tr>
 							<td>{{ $numbering + $i }}</td>
+							<td></td>
 							<td></td>
 							<td></td>
 							<td></td>

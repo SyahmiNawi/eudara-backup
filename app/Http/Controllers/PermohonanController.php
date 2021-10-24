@@ -258,9 +258,9 @@ class PermohonanController extends Controller
             }
         }
 
-        if(in_array("pgou", $data)) {
+        if((in_array("pgou", $data)) || (in_array("bahagian_udara", $data))) {
             $pujbpm = User::withRole('pujbpm')->get();
-            $ketua_cawangan = User::withRole('ketua_cawangan')->where('negeri_id', $user->negeri_id)->get();
+            $ketua_cawangan = User::withRole('ketua_cawangan')->get();
             foreach ($pujbpm as $key => $value) {
                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
 <b>Sokongan</b>.');
