@@ -116,6 +116,7 @@ class PenugasanPesawatController extends Controller
                         'departure_dc' => $request->departure_dc[$key],
                         'departure_lokasi' => $request->departure_lokasi[$key],
                         'departure_pax' => $request->departure_pax[$key],
+                        'departure_freight' => $request->departure_freight[$key],
                     ]);
             }
         }
@@ -271,6 +272,7 @@ class PenugasanPesawatController extends Controller
                         'departure_dc' => $request->departure_dc[$key],
                         'departure_lokasi' => $request->departure_lokasi[$key],
                         'departure_pax' => $request->departure_pax[$key],
+                        'departure_freight' => $request->departure_freight[$key],
                     ]);
             }
         }

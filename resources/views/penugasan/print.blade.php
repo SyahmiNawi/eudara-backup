@@ -8,7 +8,7 @@
 		 font-size: 0.9em;
 		}
 		button {
-		  background-color: #555555; 
+		  background-color: #555555;
 		  border: none;
 		  color: white;
 		  padding: 15px 25px;
@@ -19,7 +19,7 @@
 		}
 		#table-border table, #table-border th, #table-border td {
 			border: 1px solid black;
-		} 
+		}
 	</style>
 </head>
 <body>
@@ -36,12 +36,12 @@
 		<td colspan="2">
 			<table width="100%" align="center" cellpadding="12" cellspacing="1">
 				<tr>
-					<td style="font-weight:bold;">ISY. PANGGILAN : 
+					<td style="font-weight:bold;">ISY. PANGGILAN :
 						@foreach ($penugasan->pesawat as $index => $element)
 							{!! ($index > 0 ? ', ' : ' ') .$element->pesawat->isy_panggilan !!}
 						@endforeach
 					</td>
-					<td style="font-weight:bold;">PESAWAT : 
+					<td style="font-weight:bold;">PESAWAT :
 						@foreach ($penugasan->pesawat as $index => $element)
 							{!! ($index > 0 ? ', ' : ' ') .$element->pesawat->nama_pesawat !!}
 						@endforeach
@@ -71,7 +71,8 @@
 									<th>TARIKH</th>
 									<th>MASA</th>
 									<th>LOKASI/ROUTE</th>
-									<th>PAX/FREIGHT</th>
+									<th>PAX</th>
+									<th>FREIGHT</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -80,7 +81,8 @@
 										<td>{{ $element->tarikh }}</td>
 										<td>D/C : {{ $element->departure_dc }}<br>D/O : {{ $element->departure_do }}</td>
 										<td>{{ $element->departure_lokasi }}</td>
-										<td>{{$element->departure_pax }}<hr>{{$element->arrival_pax }}</td>
+										<td>{{$element->departure_pax }}</td>
+										<td>{{$element->departure_freight }}</td>
 									</tr>
 								@endforeach
 							</tbody>
@@ -126,7 +128,7 @@
 							{{ $penugasan->cipta_pegawai->jawatans->kod ?? '' }} {{ $penugasan->cipta_pegawai->nama }}
 						@else
 							-
-						@endif	
+						@endif
 					</p></td>
 					<td><p style="font-weight:bold;">DISAHKAN OLEH :</p>
 					<p>
@@ -134,7 +136,7 @@
 							{{ $penugasan->sah_pegawai->jawatans->kod ?? '' }} {{ $penugasan->sah_pegawai->nama }}
 						@else
 							-
-						@endif	
+						@endif
 					</p></td>
 				</tr>
 				<tr>

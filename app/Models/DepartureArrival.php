@@ -15,6 +15,7 @@ class DepartureArrival extends Model
     	'departure_dc',
     	'departure_lokasi',
     	'departure_pax',
+    	'departure_freight',
     	'arrival_do',
     	'arrival_dc',
     	'arrival_lokasi',

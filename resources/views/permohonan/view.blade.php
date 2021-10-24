@@ -403,6 +403,7 @@
 	        				$today = \Carbon\Carbon::now();
 	        				$date = \Carbon\Carbon::parse($permohonan->tarikh_penugasan);
 	        			@endphp
+                        {{$today->gt($date)}}
 	        			@if($today->gt($date) && $permohonan->status != 8)
 	        			<a href="{{ route('permohonan.selesai', $permohonan->id) }}">
 	        			<button type="button" class="btn btn-primary btn-block" data-toggle="modal">SELESAI PERMOHONAN</button>

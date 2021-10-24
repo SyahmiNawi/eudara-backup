@@ -5,7 +5,8 @@
             	<th>Tarikh</th>
                 <th>Masa</th>
                 <th>Lokasi/Route</th>
-                <th>Pax/Freight</th>
+                <th>Pax</th>
+                <th>Freight</th>
         	</tr>
         </thead>
         <tbody>
@@ -29,10 +30,13 @@
             	<td class="align-top">
             		<input class="form-control" type="text" name="departure_pax[]" value="{{ $data->departure_pax ?? '' }}">
             	</td>
+                <td class="align-top">
+            		<input class="form-control" type="text" name="departure_freight[]" value="{{ $data->departure_freight ?? '' }}">
+            	</td>
             </tr>
         </tbody>
     </table>
-    <a class="delete-icon" rel="tooltip" title="Padam">   
+    <a class="delete-icon" rel="tooltip" title="Padam">
         <i class="material-icons" style="color: #f0300b">delete</i>
     </a>
 </div>

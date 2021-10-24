@@ -85,7 +85,8 @@
 								            	<th>Tarikh</th>
 								                <th>Masa</th>
 								                <th>Lokasi/Route</th>
-								                <th>Pax/Freight</th>
+								                <th>Pax</th>
+								                <th>Freight</th>
 								        	</tr>
 										</thead>
 										<tbody>
@@ -103,6 +104,9 @@
 								            	</td>
 								            	<td>
 								            		<span>{{ $departure_arrival->departure_pax }}</span>
+								            	</td>
+                                                <td>
+								            		<span>{{ $departure_arrival->departure_freight }}</span>
 								            	</td>
 											</tr>
 											@endforeach
