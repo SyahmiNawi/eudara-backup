@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Mail\TestEmail;
 use App\Jobs\TestEmailJob;
 use Illuminate\Http\Request;
@@ -22,6 +23,8 @@ class TestController extends Controller
 
     public function index()
     {
+        $kpgou = User::withRole('ketua_pgou')->get();
+        return $kpgou;
         $user = Auth::user();
         dd($user->hasRole('superadmin'));
         $mission_brief = $this->data->getQuery()->where('id', 20)->with('crew.user.roles')->first();

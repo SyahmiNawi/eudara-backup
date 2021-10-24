@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Models\FlyingCrew;
 use App\Models\FlightDetail;
 use Illuminate\Http\Request;
 use App\Models\PermohonanLog;
+use App\Jobs\LaporanSiapEmailJob;
 use Illuminate\Support\Facades\DB;
 use App\Models\Repository\LogsRepository;
 use App\Models\Repository\BriefRepository;
@@ -139,6 +141,11 @@ class LaporanUdaraController extends Controller
         ]);
 
         //email ke ketua pgou pilot dah isi laporan udara
+        $kpgou = User::withRole('ketua_pgou')->get();
+        $permohonan = $brief->tugas_pesawat->penugasan_pesawat->permohonan;
+        foreach ($kpgou as $key => $value) {
+            LaporanSiapEmailJob::dispatch($permohonan, $value, 'Laporan Udara bagi permohonan '.$permohonan->no_permohonan, $laporan_udara->id, \Auth::user());
+        }
 
         return redirect()->route('laporan_udara.show', $laporan_udara->mission_brief_id)->withMessage('Laporan Udara berjaya dicipta');
     }

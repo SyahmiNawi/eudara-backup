@@ -672,6 +672,8 @@ class PermohonanController extends Controller
     {
         $pendaftaran = $permohonan->no_permohonan;
 
+
+
         $pgou = User::withRole('pgou')->get();
         $kpgou = User::withRole('ketua_pgou')->get();
         $tkp = User::withRole('tkp')->get();
@@ -705,20 +707,20 @@ class PermohonanController extends Controller
 
         //selesai
         if($permohonan->status == 8) {
-            $mohon = $this->permohonan->getQuery()->where('id', $permohonan->id)->with('penugasan_pesawat.pesawat.pegawai', 'penugasan_pesawat.pesawat.brief' )->first();
+            // $mohon = $this->permohonan->getQuery()->where('id', $permohonan->id)->with('penugasan_pesawat.pesawat.pegawai', 'penugasan_pesawat.pesawat.brief' )->first();
 
-            foreach ($mohon->penugasan_pesawat->pesawat as $pesawat) {
-                LaporanEmailJob::dispatch($mohon, $pesawat->pegawai, 'Permohonan '. $pendaftaran .' ' .$message, $pesawat->brief->id, 1);
-            }
+            // foreach ($mohon->penugasan_pesawat->pesawat as $pesawat) {
+            //     LaporanEmailJob::dispatch($mohon, $pesawat->pegawai, 'Permohonan '. $pendaftaran .' ' .$message, $pesawat->brief->id, 1);
+            // }
 
-            if($mohon->penugasan_pesawat->laporan_darat == 1)
-            {
-                $penyelia = User::withRole('penyelia_paskub')->get();
+            // if($mohon->penugasan_pesawat->laporan_darat == 1)
+            // {
+            //     $penyelia = User::withRole('penyelia_paskub')->get();
 
-                foreach ($penyelia as $key => $value) {
-                    LaporanEmailJob::dispatch($mohon, $value, 'Permohonan '. $pendaftaran .' ' .$message, $mohon->id, 2);
-                }
-            }
+            //     foreach ($penyelia as $key => $value) {
+            //         LaporanEmailJob::dispatch($mohon, $value, 'Permohonan '. $pendaftaran .' ' .$message, $mohon->id, 2);
+            //     }
+            // }
         }
 
         $user = $this->user->find($permohonan->pemohon_id);
