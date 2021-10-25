@@ -30,7 +30,7 @@ Route::middleware('auth')->group(function() {
     Route::resource('gred', 'GredController')->middleware(['permission:tetapan']);
     Route::resource('agensi', 'AgensiController')->middleware(['permission:tetapan']);
 	Route::resource('negeri', 'NegeriController')->middleware(['permission:tetapan']);
-    Route::resource('pengkalan', 'PengkalanController')->middleware(['permission:tetapan']);
+    Route::resource('pangkalan', 'PengkalanController')->middleware(['permission:tetapan']);
     Route::resource('pesawat', 'PesawatController')->middleware(['permission:tetapan']);
     Route::resource('users', 'UserController')->middleware(['permission:user']);
     Route::resource('roles', 'RoleController')->middleware(['permission:roles']);

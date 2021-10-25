@@ -158,7 +158,7 @@
             <div class="col-md-3">
                 <div class="card">
                     <div class="card-body">
-                        <h6 class="card-title">Pengkalan</h6>
+                        <h6 class="card-title">Pangkalan</h6>
                         <h4 class="card-subtitle mb-2 text-muted text-success">{{$brief->tugas_pesawat->penugasan_pesawat->permohonan->pengkalan->nama ?? '-' }}</h4>
                         <h6 class="card-title">No. Rujukan</h6>
                         <h4 class="card-subtitle mb-2 text-muted text-success">{{$brief->tugas_pesawat->penugasan_pesawat->permohonan->no_permohonan }}</h4>

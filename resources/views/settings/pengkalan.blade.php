@@ -16,8 +16,8 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header card-header-info">
-                        <h4 class="card-title">Tetapan Pengkalan</h4>
-                        <p class="card-category">Tetapan Pengkalan Sistem</p>
+                        <h4 class="card-title">Tetapan Pangkalan</h4>
+                        <p class="card-category">Tetapan Pangkalan Sistem</p>
                     </div>
                     <div class="card-body">
                         <div id="pengkalanTable"></div>
@@ -35,10 +35,10 @@
 
         $().ready(function () {
             let route = {
-                get: "{{ route('pengkalan.index') }}",
-                post: "{{ route('pengkalan.store') }}",
-                update: "{{ route('pengkalan.update', ':id') }}",
-                delete: "{{ route('pengkalan.destroy', ':id') }}",
+                get: "{{ route('pangkalan.index') }}",
+                post: "{{ route('pangkalan.store') }}",
+                update: "{{ route('pangkalan.update', ':id') }}",
+                delete: "{{ route('pangkalan.destroy', ':id') }}",
             };
 
             let field = [

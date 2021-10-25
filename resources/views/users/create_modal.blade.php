@@ -96,7 +96,7 @@
                             </div>
                             <div class="col-md-6 mb-3">
                                 <div class="form-group">
-                                    <label for="pengkalan_id" class="title">Pengkalan</label>
+                                    <label for="pengkalan_id" class="title">Pangkalan</label>
                                     <select id="pengkalan_id" name="pengkalan_id" class="form-control serialize-input">
                                         @foreach ($pengkalans as $pengkalan)
                                             <option value="{{$pengkalan['Id']}}">{{ $pengkalan['Name'] }}</option>

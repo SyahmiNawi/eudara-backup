@@ -13,7 +13,7 @@
 					<p class="card-category">-</p>
 					</div>
 					<div class="card-body">
-						<br>	
+						<br>
 						<div class="row">
 							<div class="col-md-4">
                                 <label>Nama</label><br>
@@ -43,14 +43,14 @@
                                 {{ $user->no_badan ?? '-' }}
                             </div>
                         </div>
-                        <br>	
+                        <br>
                         <div class="row">
                             <div class="col-md-4">
                                 <label>Gred</label><br>
                                 {{ $user->greds->kod ?? '-' }}
                             </div>
                             <div class="col-md-4">
-                                <label>Pengkalan</label><br>
+                                <label>Pangkalan</label><br>
                                 {{ $user->pengkalans->nama ?? '-' }}
                             </div>
                             <div class="col-md-4">
@@ -58,7 +58,7 @@
                                 {{ $user->negeris->negeri ?? '-' }}
                             </div>
                         </div>
-                        <br>	
+                        <br>
                         <div class="row">
                             <div class="col-md-4">
                                 <label>Bangsa</label><br>
@@ -78,7 +78,7 @@
 							<a href="{{ route('profil.password')}}">
 								<button class="btn btn-primary">Tukar Kata Laluan</button>
 							</a>
-						</div>	
+						</div>
 					</div>
 				</div>
 			</div>

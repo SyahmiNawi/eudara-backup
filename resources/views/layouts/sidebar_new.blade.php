@@ -189,8 +189,8 @@
 		              		</a>
 		            	</li>
 		            	<li class="nav-item {{ (request()->is('pengkalan')) ? 'active' : '' }}">
-		              		<a class="nav-link" href="{{ route('pengkalan.index') }}">
-		                		<span class="sidebar-normal"><i class="material-icons">work</i> Pengkalan </span>
+		              		<a class="nav-link" href="{{ route('pangkalan.index') }}">
+		                		<span class="sidebar-normal"><i class="material-icons">work</i> Pangkalan </span>
 		              		</a>
 		            	</li>
 		            	<li class="nav-item {{ (request()->is('negeri')) ? 'active' : '' }}">
