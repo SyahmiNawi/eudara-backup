@@ -27,8 +27,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('eudara:check_laporan')->dailyAt('8:00');
-        $schedule->command('eudara:check_laporan')->everyMinute();
+        $schedule->command('eudara:check_laporan')->dailyAt('8:00');
+        // $schedule->command('eudara:check_laporan')->everyMinute();
     }
 
     /**
