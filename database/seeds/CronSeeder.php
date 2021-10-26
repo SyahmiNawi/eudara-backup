@@ -14,11 +14,11 @@ class CronSeeder extends Seeder
         \DB::table('configuration_system_schedulers')->delete();
         $row = [
             [
-                'command_key' => 'clear_error_log',
-                'command_name' => 'dh:clear_error_log',
-                'description' => 'Clear Error Log',
-                'cron' => '0 0 1 * *',
-            ]
+                'command_key' => 'check_laporan_udara',
+                'command_name' => 'eudara:check_laporan_udara',
+                'description' => 'Check Laporan Udara',
+                'cron' => '0 8 * * *',
+            ],
         ];
 
         foreach ($row as $item) {

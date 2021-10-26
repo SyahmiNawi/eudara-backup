@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Mail\TestEmail;
+use App\Models\Pengkalan;
 use App\Jobs\TestEmailJob;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -23,6 +24,9 @@ class TestController extends Controller
 
     public function index()
     {
+
+        $pengkalan = Pengkalan::where('id',1)->first();
+        return $pengkalan;
         $kpgou = User::withRole('ketua_pgou')->get();
         return $kpgou;
         $user = Auth::user();

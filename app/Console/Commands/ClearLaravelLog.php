@@ -16,7 +16,7 @@ class ClearLaravelLog extends Command
      *
      * @var string
      */
-    protected $signature = 'core:clear_laravel_log {config_id?}';
+    protected $signature = 'eudara:clear_laravel_log {config_id?}';
     protected $error;
 
     /**

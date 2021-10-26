@@ -2,10 +2,10 @@
 
 namespace App\Console;
 
-use Illuminate\Console\Scheduling\Schedule;
-use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-use App\Models\ConfigurationSystemScheduler;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Console\Scheduling\Schedule;
+use App\Models\ConfigurationSystemScheduler;
+use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
 
 class Kernel extends ConsoleKernel
@@ -16,7 +16,7 @@ class Kernel extends ConsoleKernel
      * @var array
      */
     protected $commands = [
-        Commands\ClearLaravelLog::class
+        Commands\CheckLaporan::class
     ];
 
     /**
@@ -27,12 +27,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        if (Schema::hasTable('configuration_system_schedulers')) {
-            $configs = ConfigurationSystemScheduler::query()->active()->get();
-            foreach ($configs as $config) {
-                $schedule->command($config->command_name.' '.$config->hashslug)->cron($config->cron);
-            }
-        }
+        // $schedule->command('eudara:check_laporan')->dailyAt('8:00');
+        $schedule->command('eudara:check_laporan')->everyMinute();
     }
 
     /**
