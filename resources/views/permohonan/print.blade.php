@@ -8,7 +8,7 @@
 			 font-size: 0.9em;
 			}
 			button {
-			  background-color: #555555; 
+			  background-color: #555555;
 			  border: none;
 			  color: white;
 			  padding: 15px 25px;
@@ -93,7 +93,7 @@
 							<td>
 								@foreach ($data2 as $index => $element)
 									@if ($element != 0)
-										{{ strtoupper($index) }} : {{ $element }} ORANG<br>
+                                    {{ $index != 0 ? ',': 'x' }}{{ strtoupper($index) }} : {{ $element }} ORANG
 									@endif
 								@endforeach
 							</td>
@@ -163,7 +163,7 @@
 									{{ $permohonan->peraku->jawatans->kod ?? '' }} {{ $permohonan->peraku->nama }}
 								@else
 									-
-								@endif	
+								@endif
 							</td>
 						</tr>
 						<tr>
@@ -174,7 +174,7 @@
 									{{ $permohonan->penyokong->jawatans->kod ?? '' }} {{ $permohonan->penyokong->nama }}
 								@else
 									-
-								@endif	
+								@endif
 							</td>
 						</tr>
 						<tr>
@@ -185,7 +185,7 @@
 									{{ $permohonan->pelulus->jawatans->kod ?? '' }} {{ $permohonan->pelulus->nama }}
 								@else
 									-
-								@endif	
+								@endif
 							</td>
 						</tr>
 

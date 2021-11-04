@@ -16,7 +16,7 @@ class Penugasan extends Model
         'active'
     ];
 
-    protected $appends = ['kategori'];
+    protected $appends = ['kategori', 'kategori_kod'];
 
 
     public function penugasanKetegori()
@@ -27,5 +27,10 @@ class Penugasan extends Model
     public function getKategoriAttribute()
     {
         return $this->penugasanKetegori->penugasan_kategori;
+    }
+
+    public function getKategoriKodAttribute()
+    {
+        return $this->penugasanKetegori->kod;
     }
 }

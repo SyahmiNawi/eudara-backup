@@ -6,11 +6,14 @@ use App\Models\Agensi;
 use App\Models\Negeri;
 use App\Models\Pesawat;
 use App\Models\Pengkalan;
+use App\Models\Penugasan;
 use App\Models\FlyingCrew;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use App\Models\PenugasanKategori;
 use App\Models\Repository\RoleRepository;
 use App\Models\Repository\UserRepository;
+use Illuminate\Database\Eloquent\Builder;
 use App\Models\Repository\PermohonanRepository;
 use App\Models\Repository\LaporanUdaraRepository;
 
@@ -48,22 +51,9 @@ class LaporanController extends Controller
     		$permohonan = $this->permohonan->getQuery()->select('id', 'tarikh_penugasan')->with('penugasan')->get();
     	}
 
-		$penugasans = [
-			['name' => 'A1', 'value' => false],
-			['name' => 'A2', 'value' => false],
-			['name' => 'A3', 'value' => false],
-			['name' => 'A4', 'value' => false],
-			['name' => 'B1', 'value' => false],
-			['name' => 'B2', 'value' => false],
-			['name' => 'B3', 'value' => false],
-			['name' => 'B4', 'value' => false],
-			['name' => 'C1', 'value' => false],
-			['name' => 'C2', 'value' => false],
-			['name' => 'D1', 'value' => false],
-			['name' => 'D2', 'value' => false],
-			['name' => 'D3', 'value' => false],
-			['name' => 'D4', 'value' => false],
-		];
+        $kategoris = PenugasanKategori::with(['penugasan' => function ($query) {
+            // $query->where('active', 1);
+        }])->get();
 
 		$months = [
 			['month' => '01', 'name' => 'jan'],
@@ -81,23 +71,30 @@ class LaporanController extends Controller
 		];
 
 		$data = [];
-		foreach ($penugasans as $key => $fi) {
-			foreach ($months as $key2 => $mo) {
-				$count = 0;
-				foreach ($permohonan as $key3 => $mohon) {
-					if($mo['month'] == $mohon->month)
-					{
-						if($mohon->penugasan[0]->kod_penugasan == $fi['name'])
-						{
-							$count++;
-						}
-					}
-				}
-				$data[$key]['name'] = $fi['name'];
-				$data[$key]['name_small'] = strtolower($fi['name']);
-				$data[$key]['month'][$mo['name']] = $count;
-			}
-		}
+
+
+        foreach ($kategoris as $key => $kategori) {
+            foreach ($kategori->penugasan as $key => $fi) {
+                foreach ($months as $key2 => $mo) {
+                    $count = 0;
+                    foreach ($permohonan as $key3 => $mohon) {
+                        if($mo['month'] == $mohon->month)
+                        {
+                            if($mohon->penugasan[0]->kod_penugasan == $fi['kod_penugasan'])
+                            {
+                                $count++;
+                            }
+                        }
+                    }
+                    $data[$kategori->penugasan_kategori][$key]['name'] = $fi['kod_penugasan'];
+                    $data[$kategori->penugasan_kategori][$key]['nama_penugasan'] = $fi['nama_penugasan'];
+                    $data[$kategori->penugasan_kategori][$key]['fullname'] = $fi['kategori_kod'];
+                    $data[$kategori->penugasan_kategori][$key]['kod_small'] = strtolower($fi['kod_penugasan']);
+                    $data[$kategori->penugasan_kategori][$key]['month'][$mo['name']] = $count;
+                    // $data[$key]['kategori_kod'] = $fi['kategori_kod'];
+                }
+            }
+        }
 
 		return $data;
 
@@ -108,14 +105,14 @@ class LaporanController extends Controller
     	return view('laporan.statistik.index');
     }
 
-    
 
-    public function flyingHour() 
+
+    public function flyingHour()
     {
     	$pilot = $this->user->getQuery()->withRole('pilot')->get();
     	$aqm = $this->user->getQuery()->withRole('aqm')->get();
     	$paskub = $this->user->getQuery()->withRole('paskub')->get();
-    	
+
     	$merge = $pilot->merge($aqm);
     	$pegawai = $merge->merge($paskub);
 
@@ -139,7 +136,7 @@ class LaporanController extends Controller
     		$records = $records->whereDate('mission_date','>=',$start);
     	} elseif ($request->start == '' && $request->end != '') {
     		$records = $records->whereDate('mission_date','<=',$end);
-    	} 
+    	}
 
     	$records = $records->get();
 
@@ -207,7 +204,7 @@ class LaporanController extends Controller
         $negeris = Negeri::get();
 
         return view('laporan.jana.index', compact('bases', 'pesawats', 'agensis', 'negeris'));
-    }   
+    }
 
     public function sortie()
     {
@@ -222,22 +219,9 @@ class LaporanController extends Controller
                 $query3->whereMonth('tarikh_penugasan', '>=', $request->bulan_mula)->whereMonth('tarikh_penugasan', '<=', $request->bulan_akhir)->whereYear('tarikh_penugasan', $request->tahun);
             })->get();;
 
-            $penugasans = [
-                ['name' => 'A1', 'value' => false, 'type' => 1],
-                ['name' => 'A2', 'value' => false, 'type' => 1],
-                ['name' => 'A3', 'value' => false, 'type' => 1],
-                ['name' => 'A4', 'value' => false, 'type' => 1],
-                ['name' => 'B1', 'value' => false, 'type' => 2],
-                ['name' => 'B2', 'value' => false, 'type' => 2],
-                ['name' => 'B3', 'value' => false, 'type' => 2],
-                ['name' => 'B4', 'value' => false, 'type' => 2],
-                ['name' => 'C1', 'value' => false, 'type' => 3],
-                ['name' => 'C2', 'value' => false, 'type' => 3],
-                ['name' => 'D1', 'value' => false, 'type' => 4],
-                ['name' => 'D2', 'value' => false, 'type' => 4],
-                ['name' => 'D3', 'value' => false, 'type' => 4],
-                ['name' => 'D4', 'value' => false, 'type' => 4],
-            ];
+            $kategoris = PenugasanKategori::with(['penugasan' => function ($query) {
+                // $query->where('active', 1);
+            }])->get();
 
             $months = [
                 ['month' => '01', 'name' => 'jan'],
@@ -255,22 +239,27 @@ class LaporanController extends Controller
             ];
 
             $data = [];
-            foreach ($penugasans as $key => $fi) {
-                foreach ($months as $key2 => $mo) {
-                    $count = 0;
-                    foreach ($sortie as $key3 => $sort) {
-                        if($mo['month'] == $sort->month)
-                        {
-                            if($sort->kod_penugasan == $fi['name'])
+
+            foreach ($kategoris as $key => $kategori) {
+                foreach ($kategori->penugasan as $key => $fi) {
+                    foreach ($months as $key2 => $mo) {
+                        $count = 0;
+                        foreach ($sortie as $key3 => $sort) {
+                            if($mo['month'] == $sort->month)
                             {
-                                $count = $count + ($sort->sortie ?? 0);
+                                if($sort->kod_penugasan == $fi['kod_penugasan'])
+                                {
+                                    $count = $count + ($sort->sortie ?? 0);
+                                }
                             }
                         }
+
+                        $data[$kategori->penugasan_kategori][$key]['name'] = $fi['kod_penugasan'];
+                        $data[$kategori->penugasan_kategori][$key]['nama_penugasan'] = $fi['nama_penugasan'];
+                        $data[$kategori->penugasan_kategori][$key]['fullname'] = $fi['kategori_kod'];
+                        $data[$kategori->penugasan_kategori][$key]['kod_small'] = strtolower($fi['kod_penugasan']);
+                        $data[$kategori->penugasan_kategori][$key]['month'][$mo['name']] = $count;
                     }
-                    $data[$key]['name'] = $fi['name'];
-                    $data[$key]['name_small'] = strtolower($fi['name']);
-                    $data[$key]['type'] = $fi['type'];
-                    $data[$key]['month'][$mo['name']] = $count;
                 }
             }
 
@@ -297,7 +286,7 @@ class LaporanController extends Controller
 
             $year = [];
 
-            for ($i=$request->tahun_mula; $i <= $request->tahun_akhir ; $i++) { 
+            for ($i=$request->tahun_mula; $i <= $request->tahun_akhir ; $i++) {
                 array_push($year, (int)$i);
             }
 
@@ -334,22 +323,9 @@ class LaporanController extends Controller
                 $query3->whereMonth('tarikh_penugasan', '>=', $request->bulan_mula)->whereMonth('tarikh_penugasan', '<=', $request->bulan_akhir)->whereYear('tarikh_penugasan', $request->tahun);
             })->get();;
 
-            $penugasans = [
-                ['name' => 'A1', 'value' => false, 'type' => 1],
-                ['name' => 'A2', 'value' => false, 'type' => 1],
-                ['name' => 'A3', 'value' => false, 'type' => 1],
-                ['name' => 'A4', 'value' => false, 'type' => 1],
-                ['name' => 'B1', 'value' => false, 'type' => 2],
-                ['name' => 'B2', 'value' => false, 'type' => 2],
-                ['name' => 'B3', 'value' => false, 'type' => 2],
-                ['name' => 'B4', 'value' => false, 'type' => 2],
-                ['name' => 'C1', 'value' => false, 'type' => 3],
-                ['name' => 'C2', 'value' => false, 'type' => 3],
-                ['name' => 'D1', 'value' => false, 'type' => 4],
-                ['name' => 'D2', 'value' => false, 'type' => 4],
-                ['name' => 'D3', 'value' => false, 'type' => 4],
-                ['name' => 'D4', 'value' => false, 'type' => 4],
-            ];
+            $kategoris = PenugasanKategori::with(['penugasan' => function ($query) {
+                // $query->where('active', 1);
+            }])->get();
 
             $months = [
                 ['month' => '01', 'name' => 'jan'],
@@ -367,22 +343,27 @@ class LaporanController extends Controller
             ];
 
             $data = [];
-            foreach ($penugasans as $key => $fi) {
-                foreach ($months as $key2 => $mo) {
-                    $count = 0;
-                    foreach ($sortie as $key3 => $sort) {
-                        if($mo['month'] == $sort->month)
-                        {
-                            if($sort->kod_penugasan == $fi['name'])
+
+            foreach ($kategoris as $key => $kategori) {
+                foreach ($kategori->penugasan as $key => $fi) {
+                    foreach ($months as $key2 => $mo) {
+                        $count = 0;
+                        foreach ($sortie as $key3 => $sort) {
+                            if($mo['month'] == $sort->month)
                             {
-                                $count = $count + ($sort->flying_hour ?? 0);
+                                if($sort->kod_penugasan == $fi['kod_penugasan'])
+                                {
+                                    $count = $count + ($sort->flying_hour ?? 0);
+                                }
                             }
                         }
+
+                        $data[$kategori->penugasan_kategori][$key]['name'] = $fi['kod_penugasan'];
+                        $data[$kategori->penugasan_kategori][$key]['nama_penugasan'] = $fi['nama_penugasan'];
+                        $data[$kategori->penugasan_kategori][$key]['fullname'] = $fi['kategori_kod'];
+                        $data[$kategori->penugasan_kategori][$key]['kod_small'] = strtolower($fi['kod_penugasan']);
+                        $data[$kategori->penugasan_kategori][$key]['month'][$mo['name']] = $count;
                     }
-                    $data[$key]['name'] = $fi['name'];
-                    $data[$key]['name_small'] = strtolower($fi['name']);
-                    $data[$key]['type'] = $fi['type'];
-                    $data[$key]['month'][$mo['name']] = $count;
                 }
             }
 
@@ -409,7 +390,7 @@ class LaporanController extends Controller
 
             $year = [];
 
-            for ($i=$request->tahun_mula; $i <= $request->tahun_akhir ; $i++) { 
+            for ($i=$request->tahun_mula; $i <= $request->tahun_akhir ; $i++) {
                 array_push($year, (int)$i);
             }
 

@@ -42,7 +42,7 @@
                         $current = date("Y");
                         // $current = 2021;
                         $years = [];
-                        for ($i=2019; $i <= $current ; $i++) { 
+                        for ($i=2019; $i <= $current ; $i++) {
                            array_push($years, $i);
                         }
                     @endphp
@@ -175,251 +175,7 @@
                         <th>Jumlah Besar</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                        <td rowspan="4" class="border-right">Kebombaan</td>
-                        <td class="border-right">Pemadaman Kebakaran Hutan</td>
-                        <td class="data_value a1 data_jan" id="a1_jan">0</td>
-                        <td class="data_value a1 data_feb" id="a1_feb">0</td>
-                        <td class="data_value a1 data_mac" id="a1_mac">0</td>
-                        <td class="data_value a1 data_apr" id="a1_apr">0</td>
-                        <td class="data_value a1 data_may" id="a1_may">0</td>
-                        <td class="data_value a1 data_jun" id="a1_jun">0</td>
-                        <td class="data_value a1 data_jul" id="a1_jul">0</td>
-                        <td class="data_value a1 data_aug" id="a1_aug">0</td>
-                        <td class="data_value a1 data_sep" id="a1_sep">0</td>
-                        <td class="data_value a1 data_oct" id="a1_oct">0</td>
-                        <td class="data_value a1 data_nov" id="a1_nov">0</td>
-                        <td class="data_value a1 data_dec" id="a1_dec">0</td>
-                        <td class="data_value font-weight-bold" id="a1_total">0</td>
-                        </tr>
-                        <tr>
-                        <td class="border-right">Pemadaman Kebakaran Bangunan</td>
-                        <td class="data_value a2 data_jan" id="a2_jan">0</td>
-                        <td class="data_value a2 data_feb" id="a2_feb">0</td>
-                        <td class="data_value a2 data_mac" id="a2_mac">0</td>
-                        <td class="data_value a2 data_apr" id="a2_apr">0</td>
-                        <td class="data_value a2 data_may" id="a2_may">0</td>
-                        <td class="data_value a2 data_jun" id="a2_jun">0</td>
-                        <td class="data_value a2 data_jul" id="a2_jul">0</td>
-                        <td class="data_value a2 data_aug" id="a2_aug">0</td>
-                        <td class="data_value a2 data_sep" id="a2_sep">0</td>
-                        <td class="data_value a2 data_oct" id="a2_oct">0</td>
-                        <td class="data_value a2 data_nov" id="a2_nov">0</td>
-                        <td class="data_value a2 data_dec" id="a2_dec">0</td>
-                        <td class="data_value font-weight-bold" id="a2_total">0</td>
-                        </tr>
-                        <tr>
-                        <td class="border-right">Pemadaman Kebakaran Vessel/Kapal</td>
-                        <td class="data_value a3 data_jan" id="a3_jan">0</td>
-                        <td class="data_value a3 data_feb" id="a3_feb">0</td>
-                        <td class="data_value a3 data_mac" id="a3_mac">0</td>
-                        <td class="data_value a3 data_apr" id="a3_apr">0</td>
-                        <td class="data_value a3 data_may" id="a3_may">0</td>
-                        <td class="data_value a3 data_jun" id="a3_jun">0</td>
-                        <td class="data_value a3 data_jul" id="a3_jul">0</td>
-                        <td class="data_value a3 data_aug" id="a3_aug">0</td>
-                        <td class="data_value a3 data_sep" id="a3_sep">0</td>
-                        <td class="data_value a3 data_oct" id="a3_oct">0</td>
-                        <td class="data_value a3 data_nov" id="a3_nov">0</td>
-                        <td class="data_value a3 data_dec" id="a3_dec">0</td>
-                        <td class="data_value font-weight-bold" id="a3_total">0</td>
-                        </tr>
-                        <tr>
-                        <td class="border-right">Pemadaman Kebakaran Pelantar</td>
-                        <td class="data_value a4 data_jan" id="a4_jan">0</td>
-                        <td class="data_value a4 data_feb" id="a4_feb">0</td>
-                        <td class="data_value a4 data_mac" id="a4_mac">0</td>
-                        <td class="data_value a4 data_apr" id="a4_apr">0</td>
-                        <td class="data_value a4 data_may" id="a4_may">0</td>
-                        <td class="data_value a4 data_jun" id="a4_jun">0</td>
-                        <td class="data_value a4 data_jul" id="a4_jul">0</td>
-                        <td class="data_value a4 data_aug" id="a4_aug">0</td>
-                        <td class="data_value a4 data_sep" id="a4_sep">0</td>
-                        <td class="data_value a4 data_oct" id="a4_oct">0</td>
-                        <td class="data_value a4 data_nov" id="a4_nov">0</td>
-                        <td class="data_value a4 data_dec" id="a4_dec">0</td>
-                        <td class="data_value font-weight-bold" id="a4_total">0</td>
-                        </tr>
-                        <tr>
-                        <td rowspan="4" class="border-right">Penyelamatan</td>
-                        <td class="border-right">Mencari dan Menyelamat</td>
-                        <td class="data_value b1 data_jan" id="b1_jan">0</td>
-                        <td class="data_value b1 data_feb" id="b1_feb">0</td>
-                        <td class="data_value b1 data_mac" id="b1_mac">0</td>
-                        <td class="data_value b1 data_apr" id="b1_apr">0</td>
-                        <td class="data_value b1 data_may" id="b1_may">0</td>
-                        <td class="data_value b1 data_jun" id="b1_jun">0</td>
-                        <td class="data_value b1 data_jul" id="b1_jul">0</td>
-                        <td class="data_value b1 data_aug" id="b1_aug">0</td>
-                        <td class="data_value b1 data_sep" id="b1_sep">0</td>
-                        <td class="data_value b1 data_oct" id="b1_oct">0</td>
-                        <td class="data_value b1 data_nov" id="b1_nov">0</td>
-                        <td class="data_value b1 data_dec" id="b1_dec">0</td>
-                        <td class="data_value font-weight-bold" id="b1_total">0</td>
-                        </tr>
-                        <tr>
-                        <td class="border-right">Medical Evacuation</td>
-                        <td class="data_value b2 data_jan" id="b2_jan">0</td>
-                        <td class="data_value b2 data_feb" id="b2_feb">0</td>
-                        <td class="data_value b2 data_mac" id="b2_mac">0</td>
-                        <td class="data_value b2 data_apr" id="b2_apr">0</td>
-                        <td class="data_value b2 data_may" id="b2_may">0</td>
-                        <td class="data_value b2 data_jun" id="b2_jun">0</td>
-                        <td class="data_value b2 data_jul" id="b2_jul">0</td>
-                        <td class="data_value b2 data_aug" id="b2_aug">0</td>
-                        <td class="data_value b2 data_sep" id="b2_sep">0</td>
-                        <td class="data_value b2 data_oct" id="b2_oct">0</td>
-                        <td class="data_value b2 data_nov" id="b2_nov">0</td>
-                        <td class="data_value b2 data_dec" id="b2_dec">0</td>
-                        <td class="data_value font-weight-bold" id="b2_total">0</td>
-                        </tr>
-                        <tr>
-                        <td class="border-right">Body Evacuation</td>
-                        <td class="data_value b3 data_jan" id="b3_jan">0</td>
-                        <td class="data_value b3 data_feb" id="b3_feb">0</td>
-                        <td class="data_value b3 data_mac" id="b3_mac">0</td>
-                        <td class="data_value b3 data_apr" id="b3_apr">0</td>
-                        <td class="data_value b3 data_may" id="b3_may">0</td>
-                        <td class="data_value b3 data_jun" id="b3_jun">0</td>
-                        <td class="data_value b3 data_jul" id="b3_jul">0</td>
-                        <td class="data_value b3 data_aug" id="b3_aug">0</td>
-                        <td class="data_value b3 data_sep" id="b3_sep">0</td>
-                        <td class="data_value b3 data_oct" id="b3_oct">0</td>
-                        <td class="data_value b3 data_nov" id="b3_nov">0</td>
-                        <td class="data_value b3 data_dec" id="b3_dec">0</td>
-                        <td class="data_value font-weight-bold" id="b3_total">0</td>
-                        </tr>
-                        <tr>
-                        <td class="border-right">Aerial Evacuation</td>
-                        <td class="data_value b4 data_jan" id="b4_jan">0</td>
-                        <td class="data_value b4 data_feb" id="b4_feb">0</td>
-                        <td class="data_value b4 data_mac" id="b4_mac">0</td>
-                        <td class="data_value b4 data_apr" id="b4_apr">0</td>
-                        <td class="data_value b4 data_may" id="b4_may">0</td>
-                        <td class="data_value b4 data_jun" id="b4_jun">0</td>
-                        <td class="data_value b4 data_jul" id="b4_jul">0</td>
-                        <td class="data_value b4 data_aug" id="b4_aug">0</td>
-                        <td class="data_value b4 data_sep" id="b4_sep">0</td>
-                        <td class="data_value b4 data_oct" id="b4_oct">0</td>
-                        <td class="data_value b4 data_nov" id="b4_nov">0</td>
-                        <td class="data_value b4 data_dec" id="b4_dec">0</td>
-                        <td class="data_value font-weight-bold" id="b4_total">0</td>
-                        </tr>
-                        <tr>
-                        <td rowspan="2" class="border-right">Khidmat Khas</td>
-                        <td class="border-right">Penerbangan Ihsan</td>
-                        <td class="data_value c1 data_jan" id="c1_jan">0</td>
-                        <td class="data_value c1 data_feb" id="c1_feb">0</td>
-                        <td class="data_value c1 data_mac" id="c1_mac">0</td>
-                        <td class="data_value c1 data_apr" id="c1_apr">0</td>
-                        <td class="data_value c1 data_may" id="c1_may">0</td>
-                        <td class="data_value c1 data_jun" id="c1_jun">0</td>
-                        <td class="data_value c1 data_jul" id="c1_jul">0</td>
-                        <td class="data_value c1 data_aug" id="c1_aug">0</td>
-                        <td class="data_value c1 data_sep" id="c1_sep">0</td>
-                        <td class="data_value c1 data_oct" id="c1_oct">0</td>
-                        <td class="data_value c1 data_nov" id="c1_nov">0</td>
-                        <td class="data_value c1 data_dec" id="c1_dec">0</td>
-                        <td class="data_value font-weight-bold" id="c1_total">0</td>
-                        </tr>
-                        <tr>
-                        <td class="border-right">Tugas-tugas Khas</td>
-                        <td class="data_value c2 data_jan" id="c2_jan">0</td>
-                        <td class="data_value c2 data_feb" id="c2_feb">0</td>
-                        <td class="data_value c2 data_mac" id="c2_mac">0</td>
-                        <td class="data_value c2 data_apr" id="c2_apr">0</td>
-                        <td class="data_value c2 data_may" id="c2_may">0</td>
-                        <td class="data_value c2 data_jun" id="c2_jun">0</td>
-                        <td class="data_value c2 data_jul" id="c2_jul">0</td>
-                        <td class="data_value c2 data_aug" id="c2_aug">0</td>
-                        <td class="data_value c2 data_sep" id="c2_sep">0</td>
-                        <td class="data_value c2 data_oct" id="c2_oct">0</td>
-                        <td class="data_value c2 data_nov" id="c2_nov">0</td>
-                        <td class="data_value c2 data_dec" id="c2_dec">0</td>
-                        <td class="data_value font-weight-bold" id="c2_total">0</td>
-                        </tr>
-                        <tr>
-                        <td rowspan="4" class="border-right">Latihan Bersama</td>
-                        <td class="border-right">Payung Terjun</td>
-                        <td class="data_value d1 data_jan" id="d1_jan">0</td>
-                        <td class="data_value d1 data_feb" id="d1_feb">0</td>
-                        <td class="data_value d1 data_mac" id="d1_mac">0</td>
-                        <td class="data_value d1 data_apr" id="d1_apr">0</td>
-                        <td class="data_value d1 data_may" id="d1_may">0</td>
-                        <td class="data_value d1 data_jun" id="d1_jun">0</td>
-                        <td class="data_value d1 data_jul" id="d1_jul">0</td>
-                        <td class="data_value d1 data_aug" id="d1_aug">0</td>
-                        <td class="data_value d1 data_sep" id="d1_sep">0</td>
-                        <td class="data_value d1 data_oct" id="d1_oct">0</td>
-                        <td class="data_value d1 data_nov" id="d1_nov">0</td>
-                        <td class="data_value d1 data_dec" id="d1_dec">0</td>
-                        <td class="data_value font-weight-bold" id="d1_total">0</td>
-                        </tr>
-                        <tr>
-                        <td class="border-right">Demonstrasi/Pameran Statik</td>
-                        <td class="data_value d2 data_jan" id="d2_jan">0</td>
-                        <td class="data_value d2 data_feb" id="d2_feb">0</td>
-                        <td class="data_value d2 data_mac" id="d2_mac">0</td>
-                        <td class="data_value d2 data_apr" id="d2_apr">0</td>
-                        <td class="data_value d2 data_may" id="d2_may">0</td>
-                        <td class="data_value d2 data_jun" id="d2_jun">0</td>
-                        <td class="data_value d2 data_jul" id="d2_jul">0</td>
-                        <td class="data_value d2 data_aug" id="d2_aug">0</td>
-                        <td class="data_value d2 data_sep" id="d2_sep">0</td>
-                        <td class="data_value d2 data_oct" id="d2_oct">0</td>
-                        <td class="data_value d2 data_nov" id="d2_nov">0</td>
-                        <td class="data_value d2 data_dec" id="d2_dec">0</td>
-                        <td class="data_value font-weight-bold" id="d2_total">0</td>
-                        </tr>
-                        <tr>
-                        <td class="border-right">Lintas Hormat (Flypast)</td>
-                        <td class="data_value d3 data_jan" id="d3_jan">0</td>
-                        <td class="data_value d3 data_feb" id="d3_feb">0</td>
-                        <td class="data_value d3 data_mac" id="d3_mac">0</td>
-                        <td class="data_value d3 data_apr" id="d3_apr">0</td>
-                        <td class="data_value d3 data_may" id="d3_may">0</td>
-                        <td class="data_value d3 data_jun" id="d3_jun">0</td>
-                        <td class="data_value d3 data_jul" id="d3_jul">0</td>
-                        <td class="data_value d3 data_aug" id="d3_aug">0</td>
-                        <td class="data_value d3 data_sep" id="d3_sep">0</td>
-                        <td class="data_value d3 data_oct" id="d3_oct">0</td>
-                        <td class="data_value d3 data_nov" id="d3_nov">0</td>
-                        <td class="data_value d3 data_dec" id="d3_dec">0</td>
-                        <td class="data_value font-weight-bold" id="d3_total">0</td>
-                        </tr>
-                        <tr>
-                        <td class="border-right">Latihan Bomba</td>
-                        <td class="data_value d4 data_jan" id="d4_jan">0</td>
-                        <td class="data_value d4 data_feb" id="d4_feb">0</td>
-                        <td class="data_value d4 data_mac" id="d4_mac">0</td>
-                        <td class="data_value d4 data_apr" id="d4_apr">0</td>
-                        <td class="data_value d4 data_may" id="d4_may">0</td>
-                        <td class="data_value d4 data_jun" id="d4_jun">0</td>
-                        <td class="data_value d4 data_jul" id="d4_jul">0</td>
-                        <td class="data_value d4 data_aug" id="d4_aug">0</td>
-                        <td class="data_value d4 data_sep" id="d4_sep">0</td>
-                        <td class="data_value d4 data_oct" id="d4_oct">0</td>
-                        <td class="data_value d4 data_nov" id="d4_nov">0</td>
-                        <td class="data_value d4 data_dec" id="d4_dec">0</td>
-                        <td class="data_value font-weight-bold" id="d4_total">0</td>
-                        </tr>
-                        <tr>
-                        <td colspan="2" class="border-right font-weight-bold">Jumlah Besar</td>
-                        <td class="data_value ttl font-weight-bold" id="jan_total">0</td>
-                        <td class="data_value ttl font-weight-bold" id="feb_total">0</td>
-                        <td class="data_value ttl font-weight-bold" id="mac_total">0</td>
-                        <td class="data_value ttl font-weight-bold" id="apr_total">0</td>
-                        <td class="data_value ttl font-weight-bold" id="may_total">0</td>
-                        <td class="data_value ttl font-weight-bold" id="jun_total">0</td>
-                        <td class="data_value ttl font-weight-bold" id="jul_total">0</td>
-                        <td class="data_value ttl font-weight-bold" id="aug_total">0</td>
-                        <td class="data_value ttl font-weight-bold" id="sep_total">0</td>
-                        <td class="data_value ttl font-weight-bold" id="oct_total">0</td>
-                        <td class="data_value ttl font-weight-bold" id="nov_total">0</td>
-                        <td class="data_value ttl font-weight-bold" id="dec_total">0</td>
-                        <td class="data_value font-weight-bold" id="total">0</td>
-                        </tr>
+                    <tbody class="data-body">
                     </tbody>
                     </table>
                 </div>
@@ -441,7 +197,7 @@
                         <div class="campaign2 ct-charts m-t-40" id="user-growth" style="height:350px;"> </div>
                         <div class="" style="text-align: center;">
                             <ul class="list-inline" id="listing_year">
-                                
+
                             </ul>
                         </div>
                     </div>
@@ -462,48 +218,48 @@
                         <table class="table table-striped" id="table_tahunan">
                         <thead class=" text-primary">
                             <tr class="header_data year_data">
-                                
+
                             </tr>
                         </thead>
                         <tbody>
                             <tr class="jan_data year_data">
-                                
+
                             </tr>
                             <tr class="feb_data year_data">
-                                
+
                             </tr>
                             <tr class="mac_data year_data">
-                                
+
                             </tr>
                             <tr class="apr_data year_data">
-                                
+
                             </tr>
                             <tr class="may_data year_data">
-                                
+
                             </tr>
                             <tr class="jun_data year_data">
-                                
+
                             </tr>
                             <tr class="jul_data year_data">
-                                
+
                             </tr>
                             <tr class="aug_data year_data">
-                                
+
                             </tr>
                             <tr class="sep_data year_data">
-                                
+
                             </tr>
                             <tr class="oct_data year_data">
-                                
+
                             </tr>
                             <tr class="nov_data year_data">
-                                
+
                             </tr>
                             <tr class="dec_data year_data">
-                            
+
                             </tr>
                             <tr class="font-weight-bold total_data year_data">
-                            
+
                             </tr>
                         </tbody>
                         </table>
@@ -619,7 +375,7 @@
                 data['header'] = data['header'] + '<th>' + value.year + '</th>';
                 total = 0;
                 var temp = [];
-                $.each(value.data, function( index2, value ) 
+                $.each(value.data, function( index2, value )
                 {
                     data[index2] = data[index2] + '<td>' + value + '</td>';
                     total = total + value;
@@ -630,6 +386,7 @@
                     name: value.year,
                     y: total
                 };
+
                 chart[index] = temp;
                 data['total'] = data['total'] + '<td>' + total + '</td>';
             });
@@ -674,28 +431,52 @@
         })
         .then(function(response) {
             $('#laporan_bulanan').show();
-            line = [];
-            $.each(response.data, function( index, value ) {
-                $.each(value.month, function( index2, value2 ) {
-                    element = '#'+value['name_small']+'_'+index2;
-                    $(element).text(value2);
+            $('.data-body').html('');
+            html = ''
+            $.each(response.data, function( i, v ) { //loop kategori
+                $.each(v, function( index, value ) { //loop penugasan\
+                    html = html + '<tr>';
+                    if(index === 0)
+                    {
+                        html = html + '<td rowspan="' + v.length + '">'+ i +'</td>'
+                    }
+                    html = html + '<td>'+ value['nama_penugasan'] +'</td>'
+                    total = 0;
+                    $.each(value['month'], function( x, y ) { //loop bulan penugasan
+                        html = html + '<td class="data_'+ x +'" id="'+ value['kod_small'] + '_' + x + '">' + y +'</td>'
+                        total = total + y;
+                    });
+
+                    html = html + '<td id="'+ value['kod_small'] +'_total">' + total +'</td>'
+                    html = html + '</tr>';
+
                 });
-                sum = 0;
-                $('.'+value['name_small']).each(function(){
-                    sum += parseFloat(this.innerHTML);
-                });
-                $('#'+value['name_small']+'_total').text(sum)
+
             });
 
-            console.log(line);
+            html = html + '<tr class="border-right font-weight-bold"><td colspan="2">Jumlah Besar</td>';
+            html = html + '<td class="data_value ttl" id="jan_total">0</td>';
+            html = html + '<td class="data_value ttl" id="feb_total">0</td>';
+            html = html + '<td class="data_value ttl" id="mac_total">0</td>';
+            html = html + '<td class="data_value ttl" id="apr_total">0</td>';
+            html = html + '<td class="data_value ttl" id="may_total">0</td>';
+            html = html + '<td class="data_value ttl" id="jun_total">0</td>';
+            html = html + '<td class="data_value ttl" id="jul_total">0</td>';
+            html = html + '<td class="data_value ttl" id="aug_total">0</td>';
+            html = html + '<td class="data_value ttl" id="sep_total">0</td>';
+            html = html + '<td class="data_value ttl" id="oct_total">0</td>';
+            html = html + '<td class="data_value ttl" id="nov_total">0</td>';
+            html = html + '<td class="data_value ttl" id="dec_total">0</td>';
+            html = html + '<td class="data_value" id="total">0</td></tr>';
 
-            $.each(response.data[0].month, function( index, value ) {
-                console.log(index);
+            $('.data-body').append(html);
+
+            $.each(response.data[Object.keys(response.data)[0]][0].month, function( index, value ) { //loop berapa banyak 12x
                 sum = 0;
-                $('.data_'+index).each(function(){
+                $('.data_'+index).each(function(){     //data_jan
                     sum += parseFloat(this.innerHTML);
                 });
-                $('#'+index+'_total').text(sum);
+                $('#'+index+'_total').text(sum); //#a1_total
             });
 
             sum = 0;
@@ -729,10 +510,25 @@
 
             bulanan_chart(chart);
 
-            a = ['a1', 'a2', 'a3', 'a4'];
-            b = ['b1', 'b2', 'b3', 'b4'];
-            c = ['c1', 'c2'];
-            d = ['d1', 'd2', 'd3', 'd4'];
+            var a = [];
+            var b = [];
+            var c = [];
+            var d = [];
+            $.each(response.data['KEBOMBAAN'], function( i, v ) {
+                a.push(v['kod_small']);
+            });
+
+            $.each(response.data['PENYELAMAT'], function( i, v ) {
+                b.push(v['kod_small']);
+            });
+
+            $.each(response.data['KHIDMAT KHAS'], function( i, v ) {
+                c.push(v['kod_small']);
+            });
+
+            $.each(response.data['LATIHAN BERSAMA'], function( i, v ) {
+                d.push(v['kod_small']);
+            });
             month = ['jan', 'feb', 'mac', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
             var kebombaan = [];
@@ -771,26 +567,26 @@
                 latihan.push(temp);
             });
 
-            bulanan_line(kebombaan, penyelamatan, khas, latihan, month) 
+            bulanan_line(kebombaan, penyelamatan, khas, latihan, month)
         })
         .catch(function (error) {
             console.log(error);
         });
     }
 
-    $("#reset").click(function() { 
+    $("#reset").click(function() {
         reset();
         $('#laporan_bulanan').hide();
         $('#laporan_tahunan').hide();
     });
 
-    $("#cetak_tahunan").click(function() { 
+    $("#cetak_tahunan").click(function() {
         var divElements = document.getElementById('table_tahunan').innerHTML;
         //Get the HTML of whole page
         var oldPage = document.body.innerHTML;
         //Reset the page's HTML with div's HTML only
-        document.body.innerHTML = 
-          "<html><head><title></title></head><body>" + 
+        document.body.innerHTML =
+          "<html><head><title></title></head><body>" +
           divElements + "</body>";
         //Print Page
         window.print();
@@ -835,7 +631,6 @@
     }
 
     function bulanan_chart(data){
-        console.log(data);
         Highcharts.chart('bulanan_chart', {
             chart: {
                 plotBackgroundColor: null,
@@ -882,15 +677,12 @@
         }, {
             seriesBarDistance: 10
         });
-       
+
         runAnimation([chart]);
     }
 
     function tahunan_line(data, month) {
         let series = data
-
-        console.log(series);
-
         runCounterNumber('.counter-number-later');
         let chart = new Chartist.Bar('.campaign2', {
             labels: month

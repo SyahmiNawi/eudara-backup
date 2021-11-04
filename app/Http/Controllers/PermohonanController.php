@@ -789,9 +789,10 @@ class PermohonanController extends Controller
             'pelulus',
             'peraku',
             'lokasi',
-            'barang'
+            'barang',
+            'agensi',
+            'negeri'
         )->where('id', $id)->first();
-
-        return view('permohonan.print', compact('permohonan'));
+        return view('permohonan.print2', compact('permohonan'));
     }
 }
