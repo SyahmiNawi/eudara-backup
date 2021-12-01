@@ -348,17 +348,17 @@
 					    	$show = false;
 					    	if(in_array("pgou", $pemohon) || (in_array("bahagian_udara", $pemohon)))
 					    	{
-                                if((in_array("pujbpm", $pemohon)) || (in_array("ketua_cawangan", $pemohon))) {
+                                if((in_array("pujbpm", $user)) || (in_array("ketua_cawangan", $user))) {
                                     $show = true;
                                 }
 					    	} elseif (in_array("ppo", $pemohon))
 					    	{
-                                if((in_array("ketua_ppo", $pemohon)) || (in_array("pegawai_ppo", $pemohon))) {
+                                if((in_array("ketua_ppo", $user)) || (in_array("pegawai_ppo", $user))) {
                                     $show = true;
                                 }
 					    	} elseif (in_array("pgo", $pemohon))
 					    	{
-                                if((in_array("timbalan", $pemohon)) || (in_array("pengarah", $pemohon)) || (in_array("ppon", $pemohon))) {
+                                if((in_array("timbalan", $user)) || (in_array("pengarah", $user)) || (in_array("ppon", $user))) {
                                     $show = true;
                                 }
 					    	}
