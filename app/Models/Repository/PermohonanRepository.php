@@ -30,10 +30,12 @@ class PermohonanRepository extends BaseRepository
             $query = $query->where('agensi_id', $request->agensi_id);
         }
 
-
-
         if ((in_array("pgo", $data)) || (in_array("ppo", $data)) ) {
             $query = $query->where('pemohon_id', $user->id);
+        }
+
+        if (in_array("pgo", $data) || in_array("ppon", $data) || in_array("timbalan", $data) || in_array("pengarah", $data)) {
+            $query = $query->where('negeri_id', $user->negeri_id);
         }
 
         if ($request->tarikh_penugasan) {

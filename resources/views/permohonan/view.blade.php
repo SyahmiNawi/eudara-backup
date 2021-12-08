@@ -359,7 +359,11 @@
 					    	} elseif (in_array("pgo", $pemohon))
 					    	{
                                 if((in_array("timbalan", $user)) || (in_array("pengarah", $user)) || (in_array("ppon", $user))) {
-                                    $show = true;
+                                    if($permohonan->negeri_id == Auth::user()->negeri_id)
+                                    {
+                                        //semak jika timbalan pengarah dan ppon dari negeri permohonan sama
+                                        $show = true;
+                                    }
                                 }
 					    	}
 					    @endphp
@@ -380,7 +384,7 @@
 					    @endif
 					    @endpermission
 					    @permission('lulus_permohonan')
-				    	@if ($permohonan->status == 3 && $user == 'tkp')
+				    	@if ($permohonan->status == 3 && in_array("tkp", $user))
 					    	<a href="{{ route('permohonan.lulus', $permohonan->id) }}">
 	        				<button type="button" class="btn btn-success btn-block">LULUS</button>
 	        				</a>
