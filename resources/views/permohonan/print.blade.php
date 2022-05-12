@@ -24,7 +24,7 @@
 			<tr><td colspan="2" align="right"><small>BU-BP1</small></td></tr>
 			<tr>
 				<td align="center" colspan="2">
-					<div style="float:left;margin-left:50px;position:absolute;"><img src="http://www.bomba.gov.my/bomba/resources/user_1/Image/Mengenai%20JBPM/Profile/logo_bomba.png" height="85px" alt="sistem-eudara-logo-jbpm"></div>
+					<div style="float:left;margin-left:50px;position:absolute;"><img src="{{ asset('img/logosmall.png') }}" height="85px" alt="sistem-eudara-logo-jbpm"></div>
 					<h4>BAHAGIAN UDARA<br>JABATAN BOMBA DAN PENYELAMAT MALAYSIA</h4>
 					<h3>PERMOHONAN BANTUAN PESAWAT {{ $permohonan->no_permohonan }}</h3>
 				</td>

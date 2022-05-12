@@ -8,7 +8,7 @@
 		 font-size: 0.9em;
 		}
 		button {
-		  background-color: #555555; 
+		  background-color: #555555;
 		  border: none;
 		  color: white;
 		  padding: 15px 25px;
@@ -19,7 +19,7 @@
 		}
 		#table-border table, #table-border th, #table-border td {
 			border: 1px solid black;
-		} 
+		}
 	</style>
 </head>
 <body>
@@ -28,7 +28,7 @@
 	<tr><td colspan="2" align="right"><small>Lampiran 4</small></td></tr>
 	<tr>
 		<td align="center" colspan="2">
-			<div style="float:left;margin-left:50px;position:absolute;"><img src="http://www.bomba.gov.my/bomba/resources/user_1/Image/Mengenai%20JBPM/Profile/logo_bomba.png" height="85px" alt="sistem-eudara-logo-jbpm"></div>
+			<div style="float:left;margin-left:50px;position:absolute;"><img src="{{ asset('img/logosmall.png') }}" height="85px" alt="sistem-eudara-logo-jbpm"></div>
 			<h4>BAHAGIAN UDARA<br>JABATAN BOMBA DAN PENYELAMAT MALAYSIA</h4>
 			<h3 style="text-decoration:underline;">MISSION BRIEF {{ $brief->tugas_pesawat->penugasan_pesawat->permohonan->no_permohonan }}</h3>
 		</td>
@@ -245,7 +245,7 @@
 						<p style="padding: 3px 0 0;"><span style="font-weight:bold;">NOTAM :</span> {!! $brief->notam !!}</p>
 					</td> <!-- END RIGHT COLUMN -->
 				</tr>
-				
+
 				<tr>
 					<td><p style="font-weight:bold;padding: 50px 0 0;">DISEDIAKAN OLEH :</p>
 					<p>
@@ -253,7 +253,7 @@
 							{{ $brief->pegawai->jawatans->kod ?? '' }} {{ $brief->pegawai->nama }}
 						@else
 							-
-						@endif	
+						@endif
 					</p></td>
 				</tr>
 			</table>

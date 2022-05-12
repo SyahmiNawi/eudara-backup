@@ -22,7 +22,7 @@
 <table width="100%" align="center" cellpadding="16" cellspacing="1">
 	<tr><td colspan="2" align="right"><small>BU-BP6</small></td></tr>
 	<tr>
-		<td><img src="http://www.bomba.gov.my/bomba/resources/user_1/Image/Mengenai%20JBPM/Profile/logo_bomba.png" alt="" width="75px"></td>
+		<td><img src="{{ asset('img/logosmall.png') }}" alt="" width="75px"></td>
 		<td align="center">
 			<h4>BAHAGIAN UDARA<br>JABATAN BOMBA DAN PENYELAMAT MALAYSIA</h4>
 			<h3>PENGISYTIHARAN PENUMPANG</h3>

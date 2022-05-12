@@ -7,7 +7,7 @@
 		 border-collapse: collapse;
 		}
 		button {
-		  background-color: #555555; 
+		  background-color: #555555;
 		  border: none;
 		  color: white;
 		  padding: 15px 32px;
@@ -22,7 +22,7 @@
 <table width="100%" align="center" cellpadding="16" cellspacing="1">
 	<tr>
 		<td align="center">
-		<img src="http://www.bomba.gov.my/bomba/resources/user_1/Image/Mengenai%20JBPM/Profile/logo_bomba.png" alt="" width="75px">
+		<img src="{{ asset('img/logosmall.png') }}" alt="" width="75px">
 			<h4>BAHAGIAN UDARA<br>JABATAN BOMBA DAN PENYELAMAT MALAYSIA</h4>
 			<h3>LOG BAGI PERMOHONAN {{ $permohonan->no_permohonan }}</h3>
 		</td>
