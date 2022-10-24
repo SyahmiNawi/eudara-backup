@@ -23,14 +23,14 @@ class PermohonanRepository extends BaseRepository
         $user = \Auth::user();
         $data = [];
         foreach ($user->roles as $key => $value) {
-            array_push($data,$value->name);
+            array_push($data, $value->name);
         }
 
         if ($request->agensi_id) {
             $query = $query->where('agensi_id', $request->agensi_id);
         }
 
-        if ((in_array("pgo", $data)) || (in_array("ppo", $data)) ) {
+        if ((in_array("pgo", $data)) || (in_array("ppo", $data))) {
             $query = $query->where('pemohon_id', $user->id);
         }
 
@@ -72,9 +72,9 @@ class PermohonanRepository extends BaseRepository
             $query = $query->where('agensi_id', $request->agensi_id);
         }
 
-        if ((in_array("pgo", $data)) || (in_array("ppo", $data)) ) {
-            $query = $query->where('pemohon_id', $user->id);
-        }
+        // if ((in_array("pgo", $data)) || (in_array("ppo", $data)) ) {
+        //     $query = $query->where('pemohon_id', $user->id);
+        // }
 
         if ($request->tarikh_penugasan) {
             $query = $query->where('tarikh_penugasan', "LIKE", "%$request->tarikh_penugasan%");
@@ -100,5 +100,4 @@ class PermohonanRepository extends BaseRepository
 
         return $this->getData($query);
     }
-
 }

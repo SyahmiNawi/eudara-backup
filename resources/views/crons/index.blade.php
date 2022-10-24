@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app_new')
 
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
@@ -14,7 +14,6 @@
 
 @section('content')
     <div class="container-fluid">
-        @include('layouts.section_header', ['title' => 'Cron Scheduler'])
         <div class="row">
             <div class="col-12">
                 <div class="card">
@@ -36,54 +35,62 @@
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
     <script>
-        $().ready(function () {
+        $().ready(function() {
             let cronModal = $('#cron-modal');
             let route = {
                 get: "{{ route('config.scheduler.index') }}",
-                update: "{{route('config.scheduler.update', ':id')}}",
+                update: "{{ route('config.scheduler.update', ':id') }}",
             };
 
             let fields = [{
                 name: "description",
                 title: 'Description',
                 type: "text",
-            },{
+            }, {
                 name: "command_name",
                 title: 'Command',
                 type: "text",
                 filtering: false,
-            },{
+            }, {
                 name: "translator",
                 title: 'Time Scheduled',
                 type: "text",
                 filtering: false,
-            },{
+            }, {
                 name: "active",
                 type: "select",
                 title: "Status",
                 filtering: false,
-                items: [
-                    { Name: "", Id: null },
-                    { Name: "In-Active", Id: 0 },
-                    { Name: "Active", Id: 1 }
+                items: [{
+                        Name: "",
+                        Id: null
+                    },
+                    {
+                        Name: "In-Active",
+                        Id: 0
+                    },
+                    {
+                        Name: "Active",
+                        Id: 1
+                    }
                 ],
                 valueField: "Id",
                 textField: "Name",
-                itemTemplate: function (value, item) {
+                itemTemplate: function(value, item) {
                     if (value === 1) {
                         return '<span class="label label-success">Active</span>';
                     } else {
                         return '<span class="label label-danger">InActive</span>';
                     }
                 }
-            },{
+            }, {
                 name: "last_running_time",
                 title: "Last Running",
                 type: "date",
             }];
 
             new CGrid().setField(fields)
-                .customRowClick(function (args) {
+                .customRowClick(function(args) {
                     let item = args.item;
                     $("#cron_hour").val(item.cron_array.hour);
                     $("#cron_minute").val(item.cron_array.minute);
@@ -91,7 +98,7 @@
                     $("#cron_month").val(item.cron_array.month);
                     $("#cron_dow").val(item.cron_array.dow);
 
-                    cronModal.find('.serialize-input').each(function (i, obj) {
+                    cronModal.find('.serialize-input').each(function(i, obj) {
                         if ((this).id === 'active') {
                             $(this).attr('checked', item.active === 1);
                         } else {
@@ -109,7 +116,7 @@
                 .primaryKey('hash_slug')
                 .init("#table-setting");
 
-            cronModal.find('form').on('submit', function (e) {
+            cronModal.find('form').on('submit', function(e) {
                 startAjaxFormSpinner();
                 axios.patch(route.update.replace(":id", cronModal.data('form')), {
                     description: $('#description').val(),
@@ -121,20 +128,19 @@
                     notifySuccess(response.data.message);
                     finishAjaxFormSpinner();
                     cronModal.modal('hide');
-                }).catch(function (reason) {
+                }).catch(function(reason) {
                     notifyError(reason.response.data);
                     finishAjaxFormSpinner();
                 });
                 e.preventDefault();
             });
 
-            let selector =  $("#cron_hour, #cron_minute, #cron_day, #cron_month, #cron_dow");
-            selector.on('change',function(e){
-                if($(this).find('option:selected').hasClass('only_one')){
+            let selector = $("#cron_hour, #cron_minute, #cron_day, #cron_month, #cron_dow");
+            selector.on('change', function(e) {
+                if ($(this).find('option:selected').hasClass('only_one')) {
                     $(this).removeAttr("multiple");
-                }
-                else{
-                    $(this).attr("multiple","multiple");
+                } else {
+                    $(this).attr("multiple", "multiple");
                 }
                 convertCronToString();
             });
@@ -146,16 +152,17 @@
                 let day = $("#cron_day").val().toString();
                 let month = $("#cron_month").val().toString();
                 let dow = $("#cron_dow").val().toString();
-                selectedValue.push(isBlank(min) ? "*": min);
-                selectedValue.push(isBlank(hour) ? "*": hour);
-                selectedValue.push(isBlank(day)? "*": day);
-                selectedValue.push(isBlank(month)? "*": month);
-                selectedValue.push(isBlank(dow)? "*": dow);
+                selectedValue.push(isBlank(min) ? "*" : min);
+                selectedValue.push(isBlank(hour) ? "*" : hour);
+                selectedValue.push(isBlank(day) ? "*" : day);
+                selectedValue.push(isBlank(month) ? "*" : month);
+                selectedValue.push(isBlank(dow) ? "*" : dow);
 
                 return selectedValue;
             }
-            function convertCronToString(){
-                axios.get("{{route('ajax.app.convert.cron')}}",{
+
+            function convertCronToString() {
+                axios.get("{{ route('ajax.app.convert.cron') }}", {
                     params: {
                         "cron": getFormattedCron().join(" ")
                     }
