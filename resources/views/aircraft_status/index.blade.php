@@ -1,0 +1,119 @@
+@extends('layouts.app_aircraft_status')
+
+@section('styles')
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    <style type="text/css">
+        select.form-control:not([size]):not([multiple]) {
+            height: 36px !important;
+        }
+    </style>
+@endsection
+
+@section('content')
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header card-header-info">
+                        <h4 class="card-title">Aircraft Status</h4>
+                        <p class="card-category">Aircraft Status Sistem</p>
+                    </div>
+                    <div class="card-body">
+                        <a href="{{ route('aircraft_status.create') }}" class="btn btn-primary pull-right" id="add-new-user">
+                            Tambah
+                            Aircraft Status</a>
+                        <br>
+                        <div id="pesawatTable"></div>
+                    </div>
+                    <div class="pesawat-data" data-pesawat="{{ json_encode($pesawats) }}"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('scripts')
+    {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+    {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+    <script>
+        $().ready(function() {
+            let route = {
+                get: "{{ route('aircraft_status.index') }}",
+                post: "{{ route('aircraft_status.store') }}",
+                edit: "{{ route('aircraft_status.edit', ':id') }}",
+                delete: "{{ route('aircraft_status.destroy', ':id') }}",
+            };
+
+            let field = [{
+                name: "indexing",
+                title: '#',
+                type: 'number',
+                width: '5%',
+                filtering: false,
+            }, {
+                name: "pesawat_id",
+                title: 'Pesawat',
+                type: "select",
+                items: $('.pesawat-data').data('pesawat'),
+                valueField: "Id",
+                width: '40%',
+                textField: "Name",
+            }, {
+                name: "url_path",
+                title: 'Thumbnail',
+                type: "text",
+                filtering: false,
+                itemTemplate: function(value, item) {
+                    if (value != null)
+                        return `<a href="${value}" target="_blank"><img src="${value}" class="img img-responsive" style="width: 100px;"/></a>`;
+                    else
+                        return `<a href="${item['default_img']}" target="_blank"><img src="${item['default_img']}" class="img img-responsive" style="width: 100px;"/></a>`;
+                }
+            }, {
+                name: "status",
+                type: "select",
+                title: "Status",
+                items: [
+
+                    {
+                        Name: "Serviceable",
+                        Id: 0
+                    },
+                    {
+                        Name: "Plan For Maintenance",
+                        Id: 1
+                    },
+                    {
+                        Name: "Unserviceable",
+                        Id: 2
+                    },
+                ],
+                valueField: "Id",
+                textField: "Name",
+                itemTemplate: function(value, item) {
+                    if (value === 0) {
+                        return '<label class="label label-table label-success">Serviceable</label>'
+                    } else if (value === 1) {
+                        return '<label class="label label-table label-warning">Plan For Maintenance</label>'
+                    } else if (value === 2) {
+                        return '<label class="label label-table label-danger">Unserviceable</label>'
+                    }
+                }
+            }, {
+                type: "control",
+
+            }];
+
+            new CGrid()
+                .setRoute(route)
+                .setField(field)
+                .canInsert(false)
+                .canEdit(false)
+                .customEditRow(function(args) {
+                    window.location = route.edit.replace(':id', args.id);
+                })
+                .init("#pesawatTable");
+        });
+    </script>
+@endsection

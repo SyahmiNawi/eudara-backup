@@ -285,3 +285,9 @@ a {
     width: 100% !important;
   }
 }
+
+.sidebar-flex {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}

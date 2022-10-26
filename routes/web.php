@@ -22,18 +22,19 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::get('dashboard', 'MainDashboardController@index')->name('dashboard');
+    Route::get('profil', 'ProfilController@index')->name('profil.index');
+    Route::get('profil/password', 'ProfilController@password')->name('profil.password');
+    Route::patch('profil/password', 'ProfilController@updatePassword')->name('profile.password.update');
 
     Route::prefix('landing_points')->group(function () {
         Route::resource('landing', 'LandingPointController');
     });
 
-    Route::prefix('permohonan_pesawat')->group(function () {
-        Route::get('profil', 'ProfilController@index')->name('profil.index');
-        Route::get('profil/password', 'ProfilController@password')->name('profil.password');
-        Route::patch('profil/password', 'ProfilController@updatePassword')->name('profile.password.update');
+    Route::prefix('aircraft')->group(function () {
+        Route::resource('aircraft_status', 'AircraftStatusController');
+    });
 
-        Route::get('/', 'DashboardController@index')->name('dashboard.index')->middleware(['permission:dashboard']);
-
+    Route::prefix('administration')->group(function () {
         Route::resource('gred', 'GredController')->middleware(['permission:tetapan']);
         Route::resource('agensi', 'AgensiController')->middleware(['permission:tetapan']);
         Route::resource('negeri', 'NegeriController')->middleware(['permission:tetapan']);
@@ -44,7 +45,14 @@ Route::middleware('auth')->group(function () {
         Route::resource('jawatan', 'JawatanController')->middleware(['permission:tetapan']);
         Route::resource('penugasan', 'PenugasanController')->middleware(['permission:tetapan']);
         Route::resource('penugasan_kategori', 'PenugasanKategoriController')->middleware(['permission:tetapan']);
-        Route::resource('kategori_pengguna', 'KategoriPenggunaController');
+    });
+
+    Route::prefix('permohonan_pesawat')->group(function () {
+
+
+        Route::get('/', 'DashboardController@index')->name('dashboard.index')->middleware(['permission:dashboard']);
+
+        // Route::resource('kategori_pengguna', 'KategoriPenggunaController');
 
         // MAKLUMBALAS
         Route::get('maklumbalas', 'MaklumbalasController@index')->name('maklumbalas.index')->middleware(['permission:maklumbalas']);

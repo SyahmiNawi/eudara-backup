@@ -4,16 +4,14 @@
             Sistem <span style="text-transform:lowercase;">e</span>Udara
         </a>
     </div>
-    <div class="sidebar-wrapper">
+    <div class="sidebar-wrapper sidebar-flex">
         <ul class="nav">
-            <ul class="nav">
-                <li class="nav-item {{ request()->is('/') ? 'active' : '' }}">
-                    <a class="nav-link" href="{{ route('dashboard') }}">
-                        <i class="material-icons">arrow_back</i>
-                        <p>Kembali</p>
-                    </a>
-                </li>
-            </ul>
+            <li class="nav-item {{ request()->is('/') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('dashboard') }}">
+                    <i class="material-icons">arrow_back</i>
+                    <p>Kembali</p>
+                </a>
+            </li>
             @permission('dashboard')
                 <li class="nav-item {{ request()->is('permohonan_pesawat') ? 'active' : '' }}">
                     <a class="nav-link" href="{{ route('dashboard.index') }}">
@@ -173,104 +171,10 @@
                     </div>
                 </li>
             @endif
-            @permission('tetapan')
-                <li
-                    class="nav-item
-				{{ (request()->is('permohonan_pesawat/jawatan') ? 'active' : '') ||
-        (request()->is('permohonan_pesawat/agensi') ? 'active' : '') ||
-        (request()->is('permohonan_pesawat/gred') ? 'active' : '') ||
-        (request()->is('permohonan_pesawat/pengkalan') ? 'active' : '') ||
-        (request()->is('permohonan_pesawat/negeri') ? 'active' : '') ||
-        (request()->is('permohonan_pesawat/penugasan') ? 'active' : '') ||
-        (request()->is('permohonan_pesawat/penugasan_kategori') ? 'active' : '') }}
-	      	">
-                    <a class="nav-link collapsed" data-toggle="collapse" href="#tetapan" aria-expanded="false">
-                        <!-- href="./tetapan.php" -->
-                        <i class="material-icons">print</i>
-                        <p>Tetapan <b class="caret"></b></p>
-                    </a>
-                    <div class="collapse ml-4" id="tetapan" style="">
-                        <ul class="nav">
-                            <li class="nav-item {{ request()->is('permohonan_pesawat/penugasan') ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('penugasan.index') }}">
-                                    <span class="sidebar-normal"><i class="material-icons">work</i> Penugasan </span>
-                                </a>
-                            </li>
-                            <li
-                                class="nav-item {{ request()->is('permohonan_pesawat/penugasan_kategori') ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('penugasan_kategori.index') }}">
-                                    <span class="sidebar-normal"><i class="material-icons">work</i> Penugasan Kategori
-                                    </span>
-                                </a>
-                            </li>
-                            <li class="nav-item {{ request()->is('permohonan_pesawat/jawatan') ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('jawatan.index') }}">
-                                    <span class="sidebar-normal"><i class="material-icons">work</i> Jawatan </span>
-                                </a>
-                            </li>
-                            <li class="nav-item {{ request()->is('permohonan_pesawat/agensi') ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('agensi.index') }}">
-                                    <span class="sidebar-normal"><i class="material-icons">work</i> Agensi </span>
-                                </a>
-                            </li>
-                            <li class="nav-item {{ request()->is('permohonan_pesawat/negeri') ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('gred.index') }}">
-                                    <span class="sidebar-normal"><i class="material-icons">work</i> Gred </span>
-                                </a>
-                            </li>
-                            <li class="nav-item {{ request()->is('permohonan_pesawat/pengkalan') ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('pangkalan.index') }}">
-                                    <span class="sidebar-normal"><i class="material-icons">work</i> Pangkalan </span>
-                                </a>
-                            </li>
-                            <li class="nav-item {{ request()->is('permohonan_pesawat/negeri') ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('negeri.index') }}">
-                                    <span class="sidebar-normal"><i class="material-icons">work</i> Negeri </span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-            @endpermission
-            @if (Entrust::can('user', true) || Entrust::can('roles', true))
-                <li
-                    class="nav-item
-				{{ (request()->is('permohonan_pesawat/users') ? 'active' : '') ||
-        (request()->is('permohonan_pesawat/roles') ? 'active' : '') }}
-	      	">
-                    <a class="nav-link collapsed" data-toggle="collapse" href="#pengguna" aria-expanded="false">
-                        <!-- href="./tetapan.php" -->
-                        <i class="material-icons">supervised_user_circle</i>
-                        <p>Pengguna <b class="caret"></b></p>
-                    </a>
-                    <div class="collapse ml-4" id="pengguna" style="">
-                        <ul class="nav">
-                            @permission('user')
-                                <li class="nav-item {{ request()->is('permohonan_pesawat/users') ? 'active' : '' }}">
-                                    <a class="nav-link" href="{{ route('users.index') }}">
-                                        <i class="material-icons">supervised_user_circle</i>
-                                        <p>Senarai Pengguna</p>
-                                    </a>
-                                </li>
-                            @endpermission
-                            @permission('roles')
-                                <li class="nav-item {{ request()->is('permohonan_pesawat/roles') ? 'active' : '' }}">
-                                    <a class="nav-link" href="{{ route('roles.index') }}">
-                                        <i class="material-icons">supervised_user_circle</i>
-                                        <p>Peranan & Akses</p>
-                                    </a>
-                                </li>
-                            @endpermission
-                        </ul>
-                    </div>
-                </li>
-            @endif
-            <li class="nav-item {{ request()->is('permohonan_pesawat/profil*') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('profil.index') }}">
-                    <i class="material-icons">supervised_user_circle</i>
-                    <p>Profil</p>
-                </a>
-            </li>
+
+
+        </ul>
+        <ul class="nav">
             <li class="nav-item">
                 <a class="nav-link btn-logout" href="./index.php">
                     <i class="material-icons">exit_to_app</i>

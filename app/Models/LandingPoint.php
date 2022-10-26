@@ -22,6 +22,10 @@ class LandingPoint extends Model
         'updated_by'
     ];
 
+    protected $appends = [
+        'default_img'
+    ];
+
     public function negeri()
     {
         return $this->belongsTo(Negeri::class, 'negeri_id');
@@ -35,5 +39,10 @@ class LandingPoint extends Model
     public function updated_by()
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function getDefaultImgAttribute()
+    {
+        return asset('img/image-placeholder.jpg');
     }
 }

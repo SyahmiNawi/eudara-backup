@@ -4,7 +4,7 @@
             Sistem <span style="text-transform:lowercase;">e</span>Udara
         </a>
     </div>
-    <div class="sidebar-wrapper">
+    <div class="sidebar-wrapper sidebar-flex">
         <ul class="nav">
             <li class="nav-item {{ request()->is('/') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('dashboard') }}">
@@ -12,12 +12,18 @@
                     <p>Kembali</p>
                 </a>
             </li>
-        </ul>
-        <ul class="nav">
             <li class="nav-item {{ request()->is('landing_points/*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('landing.index') }}">
                     <i class="material-icons">gps_not_fixed</i>
                     <p>Landing Point</p>
+                </a>
+            </li>
+        </ul>
+        <ul class="nav">
+            <li class="nav-item">
+                <a class="nav-link btn-logout" href="./index.php">
+                    <i class="material-icons">exit_to_app</i>
+                    <p>Log Keluar</p>
                 </a>
             </li>
         </ul>

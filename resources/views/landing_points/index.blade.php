@@ -45,6 +45,12 @@
             };
 
             let field = [{
+                name: "indexing",
+                title: '#',
+                type: 'number',
+                width: '5%',
+                filtering: false,
+            }, {
                 name: "url_path",
                 title: 'Thumbnail',
                 type: "text",
@@ -52,7 +58,8 @@
                 itemTemplate: function(value, item) {
                     if (value != null)
                         return `<a href="${value}" target="_blank"><img src="${value}" class="img img-responsive" style="width: 100px;"/></a>`;
-                    return null;
+                    else
+                        return `<a href="${item['default_img']}" target="_blank"><img src="${item['default_img']}" class="img img-responsive" style="width: 100px;"/></a>`;
                 }
             }, {
                 name: "nama_lp",

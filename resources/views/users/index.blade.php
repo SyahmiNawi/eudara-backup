@@ -1,4 +1,4 @@
-@extends('layouts.app_new')
+@extends('layouts.app_admin')
 
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
@@ -6,7 +6,7 @@
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
     <style type="text/css">
         select.form-control:not([size]):not([multiple]) {
-          height: 36px !important;
+            height: 36px !important;
         }
     </style>
 @endsection
@@ -49,7 +49,7 @@
         let isError = false;
         let validationInput = $("input[required]").not("[type=submit]");
         let userModal = $('#editing-modal');
-        $().ready(function () {
+        $().ready(function() {
             let route = {
                 get: "{{ route('users.index') }}",
                 post: "{{ route('users.store') }}",
@@ -63,16 +63,15 @@
                 name: "nama",
                 title: 'Nama',
                 type: "text",
-            },{
+            }, {
                 name: "role",
                 title: 'Peranan',
                 type: "select",
                 items: $('.role-data').data('role'),
                 valueField: "Id",
                 textField: "Name",
-                itemTemplate: function (value, item) {
-                    if(item['roles']['length'] > 0)
-                    {
+                itemTemplate: function(value, item) {
+                    if (item['roles']['length'] > 0) {
                         let temp = '';
                         for (let i = 0; i < item['roles']['length']; i++) {
                             temp += item['roles'][i]['display_name'] + "<br>";
@@ -84,18 +83,18 @@
                     return '-';
                 },
                 sorting: false
-            },{
+            }, {
                 name: "jawatan_id",
                 title: 'Jawatan',
                 type: "select",
                 items: $('.jawatan-data').data('jawatan'),
                 valueField: "Id",
                 textField: "Name",
-            },{
+            }, {
                 name: "email",
                 title: 'Email',
                 type: "text"
-            },{
+            }, {
                 name: "gred_id",
                 title: 'Gred',
                 type: "select",
@@ -103,20 +102,20 @@
                 valueField: "Id",
                 textField: "Name",
 
-            },{
+            }, {
                 name: "no_kp",
                 title: "No. KP",
                 type: "text",
                 editing: false,
-            },{
+            }, {
                 type: "control"
             }];
 
-            new CGrid().customEditRow(function (item) {
+            new CGrid().customEditRow(function(item) {
                 sessionForm = 'edit';
                 formRevalidateReset();
                 loadRoles(sessionForm, item['roles']);
-                userModal.find('.serialize-input').each(function (index) {
+                userModal.find('.serialize-input').each(function(index) {
                     if ((this).id === 'password' || (this).id === 'password-confirm') {
                         $(this).val(item.fake_password);
                     } else {
@@ -124,20 +123,20 @@
                     }
                 });
                 userModal.find('.modal-title').html('CMS User Edit');
-            }).customOnError(function (args) {
+            }).customOnError(function(args) {
                 isError = true;
                 finishAjaxFormSpinner();
-            }).customOnItemInserted(function (args) {
+            }).customOnItemInserted(function(args) {
                 if (!isError) {
                     finishForm();
                 }
-            }).customOnItemUpdated(function (args) {
+            }).customOnItemUpdated(function(args) {
                 if (!isError) {
                     finishForm();
                 }
             }).canInsert(false).setField(fields).setRoute(route).init("#userTable");
 
-            userModal.find('form').submit(function (event) {
+            userModal.find('form').submit(function(event) {
                 event.preventDefault();
                 isError = false;
                 startAjaxFormSpinner();
@@ -145,14 +144,14 @@
 
             });
 
-            $("#editing-modal").on("hidden.bs.modal", function(){
+            $("#editing-modal").on("hidden.bs.modal", function() {
                 $(this).removeData();
             });
 
-            $('#add-new-user').on('click', function () {
+            $('#add-new-user').on('click', function() {
                 sessionForm = 'create';
                 formRevalidateReset();
-                userModal.find('.serialize-input').each(function (index) {
+                userModal.find('.serialize-input').each(function(index) {
                     $(this).val('');
                 });
                 loadRoles(sessionForm, null);
@@ -168,15 +167,16 @@
                 $('#userTable').jsGrid(sessionForm === 'create' ? 'insertItem' : 'updateItem', item);
                 userModal.modal('hide');
             }
+
             function formRevalidateReset() {
                 validationInput.jqBootstrapValidation('destroy');
                 validationInput.jqBootstrapValidation();
             }
 
-            function loadRoles(sessionForm, roles){
+            function loadRoles(sessionForm, roles) {
                 $('.roles-list').empty();
                 let currentRole = [];
-                if(sessionForm === 'edit') {
+                if (sessionForm === 'edit') {
                     $('.password-sections').show();
 
                     console.log(roles.length);
@@ -192,12 +192,11 @@
 
                         let roleList = '';
                         let roles = response.data;
-                        $.each(roles, function( key, value ){
-                            if(currentRole.indexOf(parseInt(key)) > -1)
-                            {
-                                roleList += '<option value="' + key + '" selected>' + value + '</option>';
-                            }else
-                            {
+                        $.each(roles, function(key, value) {
+                            if (currentRole.indexOf(parseInt(key)) > -1) {
+                                roleList += '<option value="' + key + '" selected>' + value +
+                                    '</option>';
+                            } else {
                                 roleList += '<option value="' + key + '">' + value + '</option>';
                             }
                         });
@@ -207,9 +206,9 @@
                     });
             }
 
-            function formTitle(){
-                if(sessionForm === 'create') $('.modal-title').text('Tambah Pengguna');
-                if(sessionForm === 'edit') $('.modal-title').text('Ubah Pengguna');
+            function formTitle() {
+                if (sessionForm === 'create') $('.modal-title').text('Tambah Pengguna');
+                if (sessionForm === 'edit') $('.modal-title').text('Ubah Pengguna');
             }
         });
     </script>

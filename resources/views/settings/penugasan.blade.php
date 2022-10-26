@@ -1,11 +1,11 @@
-@extends('layouts.app_new')
+@extends('layouts.app_admin')
 
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
     <style type="text/css">
         select.form-control:not([size]):not([multiple]) {
-          height: 36px !important;
+            height: 36px !important;
         }
     </style>
 @endsection
@@ -33,8 +33,7 @@
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
     <script>
-
-        $().ready(function () {
+        $().ready(function() {
             let route = {
                 get: "{{ route('penugasan.index') }}",
                 post: "{{ route('penugasan.store') }}",
@@ -42,41 +41,48 @@
                 delete: "{{ route('penugasan.destroy', ':id') }}",
             };
 
-            let field = [
-            {
+            let field = [{
                 name: "kategori_id",
                 title: 'Kategori',
                 type: "select",
                 items: $('.kategori-data').data('kategori'),
                 valueField: "Id",
                 textField: "Name",
-            },{
+            }, {
                 name: "nama_penugasan",
                 title: 'Nama',
                 type: "text",
-            },{
+            }, {
                 name: "kod_penugasan",
                 title: 'Kod',
                 type: "text",
-            },{
+            }, {
                 name: "active",
                 title: 'Aktif',
                 type: "select",
-                items: [
-                    {Name: "", Id: null},
-                    {Name: "Tidak", Id: 0},
-                    {Name: "Ya", Id: 1},
+                items: [{
+                        Name: "",
+                        Id: null
+                    },
+                    {
+                        Name: "Tidak",
+                        Id: 0
+                    },
+                    {
+                        Name: "Ya",
+                        Id: 1
+                    },
                 ],
                 valueField: "Id",
                 textField: "Name",
-                itemTemplate: function (value, item) {
+                itemTemplate: function(value, item) {
                     if (value === 0) {
                         return '<label class="label label-table label-danger">Tidak</label>'
                     } else if (value === 1) {
                         return '<label class="label label-table label-success">Ya</label>'
                     }
                 }
-            },{
+            }, {
                 type: "control",
             }];
 
@@ -86,22 +92,21 @@
                 .customInsertData(
                     function(insertingClient) {
                         console.log(insertingClient);
-                        if(insertingClient.kategori_id != '' && insertingClient.nama_penugasan != '' && insertingClient.kod_penugasan != '')
-                        {
+                        if (insertingClient.kategori_id != '' && insertingClient.nama_penugasan != '' &&
+                            insertingClient.kod_penugasan != '') {
                             return axios.post(route.post, insertingClient)
-                                .then(function (response) {
+                                .then(function(response) {
                                     notifySuccess(response.data.message);
                                     return response.data.data;
-                                }).catch(function (reason) {
+                                }).catch(function(reason) {
                                     $(jsName).jsGrid('onError', reason);
                                     notifyError(reason.response.data);
                                 })
-                        } else
-                        {
+                        } else {
                             notifyError('Field cannot be empty');
                         }
                     })
                 .init("#penugasanTable");
         });
-</script>
+    </script>
 @endsection

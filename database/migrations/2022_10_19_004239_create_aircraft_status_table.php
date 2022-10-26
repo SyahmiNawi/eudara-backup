@@ -16,7 +16,7 @@ class CreateAircraftStatusTable extends Migration
         Schema::create('aircraft_status', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->integer('pesawat_id')->unsigned()->nullable();
-            $table->integer('status')->nullable();
+            $table->integer('status')->default(0);
             $table->string('url_path')->nullable();
             $table->integer('created_by')->unsigned()->nullable();
             $table->integer('updated_by')->unsigned()->nullable();

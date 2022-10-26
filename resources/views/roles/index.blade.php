@@ -1,4 +1,4 @@
-@extends('layouts.app_new')
+@extends('layouts.app_admin')
 
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
@@ -42,7 +42,7 @@
         let isError = false;
         let validationInput = $("input[required]").not("[type=submit]");
         let roleModal = $('#editing-modal');
-        $().ready(function () {
+        $().ready(function() {
             let route = {
                 get: "{{ route('roles.index') }}",
                 post: "{{ route('roles.store') }}",
@@ -57,37 +57,37 @@
                 name: 'display_name',
                 title: 'Display Name',
                 type: 'text'
-            },{
+            }, {
                 name: 'description',
                 title: 'Description',
                 type: 'text'
-            },{
+            }, {
                 type: "control"
             }];
 
-            new CGrid().customEditRow(function (item) {
+            new CGrid().customEditRow(function(item) {
                 sessionForm = 'edit';
                 formRevalidateReset();
 
-                roleModal.find('.serialize-input').each(function (index) {
+                roleModal.find('.serialize-input').each(function(index) {
                     $(this).val(item[(this).id]);
                 });
                 roleModal.find('.modal-title').html('CMS Role Edit');
                 loadPermission(sessionForm, item['id'], item['supervisor_id'])
-            }).customOnError(function (args) {
+            }).customOnError(function(args) {
                 isError = true;
                 finishAjaxFormSpinner();
-            }).customOnItemInserted(function (args) {
+            }).customOnItemInserted(function(args) {
                 if (!isError) {
                     finishForm();
                 }
-            }).customOnItemUpdated(function (args) {
+            }).customOnItemUpdated(function(args) {
                 if (!isError) {
                     finishForm();
                 }
             }).canInsert(false).setField(field).setRoute(route).init("#roleTable");
 
-            roleModal.find('form').submit(function (event) {
+            roleModal.find('form').submit(function(event) {
                 event.preventDefault();
                 isError = false;
                 if (validationInput.jqBootstrapValidation("hasErrors")) {
@@ -98,15 +98,15 @@
                 }
             });
 
-            $("#editing-modal").on("hidden.bs.modal", function(){
+            $("#editing-modal").on("hidden.bs.modal", function() {
                 $(this).removeData();
             });
 
-            $('#add-new-role').on('click', function () {
+            $('#add-new-role').on('click', function() {
                 sessionForm = 'create';
                 loadPermission(sessionForm, null, null);
                 formRevalidateReset();
-                roleModal.find('.serialize-input').each(function (index) {
+                roleModal.find('.serialize-input').each(function(index) {
                     $(this).val('');
                 });
 
@@ -121,15 +121,14 @@
 
             function insertItem(array) {
                 let item = getDataFromInArray(array);
-                if(sessionForm === 'create'){
+                if (sessionForm === 'create') {
                     delete item['id'];
                     $('#roleTable').jsGrid('insertItem', item);
-                }
-                else
-                {
+                } else {
                     $('#roleTable').jsGrid('updateItem', item);
                 }
             }
+
             function formRevalidateReset() {
                 validationInput.jqBootstrapValidation('destroy');
                 validationInput.jqBootstrapValidation();
@@ -143,24 +142,24 @@
                     .then(function(response) {
                         let rolesList = '';
                         let roles = response.data;
-                        $.each( roles, function( key, value ) {
-                            rolesList += '<div class="col-md-4"><div class="switch"><label>'+
-                                '<input id="role_' + value.id + '" type="checkbox" name="role_' + value.id + '" class="serialize-input"><span class="lever"></span>' +
+                        $.each(roles, function(key, value) {
+                            rolesList += '<div class="col-md-4"><div class="switch"><label>' +
+                                '<input id="role_' + value.id + '" type="checkbox" name="role_' + value
+                                .id + '" class="serialize-input"><span class="lever"></span>' +
                                 value.display_name +
                                 '</label></div></div>'
                         });
 
                         $('.roles-list').append(rolesList);
 
-                        if(sessionForm == 'create') {
+                        if (sessionForm == 'create') {
                             roleModal.modal('show');
-                        }
-                        else {
+                        } else {
                             let url = route.cpermission.replace(':id', id);
                             axios.get(url)
                                 .then(function(response) {
-                                    $.each(response.data, function( key, value){
-                                        $('#role_'+value.permission_id).attr('checked', true);
+                                    $.each(response.data, function(key, value) {
+                                        $('#role_' + value.permission_id).attr('checked', true);
                                     });
                                 });
                             roleModal.modal('show');
@@ -170,23 +169,25 @@
                 axios.get(route.supervisor)
                     .then(function(response) {
                         let spvr = response.data;
-                        append = '<option value="null">Tiada</option>'; 
-                        if(supervisor != null){
-                            $.each(spvr, function( key, value){
-                                if(value.id != id) {
-                                    if(supervisor == value.id) {
-                                        append += '<option value="' + value.id + '" selected>' + value.display_name + '</option>'
-                                    }
-                                    else {
-                                        append += '<option value="' + value.id + '">' + value.display_name + '</option>'
+                        append = '<option value="null">Tiada</option>';
+                        if (supervisor != null) {
+                            $.each(spvr, function(key, value) {
+                                if (value.id != id) {
+                                    if (supervisor == value.id) {
+                                        append += '<option value="' + value.id + '" selected>' + value
+                                            .display_name + '</option>'
+                                    } else {
+                                        append += '<option value="' + value.id + '">' + value
+                                            .display_name + '</option>'
                                     }
                                 }
                             });
                             $('#supervisor').append(append);
                         } else {
-                            $.each(spvr, function( key, value){
-                                if(value.id != id) {
-                                append += '<option value="' + value.id + '" >' + value.display_name + '</option>'
+                            $.each(spvr, function(key, value) {
+                                if (value.id != id) {
+                                    append += '<option value="' + value.id + '" >' + value
+                                        .display_name + '</option>'
                                 }
                             });
 

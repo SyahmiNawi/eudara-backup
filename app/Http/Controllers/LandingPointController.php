@@ -128,7 +128,6 @@ class LandingPointController extends Controller
         $landing->saiz = $request->saiz;
         $landing->catatan = $request->catatan;
         if ($request->hasFile('landing_image')) {
-            dd('here');
             $file = $request->file('landing_image');
 
             // create image and store locally

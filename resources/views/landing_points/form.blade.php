@@ -134,7 +134,7 @@
                             <div class="row">
                                 <div class="col">
                                     <button type="submit"
-                                        class="btn btn-success">{{ isset($penugasan_pesawat) ? 'Kemaskini' : 'Hantar' }}</button>
+                                        class="btn btn-success">{{ isset($data) ? 'Kemaskini' : 'Hantar' }}</button>
                                 </div>
                             </div>
                         </div>

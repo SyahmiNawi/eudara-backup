@@ -1,11 +1,11 @@
-@extends('layouts.app_new')
+@extends('layouts.app_admin')
 
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
     <style type="text/css">
         select.form-control:not([size]):not([multiple]) {
-          height: 36px !important;
+            height: 36px !important;
         }
     </style>
 @endsection
@@ -32,8 +32,7 @@
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
     <script>
-
-        $().ready(function () {
+        $().ready(function() {
             let route = {
                 get: "{{ route('pesawat.index') }}",
                 post: "{{ route('pesawat.store') }}",
@@ -41,16 +40,15 @@
                 delete: "{{ route('pesawat.destroy', ':id') }}",
             };
 
-            let field = [
-            {
+            let field = [{
                 name: "nama_pesawat",
                 title: 'Nama Pesawat',
                 type: "text",
-            },{
+            }, {
                 name: "isy_panggilan",
                 title: 'Isyarat Panggilan',
                 type: "text",
-            },{
+            }, {
                 type: "control",
             }];
 
@@ -59,22 +57,20 @@
                 .setField(field)
                 .customInsertData(
                     function(insertingClient) {
-                        if(insertingClient.nama_pesawat != '' && insertingClient.isy_panggilan != '')
-                        {
+                        if (insertingClient.nama_pesawat != '' && insertingClient.isy_panggilan != '') {
                             return axios.post(route.post, insertingClient)
-                                .then(function (response) {
+                                .then(function(response) {
                                     notifySuccess(response.data.message);
                                     return response.data.data;
-                                }).catch(function (reason) {
+                                }).catch(function(reason) {
                                     $(jsName).jsGrid('onError', reason);
                                     notifyError(reason.response.data);
                                 })
-                        } else
-                        {
+                        } else {
                             notifyError('Field cannot be empty');
                         }
                     })
                 .init("#pesawatTable");
         });
-</script>
+    </script>
 @endsection
