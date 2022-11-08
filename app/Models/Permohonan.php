@@ -18,16 +18,16 @@ class Permohonan extends Model
     protected $table = 'permohonan';
 
     protected $fillable = [
-    	'agensi_id',
-    	'negeri_id',
-    	'keterangan_penugasan',
-    	'tarikh_penugasan',
-    	'masa_penugasan',
-    	'rujukan_surat',
-    	'tarikh_rujukan',
-    	'file_rujukan',
-    	'penglibatan_agensi',
-    	'maklumat_lain',
+        'agensi_id',
+        'negeri_id',
+        'keterangan_penugasan',
+        'tarikh_penugasan',
+        'masa_penugasan',
+        'rujukan_surat',
+        'tarikh_rujukan',
+        'file_rujukan',
+        'penglibatan_agensi',
+        'maklumat_lain',
         'pemohon_id',
         'sokong_pegawai_id',
         'peraku_pegawai_id',
@@ -84,22 +84,22 @@ class Permohonan extends Model
 
     public function kasualti()
     {
-    	return $this->hasMany(Kasualti::class, 'permohonan_id');
+        return $this->hasMany(Kasualti::class, 'permohonan_id');
     }
 
     public function barang()
     {
-    	return $this->hasMany(Barang::class, 'permohonan_id');
+        return $this->hasMany(Barang::class, 'permohonan_id');
     }
 
     public function lokasi()
     {
-    	return $this->hasMany(Lokasi::class, 'permohonan_id');
+        return $this->hasMany(Lokasi::class, 'permohonan_id');
     }
 
     public function pegawai()
     {
-    	return $this->hasMany(Pegawai::class, 'permohonan_id');
+        return $this->hasMany(Pegawai::class, 'permohonan_id');
     }
 
     public function pemohon()
@@ -129,36 +129,35 @@ class Permohonan extends Model
 
     public function getFilePathAttribute()
     {
-        if($this->file_rujukan)
-        {
+        if ($this->file_rujukan) {
             return get_store_file($this->file_rujukan);
         }
 
         return null;
     }
 
-    public function getNoPermohonanAttribute($value='')
+    public function getNoPermohonanAttribute($value = '')
     {
         $num_length = strlen((string)$this->id);
-        if($num_length == 1){
+        if ($num_length == 1) {
             $no = '000' . (string)$this->id;
-        } elseif($num_length == 2){
+        } elseif ($num_length == 2) {
             $no = '00' . (string)$this->id;
-        } elseif($num_length == 3){
+        } elseif ($num_length == 3) {
             $no = '0' . (string)$this->id;
         } else {
             $no = (string)$this->id;
         }
 
-        return \Carbon\Carbon::parse($this->created_at)->format('Y/m') .'/'. $this->penugasan[0]->kod_penugasan .'/'. $no;
+        return \Carbon\Carbon::parse($this->created_at)->format('Y/m') . '/' . $this->penugasan[0]->kod_penugasan . '/' . $no;
     }
 
-    public function getYearAttribute($value='')
+    public function getYearAttribute($value = '')
     {
         return \Carbon\Carbon::parse($this->tarikh_penugasan)->format('Y');
     }
 
-    public function getMonthAttribute($value='')
+    public function getMonthAttribute($value = '')
     {
         return \Carbon\Carbon::parse($this->tarikh_penugasan)->format('m');
     }

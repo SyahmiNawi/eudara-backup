@@ -7,20 +7,162 @@
         select.form-control:not([size]):not([multiple]) {
             height: 36px !important;
         }
+
+        .menu-icon {
+            font-size: 3rem;
+        }
+
+        .icon-wrapper {
+            padding-left: 50px;
+            padding-right: 50px;
+            text-align: center
+        }
+
+        .item-icon {
+            min-width: 150px;
+        }
+
+        .icon-circle {
+            background-color: grey;
+            border-radius: 50%;
+            height: 80px;
+            width: 80px;
+        }
+
+        .icon-circle:hover {
+            background-color: rgb(110, 109, 109);
+        }
     </style>
 @endsection
 
 @section('content')
     <div class="container-fluid">
-        <div class="row">
-            MAIN DASHBOARD
+        <div class="d-flex justify-content-between align-content-center w-100 pt-5 icon-wrapper">
+            <a href="{{ route('dashboard.index') }}" class="item-icon text-center">
+                <div class="icon-circle d-flex justify-content-center m-auto">
+                    <i class="material-icons menu-icon text-white mt-3">airplanemode_active</i>
+                </div>
+                <p class="mt-2">Permohonan Pesawat</p>
+            </a>
+            <a href="{{ route('landing.index') }}" class="item-icon text-center">
+                <div class="icon-circle d-flex justify-content-center m-auto">
+                    <i class="material-icons menu-icon text-white mt-3">gps_not_fixed</i>
+                </div>
+                <p class="mt-2">Landing Point</p>
+            </a>
+            <a href="{{ route('aircraft_status.index') }}" class="item-icon text-center">
+                <div class="icon-circle d-flex justify-content-center m-auto">
+                    <i class="material-icons menu-icon text-white mt-3">airplanemode_inactive</i>
+                </div>
+                <p class="mt-2">Aircraft Status</p>
+            </a>
+            <a href="{{ route('aircraft_maintenance.index') }}" class="item-icon text-center">
+                <div class="icon-circle d-flex justify-content-center m-auto">
+                    <i class="material-icons menu-icon text-white mt-3">build</i>
+                </div>
+                <p class="mt-2">Aircraft Maintenance</p>
+            </a>
+            <a href="" class="item-icon text-center">
+                <div class="icon-circle d-flex justify-content-center m-auto">
+                    <i class="material-icons menu-icon text-white mt-3">airplanemode_active</i>
+                </div>
+                <p class="mt-2">Permohonan Pesawat</p>
+            </a>
+            <a href="{{ route('users.index') }}" class="item-icon text-center">
+                <div class="icon-circle d-flex justify-content-center m-auto">
+                    <i class="material-icons menu-icon text-white mt-3">verified_user</i>
+                </div>
+                <p class="mt-2">Administration</p>
+            </a>
         </div>
-
+        <div class="card mt-5">
+            <div class="card-header card-header-info">
+                <h4 class="card-title">Aircraft Status</h4>
+                <p class="card-category">Aircraft Status Sistem</p>
+            </div>
+            <div class="card-body">
+                <div id="pesawatTable"></div>
+            </div>
+            <div class="pesawat-data" data-pesawat="{{ json_encode($pesawats) }}"></div>
+        </div>
     </div>
 @endsection
 
 @section('scripts')
-    {{-- {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+    {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
-    {{ Html::script('material-pro/plugins/moment/moment.js') }} --}}
+    <script>
+        $().ready(function() {
+            let route = {
+                get: "{{ route('aircraft_status.index') }}",
+                post: "{{ route('aircraft_status.store') }}",
+                edit: "{{ route('aircraft_status.edit', ':id') }}",
+                delete: "{{ route('aircraft_status.destroy', ':id') }}",
+            };
+
+            let field = [{
+                name: "indexing",
+                title: '#',
+                type: 'number',
+                width: '5%',
+                filtering: false,
+            }, {
+                name: "pesawat_id",
+                title: 'Pesawat',
+                type: "select",
+                items: $('.pesawat-data').data('pesawat'),
+                valueField: "Id",
+                width: '40%',
+                textField: "Name",
+            }, {
+                name: "url_path",
+                title: 'Thumbnail',
+                type: "text",
+                filtering: false,
+                itemTemplate: function(value, item) {
+                    if (value != null)
+                        return `<a href="${value}" target="_blank"><img src="${value}" class="img img-responsive" style="width: 100px;"/></a>`;
+                    else
+                        return `<a href="${item['default_img']}" target="_blank"><img src="${item['default_img']}" class="img img-responsive" style="width: 100px;"/></a>`;
+                }
+            }, {
+                name: "status",
+                type: "select",
+                title: "Status",
+                items: [
+
+                    {
+                        Name: "Serviceable",
+                        Id: 0
+                    },
+                    {
+                        Name: "Plan For Maintenance",
+                        Id: 1
+                    },
+                    {
+                        Name: "Unserviceable",
+                        Id: 2
+                    },
+                ],
+                valueField: "Id",
+                textField: "Name",
+                itemTemplate: function(value, item) {
+                    if (value === 0) {
+                        return '<label class="label label-table label-success">Serviceable</label>'
+                    } else if (value === 1) {
+                        return '<label class="label label-table label-warning">Plan For Maintenance</label>'
+                    } else if (value === 2) {
+                        return '<label class="label label-table label-danger">Unserviceable</label>'
+                    }
+                }
+            }];
+
+            new CGrid()
+                .setRoute(route)
+                .setField(field)
+                .canInsert(false)
+                .canEdit(false)
+                .init("#pesawatTable");
+        });
+    </script>
 @endsection

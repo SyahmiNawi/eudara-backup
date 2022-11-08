@@ -1,0 +1,139 @@
+@extends('layouts.app_aircraft_maintenance')
+
+@section('styles')
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
+    <style type="text/css">
+        select.form-control:not([size]):not([multiple]) {
+            height: 36px !important;
+        }
+    </style>
+@endsection
+
+@section('content')
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header card-header-info">
+                        <h4 class="card-title">Technical Publication</h4>
+                        <p class="card-category">Technical Publication Sistem</p>
+                    </div>
+                    <div class="card-body">
+                        <a href="{{ route('technical_publication.create') }}" class="btn btn-primary pull-right"
+                            id="add-new-user">
+                            Tambah
+                            Technical Publication</a>
+                        <br>
+                        <div id="publicationTable"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('scripts')
+    {{ Html::script('material-pro/plugins/moment/moment.js') }}
+    {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
+    {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+    {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+    <script>
+        $().ready(function() {
+            let route = {
+                get: "{{ route('technical_publication.index') }}",
+                post: "{{ route('technical_publication.store') }}",
+                edit: "{{ route('technical_publication.edit', ':id') }}",
+                delete: "{{ route('technical_publication.destroy', ':id') }}",
+            };
+
+            let field = [{
+                name: "indexing",
+                title: '#',
+                type: 'number',
+                width: '5%',
+                filtering: false,
+            }, {
+                name: "name",
+                title: 'Document Name',
+                type: "text",
+            }, {
+                name: "description",
+                title: 'Description',
+                type: "text",
+            }, {
+                name: "date",
+                title: 'Publication Date',
+                type: "date"
+            }, {
+                name: "type",
+                type: "select",
+                title: "Document Type",
+                items: [{
+                        Name: "Maintenance Manual",
+                        Id: 0
+                    },
+                    {
+                        Name: "Flight Manual",
+                        Id: 1
+                    },
+                    {
+                        Name: "Service Bulletin",
+                        Id: 2
+                    },
+                    {
+                        Name: "Airworthiness Directive",
+                        Id: 3
+                    },
+                ],
+                valueField: "Id",
+                textField: "Name"
+            }, {
+                name: "status",
+                type: "select",
+                title: "Document Status",
+                items: [{
+                        Name: "Mandatory",
+                        Id: 0
+                    },
+                    {
+                        Name: "Optional",
+                        Id: 1
+                    },
+                    {
+                        Name: "Not Applicable",
+                        Id: 2
+                    },
+                ],
+                valueField: "Id",
+                textField: "Name"
+            }, {
+                name: "doc_path",
+                title: 'Document',
+                type: "text",
+                filtering: false,
+                sorting: false,
+                itemTemplate: function(value, item) {
+                    if (value) {
+                        return '<a href="' + item.file_path + '" target="_blank">' + value + '</a>'
+                    }
+                    return '-'
+                },
+            }, {
+                type: "control",
+
+            }];
+
+            new CGrid()
+                .setRoute(route)
+                .setField(field)
+                .canInsert(false)
+                .canEdit(false)
+                .customEditRow(function(args) {
+                    window.location = route.edit.replace(':id', args.id);
+                })
+                .init("#publicationTable");
+        });
+    </script>
+@endsection

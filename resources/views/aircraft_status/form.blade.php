@@ -37,7 +37,7 @@
                         ]) !!}
                     @endif
                     <div class="card-header card-header-primary">
-                        <h4 class="card-title">LANDING POINT</h4>
+                        <h4 class="card-title">AIRCRAFT STATUS</h4>
                         <p class="card-category">Sila Penuhkan Ruangan Dibawah</p>
                     </div>
                     <form>

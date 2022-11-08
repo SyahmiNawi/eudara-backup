@@ -30,6 +30,11 @@ Route::middleware('auth')->group(function () {
         Route::resource('landing', 'LandingPointController');
     });
 
+    Route::prefix('maintenance')->group(function () {
+        Route::resource('aircraft_maintenance', 'MaintenanceController');
+        Route::resource('technical_publication', 'PublicationController');
+    });
+
     Route::prefix('aircraft')->group(function () {
         Route::resource('aircraft_status', 'AircraftStatusController');
     });
@@ -168,6 +173,7 @@ Route::middleware('auth')->group(function () {
             Route::get('role', 'AjaxController@getRoleList')->name('ajax.app.role');
             Route::get('jentera_add', 'AjaxController@addJentera')->name('ajax.app.jentera_add');
             Route::get('mangsa_add', 'AjaxController@addMangsa')->name('ajax.app.mangsa_add');
+            Route::get('part_add', 'AjaxController@addPart')->name('ajax.app.part_add');
             Route::get('peralatan_add', 'AjaxController@addPeralatan')->name('ajax.app.peralatan_add');
             Route::get('darat_add', 'AjaxController@addDarat')->name('ajax.app.darat_add');
             Route::get('penumpang_add', 'AjaxController@addPenumpang')->name('ajax.app.penumpang_add');

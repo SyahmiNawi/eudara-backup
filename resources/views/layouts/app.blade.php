@@ -65,8 +65,9 @@
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
     <!--  Google Maps Plugin
-<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY_HERE"></script>-->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY_HERE"></script>-->
     <!-- Chartist JS -->
+    <script src="{{ asset('js/plugins/chartist.min.js') }}"></script>
     <!--  Notifications Plugin    -->
     <script src="{{ asset('js/plugins/bootstrap-notify.js') }}"></script>
     <!-- Control Center for Material Dashboard: parallax effects, scripts for the example pages etc -->
@@ -74,11 +75,10 @@
     <!-- Material Dashboard DEMO methods, don't include it in your project! -->
     <script src="{{ asset('js/plugins/bootstrap-datepicker.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
+    <script src="{{ asset('material-pro/js/axios.min.js') }}"></script>
     <script src="{{ asset('material-pro/js/custom.js') }}"></script>
     <script src="{{ asset('material-pro/plugins/toastr/js/toastr.min.js') }}"></script>
     <script src="{{ asset('material-pro/js/notifyalert.js') }}"></script>
-    {{-- <script src="{{asset('js/plugins/bootstrap-timepicker.js')}}"></script> --}}
-
     @yield('scripts')
     <script>
         $().ready(function() {

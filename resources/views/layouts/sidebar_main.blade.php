@@ -33,6 +33,14 @@
                     <p>Aircraft Status</p>
                 </a>
             </li>
+
+            <li class="nav-item {{ request()->is('maintenance/*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('aircraft_maintenance.index') }}">
+                    <i class="material-icons">build</i>
+                    <p>Aircraft Maintenance</p>
+                </a>
+            </li>
+
             <li class="nav-item {{ request()->is('administration/*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('users.index') }}">
                     <i class="material-icons">verified_user</i>

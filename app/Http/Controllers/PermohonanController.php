@@ -32,19 +32,19 @@ class PermohonanController extends Controller
     protected $user;
     protected $logs;
     protected $negeri;
-	protected $permohonan;
-	protected $penugasan_kategori;
-	protected $penugasan;
+    protected $permohonan;
+    protected $penugasan_kategori;
+    protected $penugasan;
 
     public function __construct(
         AgensiRepository $agensi,
         UserRepository $user,
-    	LogsRepository $logs,
+        LogsRepository $logs,
         NegeriRepository $negeri,
-    	PermohonanRepository $permohonan,
-    	PenugasanKategoriRepository $penugasan_kategori,
-    	PenugasanRepository $penugasan
-    ){
+        PermohonanRepository $permohonan,
+        PenugasanKategoriRepository $penugasan_kategori,
+        PenugasanRepository $penugasan
+    ) {
         $this->agensi = $agensi;
         $this->user = $user;
         $this->logs = $logs;
@@ -83,10 +83,10 @@ class PermohonanController extends Controller
      */
     public function create()
     {
-    	$agensis = $this->agensi->getSelectionField();
-    	$negeris = $this->negeri->getSelectionField();
+        $agensis = $this->agensi->getSelectionField();
+        $negeris = $this->negeri->getSelectionField();
 
-        return view('permohonan.form', compact('agensis','negeris'));
+        return view('permohonan.form', compact('agensis', 'negeris'));
     }
 
     /**
@@ -99,11 +99,10 @@ class PermohonanController extends Controller
     {
         //checking if penugasan C & D need 3 days to apply
         $penugasan = $this->penugasan->getQuery()->where('id', $request->penugasan[0])->first()->kategori_id;
-        if($penugasan == 3 || $penugasan == 4)
-        {
+        if ($penugasan == 3 || $penugasan == 4) {
             $permohonan_date = Carbon::createFromTimeString($request->tarikh_penugasan . ' ' . $request->masa_penugasan);
             $now = Carbon::now();
-            if($now->diffInDays($permohonan_date) < 3 ){
+            if ($now->diffInDays($permohonan_date) < 3) {
                 return redirect()->back()->withInput()->withMessage('Penugasan C atau D hanya boleh dilakukan 3 hari sebelum tarikh penerbangan');;
             }
         }
@@ -115,33 +114,30 @@ class PermohonanController extends Controller
         $input['tarikh_rujukan'] = $input['tarikh_rujukan'] != null ? Carbon::parse($input['tarikh_penugasan'])->format('Y-m-d') : null;
         $input['masa_penugasan'] = Carbon::parse($input['masa_penugasan'])->format('H:i');
 
-        if($request->has('file_rujukan'))
-        {
+        if ($request->has('file_rujukan')) {
             $filePath = store_file($request->file('file_rujukan'));
             $input['file_rujukan'] = $filePath;
         }
 
-        if($input['penglibatan_agensi'] == '0')
-        {
+        if ($input['penglibatan_agensi'] == '0') {
             $input['penglibatan_agensi'] = null;
         }
 
         $permohonan = $this->permohonan->create($input);
 
-        if($request->jenis_barang)
-        {
+        if ($request->jenis_barang) {
             foreach ($request->jenis_barang as $key => $value) {
                 Barang::create(
                     [
                         'permohonan_id' => $permohonan->id,
                         'jenis' => $request->jenis_barang[$key] ?? '-',
                         'berat' => $request->berat_barang[$key] ?? 0
-                    ]);
+                    ]
+                );
             }
         }
 
-        if($request->nama_penumpang)
-        {
+        if ($request->nama_penumpang) {
             foreach ($request->nama_penumpang as $key => $value) {
                 Penumpang::create(
                     [
@@ -151,12 +147,12 @@ class PermohonanController extends Controller
                         'bangsa' => $request->bangsa_penumpang[$key],
                         'jantina' => $request->jantina_penumpang[$key],
                         'berat' => $request->berat_penumpang[$key]  ?? 0,
-                    ]);
+                    ]
+                );
             }
         }
 
-        if($request->nama_kasualti)
-        {
+        if ($request->nama_kasualti) {
             foreach ($request->nama_kasualti as $key => $value) {
                 Kasualti::create(
                     [
@@ -167,12 +163,12 @@ class PermohonanController extends Controller
                         'jantina' => $request->jantina_kasualti[$key],
                         'keadaan' => $request->keadaan_kasualti[$key],
                         'berat' => $request->berat_kasualti[$key]  ?? 0,
-                    ]);
+                    ]
+                );
             }
         }
 
-        if($request->tempat_pendaratan)
-        {
+        if ($request->tempat_pendaratan) {
             foreach ($request->tempat_pendaratan as $key => $value) {
                 Lokasi::create(
                     [
@@ -186,12 +182,12 @@ class PermohonanController extends Controller
                         'minute_long' => $request->minute_long[$key],
                         'second_long' => $request->second_long[$key],
                         'lokasi' => $request->tempat_pendaratan[$key],
-                    ]);
+                    ]
+                );
             }
         }
 
-        if($request->nama_pegawai)
-        {
+        if ($request->nama_pegawai) {
             foreach ($request->nama_pegawai as $key => $value) {
                 Pegawai::create(
                     [
@@ -199,18 +195,19 @@ class PermohonanController extends Controller
                         'nama' => $request->nama_pegawai[$key],
                         'jawatan' => $request->jawatan_pegawai[$key],
                         'no_phone' => $request->phone_pegawai[$key],
-                    ]);
+                    ]
+                );
             }
         }
 
-        if($request->penugasan)
-        {
+        if ($request->penugasan) {
             foreach ($request->penugasan as $key => $value) {
                 PemohonanPenugasan::create(
                     [
                         'permohonan_id' => $permohonan->id,
                         'penugasan_id' => $value,
-                    ]);
+                    ]
+                );
             }
         }
 
@@ -222,10 +219,10 @@ class PermohonanController extends Controller
 
         $data = [];
         foreach ($user->roles as $key => $value) {
-            array_push($data,$value->name);
+            array_push($data, $value->name);
         }
 
-        if(in_array("pgo", $data)) {
+        if (in_array("pgo", $data)) {
             $timbalan = User::withRole('timbalan')->where('negeri_id', $user->negeri_id)->get();
             $pengarah = User::withRole('pengarah')->where('negeri_id', $user->negeri_id)->get();
             $ppon = User::withRole('ppon')->where('negeri_id', $user->negeri_id)->get();
@@ -242,10 +239,9 @@ class PermohonanController extends Controller
                 PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan baru telah dihantar untuk tindakan pihak Tuan/Puan :
 <b>Sokongan</b>.');
             }
-
         }
 
-        if(in_array("ppo", $data)) {
+        if (in_array("ppo", $data)) {
             $ketua_ppo = User::withRole('ketua_ppo')->get();
             $pegawai_ppo = User::withRole('pegawai_ppo')->get();
             foreach ($ketua_ppo as $key => $value) {
@@ -258,7 +254,7 @@ class PermohonanController extends Controller
             }
         }
 
-        if((in_array("pgou", $data)) || (in_array("bahagian_udara", $data))) {
+        if ((in_array("pgou", $data)) || (in_array("bahagian_udara", $data))) {
             $pujbpm = User::withRole('pujbpm')->get();
             $ketua_cawangan = User::withRole('ketua_cawangan')->get();
             foreach ($pujbpm as $key => $value) {
@@ -312,11 +308,9 @@ class PermohonanController extends Controller
         //____________________________________________________________________________________
         $laporan_udara_array[] = null;
         $laporan_udara = null;
-        if(isset($permohonan->penugasan_pesawat))
-        {
+        if (isset($permohonan->penugasan_pesawat)) {
             foreach ($permohonan->penugasan_pesawat->pesawat as $key => $pesawat) {
-                if(isset($pesawat->brief) && isset($pesawat->brief->laporan_udara))
-                {
+                if (isset($pesawat->brief) && isset($pesawat->brief->laporan_udara)) {
                     $laporan_udara_array[$key] = true;
                 } else {
                     $laporan_udara_array[$key] = false;
@@ -324,12 +318,10 @@ class PermohonanController extends Controller
             }
         }
 
-        if(in_array(null, $laporan_udara_array))
-        {
+        if (in_array(null, $laporan_udara_array)) {
             $laporan_udara = false;
         } else {
-            if(in_array(false, $laporan_udara_array))
-            {
+            if (in_array(false, $laporan_udara_array)) {
                 $laporan_udara = false;
             } else {
                 $laporan_udara = true;
@@ -337,23 +329,20 @@ class PermohonanController extends Controller
         }
 
         $laporan_khas = null;
-        if(isset($permohonan->penugasan_pesawat) && $permohonan->penugasan_pesawat->laporan_darat == 1)
-        {
-            if(isset($permohonan->laporan_darat))
-            {
+        if (isset($permohonan->penugasan_pesawat) && $permohonan->penugasan_pesawat->laporan_darat == 1) {
+            if (isset($permohonan->laporan_darat)) {
                 $laporan_khas = true;
-            }
-            else {
+            } else {
                 $laporan_khas = false;
             }
         }
         // dd($laporan_khas);
         $show_selesai = false;
 
-        if($laporan_khas === null){
+        if ($laporan_khas === null) {
             $show_selesai = $laporan_udara;
         } else {
-            if($laporan_udara && $laporan_khas) $show_selesai = true;
+            if ($laporan_udara && $laporan_khas) $show_selesai = true;
             else $show_selesai = false;
         }
 
@@ -377,7 +366,7 @@ class PermohonanController extends Controller
 
         $agensis = $this->agensi->getSelectionField();
         $negeris = $this->negeri->getSelectionField();
-        return view('permohonan.form', compact('agensis','negeris','permohonan'));
+        return view('permohonan.form', compact('agensis', 'negeris', 'permohonan'));
         return $permohonan;
     }
 
@@ -392,14 +381,12 @@ class PermohonanController extends Controller
     {
         $input = $request->all();
 
-        if($request->has('file_rujukan'))
-        {
+        if ($request->has('file_rujukan')) {
             $filePath = store_file($request->file('file_rujukan'));
             $input['file_rujukan'] = $filePath;
         }
 
-        if($input['penglibatan_agensi'] == '0')
-        {
+        if ($input['penglibatan_agensi'] == '0') {
             $input['penglibatan_agensi'] = null;
         }
 
@@ -409,8 +396,7 @@ class PermohonanController extends Controller
 
         $permohonan = $this->permohonan->update($id, $input);
 
-        if($request->jenis_barang)
-        {
+        if ($request->jenis_barang) {
             DB::table('barang')->where('permohonan_id', $id)->delete();
             foreach ($request->jenis_barang as $key => $value) {
                 Barang::create(
@@ -418,12 +404,12 @@ class PermohonanController extends Controller
                         'permohonan_id' => $permohonan->id,
                         'jenis' => $request->jenis_barang[$key] ?? '-',
                         'berat' => $request->berat_barang[$key] ?? 0
-                    ]);
+                    ]
+                );
             }
         }
 
-        if($request->nama_penumpang)
-        {
+        if ($request->nama_penumpang) {
             DB::table('penumpang')->where('permohonan_id', $id)->delete();
             foreach ($request->nama_penumpang as $key => $value) {
                 Penumpang::create(
@@ -434,12 +420,12 @@ class PermohonanController extends Controller
                         'bangsa' => $request->bangsa_penumpang[$key],
                         'jantina' => $request->jantina_penumpang[$key],
                         'berat' => $request->berat_penumpang[$key] ?? 0,
-                    ]);
+                    ]
+                );
             }
         }
 
-        if($request->nama_kasualti)
-        {
+        if ($request->nama_kasualti) {
             DB::table('kasualti')->where('permohonan_id', $id)->delete();
             foreach ($request->nama_kasualti as $key => $value) {
                 Kasualti::create(
@@ -451,12 +437,12 @@ class PermohonanController extends Controller
                         'jantina' => $request->jantina_kasualti[$key],
                         'keadaan' => $request->keadaan_kasualti[$key],
                         'berat' => $request->berat_kasualti[$key] ?? 0,
-                    ]);
+                    ]
+                );
             }
         }
 
-        if($request->tempat_pendaratan)
-        {
+        if ($request->tempat_pendaratan) {
             DB::table('lokasi')->where('permohonan_id', $id)->delete();
             foreach ($request->tempat_pendaratan as $key => $value) {
                 Lokasi::create(
@@ -471,12 +457,12 @@ class PermohonanController extends Controller
                         'minute_long' => $request->minute_long[$key],
                         'second_long' => $request->second_long[$key],
                         'lokasi' => $request->tempat_pendaratan[$key],
-                    ]);
+                    ]
+                );
             }
         }
 
-        if($request->nama_pegawai)
-        {
+        if ($request->nama_pegawai) {
             DB::table('pegawai')->where('permohonan_id', $id)->delete();
             foreach ($request->nama_pegawai as $key => $value) {
                 Pegawai::create(
@@ -485,19 +471,20 @@ class PermohonanController extends Controller
                         'nama' => $request->nama_pegawai[$key],
                         'jawatan' => $request->jawatan_pegawai[$key],
                         'no_phone' => $request->phone_pegawai[$key],
-                    ]);
+                    ]
+                );
             }
         }
 
-        if($request->penugasan)
-        {
+        if ($request->penugasan) {
             DB::table('permohonan_penugasan')->where('permohonan_id', $id)->delete();
             foreach ($request->penugasan as $key => $value) {
                 PemohonanPenugasan::create(
                     [
                         'permohonan_id' => $permohonan->id,
                         'penugasan_id' => $value,
-                    ]);
+                    ]
+                );
             }
         }
 
@@ -506,7 +493,7 @@ class PermohonanController extends Controller
         $pgou = User::withRole('pgou')->get();
         // $kpgou = User::withRole('ketua_pgou')->get();
         foreach ($pgou as $key => $value) {
-            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' telah dipinda/dikemaskini.');
+            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan ' . $pendaftaran . ' telah dipinda/dikemaskini.');
         }
         // foreach ($kpgou as $key => $value) {
         //     PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' telah dipinda/dikemaskini.');
@@ -514,7 +501,7 @@ class PermohonanController extends Controller
 
         $user = $this->user->find($permohonan->pemohon_id);
 
-        PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan '.$pendaftaran.' anda telah dipinda/dikemaskini.');
+        PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan ' . $pendaftaran . ' anda telah dipinda/dikemaskini.');
 
         PermohonanLog::create([
             'permohonan_id' => $permohonan->id,
@@ -558,7 +545,7 @@ class PermohonanController extends Controller
     {
         $permohonan = $this->permohonan->update($id, [
             'status' => 5,
-            'ulasan' => $request->ulasan_tidaksokong ? 'Permohonan Tidak Sokong: '.$request->ulasan_tidaksokong : null,
+            'ulasan' => $request->ulasan_tidaksokong ? 'Permohonan Tidak Sokong: ' . $request->ulasan_tidaksokong : null,
         ]);
 
         PermohonanLog::create([
@@ -577,7 +564,7 @@ class PermohonanController extends Controller
         $permohonan = $this->permohonan->update($id, [
             'status' => 2,
             'tindakan_pengkalan' => $request->tindakan_pengkalan ?? null,
-            'ulasan' => $request->ulasan ? 'Permohonan Diperaku: '.$request->ulasan : null,
+            'ulasan' => $request->ulasan ? 'Permohonan Diperaku: ' . $request->ulasan : null,
             'peraku_pegawai_id' => Auth::user()->id
         ]);
 
@@ -596,7 +583,7 @@ class PermohonanController extends Controller
     {
         $permohonan = $this->permohonan->update($id, [
             'status' => 6,
-            'ulasan' => $request->ulasan_tidakperaku ? 'Permohonan Tidak Peraku: '.$request->ulasan_tidakperaku : null,
+            'ulasan' => $request->ulasan_tidakperaku ? 'Permohonan Tidak Peraku: ' . $request->ulasan_tidakperaku : null,
         ]);
 
         PermohonanLog::create([
@@ -614,8 +601,7 @@ class PermohonanController extends Controller
     {
         $mohon = $this->permohonan->getQuery()->where('id', $id)->with('penugasan')->first();
 
-        if($mohon->penugasan[0]->kategori_id == 3 || $mohon->penugasan[0]->kategori_id == 4)
-        {
+        if ($mohon->penugasan[0]->kategori_id == 3 || $mohon->penugasan[0]->kategori_id == 4) {
             if ($mohon->status == 2) {
                 $permohonan = $this->permohonan->update($id, [
                     'status' => 3,
@@ -631,7 +617,6 @@ class PermohonanController extends Controller
                 $this->sendEmail($permohonan, 'dilulus.');
 
                 return redirect()->route('permohonan.show', ['id' => $id])->withMessage('Permohonan lulus, semakan TKP (O) diperlukan.');
-
             } elseif ($mohon->status == 3) {
                 $permohonan = $this->permohonan->update($id, [
                     'status' => 4,
@@ -666,7 +651,7 @@ class PermohonanController extends Controller
     {
         $permohonan = $this->permohonan->update($id, [
             'status' => 7,
-            'ulasan' => $request->ulasan_tidaklulus ? 'Permohonan Tidak Lulus: '.$request->ulasan_tidaklulus : null,
+            'ulasan' => $request->ulasan_tidaklulus ? 'Permohonan Tidak Lulus: ' . $request->ulasan_tidaklulus : null,
         ]);
 
         PermohonanLog::create([
@@ -685,7 +670,7 @@ class PermohonanController extends Controller
 
         $permohonan = $this->permohonan->update($id, [
             'status' => 9,
-            'ulasan' => $request->ulasan_batal ? 'Permohonan Dibatal: '.$request->ulasan_batal : null,
+            'ulasan' => $request->ulasan_batal ? 'Permohonan Dibatal: ' . $request->ulasan_batal : null,
         ]);
 
         PermohonanLog::create([
@@ -732,32 +717,29 @@ class PermohonanController extends Controller
 
         //disable status check pgou nanti bila live
         foreach ($pgou as $key => $value) {
-            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
+            PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan ' . $pendaftaran . ' ' . $message);
         }
 
-        if($permohonan->status == 1 || $permohonan->status == 4)
-        {
+        if ($permohonan->status == 1 || $permohonan->status == 4) {
             foreach ($kpgou as $key => $value) {
-                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan ' . $pendaftaran . ' ' . $message);
             }
         }
 
-        if($permohonan->status == 3)
-        {
+        if ($permohonan->status == 3) {
             foreach ($tkp as $key => $value) {
-                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan ' . $pendaftaran . ' ' . $message);
             }
         }
 
-        if($permohonan->status == 2)
-        {
+        if ($permohonan->status == 2) {
             foreach ($pbu as $key => $value) {
-                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan '. $pendaftaran .' ' .$message);
+                PermohonanEmailJob::dispatch($permohonan, $value, 'Permohonan ' . $pendaftaran . ' ' . $message);
             }
         }
 
         //selesai
-        if($permohonan->status == 8) {
+        if ($permohonan->status == 8) {
             // $mohon = $this->permohonan->getQuery()->where('id', $permohonan->id)->with('penugasan_pesawat.pesawat.pegawai', 'penugasan_pesawat.pesawat.brief' )->first();
 
             // foreach ($mohon->penugasan_pesawat->pesawat as $pesawat) {
@@ -776,7 +758,7 @@ class PermohonanController extends Controller
 
         $user = $this->user->find($permohonan->pemohon_id);
 
-        PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan '.$pendaftaran.' ' .$message);
+        PermohonanEmailJob::dispatch($permohonan, $user, 'Permohonan ' . $pendaftaran . ' ' . $message);
     }
 
     function print($id)

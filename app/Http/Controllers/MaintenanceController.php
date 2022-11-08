@@ -1,0 +1,171 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Carbon\Carbon;
+use App\Maintenance;
+use App\Models\PartItem;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\MaintenanceRequest;
+use App\Models\Repository\PesawatRepository;
+use App\Models\Maintenance as ModelsMaintenance;
+use App\Models\Repository\MaintenanceRepository;
+
+class MaintenanceController extends Controller
+{
+    protected $maintenance;
+    protected $pesawat;
+
+    public function __construct(
+        MaintenanceRepository $maintenance,
+        PesawatRepository $pesawat
+    ) {
+        $this->maintenance = $maintenance;
+        $this->pesawat = $pesawat;
+    }
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Request $request)
+    {
+        if ($request->wantsJson()) {
+            return $this->maintenance->jsGrid($request);
+        }
+
+        $pesawats = $this->pesawat->getJsGridCategory();
+
+        return view('maintenance.index', compact('pesawats'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        $pesawats = $this->pesawat->getJsGridCategory();
+        return view('maintenance.form', compact('pesawats'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(MaintenanceRequest $request)
+    {
+        $user = Auth::user();
+        $input = $request->all();
+        $input['created_by'] = $user->id;
+        $input['date_in'] = $input['date_in'] != null ? Carbon::parse($input['date_in']) : null;
+        $input['date_out'] = $input['date_out'] != null ? Carbon::parse($input['date_out']) : null;
+
+        if ($request->has('file_rujukan')) {
+            $filePath = store_file($request->file('file_rujukan'));
+            $input['doc_path'] = $filePath;
+        }
+
+        $maintenance =  $this->maintenance->create($input);
+
+        if ($request->part_in) {
+            foreach ($request->part_in as $key => $value) {
+                PartItem::create(
+                    [
+                        'maintenance_id' => $maintenance->id,
+                        'part_in' => $request->part_in[$key] ?? '-',
+                        'part_out' => $request->part_out[$key] ?? '-',
+                        'quantity' => $request->quantity[$key] ?? 0
+                    ]
+                );
+            }
+        }
+
+        return redirect()->route('aircraft_maintenance.index')->withMessage('Aircraft Maintenance berjaya dicipta.');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Maintenance  $maintenance
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Maintenance  $maintenance
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Request $request, $id)
+    {
+        $data = $this->maintenance->find($id);
+
+        $pesawats = $this->pesawat->getJsGridCategory();
+
+        return view('maintenance.form', compact('pesawats', 'data'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Maintenance  $maintenance
+     * @return \Illuminate\Http\Response
+     */
+    public function update(MaintenanceRequest $request, $id)
+    {
+        $user = Auth::user();
+        $input = $request->all();
+        $input['updated_by'] = $user->id;
+        $input['date_in'] = $input['date_in'] != null ? Carbon::parse($input['date_in']) : null;
+        $input['date_out'] = $input['date_out'] != null ? Carbon::parse($input['date_out']) : null;
+
+        if ($request->has('file_rujukan')) {
+            $filePath = store_file($request->file('file_rujukan'));
+            $input['file_rujukan'] = $filePath;
+        }
+
+        $maintenance = $this->maintenance->update($id, $input);
+
+        if ($request->part_in) {
+            DB::table('part_items')->where('maintenance_id', $id)->delete();
+            foreach ($request->part_in as $key => $value) {
+                PartItem::create(
+                    [
+                        'maintenance_id' => $maintenance->id,
+                        'part_in' => $request->part_in[$key] ?? '-',
+                        'part_out' => $request->part_out[$key] ?? '-',
+                        'quantity' => $request->quantity[$key] ?? 0
+                    ]
+                );
+            }
+        }
+
+        return redirect()->route('aircraft_maintenance.index')->withMessage('Aircraft Maintenance berjaya dikemaskini.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Maintenance  $maintenance
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(Request $request, $id)
+    {
+        $this->maintenance->delete($id);
+
+        if ($request->wantsJson()) {
+            return response()->success('Aircraft Maintenance berjaya dipadam.');
+        }
+    }
+}
