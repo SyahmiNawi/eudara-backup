@@ -31,6 +31,13 @@ a {
   position: relative !important;
 }
 
+select{
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    padding: 10px !important;
+}
+
 .delete-icon {
   position: absolute;
   right: 20px;

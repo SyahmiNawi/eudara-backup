@@ -45,12 +45,27 @@
                             <div class="row pr-5 mt-5 set-relative">
                                 <div class="col-md-6">
                                     <div class="form-group">
+                                        <label for="pesawat_id" class="title">Aircraft<span class="red">*</span></label>
+                                        <select id="pesawat_id" name="pesawat_id" class="form-control serialize-input">
+                                            @foreach ($pesawats as $pesawat)
+                                                <option value="{{ $pesawat['Id'] }}"
+                                                    {{ isset($data->pesawat_id) ? ($data->pesawat_id == $pesawat['Id'] ? 'selected="selected"' : '') : '' }}>
+                                                    {{ $pesawat['Name'] }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
                                         <label for="name" class="title">Document Name</label>
                                         <input type="text" id="name" class="form-control" name="name"
                                             value="{{ $data->name ?? '' }}">
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                            </div>
+                            <div class="row pr-5 mt-5 set-relative">
+                                <div class="col-md-12">
                                     <div class="form-group">
                                         <label for="description" class="title">Description</label>
                                         <input type="text" id="description" class="form-control" name="description"
@@ -150,6 +165,25 @@
                 format: 'DD-MM-YYYY',
                 time: false
             });
+        });
+
+        function validate(file) {
+            var ext = file.split(".");
+            ext = ext[ext.length - 1].toLowerCase();
+            var arrayExtensions = ["pdf"];
+
+            if (arrayExtensions.lastIndexOf(ext) == -1) {
+                alert("Wrong file type.");
+                $("#file_rujukan").val("");
+            }
+        }
+
+        $('#file_rujukan').bind('change', function() {
+            if(this.files[0].size > 2000000)
+            {
+                notifyError('Filesize cannot exceed 2MB');
+                $("#file_rujukan").val("");
+            }
         });
     </script>
 @endsection

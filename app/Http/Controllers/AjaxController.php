@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use App\Models\ReadinessAircraft;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use App\Models\Repository\RoleRepository;
@@ -11,11 +12,11 @@ use App\Models\Repository\UserRepository;
 use App\Models\Repository\BriefRepository;
 use App\Models\Repository\PesawatRepository;
 use App\Models\Repository\PermohonanRepository;
+use App\Models\Repository\MaintenanceRepository;
 use App\Models\Repository\MaklumbalasRepository;
 use App\Models\Repository\LaporanDaratRepository;
 use App\Models\Repository\LaporanUdaraRepository;
 use App\Models\Repository\KategoriPenggunaRepository;
-use App\Models\Repository\MaintenanceRepository;
 use App\Models\Repository\PenugasanPesawatRepository;
 use App\Models\Repository\PenugasanKategoriRepository;
 
@@ -210,6 +211,22 @@ class AjaxController extends Controller
             return $html;
         }
         return view('form.tugas_pesawat', compact('pesawats', 'users'));
+    }
+
+    public function addReadiness(Request $request)
+    {
+        $pesawats = $this->pesawat->getJsGridCategory();
+        $pegawais = $this->user->getQuery()->get();
+
+        if ($request->id != 0) {
+            $readiness = ReadinessAircraft::where('readiness_id', $request->id)->get();
+            $html = '';
+            foreach ($readiness as $key => $data) {
+                $html .= (string)View::make('form.readiness', compact('pesawats', 'pegawais', 'data'));
+            }
+            return $html;
+        }
+        return view('form.readiness', compact('pesawats', 'pegawais'));
     }
 
     public function addDeparture(Request $request)

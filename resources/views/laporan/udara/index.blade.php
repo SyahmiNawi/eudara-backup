@@ -5,7 +5,7 @@
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
     <style type="text/css">
         select.form-control:not([size]):not([multiple]) {
-          height: 36px !important;
+            height: 36px !important;
         }
     </style>
 @endsection
@@ -32,114 +32,127 @@
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
     <script>
-
-
-        $().ready(function () {
+        $().ready(function() {
             let route = {
                 get: "{{ route('laporan_udara.index') }}",
             };
 
             let field = [{
-                name: "indexing",
-                title: '#',
-                type: 'number',
-                width: '1%',
-                filtering: false,
-                sorting: false
-            },{
-                name: "no_rujukan",
-                title: 'No. Rujukan',
-                type: "text",
-                itemTemplate: function (value, item) {
-                    permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat']['permohonan'];
-                    date = permohonan['no_permohonan'];
-                    return date;
+                    name: "indexing",
+                    title: '#',
+                    type: 'number',
+                    width: '1%',
+                    filtering: false,
+                    sorting: false
+                }, {
+                    name: "no_rujukan",
+                    title: 'No. Rujukan',
+                    type: "text",
+                    itemTemplate: function(value, item) {
+                        permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat'][
+                            'permohonan'
+                        ];
+                        date = permohonan['no_permohonan'];
+                        return date;
+                    },
+                    filtering: false,
+                    sorting: false
                 },
-                filtering: false,
-                sorting: false
-            },
-            {
-                name: "isy_panggilan",
-                title: 'Isyarat Panggilan',
-                type: "text",
-                sorting: false,
-                itemTemplate: function (value, item) {
-                    return item['mission_brief']['tugas_pesawat']['pesawat']['isy_panggilan']
+                {
+                    name: "isy_panggilan",
+                    title: 'Isyarat Panggilan',
+                    type: "text",
+                    sorting: false,
+                    itemTemplate: function(value, item) {
+                        return item['mission_brief']['tugas_pesawat']['pesawat']['isy_panggilan']
+                    }
+                },
+                {
+                    name: "nama_pesawat",
+                    title: 'Pesawat',
+                    type: "text",
+                    sorting: false,
+                    itemTemplate: function(value, item) {
+                        return item['mission_brief']['tugas_pesawat']['pesawat']['nama_pesawat']
+                    }
+                },
+                {
+                    name: "tarikh_penugasan",
+                    title: 'Tarikh',
+                    type: "text",
+                    itemTemplate: function(value, item) {
+                        permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat'][
+                            'permohonan'
+                        ];
+                        return permohonan['tarikh_penugasan']
+                    },
+                    sorting: false
+                },
+                {
+                    name: "masa_penugasan",
+                    title: 'Masa',
+                    type: "text",
+                    itemTemplate: function(value, item) {
+                        permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat'][
+                            'permohonan'
+                        ];
+                        return permohonan['masa_penugasan']
+                    },
+                    sorting: false
+                },
+                {
+                    name: "lokasi",
+                    title: 'Lokasi',
+                    type: "text",
+                    itemTemplate: function(value, item) {
+                        permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat'][
+                            'permohonan'
+                        ];
+                        return permohonan['lokasi'][0]['lokasi']
+                    },
+                    sorting: false,
+                    filtering: false,
+                },
+                {
+                    name: "agensi",
+                    title: 'Pemohon',
+                    type: "text",
+                    itemTemplate: function(value, item) {
+                        permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat'][
+                            'permohonan'
+                        ];
+                        return permohonan['agensi']['nama']
+                    },
+                    sorting: false
+                },
+                {
+                    type: "control",
+                    deleteButton: false,
+                    editButton: false,
+                    width: '5%',
+                    itemTemplate: function(value, item) {
+                        permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat'][
+                            'permohonan'
+                        ];
+                        pernugasan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat'];
+                        var $result = jsGrid.fields.control.prototype.itemTemplate.apply(this, arguments);
+                        var $myButton = $('<br><br><div class="dropdown mt-2 mb-2">\
+                                  <button class="btn btn-info btn-sm dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">\
+                                    Tindakan\
+                                  </button>\
+                                  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">\
+                                    <a class="dropdown-item" href="permohonan_pesawat/permohonan/' + permohonan['id'] + '">Lihat Permohonan</a>\
+                                    <a class="dropdown-item" href="permohonan_pesawat/permohonan/' + permohonan['id'] + '/penugasan_pesawat/show">Penugasan Pesawat</a>\
+                                    <a class="dropdown-item" href="permohonan_pesawat/tugas_pesawat/' + item[
+                            'mission_brief']['tugas_pesawat']['id'] + '/mission_brief/show">Mission Brief</a>\
+                                    <a class="dropdown-item" href="permohonan_pesawat/mission_brief/' + item[
+                            'mission_brief']['id'] + '/laporan_udara/show">Laporan Udara</a>\
+                                  </div>\
+                                </div><br><br>');
+                        return $result.add($myButton);
+                    }
                 }
-            },
-            {
-                name: "nama_pesawat",
-                title: 'Pesawat',
-                type: "text",
-                sorting: false,
-                itemTemplate: function (value, item) {
-                    return item['mission_brief']['tugas_pesawat']['pesawat']['nama_pesawat']
-                }
-            },
-            {
-                name: "tarikh_penugasan",
-                title: 'Tarikh',
-                type: "text",
-                itemTemplate: function (value, item) {
-                    permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat']['permohonan'];
-                    return permohonan['tarikh_penugasan']
-                },
-                sorting: false
-            },
-            {
-                name: "masa_penugasan",
-                title: 'Masa',
-                type: "text",
-                itemTemplate: function (value, item) {
-                    permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat']['permohonan'];
-                    return permohonan['masa_penugasan']
-                },
-                sorting: false
-            },
-            {
-                name: "lokasi",
-                title: 'Lokasi',
-                type: "text",
-                itemTemplate: function (value, item) {
-                    permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat']['permohonan'];
-                    return permohonan['lokasi'][0]['lokasi']
-                },
-                sorting: false,
-                filtering: false,
-            },
-            {
-                name: "agensi",
-                title: 'Pemohon',
-                type: "text",
-                itemTemplate: function (value, item) {
-                    permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat']['permohonan'];
-                    return permohonan['agensi']['nama']
-                },
-                sorting: false
-            },
-            {
-                type: "control",
-                deleteButton: false,
-                editButton: false,
-                width: '5%',
-                itemTemplate: function(value, item) {
-                    permohonan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat']['permohonan'];
-                    pernugasan = item['mission_brief']['tugas_pesawat']['penugasan_pesawat'];
-                    var $result = jsGrid.fields.control.prototype.itemTemplate.apply(this, arguments);
-                    var $myButton = $('<br><br><div class="dropdown mt-2 mb-2">\
-                              <button class="btn btn-info btn-sm dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">\
-                                Tindakan\
-                              </button>\
-                              <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">\
-                                <a class="dropdown-item" href="permohonan/' + permohonan['id'] +'">Lihat Permohonan</a>\
-                                <a class="dropdown-item" href="permohonan/' + permohonan['id'] +'/penugasan_pesawat/show">Penugasan Pesawat</a>\
-                                <a class="dropdown-item" href="tugas_pesawat/' + item['mission_brief']['tugas_pesawat']['id'] +'/mission_brief/show">Mission Brief</a>\
-                                <a class="dropdown-item" href="mission_brief/' + item['mission_brief']['id'] +'/laporan_udara/show">Laporan Udara</a>\
-                              </div>\
-                            </div><br><br>');
-                    return $result.add($myButton);
-                }
-            }];
+            ];
 
             new CGrid()
                 .setRoute(route)
@@ -148,5 +161,5 @@
                 .setField(field)
                 .init("#udaraTable");
         });
-</script>
+    </script>
 @endsection

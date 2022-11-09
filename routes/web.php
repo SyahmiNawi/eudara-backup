@@ -30,9 +30,15 @@ Route::middleware('auth')->group(function () {
         Route::resource('landing', 'LandingPointController');
     });
 
+    Route::prefix('aircrew')->group(function () {
+        Route::resource('aircrew_readiness', 'ReadinessController');
+        Route::get('aircrew_readiness/history/{id}', 'ReadinessController@history')->name('aircrew_readiness.history');
+    });
+
     Route::prefix('maintenance')->group(function () {
         Route::resource('aircraft_maintenance', 'MaintenanceController');
         Route::resource('technical_publication', 'PublicationController');
+        Route::resource('technical_planning', 'PlanningController');
     });
 
     Route::prefix('aircraft')->group(function () {
@@ -174,6 +180,7 @@ Route::middleware('auth')->group(function () {
             Route::get('jentera_add', 'AjaxController@addJentera')->name('ajax.app.jentera_add');
             Route::get('mangsa_add', 'AjaxController@addMangsa')->name('ajax.app.mangsa_add');
             Route::get('part_add', 'AjaxController@addPart')->name('ajax.app.part_add');
+            Route::get('readiness_add', 'AjaxController@addReadiness')->name('ajax.app.readiness_add');
             Route::get('peralatan_add', 'AjaxController@addPeralatan')->name('ajax.app.peralatan_add');
             Route::get('darat_add', 'AjaxController@addDarat')->name('ajax.app.darat_add');
             Route::get('penumpang_add', 'AjaxController@addPenumpang')->name('ajax.app.penumpang_add');

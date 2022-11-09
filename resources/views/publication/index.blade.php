@@ -28,6 +28,7 @@
                         <br>
                         <div id="publicationTable"></div>
                     </div>
+                    <div class="pesawat-data" data-pesawat="{{ json_encode($pesawats) }}"></div>
                 </div>
             </div>
         </div>
@@ -55,6 +56,13 @@
                 width: '5%',
                 filtering: false,
             }, {
+                name: "pesawat_id",
+                title: 'Aircraft',
+                type: "select",
+                items: $('.pesawat-data').data('pesawat'),
+                valueField: "Id",
+                textField: "Name",
+            }, {
                 name: "name",
                 title: 'Document Name',
                 type: "text",
@@ -70,7 +78,10 @@
                 name: "type",
                 type: "select",
                 title: "Document Type",
-                items: [{
+                items: [ {
+                        Name: "",
+                        Id: null
+                    },{
                         Name: "Maintenance Manual",
                         Id: 0
                     },
@@ -93,7 +104,10 @@
                 name: "status",
                 type: "select",
                 title: "Document Status",
-                items: [{
+                items: [ {
+                        Name: "",
+                        Id: null
+                    },{
                         Name: "Mandatory",
                         Id: 0
                     },

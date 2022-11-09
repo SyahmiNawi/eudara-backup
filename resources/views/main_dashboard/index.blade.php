@@ -39,34 +39,32 @@
     <div class="container-fluid">
         <div class="d-flex justify-content-between align-content-center w-100 pt-5 icon-wrapper">
             <a href="{{ route('dashboard.index') }}" class="item-icon text-center">
-                <div class="icon-circle d-flex justify-content-center m-auto">
-                    <i class="material-icons menu-icon text-white mt-3">airplanemode_active</i>
-                </div>
+                <img src="{{ asset('img/permohonan.png') }}" alt="" width="80px">
                 <p class="mt-2">Permohonan Pesawat</p>
             </a>
             <a href="{{ route('landing.index') }}" class="item-icon text-center">
                 <div class="icon-circle d-flex justify-content-center m-auto">
-                    <i class="material-icons menu-icon text-white mt-3">gps_not_fixed</i>
+                    <img src="{{ asset('img/landing.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Landing Point</p>
             </a>
             <a href="{{ route('aircraft_status.index') }}" class="item-icon text-center">
                 <div class="icon-circle d-flex justify-content-center m-auto">
-                    <i class="material-icons menu-icon text-white mt-3">airplanemode_inactive</i>
+                    <img src="{{ asset('img/status.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Aircraft Status</p>
             </a>
             <a href="{{ route('aircraft_maintenance.index') }}" class="item-icon text-center">
                 <div class="icon-circle d-flex justify-content-center m-auto">
-                    <i class="material-icons menu-icon text-white mt-3">build</i>
+                    <img src="{{ asset('img/maintenance.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Aircraft Maintenance</p>
             </a>
-            <a href="" class="item-icon text-center">
+            <a href="{{ route('aircrew_readiness.index') }}" class="item-icon text-center">
                 <div class="icon-circle d-flex justify-content-center m-auto">
-                    <i class="material-icons menu-icon text-white mt-3">airplanemode_active</i>
+                    <img src="{{ asset('img/readiness.png') }}" alt="" width="80px">
                 </div>
-                <p class="mt-2">Permohonan Pesawat</p>
+                <p class="mt-2">Aircrew Readiness</p>
             </a>
             <a href="{{ route('users.index') }}" class="item-icon text-center">
                 <div class="icon-circle d-flex justify-content-center m-auto">
@@ -130,7 +128,10 @@
                 type: "select",
                 title: "Status",
                 items: [
-
+                    {
+                        Name: "",
+                        Id: null
+                    },
                     {
                         Name: "Serviceable",
                         Id: 0

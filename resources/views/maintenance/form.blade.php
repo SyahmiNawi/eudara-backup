@@ -201,6 +201,13 @@
             }
         }
 
+        $('#file_rujukan').bind('change', function() {
+            if(this.files[0].size > 2000000)
+            {
+                notifyError('Filesize cannot exceed 2MB');
+            }
+        });
+
         function addPart(id) {
             axios.get(route.addPart + '?id=' + id)
                 .then(function(response) {

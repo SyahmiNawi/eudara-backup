@@ -16,7 +16,7 @@
 		</nav>
 		<div class="copyright float-right" id="date">
     		, made with <i class="material-icons">favorite</i> by
-    		Malaysian.
+    		Malaysian. Version 2.0.1
 		</div>
 	</div>
 </footer>

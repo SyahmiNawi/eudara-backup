@@ -9,6 +9,7 @@ class Publication extends Model
     protected $table = 'technical_publications';
 
     protected $fillable = [
+        'pesawat_id',
         'name',
         'description',
         'date',
@@ -31,6 +32,11 @@ class Publication extends Model
     public function updated_by()
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function pesawat()
+    {
+        return $this->belongsTo(Pesawat::class, 'pesawat_id');
     }
 
     public function getFilePathAttribute()

@@ -2,19 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\MaintenanceRequest;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Repository\PesawatRepository;
 use App\Models\Repository\PublicationRepository;
 
 class PublicationController extends Controller
 {
     protected $publication;
+    protected $pesawat;
 
     public function __construct(
-        PublicationRepository $publication
+        PublicationRepository $publication,
+        PesawatRepository $pesawat
     ) {
         $this->publication = $publication;
+        $this->pesawat = $pesawat;
     }
     /**
      * Display a listing of the resource.
@@ -27,7 +32,9 @@ class PublicationController extends Controller
             return $this->publication->jsGrid($request);
         }
 
-        return view('publication.index');
+        $pesawats = $this->pesawat->getJsGridCategory();
+
+        return view('publication.index', compact('pesawats'));
     }
 
     /**
@@ -37,7 +44,9 @@ class PublicationController extends Controller
      */
     public function create()
     {
-        return view('publication.form');
+        $pesawats = $this->pesawat->getJsGridCategory();
+
+        return view('publication.form', compact('pesawats'));
     }
 
     /**
@@ -46,7 +55,7 @@ class PublicationController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(MaintenanceRequest $request)
     {
         $user = Auth::user();
         $input = $request->all();
@@ -83,8 +92,9 @@ class PublicationController extends Controller
     public function edit(Request $request, $id)
     {
         $data = $this->publication->find($id);
+        $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('publication.form', compact('data'));
+        return view('publication.form', compact('data', 'pesawats'));
     }
 
     /**
@@ -94,7 +104,7 @@ class PublicationController extends Controller
      * @param  \App\Publication  $publication
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(MaintenanceRequest $request, $id)
     {
         $user = Auth::user();
         $input = $request->all();

@@ -114,7 +114,6 @@
                 },
             }, {
                 type: "control",
-
             }];
 
             new CGrid()
@@ -164,7 +163,10 @@
                 type: "select",
                 title: "Status",
                 items: [
-
+                    {
+                        Name: "",
+                        Id: null
+                    },
                     {
                         Name: "Serviceable",
                         Id: 0

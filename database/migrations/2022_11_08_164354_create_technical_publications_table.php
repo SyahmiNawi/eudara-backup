@@ -15,6 +15,7 @@ class CreateTechnicalPublicationsTable extends Migration
     {
         Schema::create('technical_publications', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->integer('pesawat_id')->unsigned()->nullable();
             $table->string('name');
             $table->longText('description')->nullable();
             $table->date('date')->nullable();
@@ -25,6 +26,7 @@ class CreateTechnicalPublicationsTable extends Migration
             $table->integer('updated_by')->unsigned()->nullable();
             $table->timestamps();
 
+            $table->foreign('pesawat_id')->references('id')->on('pesawat')->onDelete('cascade');
             $table->foreign('updated_by')->references('id')->on('users')->onDelete('set null');
             $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
         });

@@ -40,7 +40,12 @@
                     <p>Aircraft Maintenance</p>
                 </a>
             </li>
-
+            <li class="nav-item {{ request()->is('maintenance/*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('aircrew_readiness.index') }}">
+                    <i class="material-icons">group</i>
+                    <p>Aircrew Readiness</p>
+                </a>
+            </li>
             <li class="nav-item {{ request()->is('administration/*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('users.index') }}">
                     <i class="material-icons">verified_user</i>

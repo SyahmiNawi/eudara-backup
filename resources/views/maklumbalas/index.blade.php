@@ -150,15 +150,15 @@
                     itemTemplate: function(value, item) {
                         var $result = jsGrid.fields.control.prototype.itemTemplate.apply(this, arguments);
                         var $myButton = $('<br><div class="dropdown mt-1 mb-1">\
-                                  <button class="btn btn-info btn-sm dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">\
-                                    Tindakan\
-                                  </button>\
-                                  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">\
-                                    <a class="dropdown-item" href="permohonan/' + item['id'] + '">Lihat Permohonan</a>\
-                                    <a class="dropdown-item" href="permohonan/' + item['id'] + '/maklumbalas">Senarai Maklumbalas</a>\
-                                    <a class="dropdown-item" href="/public/maklumbalas/' + item['id'] + '/create">Tambah Maklumbalas</a>\
-                                  </div>\
-                                </div><br>');
+                                      <button class="btn btn-info btn-sm dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">\
+                                        Tindakan\
+                                      </button>\
+                                      <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">\
+                                        <a class="dropdown-item" href="permohonan_pesawat/permohonan/' + item['id'] + '">Lihat Permohonan</a>\
+                                        <a class="dropdown-item" href="permohonan_pesawat/permohonan/' + item['id'] + '/maklumbalas">Senarai Maklumbalas</a>\
+                                        <a class="dropdown-item" href="/public/maklumbalas/' + item['id'] + '/create">Tambah Maklumbalas</a>\
+                                      </div>\
+                                    </div><br>');
                         return $result.add($myButton);
                     }
                 }

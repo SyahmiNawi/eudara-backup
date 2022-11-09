@@ -1,0 +1,117 @@
+@extends('layouts.app_aircraft_maintenance')
+
+@section('styles')
+    {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
+    <style type="text/css">
+        .select-control {
+            height: 36px !important;
+        }
+
+        .mt-0 {
+            margin-top: 0px !important;
+        }
+
+        .red {
+            color: red;
+        }
+    </style>
+@endsection
+
+@section('content')
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    @if (isset($data))
+                        {!! Form::model($data, [
+                            'url' => route('technical_planning.update', $data->id),
+                            'class' => 'form form-need-loading',
+                            'enctype' => 'multipart/form-data',
+                        ]) !!}
+                        {{ method_field('PATCH') }}
+                    @else
+                        {!! Form::open([
+                            'url' => route('technical_planning.store'),
+                            'class' => 'form form-need-loading',
+                            'enctype' => 'multipart/form-data',
+                        ]) !!}
+                    @endif
+                    <div class="card-header card-header-primary">
+                        <h4 class="card-title">TECHNICAL PLANNING</h4>
+                        <p class="card-category">Sila Penuhkan Ruangan Dibawah</p>
+                    </div>
+                    <form>
+                        <div class="card-body">
+                            <div class="row pr-5 mt-5 set-relative">
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="name" class="title">Document Name</label>
+                                        <input type="text" id="name" class="form-control" name="name"
+                                            value="{{ $data->name ?? '' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="description" class="title">Description</label>
+                                        <input type="text" id="description" class="form-control" name="description"
+                                            value="{{ $data->description ?? '' }}">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row pr-5 mt-4 set-relative">
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <label>Upload Document (PDF - Maksimun saiz 2MB);</label>
+                                        <input name="file_rujukan" id="file_rujukan" type="file" accept="application/pdf"
+                                            onChange="validate(this.value)">
+                                    </div>
+                                    @if (isset($data->doc_path))
+                                        <a href="{{ $data->file_path }}" target="_blank">{{ $data->doc_path }}</a>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="row">
+                                <div class="col">
+                                    <button type="submit"
+                                        class="btn btn-success">{{ isset($data) ? 'Kemaskini' : 'Hantar' }}</button>
+                                </div>
+                            </div>
+                        </div>
+                        {{ Form::close() }}
+                </div>
+            </div>
+            <div class="col-md-3">
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('scripts')
+    {{ Html::script('material-pro/plugins/moment/moment.js') }}
+    {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
+    {{ Html::script('js/tinymce/js/tinymce/tinymce.min.js') }}
+    {{ Html::script('scripts/tinymce.js') }}
+    <script>
+        function validate(file) {
+            var ext = file.split(".");
+            ext = ext[ext.length - 1].toLowerCase();
+            var arrayExtensions = ["pdf"];
+
+            if (arrayExtensions.lastIndexOf(ext) == -1) {
+                alert("Wrong file type.");
+                $("#file_rujukan").val("");
+            }
+        }
+
+        $('#file_rujukan').bind('change', function() {
+            if(this.files[0].size > 2000000)
+            {
+                notifyError('Filesize cannot exceed 2MB');
+                $("#file_rujukan").val("");
+            }
+        });
+    </script>
+@endsection
