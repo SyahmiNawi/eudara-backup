@@ -93,9 +93,6 @@
         $().ready(function() {
             let route = {
                 get: "{{ route('aircraft_status.index') }}",
-                post: "{{ route('aircraft_status.store') }}",
-                edit: "{{ route('aircraft_status.edit', ':id') }}",
-                delete: "{{ route('aircraft_status.destroy', ':id') }}",
             };
 
             let field = [{

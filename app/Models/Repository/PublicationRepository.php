@@ -37,11 +37,11 @@ class PublicationRepository extends BaseRepository
             $query = $query->where('doc_path', "LIKE", "%$request->doc_path%");
         }
 
-        if ($request->type) {
+        if ($request->type != null) {
             $query = $query->where('type', $request->type);
         }
 
-        if ($request->status) {
+        if ($request->status != null) {
             $query = $query->where('status', $request->status);
         }
 

@@ -25,8 +25,8 @@ class AircraftStatusRepository extends BaseRepository
             $query = $query->where('pesawat_id', $request->pesawat_id);
         }
 
-        if ($request->status) {
-            $query = $query->where('status', '=', (int)$request->status);
+        if ($request->status != null) {
+            $query = $query->where('status', $request->status);
         }
 
         $query = $query->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
