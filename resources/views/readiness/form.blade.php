@@ -46,7 +46,7 @@
                         <div class="card-body">
                             <div class="row pr-5 mt-5 set-relative">
                                 <div class="col-md-3">
-                                    <div class="form-group">{{$data->date}}
+                                    <div class="form-group">
                                         <label for="date" class="title">TARIKH<span class="red">*</span></label>
                                         <input type="text" id="date" class="form-control" name="date"
                                             value="{{ $data->date ?? '' }}" required>
