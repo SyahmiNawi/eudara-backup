@@ -163,7 +163,7 @@ class ReadinessController extends Controller
             'aircraft.paskub4.jawatans'
         )->where('id',$id)->first();
 
-        $history = $this->history->getQuery()->where('readiness_id', $id)->with('updated_pegawai')->get();
+        $history = $this->history->getQuery()->where('readiness_id', $id)->with('updated_pegawai')->take(15)->get();
         return view('readiness.show', compact('data', 'history'));
     }
 
@@ -191,7 +191,7 @@ class ReadinessController extends Controller
             'aircraft.paskub4.jawatans'
         )->where('id',$id)->first();
 
-        $history = $this->history->getQuery()->where('readiness_id', $data->readiness_id)->with('updated_pegawai')->get();
+        $history = $this->history->getQuery()->where('readiness_id', $data->readiness_id)->with('updated_pegawai')->take(15)->get();
         return view('readiness.history', compact('data', 'history'));
     }
 
