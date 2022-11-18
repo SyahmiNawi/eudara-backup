@@ -154,8 +154,8 @@
                                         Tindakan\
                                       </button>\
                                       <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">\
-                                        <a class="dropdown-item" href="permohonan_pesawat/permohonan/' + item['id'] + '">Lihat Permohonan</a>\
-                                        <a class="dropdown-item" href="permohonan_pesawat/permohonan/' + item['id'] + '/maklumbalas">Senarai Maklumbalas</a>\
+                                        <a class="dropdown-item" href="/permohonan_pesawat/permohonan/' + item['id'] + '">Lihat Permohonan</a>\
+                                        <a class="dropdown-item" href="/permohonan_pesawat/permohonan/' + item['id'] + '/maklumbalas">Senarai Maklumbalas</a>\
                                         <a class="dropdown-item" href="/public/maklumbalas/' + item['id'] + '/create">Tambah Maklumbalas</a>\
                                       </div>\
                                     </div><br>');

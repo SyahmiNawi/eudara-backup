@@ -141,11 +141,11 @@
                                     Tindakan\
                                   </button>\
                                   <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">\
-                                    <a class="dropdown-item" href="permohonan_pesawat/permohonan/' + permohonan['id'] + '">Lihat Permohonan</a>\
-                                    <a class="dropdown-item" href="permohonan_pesawat/permohonan/' + permohonan['id'] + '/penugasan_pesawat/show">Penugasan Pesawat</a>\
-                                    <a class="dropdown-item" href="permohonan_pesawat/tugas_pesawat/' + item[
+                                    <a class="dropdown-item" href="/permohonan_pesawat/permohonan/' + permohonan['id'] + '">Lihat Permohonan</a>\
+                                    <a class="dropdown-item" href="/permohonan_pesawat/permohonan/' + permohonan['id'] + '/penugasan_pesawat/show">Penugasan Pesawat</a>\
+                                    <a class="dropdown-item" href="/permohonan_pesawat/tugas_pesawat/' + item[
                             'mission_brief']['tugas_pesawat']['id'] + '/mission_brief/show">Mission Brief</a>\
-                                    <a class="dropdown-item" href="permohonan_pesawat/mission_brief/' + item[
+                                    <a class="dropdown-item" href="/permohonan_pesawat/mission_brief/' + item[
                             'mission_brief']['id'] + '/laporan_udara/show">Laporan Udara</a>\
                                   </div>\
                                 </div><br><br>');

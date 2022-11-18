@@ -189,3 +189,42 @@ if (!function_exists('topic_management')) {
         return new \App\Firebase\FireBaseTopicManagement();
     }
 }
+
+if (!function_exists('distinguishCMSType')) {
+    function distinguishCMSType()
+    {
+        if (str_contains(request()->url(), 'horizon')) {
+            return null;
+        }
+
+        $controller = request()->route()->getActionName();
+        $names = explode("\\", $controller);
+        $name = $names[count($names) - 1];
+        $name = str_replace("Controller", "", $name);
+        $split = explode("@", $name);
+
+        try {
+            if (strtolower($split[1]) == strtolower($split[0])) {
+                return strtolower($split[0]);
+            }
+
+            $path = array_map('strtolower', splitCamelCase($split[1]));
+            return implode("_", array_merge(array_map('strtolower', splitCamelCase($split[0])), $path));
+        } catch (\Exception $exception) {
+            return null;
+        }
+    }
+}
+
+if (! function_exists('splitCamelCase')) {
+    function splitCamelCase($input)
+    {
+        return preg_split(
+            '/(^[^A-Z]+|[A-Z][^A-Z]+)/',
+            $input,
+            -1, /* no limit for replacement count */
+            PREG_SPLIT_NO_EMPTY /*don't return empty elements*/
+            | PREG_SPLIT_DELIM_CAPTURE /*don't strip anything from output array*/
+        );
+    }
+}

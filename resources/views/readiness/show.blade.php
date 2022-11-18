@@ -7,7 +7,6 @@
         }
 
         tr {
-            border: 1px solid;
         }
 
         td {

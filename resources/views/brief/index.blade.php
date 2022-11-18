@@ -112,9 +112,9 @@
                                     Tindakan\
                                   </button>\
                                   <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">\
-                                    <a class="dropdown-item" href="permohonan_pesawat/permohonan/' + permohonan['id'] + '">Lihat Permohonan</a>\
-                                    <a class="dropdown-item" href="permohonan_pesawat/permohonan/' + permohonan['id'] + '/penugasan_pesawat/show">Penugasan Pesawat</a>\
-                                    <a class="dropdown-item" href="permohonan_pesawat/tugas_pesawat/' + item[
+                                    <a class="dropdown-item" href="/permohonan_pesawat/permohonan/' + permohonan['id'] + '">Lihat Permohonan</a>\
+                                    <a class="dropdown-item" href="/permohonan_pesawat/permohonan/' + permohonan['id'] + '/penugasan_pesawat/show">Penugasan Pesawat</a>\
+                                    <a class="dropdown-item" href="/permohonan_pesawat/tugas_pesawat/' + item[
                             'tugas_pesawat']['id'] + '/mission_brief/show">Mission Brief</a>\
                                   </div>\
                                 </div><br>');

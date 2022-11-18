@@ -125,8 +125,8 @@
                                     Tindakan\
                                   </button>\
                                   <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">\
-                                    <a class="dropdown-item" href="permohonan_pesawat/permohonan/' + permohonan['id'] + '">Lihat Permohonan</a>\
-                                    <a class="dropdown-item" href="permohonan_pesawat/permohonan/' + permohonan['id'] + '/laporan_darat/show">Laporan Pasukan Khas Udara</a>\
+                                    <a class="dropdown-item" href="/permohonan_pesawat/permohonan/' + permohonan['id'] + '">Lihat Permohonan</a>\
+                                    <a class="dropdown-item" href="/permohonan_pesawat/permohonan/' + permohonan['id'] + '/laporan_darat/show">Laporan Pasukan Khas Udara</a>\
                                   </div>\
                                 </div><br>');
                         return $result.add($myButton);
