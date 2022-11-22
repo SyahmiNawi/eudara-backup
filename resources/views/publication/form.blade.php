@@ -124,18 +124,14 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row pr-5 mt-4 set-relative">
-                                <div class="col-md-6">
-                                    <div class="input-group">
-                                        <label>Upload Document (PDF - Maksimun saiz 2MB);</label>
-                                        <input name="file_rujukan" id="file_rujukan" type="file" accept="application/pdf"
-                                            onChange="validate(this.value)">
-                                    </div>
-                                    @if (isset($data->doc_path))
-                                        <a href="{{ $data->file_path }}" target="_blank">{{ $data->doc_path }}</a>
-                                    @endif
-                                </div>
-                            </div>
+                            <div class="pr-5 mt-4 set-relative">
+                                <label class="title">Upload Document (PDF - Maksimun saiz 2MB);</label><br>
+                                <input name="file_rujukan" id="file_rujukan" type="file" accept="application/pdf"
+                                    onChange="validate(this.value)">
+                            @if (isset($data->doc_path))
+                                <a href="{{ $data->file_path }}" target="_blank">{{ $data->doc_path }}</a>
+                            @endif
+                        </div>
                         </div>
                         <div class="card-footer">
                             <div class="row">

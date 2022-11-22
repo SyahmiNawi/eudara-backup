@@ -80,7 +80,8 @@ class PublicationController extends Controller
      */
     public function show(Request $request, $id)
     {
-        //
+        $data = $this->publication->getQuery()->with('pesawat')->whereId($id)->first();
+        return view('publication.show', compact('data'));
     }
 
     /**

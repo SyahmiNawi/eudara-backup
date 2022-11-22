@@ -45,6 +45,7 @@
             let route = {
                 get: "{{ route('technical_publication.index') }}",
                 post: "{{ route('technical_publication.store') }}",
+                show: "{{ route('technical_publication.show', ':id') }}",
                 edit: "{{ route('technical_publication.edit', ':id') }}",
                 delete: "{{ route('technical_publication.destroy', ':id') }}",
             };
@@ -135,6 +136,7 @@
                     return '-'
                 },
             }, {
+                editButton: false,
                 type: "control",
 
             }];
@@ -145,7 +147,7 @@
                 .canInsert(false)
                 .canEdit(false)
                 .customEditRow(function(args) {
-                    window.location = route.edit.replace(':id', args.id);
+                    window.location = route.show.replace(':id', args.id);
                 })
                 .init("#publicationTable");
         });
