@@ -17,14 +17,14 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header card-header-info">
-                        <h4 class="card-title">Technical Planning</h4>
-                        <p class="card-category">Technical Planning Sistem</p>
+                        <h4 class="card-title">Technical Record</h4>
+                        <p class="card-category">Technical Record Sistem</p>
                     </div>
                     <div class="card-body">
-                        <a href="{{ route('technical_planning.create') }}" class="btn btn-primary pull-right"
+                        <a href="{{ route('technical_record.create') }}" class="btn btn-primary pull-right"
                             id="add-new-user">
                             Tambah
-                            Technical Planning</a>
+                            Technical Record</a>
                         <br>
                         <div id="publicationTable"></div>
                     </div>
@@ -42,10 +42,10 @@
     <script>
         $().ready(function() {
             let route = {
-                get: "{{ route('technical_planning.index') }}",
-                post: "{{ route('technical_planning.store') }}",
-                edit: "{{ route('technical_planning.edit', ':id') }}",
-                delete: "{{ route('technical_planning.destroy', ':id') }}",
+                get: "{{ route('technical_record.index') }}",
+                post: "{{ route('technical_record.store') }}",
+                edit: "{{ route('technical_record.edit', ':id') }}",
+                delete: "{{ route('technical_record.destroy', ':id') }}",
             };
 
             let field = [{

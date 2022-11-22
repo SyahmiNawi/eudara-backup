@@ -60,7 +60,7 @@ class PlanningController extends Controller
 
         $planning =  $this->planning->create($input);
 
-        return redirect()->route('technical_planning.index')->withMessage('Technical Planning berjaya dicipta.');
+        return redirect()->route('technical_record.index')->withMessage('Technical Record berjaya dicipta.');
     }
 
     /**
@@ -108,7 +108,7 @@ class PlanningController extends Controller
 
         $planning =  $this->planning->update($id, $input);
 
-        return redirect()->route('technical_planning.index')->withMessage('Technical Planning berjaya dikemaskini.');
+        return redirect()->route('technical_record.index')->withMessage('Technical Record berjaya dikemaskini.');
     }
 
     /**
@@ -122,7 +122,7 @@ class PlanningController extends Controller
         $this->planning->delete($id);
 
         if ($request->wantsJson()) {
-            return response()->success('Technical Planning berjaya dipadam.');
+            return response()->success('Technical Record berjaya dipadam.');
         }
     }
 }

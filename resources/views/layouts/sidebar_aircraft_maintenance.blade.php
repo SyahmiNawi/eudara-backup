@@ -24,10 +24,10 @@
                     <p>Technical Publication</p>
                 </a>
             </li>
-            <li class="nav-item {{ request()->is('maintenance/technical_planning*') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('technical_planning.index') }}">
+            <li class="nav-item {{ request()->is('maintenance/technical_record*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('technical_record.index') }}">
                     <i class="material-icons">date_range</i>
-                    <p>Technical Planning</p>
+                    <p>Technical Record</p>
                 </a>
             </li>
         </ul>

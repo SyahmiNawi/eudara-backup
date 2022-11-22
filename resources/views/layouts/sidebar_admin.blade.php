@@ -15,13 +15,14 @@
             @permission('tetapan')
                 <li
                     class="nav-item
-				{{ (request()->is('administration/jawatan') ? 'active' : '') ||
-        (request()->is('administration/agensi') ? 'active' : '') ||
-        (request()->is('administration/gred') ? 'active' : '') ||
-        (request()->is('administration/pengkalan') ? 'active' : '') ||
-        (request()->is('administration/negeri') ? 'active' : '') ||
-        (request()->is('administration/penugasan') ? 'active' : '') ||
-        (request()->is('administration/penugasan_kategori') ? 'active' : '') }}
+				{{ (request()->is('administration/jawatan*') ? 'active' : '') ||
+        (request()->is('administration/agensi*') ? 'active' : '') ||
+        (request()->is('administration/gred*') ? 'active' : '') ||
+        (request()->is('administration/pengkalan*') ? 'active' : '') ||
+        (request()->is('administration/negeri*') ? 'active' : '') ||
+        (request()->is('administration/penugasan*') ? 'active' : '') ||
+        (request()->is('administration/scheduler_maintenance*') ? 'active' : '') ||
+        (request()->is('administration/penugasan_kategori*') ? 'active' : '') }}
 	      	">
                     <a class="nav-link collapsed" data-toggle="collapse" href="#tetapan" aria-expanded="false">
                         <!-- href="./tetapan.php" -->
@@ -64,6 +65,11 @@
                             <li class="nav-item {{ request()->is('administration/negeri') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('negeri.index') }}">
                                     <span class="sidebar-normal"><i class="material-icons">work</i> Negeri </span>
+                                </a>
+                            </li>
+                            <li class="nav-item {{ request()->is('administration/scheduler_maintenance') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('scheduler_maintenance.index') }}">
+                                    <span class="sidebar-normal"><i class="material-icons">work</i> Scheduler Maintenance </span>
                                 </a>
                             </li>
                         </ul>

@@ -12,6 +12,7 @@ class PartItem extends Model
         'maintenance_id',
         'part_in',
         'part_out',
+        'serial',
         'quantity'
     ];
 

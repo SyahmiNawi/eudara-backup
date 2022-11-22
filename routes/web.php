@@ -42,7 +42,7 @@ Route::middleware('log')->group(function () {
         Route::prefix('maintenance')->group(function () {
             Route::resource('aircraft_maintenance', 'MaintenanceController');
             Route::resource('technical_publication', 'PublicationController');
-            Route::resource('technical_planning', 'PlanningController');
+            Route::resource('technical_record', 'PlanningController');
         });
 
         Route::prefix('aircraft')->group(function () {
@@ -58,6 +58,7 @@ Route::middleware('log')->group(function () {
             Route::resource('users', 'UserController')->middleware(['permission:user']);
             Route::resource('roles', 'RoleController')->middleware(['permission:roles']);
             Route::resource('jawatan', 'JawatanController')->middleware(['permission:tetapan']);
+            Route::resource('scheduler_maintenance', 'SchedulerMaintenanceController')->middleware(['permission:tetapan']);
             Route::resource('penugasan', 'PenugasanController')->middleware(['permission:tetapan']);
             Route::resource('penugasan_kategori', 'PenugasanKategoriController')->middleware(['permission:tetapan']);
             Route::resource('penugasan_kategori', 'PenugasanKategoriController')->middleware(['permission:tetapan']);

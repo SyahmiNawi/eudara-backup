@@ -17,8 +17,8 @@ class CreateTaskingCrewTable extends Migration
             $table->bigInteger('tasking_id')->unsigned()->nullable();
             $table->integer('user_id')->unsigned()->nullable();
 
-            $table->foreign('tasking_id')->references('id')->on('tasking')->onDelete('set null');
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('set null');
+            $table->foreign('tasking_id')->references('id')->on('tasking')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

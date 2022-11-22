@@ -24,20 +24,20 @@
                 <div class="card">
                     @if (isset($data))
                         {!! Form::model($data, [
-                            'url' => route('technical_planning.update', $data->id),
+                            'url' => route('technical_record.update', $data->id),
                             'class' => 'form form-need-loading',
                             'enctype' => 'multipart/form-data',
                         ]) !!}
                         {{ method_field('PATCH') }}
                     @else
                         {!! Form::open([
-                            'url' => route('technical_planning.store'),
+                            'url' => route('technical_record.store'),
                             'class' => 'form form-need-loading',
                             'enctype' => 'multipart/form-data',
                         ]) !!}
                     @endif
                     <div class="card-header card-header-primary">
-                        <h4 class="card-title">TECHNICAL PLANNING</h4>
+                        <h4 class="card-title">TECHNICAL RECORD</h4>
                         <p class="card-category">Sila Penuhkan Ruangan Dibawah</p>
                     </div>
                     <form>
@@ -60,9 +60,9 @@
                                 </div>
                             </div>
                             <div class="row pr-5 mt-4 set-relative">
-                                <div class="col-md-6">
+                                <div class="col-md-12">
+                                    <label>Upload Document (PDF - Maksimun saiz 2MB)</label><br>
                                     <div class="input-group">
-                                        <label>Upload Document (PDF - Maksimun saiz 2MB);</label>
                                         <input name="file_rujukan" id="file_rujukan" type="file" accept="application/pdf"
                                             onChange="validate(this.value)">
                                     </div>

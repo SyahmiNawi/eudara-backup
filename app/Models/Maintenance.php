@@ -17,6 +17,7 @@ class Maintenance extends Model
         'description',
         'date_in',
         'date_out',
+        'date_estimated',
         'doc_path',
         'created_by',
         'updated_by'
@@ -42,6 +43,11 @@ class Maintenance extends Model
     public function part()
     {
         return $this->hasMany(PartItem::class, 'maintenance_id');
+    }
+
+    public function schedule()
+    {
+        return $this->hasMany(MaintenanceScheduler::class);
     }
 
     public function getFilePathAttribute()

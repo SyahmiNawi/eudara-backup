@@ -11,19 +11,24 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\MaintenanceRequest;
 use App\Models\Repository\PesawatRepository;
 use App\Models\Maintenance as ModelsMaintenance;
+use App\Models\MaintenanceScheduler;
 use App\Models\Repository\MaintenanceRepository;
+use App\Models\Repository\SchedulerMaintenanceRepository;
 
 class MaintenanceController extends Controller
 {
     protected $maintenance;
     protected $pesawat;
+    protected $scheduler;
 
     public function __construct(
         MaintenanceRepository $maintenance,
-        PesawatRepository $pesawat
+        PesawatRepository $pesawat,
+        SchedulerMaintenanceRepository $scheduler
     ) {
         $this->maintenance = $maintenance;
         $this->pesawat = $pesawat;
+        $this->scheduler = $scheduler;
     }
     /**
      * Display a listing of the resource.
@@ -49,7 +54,8 @@ class MaintenanceController extends Controller
     public function create()
     {
         $pesawats = $this->pesawat->getJsGridCategory();
-        return view('maintenance.form', compact('pesawats'));
+        $schedulers = $this->scheduler->getJsGridCategory();
+        return view('maintenance.form', compact('pesawats','schedulers'));
     }
 
     /**
@@ -65,6 +71,7 @@ class MaintenanceController extends Controller
         $input['created_by'] = $user->id;
         $input['date_in'] = $input['date_in'] != null ? Carbon::parse($input['date_in']) : null;
         $input['date_out'] = $input['date_out'] != null ? Carbon::parse($input['date_out']) : null;
+        $input['date_estimated'] = $input['date_estimated'] != null ? Carbon::parse($input['date_estimated']) : null;
 
         if ($request->has('file_rujukan')) {
             $filePath = store_file($request->file('file_rujukan'));
@@ -80,7 +87,19 @@ class MaintenanceController extends Controller
                         'maintenance_id' => $maintenance->id,
                         'part_in' => $request->part_in[$key] ?? '-',
                         'part_out' => $request->part_out[$key] ?? '-',
+                        'serial' => $request->serial[$key] ?? '-',
                         'quantity' => $request->quantity[$key] ?? 0
+                    ]
+                );
+            }
+        }
+
+        if($request->schedule) {
+            foreach ($request->schedule as $key => $value) {
+                MaintenanceScheduler::create(
+                    [
+                        'maintenance_id' => $maintenance->id,
+                        'scheduler_maintenance_id' => $request->schedule[$key]
                     ]
                 );
             }
@@ -97,7 +116,9 @@ class MaintenanceController extends Controller
      */
     public function show(Request $request, $id)
     {
-        //
+        $data = $this->maintenance->getQuery()->with('pesawat','schedule.maintenance', 'part')->whereId($id)->first();
+        // return $data;
+        return view('maintenance.show', compact('data'));
     }
 
     /**
@@ -108,11 +129,12 @@ class MaintenanceController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        $data = $this->maintenance->find($id);
+        $data = $this->maintenance->getQuery()->with('schedule')->whereId($id)->first();
 
         $pesawats = $this->pesawat->getJsGridCategory();
+        $schedulers = $this->scheduler->getJsGridCategory();
 
-        return view('maintenance.form', compact('pesawats', 'data'));
+        return view('maintenance.form', compact('pesawats', 'data', 'schedulers'));
     }
 
     /**
@@ -129,10 +151,11 @@ class MaintenanceController extends Controller
         $input['updated_by'] = $user->id;
         $input['date_in'] = $input['date_in'] != null ? Carbon::parse($input['date_in']) : null;
         $input['date_out'] = $input['date_out'] != null ? Carbon::parse($input['date_out']) : null;
+        $input['date_estimated'] = $input['date_estimated'] != null ? Carbon::parse($input['date_estimated']) : null;
 
         if ($request->has('file_rujukan')) {
             $filePath = store_file($request->file('file_rujukan'));
-            $input['file_rujukan'] = $filePath;
+            $input['doc_path'] = $filePath;
         }
 
         $maintenance = $this->maintenance->update($id, $input);
@@ -145,7 +168,21 @@ class MaintenanceController extends Controller
                         'maintenance_id' => $maintenance->id,
                         'part_in' => $request->part_in[$key] ?? '-',
                         'part_out' => $request->part_out[$key] ?? '-',
+                        'serial' => $request->serial[$key] ?? '-',
                         'quantity' => $request->quantity[$key] ?? 0
+                    ]
+                );
+            }
+        }
+
+
+        if($request->schedule) {
+            DB::table('maintenance_scheduler')->where('maintenance_id', $id)->delete();
+            foreach ($request->schedule as $key => $value) {
+                MaintenanceScheduler::create(
+                    [
+                        'maintenance_id' => $maintenance->id,
+                        'scheduler_maintenance_id' => $request->schedule[$key]
                     ]
                 );
             }

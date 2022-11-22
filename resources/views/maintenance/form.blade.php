@@ -75,17 +75,65 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="work_type" class="title">Work Type</label>
-                                        <input type="text" id="work_type" class="form-control" name="work_type"
-                                            value="{{ $data->work_type ?? '' }}">
+                                        <select id="work_type" name="work_type" class="form-control serialize-input">
+                                            <option value="0"
+                                                {{ isset($data->work_type) ? ($data->work_type == 0 ? 'selected="selected"' : '') : '' }}>
+                                                Modification
+                                            </option>
+                                            <option value="1"
+                                                {{ isset($data->work_type) ? ($data->work_type == 1 ? 'selected="selected"' : '') : '' }}>
+                                                Rectification
+                                            </option>
+                                            <option value="2"
+                                                {{ isset($data->work_type) ? ($data->work_type == 2 ? 'selected="selected"' : '') : '' }}>
+                                                Schedule Maintenance
+                                            </option>
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="schedule_maintenance" class="title">Schedule Maintenance</label>
-                                        <input type="text" id="schedule_maintenance" class="form-control"
-                                            name="schedule_maintenance" value="{{ $data->schedule_maintenance ?? '' }}">
+                                        <label for="status" class="title">Status</label>
+                                        <select id="status" name="status" class="form-control serialize-input">
+                                            <option value="0"
+                                                {{ isset($data->status) ? ($data->status == 0 ? 'selected="selected"' : '') : '' }}>
+                                                Done
+                                            </option>
+                                            <option value="1"
+                                                {{ isset($data->status) ? ($data->status == 1 ? 'selected="selected"' : '') : '' }}>
+                                                In-Progress
+                                            </option>
+                                            <option value="2"
+                                                {{ isset($data->status) ? ($data->status == 2 ? 'selected="selected"' : '') : '' }}>
+                                                Pending
+                                            </option>
+                                        </select>
                                     </div>
                                 </div>
+                            </div>
+                            <label for="status" class="title mt-5 schedule">Schedule Maintenance</label>
+                            <div class="row pr-5 set-relative schedule">
+                                @php
+                                    if(isset($data)){
+                                        $list = [];
+                                        foreach ($data->schedule as $key => $value) {
+                                            array_push($list, $value->scheduler_maintenance_id);
+                                        }
+                                    }
+                                @endphp
+                                @foreach ($schedulers as $dt)
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input class="form-check-input" type="checkbox" value="{{ $dt['Id'] }}" name="schedule[]" {{ isset($data) ? in_array($dt['Id'] , (array)$list) ? 'checked' : '' : '' }}>
+                                            {{ $dt['Name'] }}
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                @endforeach
                             </div>
                             <div class="row pr-5 mt-5 set-relative">
                                 <div class="col-md-12">
@@ -100,7 +148,7 @@
                                 </div>
                             </div>
                             <div class="row pr-5 mt-5 set-relative">
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
                                         <label class="title" for="date_in">Date In</label>
                                         <input type="text" name="date_in" class="form-control serialize-input"
@@ -108,12 +156,20 @@
                                             value="{{ isset($data) ? \Carbon\Carbon::parse($data->date_in)->format('d-m-Y H:m') : '' }}">
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
                                         <label class="title" for="date_out">Date Out</label>
                                         <input type="text" name="date_out" class="form-control serialize-input"
                                             id="date_out" required="required"
                                             value="{{ isset($data) ? \Carbon\Carbon::parse($data->date_out)->format('d-m-Y H:m') : '' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="title" for="date_estimated">Date Estimated</label>
+                                        <input type="text" name="date_estimated" class="form-control serialize-input"
+                                            id="date_estimated" required="required"
+                                            value="{{ isset($data) ? \Carbon\Carbon::parse($data->date_estimated)->format('d-m-Y H:m') : '' }}">
                                     </div>
                                 </div>
                             </div>
@@ -123,18 +179,13 @@
                                 <button type="button" class="btn btn-primary btn-sm" id="add_part"><i
                                         class="material-icons">add</i> Tambah</button>
                             </div>
-                            <div class="row pr-5 mt-4 set-relative">
-                                <div class="col-md-6">
-                                    <div class="input-group">
-                                        <label>Upload Document (PDF - Maksimun saiz 2MB);</label>
-                                        <input name="file_rujukan" id="file_rujukan" type="file" accept="application/pdf"
-                                            onChange="validate(this.value)">
-                                    </div>
-                                    @if (isset($data->doc_path))
-                                        <a href="{{ $data->file_path }}" target="_blank">{{ $data->doc_path }}</a>
-                                    @endif
-
-                                </div>
+                            <div class="pr-5 mt-4 set-relative">
+                                    <label class="title">Upload Document (PDF - Maksimun saiz 2MB);</label><br>
+                                    <input name="file_rujukan" id="file_rujukan" type="file" accept="application/pdf"
+                                        onChange="validate(this.value)">
+                                @if (isset($data->doc_path))
+                                    <a href="{{ $data->file_path }}" target="_blank">{{ $data->doc_path }}</a>
+                                @endif
                             </div>
                         </div>
                         <div class="card-footer">
@@ -167,6 +218,10 @@
         let id = {{ $data->id ?? 0 }};
         $(document).ready(function() {
 
+            if($('#work_type').val() != 2){
+                $('.schedule').hide()
+            }
+
             if (id != 0) {
                 addPart(id);
             } else {
@@ -180,6 +235,10 @@
             $('#date_out').bootstrapMaterialDatePicker({
                 format: 'DD-MM-YYYY HH:mm',
             });
+
+            $('#date_estimated').bootstrapMaterialDatePicker({
+                format: 'DD-MM-YYYY HH:mm',
+            });
         });
 
         $('.container-fluid').on('click', '.delete-icon', function() {
@@ -188,6 +247,14 @@
 
         $("#add_part").click(function() {
             addPart(0);
+        });
+
+        $('#work_type').on('change', function() {
+            if(this.value == 2) {
+                $('.schedule').show()
+            } else {
+                $('.schedule').hide()
+            }
         });
 
         function validate(file) {

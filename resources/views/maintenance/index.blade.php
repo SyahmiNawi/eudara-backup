@@ -58,6 +58,7 @@
                 get: "{{ route('aircraft_maintenance.index') }}",
                 post: "{{ route('aircraft_maintenance.store') }}",
                 edit: "{{ route('aircraft_maintenance.edit', ':id') }}",
+                show: "{{ route('aircraft_maintenance.show', ':id') }}",
                 delete: "{{ route('aircraft_maintenance.destroy', ':id') }}",
             };
 
@@ -81,7 +82,27 @@
             }, {
                 name: "work_type",
                 title: 'Work Type',
-                type: "text"
+                type: "select",
+                items: [
+                    {
+                        Name: "",
+                        Id: null
+                    },
+                    {
+                        Name: "Modification ",
+                        Id: 0
+                    },
+                    {
+                        Name: "Rectification",
+                        Id: 1
+                    },
+                    {
+                        Name: "Schedule Maintenance ",
+                        Id: 2
+                    },
+                ],
+                valueField: "Id",
+                textField: "Name",
             }, {
                 name: "description",
                 title: 'Description',
@@ -100,7 +121,40 @@
                 type: "text",
                 filtering: false,
                 sorting: false
-            }, {
+            },  {
+                name: "status",
+                type: "select",
+                title: "Status",
+                items: [
+                    {
+                        Name: "",
+                        Id: null
+                    },
+                    {
+                        Name: "Done ",
+                        Id: 0
+                    },
+                    {
+                        Name: "In-Progress",
+                        Id: 1
+                    },
+                    {
+                        Name: "Pending ",
+                        Id: 2
+                    },
+                ],
+                valueField: "Id",
+                textField: "Name",
+                itemTemplate: function(value, item) {
+                    if (value === 0) {
+                        return '<label class="label label-table label-success">Done</label>'
+                    } else if (value === 1) {
+                        return '<label class="label label-table label-warning">In-Progress</label>'
+                    } else if (value === 2) {
+                        return '<label class="label label-table label-danger">Pending </label>'
+                    }
+                }
+            },{
                 name: "doc_path",
                 title: 'Document',
                 type: "text",
@@ -113,6 +167,7 @@
                     return '-'
                 },
             }, {
+                editButton: false,
                 type: "control",
             }];
 
@@ -122,7 +177,7 @@
                 .canInsert(false)
                 .canEdit(false)
                 .customEditRow(function(args) {
-                    window.location = route.edit.replace(':id', args.id);
+                    window.location = route.show.replace(':id', args.id);
                 })
                 .init("#maintenanceTable");
 

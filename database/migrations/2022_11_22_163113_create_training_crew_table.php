@@ -17,8 +17,8 @@ class CreateTrainingCrewTable extends Migration
             $table->bigInteger('training_id')->unsigned()->nullable();
             $table->integer('user_id')->unsigned()->nullable();
 
-            $table->foreign('training_id')->references('id')->on('training')->onDelete('set null');
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('set null');
+            $table->foreign('training_id')->references('id')->on('training')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

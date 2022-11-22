@@ -33,8 +33,12 @@ class MaintenanceRepository extends BaseRepository
             $query = $query->where('work_order', $request->work_order);
         }
 
-        if ($request->work_type) {
+        if ($request->work_type != null) {
             $query = $query->where('work_type', $request->work_type);
+        }
+
+        if ($request->status != null) {
+            $query = $query->where('status', $request->status);
         }
 
         if ($request->schedule_maintenance) {
@@ -51,6 +55,10 @@ class MaintenanceRepository extends BaseRepository
 
         if ($request->date_out) {
             $query = $this->jsGridDateFilter($query, $request, 'date_out');
+        }
+
+        if ($request->date_estimated) {
+            $query = $this->jsGridDateFilter($query, $request, 'date_estimated');
         }
 
         $query = $query->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);

@@ -1,4 +1,4 @@
-@extends('layouts.app_readiness')
+@extends('layouts.app_aircraft_status')
 
 @section('styles')
     {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
