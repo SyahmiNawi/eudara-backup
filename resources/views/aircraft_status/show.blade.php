@@ -23,7 +23,7 @@
             <div class="col-md-12">
                 <div class="card">
                     <div class="card-header card-header-primary">
-                        <h4 class="card-title">LANDING POINT</h4>
+                        <h4 class="card-title">AIRCRAFT STATUS</h4>
                     </div>
                     <div class="card-body">
                         <div class="row pr-5 mt-5 set-relative">
