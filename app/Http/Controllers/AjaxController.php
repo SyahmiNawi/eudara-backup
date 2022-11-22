@@ -19,6 +19,7 @@ use App\Models\Repository\LaporanUdaraRepository;
 use App\Models\Repository\KategoriPenggunaRepository;
 use App\Models\Repository\PenugasanPesawatRepository;
 use App\Models\Repository\PenugasanKategoriRepository;
+use App\Models\TaskingCrew;
 
 class AjaxController extends Controller
 {
@@ -227,6 +228,21 @@ class AjaxController extends Controller
             return $html;
         }
         return view('form.readiness', compact('pesawats', 'pegawais'));
+    }
+
+    public function addCrews(Request $request)
+    {
+        $pegawais = $this->user->getQuery()->get();
+
+        if ($request->id != 0) {
+            $tasking = TaskingCrew::where('tasking_id', $request->id)->get();
+            $html = '';
+            foreach ($tasking as $key => $data) {
+                $html .= (string)View::make('form.crew', compact('pegawais', 'data'));
+            }
+            return $html;
+        }
+        return view('form.crew', compact('pegawais'));
     }
 
     public function addDeparture(Request $request)

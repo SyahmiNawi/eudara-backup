@@ -18,18 +18,18 @@
                     <p>Aircrew Readiness</p>
                 </a>
             </li>
-            <!-- <li class="nav-item {{ request()->is('maintenance/technical_publication*') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('technical_publication.index') }}">
-                    <i class="material-icons">description</i>
-                    <p>Technical Publication</p>
+            <li class="nav-item {{ request()->is('aircrew/training*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('training.index') }}">
+                    <i class="material-icons">directions_run</i>
+                    <p>Training Scheduler</p>
                 </a>
             </li>
-            <li class="nav-item {{ request()->is('maintenance/technical_planning*') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('technical_planning.index') }}">
-                    <i class="material-icons">date_range</i>
-                    <p>Technical Planning</p>
+            <li class="nav-item {{ request()->is('aircrew/tasking*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('tasking.index') }}">
+                    <i class="material-icons">directions_walk</i>
+                    <p>Tasking Scheduler</p>
                 </a>
-            </li> -->
+            </li>
         </ul>
         <ul class="nav">
             <li class="nav-item">
