@@ -17,6 +17,7 @@ class LandingPoint extends Model
         'ketinggian',
         'saiz',
         'catatan',
+        'condition',
         'url_path',
         'created_by',
         'updated_by'

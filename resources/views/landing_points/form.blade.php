@@ -103,6 +103,27 @@
                                 </div>
                             </div>
                             <div class="row pr-5 mt-4 set-relative">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="condition" class="title">Condition</label>
+                                        <select id="condition" name="condition" class="form-control serialize-input">
+                                            <option value="0"
+                                                {{ isset($data->condition) ? ($data->condition == 0 ? 'selected="selected"' : '') : '' }}>
+                                                Good Condition
+                                            </option>
+                                            <option value="1"
+                                                {{ isset($data->condition) ? ($data->condition == 1 ? 'selected="selected"' : '') : '' }}>
+                                                Under Maintenance
+                                            </option>
+                                            <option value="2"
+                                                {{ isset($data->condition) ? ($data->condition == 2 ? 'selected="selected"' : '') : '' }}>
+                                                Bad Condition
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row pr-5 mt-4 set-relative">
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label class="title">Catatan</label>

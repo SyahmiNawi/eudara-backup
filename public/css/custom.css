@@ -45,6 +45,10 @@ select{
   cursor: pointer;
 }
 
+.overflow-auto {
+    overflow: auto;
+}
+
 .content-login {
   position: absolute;
   top: 0;

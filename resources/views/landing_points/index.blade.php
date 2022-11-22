@@ -7,6 +7,7 @@
         select.form-control:not([size]):not([multiple]) {
             height: 36px !important;
         }
+
     </style>
 @endsection
 
@@ -23,7 +24,7 @@
                         <a href="{{ route('landing.create') }}" class="btn btn-primary pull-right" id="add-new-user"> Tambah
                             Landing Point</a>
                         <br>
-                        <div id="landingTable"></div>
+                        <div class="overflow-auto" id="landingTable"></div>
                     </div>
                     <div class="negeri-data" data-negeri="{{ json_encode($negeris) }}"></div>
                 </div>
@@ -41,6 +42,7 @@
                 get: "{{ route('landing.index') }}",
                 post: "{{ route('landing.store') }}",
                 edit: "{{ route('landing.edit', ':id') }}",
+                show: "{{ route('landing.show', ':id') }}",
                 delete: "{{ route('landing.destroy', ':id') }}",
             };
 
@@ -67,7 +69,7 @@
                 type: "text",
             }, {
                 name: "daerah",
-                title: 'Negeri',
+                title: 'Daerah',
                 type: "text",
             }, {
                 name: "negeri_id",
@@ -88,6 +90,38 @@
                 name: "ketinggian",
                 title: 'Ketinggian',
                 type: "text",
+            },
+            {
+                name: "condition",
+                title: 'Condition',
+                type: "select",
+                items: [ {
+                        Name: "",
+                        Id: null
+                    },{
+                        Name: "Good Condition",
+                        Id: 0
+                    },
+                    {
+                        Name: "Under Maintenance",
+                        Id: 1
+                    },
+                    {
+                        Name: "Bad Condition",
+                        Id: 2
+                    }
+                ],
+                valueField: "Id",
+                textField: "Name",
+                itemTemplate: function(value, item) {
+                    if (value === 0) {
+                        return '<label class="label label-table label-success">Good Conditio</label>'
+                    } else if (value === 1) {
+                        return '<label class="label label-table label-warning">Under Maintenance</label>'
+                    } else if (value === 2) {
+                        return '<label class="label label-table label-danger">Bad Condition /label>'
+                    }
+                }
             }, {
                 name: "saiz",
                 title: 'Saiz',
@@ -107,7 +141,7 @@
                 .canInsert(false)
                 .canEdit(false)
                 .customEditRow(function(args) {
-                    window.location = route.edit.replace(':id', args.id);
+                    window.location = route.show.replace(':id', args.id);
                 })
                 .init("#landingTable");
         });

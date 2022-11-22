@@ -52,6 +52,10 @@ class LandingPointRepository extends BaseRepository
             $query = $query->where('ketinggian', "LIKE", "%$request->ketinggian%");
         }
 
+        if ($request->condition != null) {
+            $query = $query->where('condition', $request->condition);
+        }
+
         if ($request->saiz) {
             $query = $query->where('saiz', "LIKE", "%$request->saiz%");
         }

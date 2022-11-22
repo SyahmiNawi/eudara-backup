@@ -64,6 +64,7 @@ class LandingPointController extends Controller
         $landing->latitud = $request->latitud;
         $landing->longitud = $request->longitud;
         $landing->ketinggian = $request->ketinggian;
+        $landing->condition = $request->condition;
         $landing->saiz = $request->saiz;
         $landing->catatan = $request->catatan;
         if ($request->hasFile('landing_image')) {
@@ -91,8 +92,11 @@ class LandingPointController extends Controller
      * @param  \App\LandingPoint  $landingPoint
      * @return \Illuminate\Http\Response
      */
-    public function show(LandingPoint $landingPoint)
+    public function show(LandingPoint $landingPoint, $id)
     {
+        $data = $this->landing->getQuery()->where('id', $id)->with('negeri')->first();
+
+        return view('landing_points.show', compact('data'));
     }
 
     /**
@@ -124,6 +128,7 @@ class LandingPointController extends Controller
         $landing->negeri_id = $request->negeri_id;
         $landing->latitud = $request->latitud;
         $landing->longitud = $request->longitud;
+        $landing->condition = $request->condition;
         $landing->ketinggian = $request->ketinggian;
         $landing->saiz = $request->saiz;
         $landing->catatan = $request->catatan;
