@@ -46,8 +46,8 @@
                 title: 'Nama',
                 type: "text",
                 itemTemplate: function (value, item) {
-                    let jawatan = item.user.jawatans.kod ?? ''
-                    let user = item.user.nama ?? '-'
+                    let jawatan = item?.user?.jawatans?.kod ?? ''
+                    let user = item?.user?.nama ?? '-'
                     return jawatan + ' ' + user
                 },
             }, {
