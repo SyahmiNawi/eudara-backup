@@ -67,7 +67,7 @@
 <!--  Notifications Plugin    -->
 <script src="{{asset('js/plugins/bootstrap-notify.js')}}"></script>
 <!-- Control Center for Material Dashboard: parallax effects, scripts for the example pages etc -->
-<script src="{{asset('js/material-dashboard.js?v=2.1.0')}}"></script>
+{{-- <script src="{{asset('js/material-dashboard.js?v=2.1.0')}}"></script> --}}
 <!-- Material Dashboard DEMO methods, don't include it in your project! -->
 <script src="{{asset('js/plugins/bootstrap-datepicker.js')}}"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>

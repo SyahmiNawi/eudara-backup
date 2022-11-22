@@ -6,6 +6,8 @@ define('METHOD_PATCH', 'PATCH');
 define('METHOD_DELETE', 'DELETE');
 
 use App\Library\ApiRequest;
+use App\Models\CmsActivity;
+use Illuminate\Support\Str;
 
 if (!function_exists('push_notification')) {
     function push_notification($payload,  $channel = 'general')
@@ -28,22 +30,6 @@ if (!function_exists('api_request')) {
     }
 }
 
-if (!function_exists('cms_activity')) {
-    function cms_activity($subject, $origin, $detail = null)
-    {
-        $activity = [
-            'subject' => ucwords($subject),
-            'type' => 'cms',
-            'origin_call' => str_slug(strtolower($origin)),
-            'user_id' => $origin != 'scheduler' ? auth()->user()->id : null,
-            'origin_detail' => $detail,
-            'user_agent' => request()->userAgent(),
-            'ip_address' => request()->getClientIp()
-        ];
-
-        \App\Models\UserActivity::create($activity);
-    }
-}
 
 if (! function_exists('store_error')) {
     function store_error(\Exception $exception)
@@ -226,5 +212,62 @@ if (! function_exists('splitCamelCase')) {
             PREG_SPLIT_NO_EMPTY /*don't return empty elements*/
             | PREG_SPLIT_DELIM_CAPTURE /*don't strip anything from output array*/
         );
+    }
+}
+
+if (!function_exists('cms_activity')) {
+    function cms_activity($module = null, $action = null, $allowAjax = false): void
+    {
+        try {
+            $request = request()->all();
+
+            if (!$allowAjax) {
+                if (preg_match("/(ajax)/i", request()->url())) {
+                    return;
+                }
+            }
+
+            $module = $module ?? distinguishCMSType();
+
+            foreach ($request as $key => $value) {
+                if (preg_match("/(password)/i", $key)) {
+                    $request[$key] = str_repeat("*", strlen($value));
+                }
+            }
+
+
+            if (request()->getMethod() == 'DELETE' && !$action) {
+                $action = "Data Action : ".(request()->route('id'));
+            }
+
+            if (request()->getMethod() == 'PATCH' && !$action) {
+                $action = "Data Action : ".(request()->route('id'));
+            }
+
+
+            $body = $request;
+            if(str_contains(request()->url(), 'password')){
+               $body = null;
+            }
+
+            if ($module) {
+                $activity = [
+                    'fingerprint' => Str::random(120),
+                    'user_id' => auth()->user()->id ?? null,
+                    'cms_url' => request()->fullUrl(),
+                    'http_method' => request()->getMethod(),
+                    'ip_address' => request()->ip(),
+                    'user_agent' => request()->userAgent(),
+                    'cms_module' => $module ?? distinguishCMSType(),
+                    'action' => $action,
+                    'request_header' => json_encode(request()->headers->all()),
+                    'request_body' => json_encode($body)
+                ];
+
+                CmsActivity::create($activity);
+            }
+        } catch (Exception $exception) {
+            LogCentre::make()->error($exception);
+        }
     }
 }

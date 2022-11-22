@@ -21,7 +21,7 @@ class CmsActivity extends Model
 
     protected $appends = ['cms_module_studly'];
 
-    protected $with = ['user', 'views'];
+    protected $with = ['user'];
 
     public function getCmsModuleStudlyAttribute()
     {

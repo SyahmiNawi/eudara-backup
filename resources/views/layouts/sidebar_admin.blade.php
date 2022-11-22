@@ -103,6 +103,12 @@
                     </div>
                 </li>
             @endif
+            <li class="nav-item {{ request()->is('administration/activity_log') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('activity_log.index') }}">
+                    <i class="material-icons">folder</i>
+                    <p>Activity Log</p>
+                </a>
+            </li>
         </ul>
         <ul class="nav">
             <li class="nav-item">
