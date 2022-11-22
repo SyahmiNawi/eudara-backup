@@ -12,6 +12,7 @@ class AircraftStatus extends Model
         'pesawat_id',
         'status',
         'url_path',
+        'description',
         'created_by',
         'updated_by'
     ];

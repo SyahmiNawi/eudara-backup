@@ -30,19 +30,19 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="title">Nama Landing Point</label>
-                                    "{{ $data->nama_lp ?? '' }}
+                                    <br>{{ $data->nama_lp ?? '' }}
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="title">Daerah</label>
-                                    {{ $data->daerah ?? '' }}
+                                    <br>{{ $data->daerah ?? '' }}
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="negeri_id" class="title">Negeri</label>
-                                    {{ $data->negeri->negeri ?? '-' }}
+                                    <br>{{ $data->negeri->negeri ?? '-' }}
                                 </div>
                             </div>
                         </div>
@@ -51,32 +51,32 @@
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="title">Latitud</label>
-                                    {{ $data->latitud ?? '' }}
+                                    <br>{{ $data->latitud ?? '' }}
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="title">Longitud</label>
-                                    {{ $data->longitud ?? '' }}
+                                    <br>{{ $data->longitud ?? '' }}
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="title">Ketinggian</label>
-                                    {{ $data->ketinggian ?? '' }}
+                                    <br>{{ $data->ketinggian ?? '' }}
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="title">Saiz</label>
-                                    {{ $data->saiz ?? '' }}
+                                    <br>{{ $data->saiz ?? '' }}
                                 </div>
                             </div>
                         </div>
                         <div class="row pr-5 mt-4 set-relative">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="condition" class="title">Condition</label>
+                                    <label for="condition" class="title">Condition</label><br>
                                     {{ isset($data->condition) ? ($data->condition == 0 ? 'Good Condition' : '') : '' }}
                                     {{ isset($data->condition) ? ($data->condition == 1 ? 'Under Maintenance' : '') : '' }}
                                     {{ isset($data->condition) ? ($data->condition == 2 ? 'Bad Condition' : '') : '' }}
@@ -87,7 +87,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="title">Catatan</label>
-                                    {{ $data->catatan }}
+                                    <br>{{ $data->catatan }}
                                 </div>
                             </div>
                             <br>

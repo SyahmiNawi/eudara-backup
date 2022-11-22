@@ -77,10 +77,22 @@
                                 </div>
                             </div>
                             <div class="row pr-5 mt-4 set-relative">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="title" for="description">Description</label>
+                                        {!! Form::textarea('description', null, [
+                                            'class' => 'form-control serialize-input',
+                                            'rows' => 3,
+                                            'id' => 'description',
+                                        ]) !!}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row pr-5 mt-4 set-relative">
                                 <div class="col-sm-12 col-md-6">
                                     <div class="form-group label-floating">
                                         <input type="file" name="status_image" id="fileUpload" class="hide">
-                                        <label class="control-label">Gambar</label>
+                                        <label class="control-label">Gambar Kerosakan</label>
                                         <label for="fileUpload">
                                             <img class="image-placeholder"
                                                 src="{{ isset($data) ? ($data->url_path != '' && $data->url_path != null ? $data->url_path : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"

@@ -131,6 +131,7 @@
                 title: 'Catatan',
                 type: "text",
             }, {
+                editButton: false,
                 type: "control",
 
             }];

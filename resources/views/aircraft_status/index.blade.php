@@ -42,6 +42,7 @@
                 get: "{{ route('aircraft_status.index') }}",
                 post: "{{ route('aircraft_status.store') }}",
                 edit: "{{ route('aircraft_status.edit', ':id') }}",
+                show: "{{ route('aircraft_status.show', ':id') }}",
                 delete: "{{ route('aircraft_status.destroy', ':id') }}",
             };
 
@@ -61,7 +62,7 @@
                 textField: "Name",
             }, {
                 name: "url_path",
-                title: 'Thumbnail',
+                title: 'Gambar Kerosakan',
                 type: "text",
                 filtering: false,
                 itemTemplate: function(value, item) {
@@ -104,6 +105,11 @@
                     }
                 }
             }, {
+                name: "description",
+                title: 'Description',
+                type: "text",
+            },{
+                editButton: false,
                 type: "control",
 
             }];
@@ -114,7 +120,7 @@
                 .canInsert(false)
                 .canEdit(false)
                 .customEditRow(function(args) {
-                    window.location = route.edit.replace(':id', args.id);
+                    window.location = route.show.replace(':id', args.id);
                 })
                 .init("#pesawatTable");
         });

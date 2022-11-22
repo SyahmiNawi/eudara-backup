@@ -99,6 +99,7 @@
                 title: 'Remarks',
                 type: "text",
             },{
+                editButton: false,
                 type: "control",
 
             }];

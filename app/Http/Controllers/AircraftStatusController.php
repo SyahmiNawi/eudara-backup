@@ -58,6 +58,7 @@ class AircraftStatusController extends Controller
         $status = new AircraftStatus();
         $status->pesawat_id = $request->pesawat_id;
         $status->status = $request->status;
+        $status->description = $request->description;
         if ($request->hasFile('status_image')) {
             $file = $request->file('status_image');
 
@@ -85,7 +86,9 @@ class AircraftStatusController extends Controller
      */
     public function show(Request $request, $id)
     {
-        //
+        $data = $this->status->getQuery()->where('id', $id)->with('pesawat')->first();
+
+        return view('aircraft_status.show', compact('data'));
     }
 
     /**
@@ -114,6 +117,7 @@ class AircraftStatusController extends Controller
         $status = $this->status->getQuery()->where('id', $id)->first();
         $status->pesawat_id = $request->pesawat_id;
         $status->status = $request->status;
+        $status->description = $request->description;
         if ($request->hasFile('status_image')) {
             $file = $request->file('status_image');
 
