@@ -46,7 +46,9 @@
                 title: 'Nama',
                 type: "text",
                 itemTemplate: function (value, item) {
-                    return item.user.jawatans.kod + ' ' + item.user.nama
+                    let jawatan = item.user.jawatans.kod ?? ''
+                    let user = item.user.nama ?? '-'
+                    return jawatan + ' ' + user
                 },
             }, {
                 name: "cms_module",
