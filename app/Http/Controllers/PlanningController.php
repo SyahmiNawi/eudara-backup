@@ -10,21 +10,37 @@ use App\Models\Repository\PlanningRepository;
 class PlanningController extends Controller
 {
     protected $planning;
+    protected $pesawat;
 
     public function __construct(
-        PlanningRepository $planning
+        PlanningRepository $planning,
+        PesawatRepository $pesawat
     ) {
         $this->planning = $planning;
+        $this->pesawat = $pesawat;
     }
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function pesawat(Request $request, $id)
     {
+        $request->request->add(['pesawat_id' => $id]);
+
         if ($request->wantsJson()) {
             return $this->planning->jsGrid($request);
+        }
+
+        $pesawat = $this->pesawat->find($id);
+        return view('planning.pesawat', compact('id', 'pesawat'));
+    }
+
+    public function index(Request $request)
+    {
+
+        if ($request->wantsJson()) {
+            return $this->pesawat->jsGrid($request);
         }
 
 
@@ -38,7 +54,8 @@ class PlanningController extends Controller
      */
     public function create()
     {
-        return view('planning.form');
+        $pesawats = $this->pesawat->getJsGridCategory();
+        return view('planning.form', compact('pesawats'));
     }
 
     /**
@@ -71,6 +88,8 @@ class PlanningController extends Controller
      */
     public function show(Request $request, $id)
     {
+        $data = $this->planning->getQuery()->with('pesawat')->whereId($id)->first();
+        return view('planning.show', compact('data'));
         //
     }
 

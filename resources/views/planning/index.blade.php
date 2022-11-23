@@ -18,14 +18,9 @@
                 <div class="card">
                     <div class="card-header card-header-info">
                         <h4 class="card-title">Technical Record</h4>
-                        <p class="card-category">Technical Record Sistem</p>
+                        <p class="card-category">List of Aircraft</p>
                     </div>
                     <div class="card-body">
-                        <a href="{{ route('technical_record.create') }}" class="btn btn-primary pull-right"
-                            id="add-new-user">
-                            Tambah
-                            Technical Record</a>
-                        <br>
                         <div id="publicationTable"></div>
                     </div>
                 </div>
@@ -43,9 +38,7 @@
         $().ready(function() {
             let route = {
                 get: "{{ route('technical_record.index') }}",
-                post: "{{ route('technical_record.store') }}",
-                edit: "{{ route('technical_record.edit', ':id') }}",
-                delete: "{{ route('technical_record.destroy', ':id') }}",
+                pesawat: "{{ route('technical_record.pesawat', ':id') }}",
             };
 
             let field = [{
@@ -55,28 +48,14 @@
                 width: '5%',
                 filtering: false,
             }, {
-                name: "name",
-                title: 'Document Name',
+                name: "nama_pesawat",
+                title: 'Aircraft',
                 type: "text",
-            }, {
-                name: "description",
-                title: 'Description',
+            },
+            {
+                name: "isy_panggilan",
+                title: 'Call Sign',
                 type: "text",
-            }, {
-                name: "doc_path",
-                title: 'Document',
-                type: "text",
-                filtering: false,
-                sorting: false,
-                itemTemplate: function(value, item) {
-                    if (value) {
-                        return '<a href="' + item.file_path + '" target="_blank">' + value + '</a>'
-                    }
-                    return '-'
-                },
-            }, {
-                type: "control",
-
             }];
 
             new CGrid()
@@ -85,7 +64,7 @@
                 .canInsert(false)
                 .canEdit(false)
                 .customEditRow(function(args) {
-                    window.location = route.edit.replace(':id', args.id);
+                    window.location = route.pesawat.replace(':id', args.id);
                 })
                 .init("#publicationTable");
         });

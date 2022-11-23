@@ -9,6 +9,7 @@ class Planning extends Model
     protected $table = 'maintenance_planning';
 
     protected $fillable = [
+        'pesawat_id',
         'name',
         'description',
         'doc_path',
@@ -19,6 +20,11 @@ class Planning extends Model
     protected $appends = [
         'file_path'
     ];
+
+    public function pesawat()
+    {
+        return $this->belongsTo(Pesawat::class, 'pesawat_id');
+    }
 
     public function created_by()
     {

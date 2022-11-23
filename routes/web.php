@@ -42,7 +42,17 @@ Route::middleware('log')->group(function () {
         Route::prefix('maintenance')->group(function () {
             Route::resource('aircraft_maintenance', 'MaintenanceController');
             Route::resource('technical_publication', 'PublicationController');
-            Route::resource('technical_record', 'PlanningController');
+            // Route::resource('technical_record', 'PlanningController');
+
+            Route::get('technical_record', 'PlanningController@index')->name('technical_record.index');
+            Route::get('technical_record/pesawat/{id}', 'PlanningController@pesawat')->name('technical_record.pesawat');
+            Route::get('technical_record/create', 'PlanningController@create')->name('technical_record.create');
+            Route::post('technical_record', 'PlanningController@store')->name('technical_record.store');
+            Route::get('technical_record/{id}', 'PlanningController@show')->name('technical_record.show');
+            Route::get('technical_record/{id}/edit', 'PlanningController@edit')->name('technical_record.edit');
+            Route::patch('technical_record/{id}', 'PlanningController@update')->name('technical_record.update');
+            Route::delete('technical_record/{id}', 'PlanningController@destroy')->name('technical_record.destroy');
+
         });
 
         Route::prefix('aircraft')->group(function () {

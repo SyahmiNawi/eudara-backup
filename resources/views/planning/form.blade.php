@@ -43,7 +43,19 @@
                     <form>
                         <div class="card-body">
                             <div class="row pr-5 mt-5 set-relative">
-
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="pesawat_id" class="title">Aircraft<span class="red">*</span></label>
+                                        <select id="pesawat_id" name="pesawat_id" class="form-control serialize-input">
+                                            @foreach ($pesawats as $pesawat)
+                                                <option value="{{ $pesawat['Id'] }}"
+                                                    {{ isset($data->pesawat_id) ? ($data->pesawat_id == $pesawat['Id'] ? 'selected="selected"' : '') : '' }}>
+                                                    {{ $pesawat['Name'] }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="name" class="title">Document Name</label>
@@ -51,7 +63,9 @@
                                             value="{{ $data->name ?? '' }}">
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                            </div>
+                            <div class="row pr-5 mt-5 set-relative">
+                                <div class="col-md-12">
                                     <div class="form-group">
                                         <label for="description" class="title">Description</label>
                                         <input type="text" id="description" class="form-control" name="description"

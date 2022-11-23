@@ -22,6 +22,10 @@ class PlanningRepository extends BaseRepository
     {
         $query = $this->getQuery();
 
+        if ($request->pesawat_id) {
+            $query = $query->where('pesawat_id',$request->pesawat_id);
+        }
+
         if ($request->name) {
             $query = $query->where('name', "LIKE", "%$request->name%");
         }
