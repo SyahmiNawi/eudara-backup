@@ -29,34 +29,89 @@ Route::middleware('log')->group(function () {
         Route::patch('profil/password', 'ProfilController@updatePassword')->name('profile.password.update');
 
         Route::prefix('landing_points')->group(function () {
-            Route::resource('landing', 'LandingPointController');
+            // Route::resource('landing', 'LandingPointController');
+            Route::get('landing', 'LandingPointController@index')->name('landing.index')->middleware(['permission:display_landing']);
+            Route::get('landing/create', 'LandingPointController@create')->name('landing.create')->middleware(['permission:create_landing']);
+            Route::post('landing', 'LandingPointController@store')->name('landing.store')->middleware(['permission:create_landing']);
+            Route::get('landing/{id}', 'LandingPointController@show')->name('landing.show')->middleware(['permission:display_landing']);
+            Route::get('landing/{id}/edit', 'LandingPointController@edit')->name('landing.edit')->middleware(['permission:update_landing']);
+            Route::patch('landing/{id}', 'LandingPointController@update')->name('landing.update')->middleware(['permission:update_landing']);
+            Route::delete('landing/{id}', 'LandingPointController@destroy')->name('landing.destroy')->middleware(['permission:delete_landing']);
         });
 
         Route::prefix('aircrew')->group(function () {
-            Route::resource('aircrew_readiness', 'ReadinessController');
-            Route::resource('tasking', 'TaskingController');
-            Route::resource('training', 'TrainingController');
+            // Route::resource('aircrew_readiness', 'ReadinessController');
+            // Route::resource('tasking', 'TaskingController');
+            // Route::resource('training', 'TrainingController');
+
+            Route::get('aircrew_readiness', 'ReadinessController@index')->name('aircrew_readiness.index')->middleware(['permission:display_readiness']);
+            Route::get('aircrew_readiness/create', 'ReadinessController@create')->name('aircrew_readiness.create')->middleware(['permission:create_readiness']);
+            Route::post('aircrew_readiness', 'ReadinessController@store')->name('aircrew_readiness.store')->middleware(['permission:create_readiness']);
+            Route::get('aircrew_readiness/{id}', 'ReadinessController@show')->name('aircrew_readiness.show')->middleware(['permission:display_readiness']);
+            Route::get('aircrew_readiness/{id}/edit', 'ReadinessController@edit')->name('aircrew_readiness.edit')->middleware(['permission:update_readiness']);
+            Route::patch('aircrew_readiness/{id}', 'ReadinessController@update')->name('aircrew_readiness.update')->middleware(['permission:update_readiness']);
+            Route::delete('aircrew_readiness/{id}', 'ReadinessController@destroy')->name('aircrew_readiness.destroy')->middleware(['permission:delete_readiness']);
+
+            Route::get('tasking', 'TaskingController@index')->name('tasking.index')->middleware(['permission:display_tasking']);
+            Route::get('tasking/create', 'TaskingController@create')->name('tasking.create')->middleware(['permission:create_tasking']);
+            Route::post('tasking', 'TaskingController@store')->name('tasking.store')->middleware(['permission:create_tasking']);
+            Route::get('tasking/{id}', 'TaskingController@show')->name('tasking.show')->middleware(['permission:display_tasking']);
+            Route::get('tasking/{id}/edit', 'TaskingController@edit')->name('tasking.edit')->middleware(['permission:update_tasking']);
+            Route::patch('tasking/{id}', 'TaskingController@update')->name('tasking.update')->middleware(['permission:update_tasking']);
+            Route::delete('tasking/{id}', 'TaskingController@destroy')->name('tasking.destroy')->middleware(['permission:delete_tasking']);
+
+            Route::get('training', 'TrainingController@index')->name('training.index')->middleware(['permission:display_training']);
+            Route::get('training/create', 'TrainingController@create')->name('training.create')->middleware(['permission:create_training']);
+            Route::post('training', 'TrainingController@store')->name('training.store')->middleware(['permission:create_training']);
+            Route::get('training/{id}', 'TrainingController@show')->name('training.show')->middleware(['permission:display_training']);
+            Route::get('training/{id}/edit', 'TrainingController@edit')->name('training.edit')->middleware(['permission:update_training']);
+            Route::patch('training/{id}', 'TrainingController@update')->name('training.update')->middleware(['permission:update_training']);
+            Route::delete('training/{id}', 'TrainingController@destroy')->name('training.destroy')->middleware(['permission:delete_training']);
+
             Route::get('aircrew_readiness/history/{id}', 'ReadinessController@history')->name('aircrew_readiness.history');
         });
 
         Route::prefix('maintenance')->group(function () {
-            Route::resource('aircraft_maintenance', 'MaintenanceController');
-            Route::resource('technical_publication', 'PublicationController');
+            // Route::resource('aircraft_maintenance', 'MaintenanceController');
+            // Route::resource('technical_publication', 'PublicationController');
             // Route::resource('technical_record', 'PlanningController');
 
-            Route::get('technical_record', 'PlanningController@index')->name('technical_record.index');
-            Route::get('technical_record/pesawat/{id}', 'PlanningController@pesawat')->name('technical_record.pesawat');
-            Route::get('technical_record/create', 'PlanningController@create')->name('technical_record.create');
-            Route::post('technical_record', 'PlanningController@store')->name('technical_record.store');
-            Route::get('technical_record/{id}', 'PlanningController@show')->name('technical_record.show');
-            Route::get('technical_record/{id}/edit', 'PlanningController@edit')->name('technical_record.edit');
-            Route::patch('technical_record/{id}', 'PlanningController@update')->name('technical_record.update');
-            Route::delete('technical_record/{id}', 'PlanningController@destroy')->name('technical_record.destroy');
+            Route::get('aircraft_maintenance', 'MaintenanceController@index')->name('aircraft_maintenance.index')->middleware(['permission:display_maintenance']);
+            Route::get('aircraft_maintenance/create', 'MaintenanceController@create')->name('aircraft_maintenance.create')->middleware(['permission:create_maintenance']);
+            Route::post('aircraft_maintenance', 'MaintenanceController@store')->name('aircraft_maintenance.store')->middleware(['permission:create_maintenance']);
+            Route::get('aircraft_maintenance/{id}', 'MaintenanceController@show')->name('aircraft_maintenance.show')->middleware(['permission:display_maintenance']);
+            Route::get('aircraft_maintenance/{id}/edit', 'MaintenanceController@edit')->name('aircraft_maintenance.edit')->middleware(['permission:update_maintenance']);
+            Route::patch('aircraft_maintenance/{id}', 'MaintenanceController@update')->name('aircraft_maintenance.update')->middleware(['permission:update_maintenance']);
+            Route::delete('aircraft_maintenance/{id}', 'MaintenanceController@destroy')->name('aircraft_maintenance.destroy')->middleware(['permission:delete_maintenance']);
+
+            Route::get('technical_publication', 'PublicationController@index')->name('technical_publication.index')->middleware(['permission:display_publication']);
+            Route::get('technical_publication/create', 'PublicationController@create')->name('technical_publication.create')->middleware(['permission:create_publication']);
+            Route::post('technical_publication', 'PublicationController@store')->name('technical_publication.store')->middleware(['permission:create_publication']);
+            Route::get('technical_publication/{id}', 'PublicationController@show')->name('technical_publication.show')->middleware(['permission:display_publication']);
+            Route::get('technical_publication/{id}/edit', 'PublicationController@edit')->name('technical_publication.edit')->middleware(['permission:update_publication']);
+            Route::patch('technical_publication/{id}', 'PublicationController@update')->name('technical_publication.update')->middleware(['permission:update_publication']);
+            Route::delete('technical_publication/{id}', 'PublicationController@destroy')->name('technical_publication.destroy')->middleware(['permission:delete_publication']);
+
+            Route::get('technical_record', 'PlanningController@index')->name('technical_record.index')->middleware(['permission:create_record']);
+            Route::get('technical_record/pesawat/{id}', 'PlanningController@pesawat')->name('technical_record.pesawat')->middleware(['permission:create_record']);
+            Route::get('technical_record/create', 'PlanningController@create')->name('technical_record.create')->middleware(['permission:create_record']);
+            Route::post('technical_record', 'PlanningController@store')->name('technical_record.store')->middleware(['permission:create_record']);
+            Route::get('technical_record/{id}', 'PlanningController@show')->name('technical_record.show')->middleware(['permission:create_record']);
+            Route::get('technical_record/{id}/edit', 'PlanningController@edit')->name('technical_record.edit')->middleware(['permission:update_record']);
+            Route::patch('technical_record/{id}', 'PlanningController@update')->name('technical_record.update')->middleware(['permission:update_record']);
+            Route::delete('technical_record/{id}', 'PlanningController@destroy')->name('technical_record.destroy')->middleware(['permission:delete_record']);
 
         });
 
         Route::prefix('aircraft')->group(function () {
-            Route::resource('aircraft_status', 'AircraftStatusController');
+            // Route::resource('aircraft_status', 'AircraftStatusController');
+            Route::get('aircraft_status', 'AircraftStatusController@index')->name('aircraft_status.index')->middleware(['permission:display_aircraft_status']);
+            Route::get('aircraft_status/create', 'AircraftStatusController@create')->name('aircraft_status.create')->middleware(['permission:create_aircraft_status']);
+            Route::post('aircraft_status', 'AircraftStatusController@store')->name('aircraft_status.store')->middleware(['permission:create_aircraft_status']);
+            Route::get('aircraft_status/{id}', 'AircraftStatusController@show')->name('aircraft_status.show')->middleware(['permission:display_aircraft_status']);
+            Route::get('aircraft_status/{id}/edit', 'AircraftStatusController@edit')->name('aircraft_status.edit')->middleware(['permission:update_aircraft_status']);
+            Route::patch('aircraft_status/{id}', 'AircraftStatusController@update')->name('aircraft_status.update')->middleware(['permission:update_aircraft_status']);
+            Route::delete('aircraft_status/{id}', 'AircraftStatusController@destroy')->name('aircraft_status.destroy')->middleware(['permission:delete_aircraft_status']);
         });
 
         Route::prefix('administration')->group(function () {
