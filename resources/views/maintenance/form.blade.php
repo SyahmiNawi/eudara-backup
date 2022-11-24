@@ -112,28 +112,8 @@
                                 </div>
                             </div>
                             <label for="status" class="title mt-5 schedule">Schedule Maintenance</label>
-                            <div class="row pr-5 set-relative schedule">
-                                @php
-                                    if(isset($data)){
-                                        $list = [];
-                                        foreach ($data->schedule as $key => $value) {
-                                            array_push($list, $value->scheduler_maintenance_id);
-                                        }
-                                    }
-                                @endphp
-                                @foreach ($schedulers as $dt)
-                                <div class="col-md-3">
-                                    <div class="form-check">
-                                        <label class="form-check-label">
-                                            <input class="form-check-input" type="checkbox" value="{{ $dt['Id'] }}" name="schedule[]" {{ isset($data) ? in_array($dt['Id'] , (array)$list) ? 'checked' : '' : '' }}>
-                                            {{ $dt['Name'] }}
-                                            <span class="form-check-sign">
-                                                <span class="check"></span>
-                                            </span>
-                                        </label>
-                                    </div>
-                                </div>
-                                @endforeach
+                            <div class="row pr-5 set-relative schedule" id="scheduler_container">
+
                             </div>
                             <div class="row pr-5 mt-5 set-relative">
                                 <div class="col-md-12">
@@ -213,6 +193,7 @@
     <script>
         let route = {
             addPart: "{{ route('ajax.app.part_add') }}",
+            scheduler: "{{ route('ajax.app.scheduler') }}"
         };
 
         let id = {{ $data->id ?? 0 }};
@@ -224,8 +205,10 @@
 
             if (id != 0) {
                 addPart(id);
+                scheduler($('#pesawat_id').val());
             } else {
                 addPart(0);
+                scheduler(0);
             }
 
             $('#date_in').bootstrapMaterialDatePicker({
@@ -257,6 +240,14 @@
             }
         });
 
+        $('#pesawat_id').on('change', function() {
+            if(this.value == ''){
+                scheduler(0)
+            } else {
+                scheduler(this.value)
+            }
+        });
+
         function validate(file) {
             var ext = file.split(".");
             ext = ext[ext.length - 1].toLowerCase();
@@ -279,6 +270,15 @@
             axios.get(route.addPart + '?id=' + id)
                 .then(function(response) {
                     $('#part_section').append(response.data);
+                });
+        }
+
+        function scheduler(pesawat_id) {
+            $('#scheduler_container').html('')
+            let hmtl = ''
+            axios.get(route.scheduler + '?id=' + id + '&pesawat_id=' + pesawat_id)
+                .then(function(response) {
+                    $('#scheduler_container').append(response.data);
                 });
         }
     </script>

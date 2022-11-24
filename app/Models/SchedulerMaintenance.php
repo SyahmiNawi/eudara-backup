@@ -10,5 +10,11 @@ class SchedulerMaintenance extends Model
 
     protected $fillable = [
         'name',
+        'pesawat_id'
     ];
+
+    public function pesawat()
+    {
+        return $this->belongsTo(Pesawat::class, 'pesawat_id');
+    }
 }

@@ -2,15 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Repository\SchedulerMaintenanceRepository;
 use Illuminate\Http\Request;
+use App\Models\Repository\PesawatRepository;
+use App\Models\Repository\SchedulerMaintenanceRepository;
 
 class SchedulerMaintenanceController extends Controller
 {
 	protected $scheduler;
+    protected $pesawat;
 
-    public function __construct(SchedulerMaintenanceRepository $scheduler){
+    public function __construct(
+        SchedulerMaintenanceRepository $scheduler,
+        PesawatRepository $pesawat
+        ){
         $this->scheduler = $scheduler;
+        $this->pesawat = $pesawat;
     }
     /**
      * Display a listing of the resource.
@@ -23,7 +29,9 @@ class SchedulerMaintenanceController extends Controller
             return $this->scheduler->jsGrid($request);
         }
 
-        return view('settings.scheduler');
+        $pesawats = $this->pesawat->getJsGridCategory();
+
+        return view('settings.scheduler', compact('pesawats'));
     }
 
     /**

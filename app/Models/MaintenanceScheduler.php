@@ -12,11 +12,13 @@ class MaintenanceScheduler extends Model
 
     protected $fillable = [
     	'maintenance_id',
-    	'scheduler_maintenance_id'
+    	'scheduler_maintenance_id',
     ];
 
     function maintenance()
     {
     	return $this->belongsTo(SchedulerMaintenance::class, 'scheduler_maintenance_id');
     }
+
+
 }

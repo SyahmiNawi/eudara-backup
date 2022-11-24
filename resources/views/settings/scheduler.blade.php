@@ -22,6 +22,7 @@
                     <div class="card-body">
                         <div id="schedulerTable"></div>
                     </div>
+                    <div class="pesawat-data" data-pesawat="{{ json_encode($pesawats) }}"></div>
                 </div>
             </div>
         </div>
@@ -45,6 +46,13 @@
                 title: 'Name',
                 type: "text",
             }, {
+                name: "pesawat_id",
+                title: 'Aircraft',
+                type: "select",
+                items: $('.pesawat-data').data('pesawat'),
+                valueField: "Id",
+                textField: "Name",
+            },{
                 type: "control",
             }];
 

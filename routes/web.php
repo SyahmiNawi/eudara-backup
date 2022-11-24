@@ -273,6 +273,7 @@ Route::middleware('log')->group(function () {
                 Route::get('permission', 'AjaxController@getPermissionList')->name('ajax.app.permission');
                 Route::get('permission/{id}', 'AjaxController@getCurrentPermissionList')->name('ajax.app.cpermission');
                 Route::get('supervisor', 'AjaxController@getSupervisorList')->name('ajax.app.supervisor');
+                Route::get('scheduler', 'AjaxController@getschedulerList')->name('ajax.app.scheduler');
                 Route::get('getChart/{id}', 'AjaxController@getChart')->name('ajax.app.chart');
                 Route::get('getChartFull', 'AjaxController@getChartFull')->name('ajax.app.chartFull');
                 Route::get('cron', 'AjaxController@convertCronToString')->name('ajax.app.convert.cron');

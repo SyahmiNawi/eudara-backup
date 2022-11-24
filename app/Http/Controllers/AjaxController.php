@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Maintenance;
 use Carbon\Carbon;
+use App\Models\TaskingCrew;
 use Illuminate\Http\Request;
 use App\Models\ReadinessAircraft;
 use Illuminate\Support\Facades\DB;
@@ -19,7 +21,7 @@ use App\Models\Repository\LaporanUdaraRepository;
 use App\Models\Repository\KategoriPenggunaRepository;
 use App\Models\Repository\PenugasanPesawatRepository;
 use App\Models\Repository\PenugasanKategoriRepository;
-use App\Models\TaskingCrew;
+use App\Models\Repository\SchedulerMaintenanceRepository;
 
 class AjaxController extends Controller
 {
@@ -34,6 +36,7 @@ class AjaxController extends Controller
     protected $maklumbalas;
     protected $darat;
     protected $maintenance;
+    protected $scheduler;
 
     public function __construct(
         RoleRepository $role,
@@ -47,7 +50,8 @@ class AjaxController extends Controller
         BriefRepository $mission_brief,
         LaporanDaratRepository $darat,
         LaporanUdaraRepository $udara,
-        MaintenanceRepository $maintenance
+        MaintenanceRepository $maintenance,
+        SchedulerMaintenanceRepository $scheduler
     ) {
         $this->role = $role;
         $this->user = $user;
@@ -61,6 +65,7 @@ class AjaxController extends Controller
         $this->penugasan_kategori = $penugasan_kategori;
         $this->penugasan_pesawat = $penugasan_pesawat;
         $this->maintenance = $maintenance;
+        $this->scheduler = $scheduler;
     }
 
     public function getRoleList()
@@ -230,6 +235,22 @@ class AjaxController extends Controller
         return view('form.readiness', compact('pesawats', 'pegawais'));
     }
 
+    public function getschedulerList(Request $request)
+    {
+        $schedulers = $this->scheduler->getQuery()->where('pesawat_id', $request->pesawat_id)->get();
+
+        if ($request->id != 0) {
+            $data = $this->maintenance->getQuery()->with('schedule')->whereId($request->id)->first();
+            // $data = Maintenance::where('id', $request->id)->with('schedule.maintenance')->first();
+            $html = '';
+            $html .= (string)View::make('form.scheduler', compact('schedulers', 'data'));
+            return $html;
+        }
+        return view('form.scheduler', compact('schedulers'));
+
+    }
+
+
     public function addCrews(Request $request)
     {
         $pegawais = $this->user->getQuery()->get();
@@ -373,6 +394,7 @@ class AjaxController extends Controller
     {
         return $this->role->all();
     }
+
 
     public function getChart(Request $request)
     {
