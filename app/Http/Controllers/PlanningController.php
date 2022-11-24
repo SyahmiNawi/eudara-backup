@@ -6,18 +6,22 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Repository\PesawatRepository;
 use App\Models\Repository\PlanningRepository;
+use App\Models\Repository\MaintenanceRepository;
 
 class PlanningController extends Controller
 {
     protected $planning;
     protected $pesawat;
+    protected $maintenance;
 
     public function __construct(
         PlanningRepository $planning,
-        PesawatRepository $pesawat
+        PesawatRepository $pesawat,
+        MaintenanceRepository $maintenance
     ) {
         $this->planning = $planning;
         $this->pesawat = $pesawat;
+        $this->maintenance = $maintenance;
     }
     /**
      * Display a listing of the resource.
@@ -29,7 +33,7 @@ class PlanningController extends Controller
         $request->request->add(['pesawat_id' => $id]);
 
         if ($request->wantsJson()) {
-            return $this->planning->jsGrid($request);
+            return $this->maintenance->jsGrid($request);
         }
 
         $pesawat = $this->pesawat->find($id);
@@ -88,7 +92,7 @@ class PlanningController extends Controller
      */
     public function show(Request $request, $id)
     {
-        $data = $this->planning->getQuery()->with('pesawat')->whereId($id)->first();
+        $data = $this->maintenance->getQuery()->with('pesawat')->whereId($id)->first();
         return view('planning.show', compact('data'));
         //
     }

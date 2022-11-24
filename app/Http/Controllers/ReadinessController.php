@@ -44,12 +44,24 @@ class ReadinessController extends Controller
     public function index(Request $request)
     {
         if ($request->wantsJson()) {
-            return $this->readiness->jsGrid($request);
+            return $this->pengkalan->jsGrid($request);
         }
 
         $pengkalans = $this->pengkalan->getJsGridCategory();
 
         return view('readiness.index', compact('pengkalans'));
+    }
+
+    public function pengkalan(Request $request, $id)
+    {
+        $request->request->add(['pengkalan_id' => $id]);
+        if ($request->wantsJson()) {
+            return $this->readiness->jsGrid($request);
+        }
+
+        $pengkalan = $this->pengkalan->find($id);
+
+        return view('readiness.pengkalan', compact('pengkalan', 'id'));
     }
 
     /**

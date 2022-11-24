@@ -18,14 +18,9 @@
                 <div class="card">
                     <div class="card-header card-header-info">
                         <h4 class="card-title">Aircrew Readiness</h4>
-                        <p class="card-category">Aircrew Readiness Sistem</p>
+                        <p class="card-category">List of Base</p>
                     </div>
                     <div class="card-body">
-                        <a href="{{ route('aircrew_readiness.create') }}" class="btn btn-primary pull-right"
-                            id="add-new-user">
-                            Tambah
-                            Aircrew Readiness</a>
-                        <br>
                         <div id="publicationTable"></div>
                     </div>
                     <div class="pengkalan-data" data-pengkalan="{{ json_encode($pengkalans) }}"></div>
@@ -44,40 +39,16 @@
         $().ready(function() {
             let route = {
                 get: "{{ route('aircrew_readiness.index') }}",
-                show: "{{ route('aircrew_readiness.show', ':id') }}",
-                post: "{{ route('aircrew_readiness.store') }}",
-                edit: "{{ route('aircrew_readiness.edit', ':id') }}",
-                delete: "{{ route('aircrew_readiness.destroy', ':id') }}",
+                pengkalan: "{{ route('aircrew_readiness.pengkalan', ':id') }}",
             };
 
             let field = [{
-                name: "indexing",
-                title: '#',
-                type: 'number',
-                width: '5%',
-                filtering: false,
-            }, {
-                name: "date",
-                title: 'Date',
-                type: "date",
-            },{
-                name: "pengkalan_id",
+                name: "id",
                 title: 'Pengkalan',
                 type: "select",
                 items: $('.pengkalan-data').data('pengkalan'),
                 valueField: "Id",
                 textField: "Name",
-            }, {
-                name: "kesiapsiagaan",
-                title: 'Kesiapsiagaan',
-                type: "text",
-            }, {
-                name: "catatan",
-                title: 'Catatan / Informasi / Notam',
-                type: "text",
-            }, {
-                type: "control",
-                editButton: false
             }];
 
             new CGrid()
@@ -86,7 +57,7 @@
                 .canInsert(false)
                 .canEdit(false)
                 .customEditRow(function(args) {
-                    window.location = route.show.replace(':id', args.id);
+                    window.location = route.pengkalan.replace(':id', args.id);
                 })
                 .init("#publicationTable");
         });

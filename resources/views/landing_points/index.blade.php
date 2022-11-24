@@ -119,7 +119,7 @@
                     } else if (value === 1) {
                         return '<label class="label label-table label-warning">Under Maintenance</label>'
                     } else if (value === 2) {
-                        return '<label class="label label-table label-danger">Bad Condition /label>'
+                        return '<label class="label label-table label-danger">Bad Condition </label>'
                     }
                 }
             }, {

@@ -111,6 +111,10 @@
                 name: "date_in",
                 title: 'Date In',
                 type: "date"
+            },  {
+                name: "date_estimated",
+                title: 'Date Estimated',
+                type: "date"
             }, {
                 name: "date_out",
                 title: 'Date Out',
@@ -120,7 +124,10 @@
                 title: 'Fill By',
                 type: "text",
                 filtering: false,
-                sorting: false
+                sorting: false,
+                itemTemplate: function(value, item) {
+                    return item?.created_by?.nama ?? '-'
+                }
             },  {
                 name: "status",
                 type: "select",

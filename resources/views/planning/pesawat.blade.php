@@ -58,10 +58,18 @@
                 width: '5%',
                 filtering: false,
             }, {
-                name: "name",
-                title: 'Document Name',
-                type: "text",
+                name: "date_in",
+                title: 'Date In',
+                type: "date"
+            },  {
+                name: "date_estimated",
+                title: 'Date Estimated',
+                type: "date"
             }, {
+                name: "date_out",
+                title: 'Date Out',
+                type: "date"
+            },  {
                 name: "description",
                 title: 'Description',
                 type: "text",

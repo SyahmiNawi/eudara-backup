@@ -54,7 +54,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row pr-5 mt-5 set-relative">
+                        <div class="row pr-5 mt-2 set-relative">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="work_type" class="title">Work Type</label><br>
@@ -73,7 +73,7 @@
                             </div>
                         </div>
                         @if ($data->work_type == 2)
-                        <label for="status" class="title mt-5 schedule">Schedule Maintenance</label>
+                        <label for="status" class="title mt-2 schedule">Schedule Maintenance</label>
                         <div class="row pr-5 set-relative schedule">
                             @foreach ($data->schedule as $dt)
                             <div class="col-md-3">
@@ -83,7 +83,7 @@
                         </div>
                         @endif
 
-                        <div class="row pr-5 mt-5 set-relative">
+                        <div class="row pr-5 mt-2 set-relative">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="title" for="description">Description</label><br>
@@ -91,7 +91,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row pr-5 mt-5 set-relative">
+                        <div class="row pr-5 mt-2 set-relative">
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="title" for="date_in">Date In</label><br>
@@ -111,7 +111,7 @@
                                 </div>
                             </div>
                         </div>
-                        <label class="title mt-5 schedule">Parts</label>
+                        <label class="title mt-2 schedule">Parts</label>
                         <div class="row pr-5 ml-1 set-relative schedule">
                             <table class="w-100 border">
                                 <tr>

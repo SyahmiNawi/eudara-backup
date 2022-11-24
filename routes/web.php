@@ -45,6 +45,7 @@ Route::middleware('log')->group(function () {
             // Route::resource('training', 'TrainingController');
 
             Route::get('aircrew_readiness', 'ReadinessController@index')->name('aircrew_readiness.index')->middleware(['permission:display_readiness']);
+            Route::get('aircrew_readiness/pengkalan/{id}', 'ReadinessController@pengkalan')->name('aircrew_readiness.pengkalan')->middleware(['permission:display_readiness']);
             Route::get('aircrew_readiness/create', 'ReadinessController@create')->name('aircrew_readiness.create')->middleware(['permission:create_readiness']);
             Route::post('aircrew_readiness', 'ReadinessController@store')->name('aircrew_readiness.store')->middleware(['permission:create_readiness']);
             Route::get('aircrew_readiness/{id}', 'ReadinessController@show')->name('aircrew_readiness.show')->middleware(['permission:display_readiness']);
@@ -92,11 +93,11 @@ Route::middleware('log')->group(function () {
             Route::patch('technical_publication/{id}', 'PublicationController@update')->name('technical_publication.update')->middleware(['permission:update_publication']);
             Route::delete('technical_publication/{id}', 'PublicationController@destroy')->name('technical_publication.destroy')->middleware(['permission:delete_publication']);
 
-            Route::get('technical_record', 'PlanningController@index')->name('technical_record.index')->middleware(['permission:create_record']);
-            Route::get('technical_record/pesawat/{id}', 'PlanningController@pesawat')->name('technical_record.pesawat')->middleware(['permission:create_record']);
+            Route::get('technical_record', 'PlanningController@index')->name('technical_record.index')->middleware(['permission:display_record']);
+            Route::get('technical_record/pesawat/{id}', 'PlanningController@pesawat')->name('technical_record.pesawat')->middleware(['permission:display_record']);
             Route::get('technical_record/create', 'PlanningController@create')->name('technical_record.create')->middleware(['permission:create_record']);
             Route::post('technical_record', 'PlanningController@store')->name('technical_record.store')->middleware(['permission:create_record']);
-            Route::get('technical_record/{id}', 'PlanningController@show')->name('technical_record.show')->middleware(['permission:create_record']);
+            Route::get('technical_record/{id}', 'PlanningController@show')->name('technical_record.show')->middleware(['permission:display_record']);
             Route::get('technical_record/{id}/edit', 'PlanningController@edit')->name('technical_record.edit')->middleware(['permission:update_record']);
             Route::patch('technical_record/{id}', 'PlanningController@update')->name('technical_record.update')->middleware(['permission:update_record']);
             Route::delete('technical_record/{id}', 'PlanningController@destroy')->name('technical_record.destroy')->middleware(['permission:delete_record']);

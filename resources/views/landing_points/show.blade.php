@@ -1,4 +1,4 @@
-@extends('layouts.app_readiness')
+@extends('layouts.app_landing')
 
 @section('styles')
     {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
@@ -26,7 +26,7 @@
                         <h4 class="card-title">LANDING POINT</h4>
                     </div>
                     <div class="card-body">
-                        <div class="row pr-5 mt-5 set-relative">
+                        <div class="row pr-5 mt-2 set-relative">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="title">Nama Landing Point</label>

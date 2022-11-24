@@ -34,7 +34,7 @@
                         <h4 class="card-title">TECHNICAL PUBLICATION</h4>
                     </div>
                     <div class="card-body">
-                        <div class="row pr-5 mt-5 set-relative">
+                        <div class="row pr-5 mt-2 set-relative">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="pesawat_id" class="title">Aircraft</label><br>
@@ -49,7 +49,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row pr-5 mt-5 set-relative">
+                        <div class="row pr-5 mt-2 set-relative">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label for="description" class="title">Description</label><br>
@@ -57,7 +57,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row pr-5 mt-5 set-relative">
+                        <div class="row pr-5 mt-2 set-relative">
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="date" class="title">Date Publication</label><br>

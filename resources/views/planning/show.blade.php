@@ -34,22 +34,35 @@
                         <h4 class="card-title">TECHNICAL RECORD</h4>
                     </div>
                     <div class="card-body">
-                        <div class="row pr-5 mt-5 set-relative">
-                            <div class="col-md-6">
+                        <div class="row pr-5 mt-2 set-relative">
+                            <div class="col-md-12">
                                 <div class="form-group">
                                     <label for="pesawat_id" class="title">Aircraft</label><br>
                                     {{ $data->pesawat->nama_pesawat ?? '-' }}
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                        </div>
+                        <div class="row pr-5 mt-2 set-relative">
+                            <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="name" class="title">Document Name</label><br>
-                                    {{ $data->name ?? '' }}
-
+                                    <label class="title" for="date_in">Date In</label><br>
+                                    {{ isset($data) ? \Carbon\Carbon::parse($data->date_in)->format('d-m-Y H:m') : '' }}
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="title" for="date_out">Date Out</label><br>
+                                    {{ isset($data) ? \Carbon\Carbon::parse($data->date_out)->format('d-m-Y H:m') : '' }}
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="title" for="date_estimated">Date Estimated</label><br>
+                                    {{ isset($data) ? \Carbon\Carbon::parse($data->date_estimated)->format('d-m-Y H:m') : '' }}
                                 </div>
                             </div>
                         </div>
-                        <div class="row pr-5 mt-5 set-relative">
+                        <div class="row pr-5 mt-2 set-relative">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label for="description" class="title">Description</label><br>
@@ -73,8 +86,8 @@
                                     class="btn btn-success">Kembali</a>
                             </div>
                             <div class="col">
-                                <a href="{{ route('technical_record.edit', $data->id) }}"
-                                    class="btn btn-primary pull-right">Kemaskini Teachnical Record</a>
+                                <a href="{{ route('aircraft_maintenance.show', $data->id) }}"
+                                    class="btn btn-primary pull-right">Lihat Aircraft Maintenance</a>
                             </div>
                         </div>
                     </div>
