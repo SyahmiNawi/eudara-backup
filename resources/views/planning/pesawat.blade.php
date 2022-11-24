@@ -85,10 +85,6 @@
                     }
                     return '-'
                 },
-            }, {
-                editButton: false,
-                type: "control",
-
             }];
 
             new CGrid()
