@@ -16,6 +16,8 @@ class LandingPoint extends Model
         'longitud',
         'ketinggian',
         'saiz',
+        'category',
+        'surface',
         'catatan',
         'condition',
         'url_path',

@@ -34,7 +34,7 @@
     {{ Html::script('material-pro/plugins/moment/moment.js') }}
     <script>
 
-        
+
         $().ready(function () {
             let route = {
                 get: "{{ route('mission_brief.list', request()->route('id')) }}",
@@ -45,7 +45,7 @@
 
             let field = [{
                 name: "indexing",
-                title: '#',
+                title: 'No.',
                 type: 'number',
                 width: '1%',
                 filtering: false,

@@ -37,7 +37,7 @@
                         ]) !!}
                     @endif
                     <div class="card-header card-header-primary">
-                        <h4 class="card-title">AIRCRAFT MAINTENANCE</h4>
+                        <h4 class="card-title">AIRCRAFT MAINTENANCE PLANNING</h4>
                         <p class="card-category">Sila Penuhkan Ruangan Dibawah</p>
                     </div>
                     <form>
@@ -97,7 +97,7 @@
                                         <select id="status" name="status" class="form-control serialize-input">
                                             <option value="0"
                                                 {{ isset($data->status) ? ($data->status == 0 ? 'selected="selected"' : '') : '' }}>
-                                                Done
+                                                Completed
                                             </option>
                                             <option value="1"
                                                 {{ isset($data->status) ? ($data->status == 1 ? 'selected="selected"' : '') : '' }}>

@@ -49,7 +49,72 @@ class ReadinessController extends Controller
 
         $pengkalans = $this->pengkalan->getJsGridCategory();
 
-        return view('readiness.index', compact('pengkalans'));
+        $today = date('Y-m-d ');
+        $utara = $this->readiness->getQuery()->with(
+            'pengkalan',
+            'pegawai_operasi.jawatans',
+            'pegawai_bertugas.jawatans',
+            'bowser.jawatans',
+            'opsroom.jawatans',
+            'pemandu.jawatans',
+            'pemandu_oc.jawatans',
+            'pengelia.jawatans',
+            'aircraft.pesawat',
+            'aircraft.komander.jawatans',
+            'aircraft.pilot.jawatans',
+            'aircraft.engineer.jawatans',
+            'aircraft.aqm1.jawatans',
+            'aircraft.aqm2.jawatans',
+            'aircraft.ketua_paskub.jawatans',
+            'aircraft.paskub1.jawatans',
+            'aircraft.paskub2.jawatans',
+            'aircraft.paskub3.jawatans',
+            'aircraft.paskub4.jawatans'
+        )->where('pengkalan_id', 1)->whereDate('updated_at', Carbon::today())->first();
+        $serawak = $this->readiness->getQuery()->with(
+            'pengkalan',
+            'pegawai_operasi.jawatans',
+            'pegawai_bertugas.jawatans',
+            'bowser.jawatans',
+            'opsroom.jawatans',
+            'pemandu.jawatans',
+            'pemandu_oc.jawatans',
+            'pengelia.jawatans',
+            'aircraft.pesawat',
+            'aircraft.komander.jawatans',
+            'aircraft.pilot.jawatans',
+            'aircraft.engineer.jawatans',
+            'aircraft.aqm1.jawatans',
+            'aircraft.aqm2.jawatans',
+            'aircraft.ketua_paskub.jawatans',
+            'aircraft.paskub1.jawatans',
+            'aircraft.paskub2.jawatans',
+            'aircraft.paskub3.jawatans',
+            'aircraft.paskub4.jawatans'
+        )->where('pengkalan_id', 2)->whereDate('updated_at', Carbon::today())->first();
+        $tengah = $this->readiness->getQuery()->with(
+            'pengkalan',
+            'pegawai_operasi.jawatans',
+            'pegawai_bertugas.jawatans',
+            'bowser.jawatans',
+            'opsroom.jawatans',
+            'pemandu.jawatans',
+            'pemandu_oc.jawatans',
+            'pengelia.jawatans',
+            'aircraft.pesawat',
+            'aircraft.komander.jawatans',
+            'aircraft.pilot.jawatans',
+            'aircraft.engineer.jawatans',
+            'aircraft.aqm1.jawatans',
+            'aircraft.aqm2.jawatans',
+            'aircraft.ketua_paskub.jawatans',
+            'aircraft.paskub1.jawatans',
+            'aircraft.paskub2.jawatans',
+            'aircraft.paskub3.jawatans',
+            'aircraft.paskub4.jawatans'
+        )->where('pengkalan_id', 3)->whereDate('updated_at', Carbon::today())->first();
+
+        return view('readiness.index', compact('pengkalans', 'utara', 'serawak', 'tengah'));
     }
 
     public function pengkalan(Request $request, $id)

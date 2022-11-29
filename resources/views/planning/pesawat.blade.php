@@ -17,19 +17,31 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header card-header-info">
-                        <h4 class="card-title">Technical Record</h4>
+                        <h4 class="card-title">Technical Record (Aircraft Maintenance)</h4>
                         <p class="card-category">{{ $pesawat->nama_pesawat }}</p>
                     </div>
                     <div class="card-body">
                         <a href="{{ route('technical_record.index') }}" class="btn btn-success pull-left"
                             >
                             Kembali</a>
-                        <a href="{{ route('technical_record.create') }}" class="btn btn-primary pull-right"
+
+                        <div id="recordTable"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header card-header-info">
+                        <h4 class="card-title">Technical Record</h4>
+                        <p class="card-category">{{ $pesawat->nama_pesawat }}</p>
+                    </div>
+                    <div class="card-body">
+                        <a href="{{ route('technical_record.create', $id) }}" class="btn btn-primary pull-right"
                             id="add-new-user">
                             Tambah
                             Technical Record</a>
                         <br>
-                        <div id="recordTable"></div>
+                        <div id="record2Table"></div>
                     </div>
                 </div>
             </div>
@@ -53,15 +65,24 @@
 
             let field = [{
                 name: "indexing",
-                title: '#',
+                title: 'No.',
                 type: 'number',
                 width: '5%',
                 filtering: false,
             }, {
+                name: "work_order",
+                title: 'Work Order No',
+                type: "text"
+            }, {
                 name: "date_in",
                 title: 'Date In',
                 type: "date"
-            },  {
+            },
+            {
+                name: "date_in",
+                title: 'Date In',
+                type: "date"
+            }, {
                 name: "date_estimated",
                 title: 'Date Estimated',
                 type: "date"
@@ -96,6 +117,54 @@
                     window.location = route.show.replace(':id', args.id);
                 })
                 .init("#recordTable");
+
+                let route2 = {
+                get: "{{ route('technical_record.record', $id) }}",
+                show: "{{ route('technical_record.show_record', ':id') }}",
+                delete: "{{ route('technical_record.destroy', ':id') }}",
+            };
+
+            let field2 = [{
+                name: "indexing",
+                title: 'No.',
+                type: 'number',
+                width: '5%',
+                filtering: false,
+            }, {
+                name: "work_order",
+                title: 'Work Order No',
+                type: "text"
+            },{
+                name: "name",
+                title: 'Name',
+                type: "text"
+            }, {
+                name: "doc_path",
+                title: 'Document',
+                type: "text",
+                filtering: false,
+                sorting: false,
+                itemTemplate: function(value, item) {
+                    if (value) {
+                        return '<a href="' + item.file_path + '" target="_blank">' + value + '</a>'
+                    }
+                    return '-'
+                },
+            },
+            {
+                editButton: false,
+                type: "control"
+            }];
+
+            new CGrid()
+                .setRoute(route2)
+                .setField(field2)
+                .canInsert(false)
+                .canEdit(false)
+                .customEditRow(function(args) {
+                    window.location = route2.show.replace(':id', args.id);
+                })
+                .init("#record2Table");
         });
     </script>
 @endsection

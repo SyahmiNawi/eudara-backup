@@ -14,7 +14,12 @@ class Planning extends Model
         'description',
         'doc_path',
         'created_by',
-        'updated_by'
+        'updated_by',
+        'work_order',
+        'work_package',
+        'work_sheet',
+        'part_report',
+        'tools_report'
     ];
 
     protected $appends = [

@@ -39,7 +39,7 @@
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
     <script>
 
-        
+
         $().ready(function () {
             let route = {
                 get: "{{ route('maklumbalas.list', $permohonan->id) }}",
@@ -47,7 +47,7 @@
 
             let field = [{
                 name: "indexing",
-                title: '#',
+                title: 'No.',
                 type: 'number',
                 width: '1%',
                 filtering: false,

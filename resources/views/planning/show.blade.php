@@ -31,7 +31,7 @@
             <div class="col-md-12">
                 <div class="card">
                     <div class="card-header card-header-primary">
-                        <h4 class="card-title">TECHNICAL RECORD</h4>
+                        <h4 class="card-title">TECHNICAL RECORD ( Aircraft Maintenance )</h4>
                     </div>
                     <div class="card-body">
                         <div class="row pr-5 mt-2 set-relative">
@@ -82,12 +82,12 @@
                     <div class="card-footer">
                         <div class="row w-100">
                             <div class="col">
-                                <a href="{{ route('technical_record.index') }}"
+                                <a href="{{ route('technical_record.pesawat', $data->pesawat_id) }}"
                                     class="btn btn-success">Kembali</a>
                             </div>
                             <div class="col">
                                 <a href="{{ route('aircraft_maintenance.show', $data->id) }}"
-                                    class="btn btn-primary pull-right">Lihat Aircraft Maintenance</a>
+                                    class="btn btn-primary pull-right">Lihat Aircraft Maintenance Planning</a>
                             </div>
                         </div>
                     </div>

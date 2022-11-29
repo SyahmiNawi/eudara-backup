@@ -62,6 +62,11 @@
                                     <span class="sidebar-normal"><i class="material-icons">work</i> Pangkalan </span>
                                 </a>
                             </li>
+                            <li class="nav-item {{ request()->is('administration/pesawat') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('pesawat.index') }}">
+                                    <span class="sidebar-normal"><i class="material-icons">work</i> Pesawat </span>
+                                </a>
+                            </li>
                             <li class="nav-item {{ request()->is('administration/negeri') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('negeri.index') }}">
                                     <span class="sidebar-normal"><i class="material-icons">work</i> Negeri </span>

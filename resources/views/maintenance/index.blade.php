@@ -17,14 +17,14 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header card-header-info">
-                        <h4 class="card-title">Aircraft Maintenance</h4>
-                        <p class="card-category">Aircraft Maintenance Sistem</p>
+                        <h4 class="card-title">Aircraft Maintenance Planning</h4>
+                        <p class="card-category">Aircraft Maintenance Planning Sistem</p>
                     </div>
                     <div class="card-body">
                         <a href="{{ route('aircraft_maintenance.create') }}" class="btn btn-primary pull-right"
                             id="add-new-user">
                             Tambah
-                            Aircraft Maintenance</a>
+                            Aircraft Maintenance Planning</a>
                         <br>
                         <div id="maintenanceTable"></div>
                     </div>
@@ -64,7 +64,7 @@
 
             let field = [{
                 name: "indexing",
-                title: '#',
+                title: 'No.',
                 type: 'number',
                 width: '5%',
                 filtering: false,
@@ -138,7 +138,7 @@
                         Id: null
                     },
                     {
-                        Name: "Done ",
+                        Name: "Completed",
                         Id: 0
                     },
                     {
@@ -154,7 +154,7 @@
                 textField: "Name",
                 itemTemplate: function(value, item) {
                     if (value === 0) {
-                        return '<label class="label label-table label-success">Done</label>'
+                        return '<label class="label label-table label-success">Completed</label>'
                     } else if (value === 1) {
                         return '<label class="label label-table label-warning">In-Progress</label>'
                     } else if (value === 2) {
@@ -197,7 +197,7 @@
 
             let field2 = [{
                 name: "indexing",
-                title: '#',
+                title: 'No.',
                 type: 'number',
                 width: '5%',
                 filtering: false,

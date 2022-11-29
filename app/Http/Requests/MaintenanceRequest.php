@@ -23,8 +23,29 @@ class MaintenanceRequest extends FormRequest
      */
     public function rules()
     {
+        switch ($this->method()) {
+            case 'POST':
+                return [
+                    'pesawat_id' => 'required',
+                    'work_order' => ['required', 'unique:maintenances,work_order']
+                ];
+                break;
+            case 'PATCH':
+                return [
+                    'pesawat_id' => 'required',
+                    'work_order' => ['required', 'unique:maintenances,work_order,'.$this->id]
+                ];
+                break;
+            default:
+                break;
+        }
+
+    }
+
+    public function messages()
+    {
         return [
-            'pesawat_id' => 'required'
+            'work_order.unique' => 'Work Order No. ini sudah ada',
         ];
     }
 }

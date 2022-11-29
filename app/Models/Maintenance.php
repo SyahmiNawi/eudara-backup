@@ -17,6 +17,7 @@ class Maintenance extends Model
         'description',
         'date_in',
         'date_out',
+        'status',
         'date_estimated',
         'doc_path',
         'created_by',

@@ -45,7 +45,7 @@
 
             let field = [{
                 name: "indexing",
-                title: '#',
+                title: 'No.',
                 type: 'number',
                 width: '1%',
                 filtering: false,

@@ -30,6 +30,26 @@ class PlanningRepository extends BaseRepository
             $query = $query->where('name', "LIKE", "%$request->name%");
         }
 
+        if ($request->work_order) {
+            $query = $query->where('work_order', "LIKE", "%$request->work_order%");
+        }
+
+        if ($request->work_package) {
+            $query = $query->where('work_package', "LIKE", "%$request->work_package%");
+        }
+
+        if ($request->work_sheet) {
+            $query = $query->where('work_sheet', "LIKE", "%$request->work_sheet%");
+        }
+
+        if ($request->part_report) {
+            $query = $query->where('part_report', "LIKE", "%$request->part_report%");
+        }
+
+        if ($request->tools_report) {
+            $query = $query->where('tools_report', "LIKE", "%$request->tools_report%");
+        }
+
         if ($request->description) {
             $query = $query->where('description', "LIKE", "%$request->description%");
         }

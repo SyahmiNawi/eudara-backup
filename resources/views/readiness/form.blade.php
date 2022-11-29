@@ -111,7 +111,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="bowser_id" class="title">BOWSER</label>
+                                        <label for="bowser_id" class="title">BOWSER (Aircraft Refueller) </label>
                                         <select id="bowser_id" name="bowser_id" class="form-control serialize-input">
                                             <option value="" D></option>
                                             @foreach ($pegawais as $pegawai)

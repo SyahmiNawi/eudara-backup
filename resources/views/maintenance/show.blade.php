@@ -31,7 +31,7 @@
             <div class="col-md-12">
                 <div class="card">
                     <div class="card-header card-header-primary">
-                        <h4 class="card-title">AIRCRAFT MAINTENANCE</h4>
+                        <h4 class="card-title">AIRCRAFT MAINTENANCE PLANNING</h4>
                     </div>
                     <div class="card-body">
                         <div class="row pr-5 mt-2 set-relative">
@@ -66,7 +66,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="status" class="title">Status</label><br>
-                                    {{ isset($data->status) ? ($data->status == 0 ? 'Done' : '') : '' }}
+                                    {{ isset($data->status) ? ($data->status == 0 ? 'Completed' : '') : '' }}
                                     {{ isset($data->status) ? ($data->status == 1 ? 'In-Progress' : '') : '' }}
                                     {{ isset($data->status) ? ($data->status == 2 ? 'Pending' : '') : '' }}
                                 </div>

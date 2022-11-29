@@ -122,6 +122,52 @@
                                         </select>
                                     </div>
                                 </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="category" class="title">Category</label>
+                                        <select id="category" name="category" class="form-control serialize-input">
+                                            <option value="0"
+                                                {{ isset($data->category) ? ($data->category == 0 ? 'selected="selected"' : '') : '' }}>
+                                                Extric
+                                            </option>
+                                            <option value="1"
+                                                {{ isset($data->category) ? ($data->category == 1 ? 'selected="selected"' : '') : '' }}>
+                                                Open Field
+                                            </option>
+                                            <option value="2"
+                                                {{ isset($data->category) ? ($data->category == 2 ? 'selected="selected"' : '') : '' }}>
+                                                Confine Area
+                                            </option>
+                                            <option value="3"
+                                                {{ isset($data->category) ? ($data->category == 2 ? 'selected="selected"' : '') : '' }}>
+                                                Hill Top
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="surface" class="title">Surface Type</label>
+                                        <select id="surface" name="surface" class="form-control serialize-input">
+                                            <option value="0"
+                                                {{ isset($data->surface) ? ($data->surface == 0 ? 'selected="selected"' : '') : '' }}>
+                                                Tanah keras
+                                            </option>
+                                            <option value="1"
+                                                {{ isset($data->surface) ? ($data->surface == 1 ? 'selected="selected"' : '') : '' }}>
+                                                Tanah merah
+                                            </option>
+                                            <option value="2"
+                                                {{ isset($data->surface) ? ($data->surface == 2 ? 'selected="selected"' : '') : '' }}>
+                                                Berbatu
+                                            </option>
+                                            <option value="3"
+                                                {{ isset($data->surface) ? ($data->surface == 2 ? 'selected="selected"' : '') : '' }}>
+                                                Rumput
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
                             <div class="row pr-5 mt-4 set-relative">
                                 <div class="col-md-12">

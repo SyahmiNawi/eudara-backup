@@ -82,6 +82,24 @@
                                     {{ isset($data->condition) ? ($data->condition == 2 ? 'Bad Condition' : '') : '' }}
                                 </div>
                             </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="category" class="title">Category</label>
+                                    {{ isset($data->category) ? ($data->category == 0 ? 'Extric' : '') : '' }}
+                                    {{ isset($data->category) ? ($data->category == 1 ? 'Open Field' : '') : '' }}
+                                    {{ isset($data->category) ? ($data->category == 2 ? 'Confine Area' : '') : '' }}
+                                    {{ isset($data->category) ? ($data->category == 3 ? 'Hill Top' : '') : '' }}
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="surface" class="title">Surface Type</label>
+                                    {{ isset($data->surface) ? ($data->surface == 0 ? 'Tanah keras' : '') : '' }}
+                                    {{ isset($data->surface) ? ($data->surface == 1 ? 'Tanah merah' : '') : '' }}
+                                    {{ isset($data->surface) ? ($data->surface == 2 ? 'Berbatu' : '') : '' }}
+                                    {{ isset($data->surface) ? ($data->surface == 3 ? 'Rumput' : '') : '' }}
+                                </div>
+                            </div>
                         </div>
                         <div class="row pr-5 mt-4 set-relative">
                             <div class="col-md-12">

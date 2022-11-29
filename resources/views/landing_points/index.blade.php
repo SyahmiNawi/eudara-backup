@@ -24,10 +24,13 @@
                         <a href="{{ route('landing.create') }}" class="btn btn-primary pull-right" id="add-new-user"> Tambah
                             Landing Point</a>
                         <br>
-                        <div class="overflow-auto" id="landingTable"></div>
+                        <div id="landingTable"></div>
                     </div>
                     <div class="negeri-data" data-negeri="{{ json_encode($negeris) }}"></div>
                 </div>
+            </div>
+            <div class="col-12 mt-2 w-100" style="height: 600px;">
+                <div id="map" class="w-100 h-100"></div>
             </div>
         </div>
     </div>
@@ -36,6 +39,11 @@
 @section('scripts')
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+    {{-- <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
+    <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDavSbDrAFaReMIYUlq47HmM9DRkmgZVOU&callback=initMap&v=weekly"
+    defer
+  ></script> --}}
     <script>
         $().ready(function() {
             let route = {
@@ -48,7 +56,7 @@
 
             let field = [{
                 name: "indexing",
-                title: '#',
+                title: 'No.',
                 type: 'number',
                 width: '5%',
                 filtering: false,
@@ -92,6 +100,34 @@
                 type: "text",
             },
             {
+                name: "category",
+                title: 'Category',
+                type: "select",
+                items: [ {
+                        Name: "",
+                        Id: null
+                    },{
+                        Name: "Extric",
+                        Id: 0
+                    },
+                    {
+                        Name: "Open Field",
+                        Id: 1
+                    },
+                    {
+                        Name: "Confine Area",
+                        Id: 2
+                    },
+                    {
+                        Name: "Hill Top",
+                        Id: 3
+                    }
+                ],
+                valueField: "Id",
+                textField: "Name"
+
+            },
+            {
                 name: "condition",
                 title: 'Condition',
                 type: "select",
@@ -123,6 +159,33 @@
                     }
                 }
             }, {
+                name: "surface",
+                title: 'Surface Tyoe',
+                type: "select",
+                items: [ {
+                        Name: "",
+                        Id: null
+                    },{
+                        Name: "Tanah keras",
+                        Id: 0
+                    },
+                    {
+                        Name: "Tanah merah",
+                        Id: 1
+                    },
+                    {
+                        Name: "Berbatu",
+                        Id: 2
+                    },
+                    {
+                        Name: "Rumput",
+                        Id: 3
+                    }
+                ],
+                valueField: "Id",
+                textField: "Name"
+
+            }, {
                 name: "saiz",
                 title: 'Saiz',
                 type: "text",
@@ -146,5 +209,16 @@
                 })
                 .init("#landingTable");
         });
+
+        // let map;
+
+        // function initMap() {
+        // map = new google.maps.Map(document.getElementById("map"), {
+        //     center: { lat: 3.9457, lng: 108.1429 },
+        //     zoom: 6,
+        // });
+        // }
+
+        // window.initMap = initMap
     </script>
 @endsection

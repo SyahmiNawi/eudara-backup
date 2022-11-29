@@ -58,7 +58,7 @@
                 <div class="icon-circle d-flex justify-content-center m-auto">
                     <img src="{{ asset('img/maintenance.png') }}" alt="" width="80px">
                 </div>
-                <p class="mt-2">Aircraft Maintenance</p>
+                <p class="mt-2">Aircraft Maintenance Planning</p>
             </a>
             <a href="{{ route('aircrew_readiness.index') }}" class="item-icon text-center">
                 <div class="icon-circle d-flex justify-content-center m-auto">
@@ -97,7 +97,7 @@
 
             let field = [{
                 name: "indexing",
-                title: '#',
+                title: 'No.',
                 type: 'number',
                 width: '5%',
                 filtering: false,

@@ -135,7 +135,7 @@
                         <td colspan="{{$count}}">{{ isset($data->pegawai_bertugas) ? $data->pegawai_bertugas->jawatans->kod . ' ' . $data->pegawai_bertugas->nama : '-'}}</td>
                     </tr>
                     <tr>
-                        <td width="28%">BOWSER</td>
+                        <td width="28%">BOWSER (Aircraft Refueller) </td>
                         <td colspan="{{$count}}">{{ isset($data->bowser) ? $data->bowser->jawatans->kod . ' ' . $data->bowser->nama : '-'}}</td>
                     </tr>
                     <tr>
@@ -165,7 +165,7 @@
                     <h6 class="text-center">Readiness History</h6>
                     @foreach ($history as $dat)
                     <div class="mt-3">
-                        <a href="{{  route('aircrew_readiness.history', $dat->id) }}">{{$dat->date}}
+                        <a href="{{  route('aircrew_readiness.history', $dat->id) }}">{{$dat->created_at}}
                             <small class="d-block">{{ isset($dat->updated_pegawai) ? 'Updated by ' . $dat->updated_pegawai->nama : 'Updated by -'}}</small>
                         </a>
                     </div>

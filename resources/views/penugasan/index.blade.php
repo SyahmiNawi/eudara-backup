@@ -41,7 +41,7 @@ ss
 
             let field = [{
                     name: "indexing",
-                    title: '#',
+                    title: 'No.',
                     type: 'number',
                     filtering: false,
                     width: '1%',

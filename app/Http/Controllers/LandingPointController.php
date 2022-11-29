@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\LandingRequest;
 use App\Models\LandingPoint;
-use App\Models\LandingPoint as ModelsLandingPoint;
 use Illuminate\Http\Request;
+use App\Models\AircraftStatus;
+use App\Http\Requests\LandingRequest;
 use App\Models\Repository\NegeriRepository;
 use App\Models\Repository\LandingPointRepository;
+use App\Models\LandingPoint as ModelsLandingPoint;
 
 class LandingPointController extends Controller
 {
@@ -28,6 +29,7 @@ class LandingPointController extends Controller
      */
     public function index(Request $request)
     {
+
         if ($request->wantsJson()) {
             return $this->landing->jsGrid($request);
         }
@@ -65,6 +67,8 @@ class LandingPointController extends Controller
         $landing->longitud = $request->longitud;
         $landing->ketinggian = $request->ketinggian;
         $landing->condition = $request->condition;
+        $landing->category = $request->category;
+        $landing->surface = $request->surface;
         $landing->saiz = $request->saiz;
         $landing->catatan = $request->catatan;
         if ($request->hasFile('landing_image')) {
@@ -129,6 +133,8 @@ class LandingPointController extends Controller
         $landing->latitud = $request->latitud;
         $landing->longitud = $request->longitud;
         $landing->condition = $request->condition;
+        $landing->category = $request->category;
+        $landing->surface = $request->surface;
         $landing->ketinggian = $request->ketinggian;
         $landing->saiz = $request->saiz;
         $landing->catatan = $request->catatan;

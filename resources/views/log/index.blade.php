@@ -56,6 +56,11 @@
                 type: "text",
             },
             {
+                name: "cms_url",
+                title: 'URL',
+                type: "text",
+            },
+            {
                 name: "ip_address",
                 title: 'Ip Address',
                 type: "text",

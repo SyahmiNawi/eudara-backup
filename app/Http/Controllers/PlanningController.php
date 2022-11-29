@@ -51,15 +51,26 @@ class PlanningController extends Controller
         return view('planning.index');
     }
 
+    public function record(Request $request, $id)
+    {
+        $request->request->add(['pesawat_id' => $id]);
+
+        if ($request->wantsJson()) {
+            return $this->planning->jsGrid($request);
+        }
+    }
+
     /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create($id)
     {
-        $pesawats = $this->pesawat->getJsGridCategory();
-        return view('planning.form', compact('pesawats'));
+        $pesawat_id = $id;
+        $work_orders =  $this->maintenance->getQuery()->where('pesawat_id', $id)->pluck('work_order');
+
+        return view('planning.form', compact('pesawat_id', 'work_orders'));
     }
 
     /**
@@ -81,7 +92,7 @@ class PlanningController extends Controller
 
         $planning =  $this->planning->create($input);
 
-        return redirect()->route('technical_record.index')->withMessage('Technical Record berjaya dicipta.');
+        return redirect()->route('technical_record.pesawat', $planning->pesawat_id)->withMessage('Technical Record berjaya dicipta.');
     }
 
     /**
@@ -97,6 +108,13 @@ class PlanningController extends Controller
         //
     }
 
+    public function showRecord(Request $request, $id)
+    {
+        $data = $this->planning->getQuery()->with('pesawat')->whereId($id)->first();
+        return view('planning.show_record', compact('data'));
+        //
+    }
+
     /**
      * Show the form for editing the specified resource.
      *
@@ -106,10 +124,12 @@ class PlanningController extends Controller
     public function edit(Request $request, $id)
     {
         $data = $this->planning->find($id);
-        $pesawats = $this->pesawat->getJsGridCategory();
+        $pesawat_id = $data->pesawat_id;
+        $work_orders =  $this->maintenance->getQuery()->where('pesawat_id', $data->pesawat_id)->pluck('work_order');
 
-        return view('planning.form', compact('data', 'pesawats'));
+        return view('planning.form', compact('data', 'pesawat_id', 'work_orders'));
     }
+
 
     /**
      * Update the specified resource in storage.
@@ -131,7 +151,7 @@ class PlanningController extends Controller
 
         $planning =  $this->planning->update($id, $input);
 
-        return redirect()->route('technical_record.index')->withMessage('Technical Record berjaya dikemaskini.');
+        return redirect()->route('technical_record.pesawat', $planning->pesawat_id)->withMessage('Technical Record berjaya dikemaskini.');
     }
 
     /**

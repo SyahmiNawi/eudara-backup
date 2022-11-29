@@ -43,24 +43,56 @@
                     <form>
                         <div class="card-body">
                             <div class="row pr-5 mt-5 set-relative">
-                                <div class="col-md-6">
+                                <input type="text" id="pesawat_id" class="form-control" hidden name="pesawat_id"
+                                            value="{{ $pesawat_id }}">
+                                <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="pesawat_id" class="title">Aircraft<span class="red">*</span></label>
-                                        <select id="pesawat_id" name="pesawat_id" class="form-control serialize-input">
-                                            @foreach ($pesawats as $pesawat)
-                                                <option value="{{ $pesawat['Id'] }}"
-                                                    {{ isset($data->pesawat_id) ? ($data->pesawat_id == $pesawat['Id'] ? 'selected="selected"' : '') : '' }}>
-                                                    {{ $pesawat['Name'] }}
+                                        <label for="work_order" class="title">Work Order No<span class="red">*</span></label>
+                                        <select id="work_order" name="work_order" class="form-control serialize-input">
+                                            @foreach ($work_orders as $work_order)
+                                                <option value="{{ $work_order}}"
+                                                    {{ isset($data->work_order) ? ($data->work_order == $work_order? 'selected="selected"' : '') : '' }}>
+                                                    {{ $work_order }}
                                                 </option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="name" class="title">Document Name</label>
                                         <input type="text" id="name" class="form-control" name="name"
                                             value="{{ $data->name ?? '' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="work_package" class="title">Work Package No</label>
+                                        <input type="text" id="work_package" class="form-control" name="work_package"
+                                            value="{{ $data->work_package ?? '' }}">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row pr-5 mt-5 set-relative">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="work_sheet" class="title">Work Sheet No</label>
+                                        <input type="text" id="work_sheet" class="form-control" name="work_sheet"
+                                            value="{{ $data->work_sheet ?? '' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="part_report" class="title">Part Report</label>
+                                        <input type="text" id="part_report" class="form-control" name="part_report"
+                                            value="{{ $data->part_report ?? '' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="tools_report" class="title">Tool Report</label>
+                                        <input type="text" id="tools_report" class="form-control" name="tools_report"
+                                            value="{{ $data->tools_report ?? '' }}">
                                     </div>
                                 </div>
                             </div>
