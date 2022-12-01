@@ -84,7 +84,7 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="category" class="title">Category</label>
+                                    <label for="category" class="title">Category</label><br>
                                     {{ isset($data->category) ? ($data->category == 0 ? 'Extric' : '') : '' }}
                                     {{ isset($data->category) ? ($data->category == 1 ? 'Open Field' : '') : '' }}
                                     {{ isset($data->category) ? ($data->category == 2 ? 'Confine Area' : '') : '' }}
@@ -93,7 +93,7 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="surface" class="title">Surface Type</label>
+                                    <label for="surface" class="title">Surface Type</label><br>
                                     {{ isset($data->surface) ? ($data->surface == 0 ? 'Tanah keras' : '') : '' }}
                                     {{ isset($data->surface) ? ($data->surface == 1 ? 'Tanah merah' : '') : '' }}
                                     {{ isset($data->surface) ? ($data->surface == 2 ? 'Berbatu' : '') : '' }}

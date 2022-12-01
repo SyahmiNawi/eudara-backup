@@ -551,6 +551,14 @@ class PermissionTableSeeder extends Seeder
         		'category' => 'Aircraft Status',
         		'subcategory' => 'delete'
             ],
+            [
+                'id' => 68,
+                'name' => 'administrator',
+                'display_name' => 'Administration',
+                'description' => 'Administration',
+        		'category' => 'administration',
+        		'subcategory' => 'administration'
+            ],
         ];
 
         foreach ($permission as $key => $value) {

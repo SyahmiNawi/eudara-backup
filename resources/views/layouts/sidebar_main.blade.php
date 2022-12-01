@@ -12,46 +12,54 @@
                     <p>Dashboard</p>
                 </a>
             </li>
-
+            @permission('papar_permohonan')
             <li class="nav-item {{ request()->is('/permohonan_pesawat') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('dashboard.index') }}">
                     <i class="material-icons">airplanemode_active</i>
                     <p>Permohonan Pesawat</p>
                 </a>
             </li>
-
+            @endpermission
+            @permission('display_landing')
             <li class="nav-item {{ request()->is('landing_points/*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('landing.index') }}">
                     <i class="material-icons">gps_not_fixed</i>
                     <p>Landing Point</p>
                 </a>
             </li>
-
+            @endpermission
+            @permission('display_aircraft_status')
             <li class="nav-item {{ request()->is('aircraft/*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('aircraft_status.index') }}">
                     <i class="material-icons">airplanemode_inactive</i>
                     <p>Aircraft Status</p>
                 </a>
             </li>
-
+            @endpermission
+            @permission('display_maintenance')
             <li class="nav-item {{ request()->is('maintenance/*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('aircraft_maintenance.index') }}">
                     <i class="material-icons">build</i>
                     <p>Aircraft Maintenance Planning</p>
                 </a>
             </li>
-            <li class="nav-item {{ request()->is('maintenance/*') ? 'active' : '' }}">
+            @endpermission
+            @permission('display_readiness')
+            <li class="nav-item {{ request()->is('aircrew/*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('aircrew_readiness.index') }}">
                     <i class="material-icons">group</i>
                     <p>Aircrew Readiness</p>
                 </a>
             </li>
+            @endpermission
+            @permission('administrator')
             <li class="nav-item {{ request()->is('administration/*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('users.index') }}">
                     <i class="material-icons">verified_user</i>
                     <p>Administration</p>
                 </a>
             </li>
+            @endpermission
             <li class="nav-item {{ request()->is('profil*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('profil.index') }}">
                     <i class="material-icons">supervised_user_circle</i>

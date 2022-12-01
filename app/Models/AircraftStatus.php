@@ -12,6 +12,10 @@ class AircraftStatus extends Model
         'pesawat_id',
         'status',
         'url_path',
+        'url_path2',
+        'url_path3',
+        'url_path4',
+        'url_path5',
         'description',
         'created_by',
         'updated_by'
@@ -20,11 +24,6 @@ class AircraftStatus extends Model
     protected $appends = [
         'default_img'
     ];
-
-    public function negeri()
-    {
-        return $this->belongsTo(Negeri::class, 'negeri_id');
-    }
 
     public function created_by()
     {

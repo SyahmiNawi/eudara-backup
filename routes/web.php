@@ -114,8 +114,12 @@ Route::middleware('log')->group(function () {
             Route::post('aircraft_status', 'AircraftStatusController@store')->name('aircraft_status.store')->middleware(['permission:create_aircraft_status']);
             Route::get('aircraft_status/{id}', 'AircraftStatusController@show')->name('aircraft_status.show')->middleware(['permission:display_aircraft_status']);
             Route::get('aircraft_status/{id}/edit', 'AircraftStatusController@edit')->name('aircraft_status.edit')->middleware(['permission:update_aircraft_status']);
+            Route::get('aircraft_status_image/image', 'AircraftStatusController@deleteImage')->name('aircraft_status.image')->middleware(['permission:update_aircraft_status']);
             Route::patch('aircraft_status/{id}', 'AircraftStatusController@update')->name('aircraft_status.update')->middleware(['permission:update_aircraft_status']);
             Route::delete('aircraft_status/{id}', 'AircraftStatusController@destroy')->name('aircraft_status.destroy')->middleware(['permission:delete_aircraft_status']);
+
+            Route::get('aircraft_status_history/{id}', 'AircraftStatusController@indexHistory')->name('aircraft_status.index_history')->middleware(['permission:display_aircraft_status']);
+            Route::get('aircraft_status_history/show/{id}', 'AircraftStatusController@showHistory')->name('aircraft_status.show_history')->middleware(['permission:display_aircraft_status']);
         });
 
         Route::prefix('administration')->group(function () {

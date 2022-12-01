@@ -2,6 +2,8 @@
 
 @section('styles')
     {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
     <style type="text/css">
         .select-control {
             height: 36px !important;
@@ -53,13 +55,60 @@
                         <div class="row pr-5 mt-4 set-relative">
                             <div class="col-sm-12 col-md-6">
                                 <div class="form-group label-floating">
-                                    <label class="control-label">Gambar</label>
+                                    <label class="control-label">Gambar Kerosakan</label>
                                     <img class="image-placeholder"
                                         src="{{ isset($data) ? ($data->url_path != '' && $data->url_path != null ? $data->url_path : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
                                         width="100%" />
                                     <span class="material-input"></span>
                                 </div>
                             </div>
+                        </div>
+                        <h3>Gambar Tambahan</h3>
+                        <div class="row pr-5 mt-1 set-relative">
+                            @if($data->url_path2 != '' && $data->url_path2 != null)
+                            <div class="col-sm-12 col-md-6">
+                                <div class="form-group label-floating">
+                                    <label class="control-label">Gambar Kerosakan </label>
+                                    <img class="image-placeholder"
+                                        src="{{ isset($data) ? ($data->url_path2 != '' && $data->url_path2 != null ? $data->url_path2 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                        width="100%" />
+                                    <span class="material-input"></span>
+                                </div>
+                            </div>
+                            @endif
+                            @if($data->url_path3 != '' && $data->url_path3 != null)
+                            <div class="col-sm-12 col-md-6">
+                                <div class="form-group label-floating">
+                                    <label class="control-label">Gambar Kerosakan</label>
+                                    <img class="image-placeholder"
+                                        src="{{ isset($data) ? ($data->url_path3 != '' && $data->url_path3 != null ? $data->url_path3 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                        width="100%" />
+                                    <span class="material-input"></span>
+                                </div>
+                            </div>
+                            @endif
+                            @if($data->url_path4 != '' && $data->url_path4 != null)
+                            <div class="col-sm-12 col-md-6">
+                                <div class="form-group label-floating">
+                                    <label class="control-label">Gambar Kerosakan</label>
+                                    <img class="image-placeholder"
+                                        src="{{ isset($data) ? ($data->url_path4 != '' && $data->url_path4 != null ? $data->url_path4 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                        width="100%" />
+                                    <span class="material-input"></span>
+                                </div>
+                            </div>
+                            @endif
+                            @if($data->url_path5 != '' && $data->url_path5 != null)
+                            <div class="col-sm-12 col-md-6">
+                                <div class="form-group label-floating">
+                                    <label class="control-label">Gambar Kerosakan</label>
+                                    <img class="image-placeholder"
+                                        src="{{ isset($data) ? ($data->url_path5 != '' && $data->url_path5 != null ? $data->url_path5 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                        width="100%" />
+                                    <span class="material-input"></span>
+                                </div>
+                            </div>
+                            @endif
                         </div>
                     </div>
                     <div class="card-footer">
@@ -75,6 +124,17 @@
                         </div>
                     </div>
                 </div>
+                <br>
+                <div class="card">
+                    <div class="card-header card-header-info">
+                        <h4 class="card-title">Aircraft Status History</h4>
+                        <p class="card-category">{{ $data->pesawat->nama_pesawat ?? '-' }}</p>
+                    </div>
+                    <div class="card-body">
+                        <div id="pesawatTable"></div>
+                    </div>
+                    <div class="pesawat-data" data-pesawat="{{ json_encode($pesawats) }}"></div>
+                </div>
             </div>
             <div class="col-md-3">
             </div>
@@ -83,7 +143,101 @@
 @endsection
 
 @section('scripts')
+    {{ Html::script('material-pro/plugins/moment/moment.js') }}
+    {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
+    {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+    {{ Html::script('material-pro/js/jsgrid-custom.js') }}
     <script>
+    $().ready(function() {
+        let route = {
+            get: "{{ route('aircraft_status.index_history', $data->id) }}",
+            show: "{{ route('aircraft_status.show_history', ':id') }}",
+        };
 
+        let field = [{
+            name: "indexing",
+            title: 'No.',
+            type: 'number',
+            width: '5%',
+            filtering: false,
+        }, {
+            name: "pesawat_id",
+            title: 'Pesawat',
+            type: "select",
+            items: $('.pesawat-data').data('pesawat'),
+            valueField: "Id",
+            textField: "Name",
+        }, {
+            name: "url_path",
+            title: 'Gambar Kerosakan',
+            type: "text",
+            filtering: false,
+            itemTemplate: function(value, item) {
+                if (value != null)
+                    return `<a href="${value}" target="_blank"><img src="${value}" class="img img-responsive" style="width: 100px;"/></a>`;
+                else
+                    return `<a href="${item['default_img']}" target="_blank"><img src="${item['default_img']}" class="img img-responsive" style="width: 100px;"/></a>`;
+            }
+        }, {
+            name: "status",
+            type: "select",
+            title: "Status",
+            items: [
+                {
+                    Name: "",
+                    Id: null
+                },
+                {
+                    Name: "Serviceable",
+                    Id: 0
+                },
+                {
+                    Name: "Plan For Maintenance",
+                    Id: 1
+                },
+                {
+                    Name: "Unserviceable",
+                    Id: 2
+                },
+            ],
+            valueField: "Id",
+            textField: "Name",
+            itemTemplate: function(value, item) {
+                if (value === 0) {
+                    return '<label class="label label-table label-success">Serviceable</label>'
+                } else if (value === 1) {
+                    return '<label class="label label-table label-warning">Plan For Maintenance</label>'
+                } else if (value === 2) {
+                    return '<label class="label label-table label-danger">Unserviceable</label>'
+                }
+            }
+        }, {
+            name: "description",
+            title: 'Description',
+            type: "text",
+        },{
+            name: "updated_by",
+            title: 'Updated By',
+            filtering:false,
+            sorting: false,
+            type: "text",
+            itemTemplate: function(value, item) {
+                let pangkat = item?.updated_by?.jawatans?.kod ?? ''
+                let name = item?.updated_by?.nama ?? '-'
+
+                return pangkat + ' ' + name
+            }
+        }];
+
+        new CGrid()
+            .setRoute(route)
+            .setField(field)
+            .canInsert(false)
+            .canEdit(false)
+            .customEditRow(function(args) {
+                window.location = route.show.replace(':id', args.id);
+            })
+            .init("#pesawatTable");
+        });
     </script>
 @endsection

@@ -38,40 +38,52 @@
 @section('content')
     <div class="container-fluid">
         <div class="d-flex justify-content-between align-content-center w-100 pt-5 icon-wrapper">
+            @permission('papar_permohonan')
             <a href="{{ route('dashboard.index') }}" class="item-icon text-center">
                 <img src="{{ asset('img/permohonan.png') }}" alt="" width="80px">
                 <p class="mt-2">Permohonan Pesawat</p>
             </a>
+            @endpermission
+            @permission('display_landing')
             <a href="{{ route('landing.index') }}" class="item-icon text-center">
                 <div class="icon-circle d-flex justify-content-center m-auto">
                     <img src="{{ asset('img/landing.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Landing Point</p>
             </a>
+            @endpermission
+            @permission('display_aircraft_status')
             <a href="{{ route('aircraft_status.index') }}" class="item-icon text-center">
                 <div class="icon-circle d-flex justify-content-center m-auto">
                     <img src="{{ asset('img/status.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Aircraft Status</p>
             </a>
+            @endpermission
+            @permission('display_maintenance')
             <a href="{{ route('aircraft_maintenance.index') }}" class="item-icon text-center">
                 <div class="icon-circle d-flex justify-content-center m-auto">
                     <img src="{{ asset('img/maintenance.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Aircraft Maintenance Planning</p>
             </a>
+            @endpermission
+            @permission('display_readiness')
             <a href="{{ route('aircrew_readiness.index') }}" class="item-icon text-center">
                 <div class="icon-circle d-flex justify-content-center m-auto">
                     <img src="{{ asset('img/readiness.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Aircrew Readiness</p>
             </a>
+            @endpermission
+            @permission('administrator')
             <a href="{{ route('users.index') }}" class="item-icon text-center">
                 <div class="icon-circle d-flex justify-content-center m-auto">
                     <i class="material-icons menu-icon text-white mt-3">verified_user</i>
                 </div>
                 <p class="mt-2">Administration</p>
             </a>
+            @endpermission
         </div>
         <div class="card mt-5">
             <div class="card-header card-header-info">

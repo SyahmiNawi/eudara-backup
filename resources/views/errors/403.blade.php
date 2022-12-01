@@ -1,9 +1,7 @@
-@extends('layouts.app_new')
+@extends('layouts.app')
 @section('content')
-    <div class="alert alert-danger">
-    	You don't have permission.
-		<button type="button" class="close" data-dismiss="alert" aria-label="Close">
-		<span aria-hidden="true">&times;</span>
-		</button>
+
+    <div class="w-100 h-100 d-flex justify-content-center flex-items-middle">
+        <h3>You don't have permission to access this page, please contact your Administrator</h3>
     </div>
 @endsection

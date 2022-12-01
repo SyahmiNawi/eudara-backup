@@ -35,7 +35,7 @@ class PermissionRoleTableSeeder extends Seeder
         // 		'role_id' => 1,
         // 	],
         // ];
-        for ($x = 1; $x <= 67; $x++) {
+        for ($x = 1; $x <= 68; $x++) {
             \DB::table('permission_role')->insert([
                 'permission_id' => $x,
                 'role_id' => 1,
