@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\MaintenanceRequest;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -55,7 +54,7 @@ class PublicationController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(MaintenanceRequest $request)
+    public function store(Request $request)
     {
         $user = Auth::user();
         $input = $request->all();
@@ -105,7 +104,7 @@ class PublicationController extends Controller
      * @param  \App\Publication  $publication
      * @return \Illuminate\Http\Response
      */
-    public function update(MaintenanceRequest $request, $id)
+    public function update(Request $request, $id)
     {
         $user = Auth::user();
         $input = $request->all();

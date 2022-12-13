@@ -21,10 +21,13 @@
                         <p class="card-category">Technical Publication Sistem</p>
                     </div>
                     <div class="card-body">
+                        <div class="pull-right d-flex">
+                            <button id="print_this" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button>
                         <a href="{{ route('technical_publication.create') }}" class="btn btn-primary pull-right"
                             id="add-new-user">
                             Tambah
                             Technical Publication</a>
+                        </div>
                         <br>
                         <div id="publicationTable"></div>
                     </div>
@@ -33,13 +36,15 @@
             </div>
         </div>
     </div>
+    @include('report.report_modal')
 @endsection
 
 @section('scripts')
-    {{ Html::script('material-pro/plugins/moment/moment.js') }}
-    {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
-    {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
-    {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+{{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('js/report.js') }}
+{{ Html::script('material-pro/plugins/moment/moment.js') }}
+{{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
     <script>
         $().ready(function() {
             let route = {
@@ -151,5 +156,7 @@
                 })
                 .init("#publicationTable");
         });
+
+        reportFormUrl('#report-modal',  'publication', 'report.report.report');
     </script>
 @endsection

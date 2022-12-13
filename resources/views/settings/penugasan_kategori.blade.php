@@ -3,6 +3,7 @@
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
     <style type="text/css">
         select.form-control:not([size]):not([multiple]) {
             height: 36px !important;
@@ -20,17 +21,25 @@
                         <p class="card-category">Tetapan Penugasan Kategori Sistem</p>
                     </div>
                     <div class="card-body">
+                        <div class="pull-right d-flex">
+                            <button id="print_this" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button>
+                        </div>
+                        <br>
                         <div id="penugasanTable"></div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    @include('report.report_modal')
 @endsection
 
 @section('scripts')
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
-    {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('js/report.js') }}
+{{ Html::script('material-pro/plugins/moment/moment.js') }}
+{{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
     <script>
         $().ready(function() {
             let route = {
@@ -73,6 +82,8 @@
                         }
                     })
                 .init("#penugasanTable");
+
+            reportFormUrl('#report-modal',  'penugasan_kategori', 'report.report.report')
         });
     </script>
 @endsection

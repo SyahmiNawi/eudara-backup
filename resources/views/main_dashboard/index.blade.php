@@ -3,6 +3,7 @@
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
     <style type="text/css">
         select.form-control:not([size]):not([multiple]) {
             height: 36px !important;
@@ -24,6 +25,12 @@
 
         .icon-circle {
             background-color: grey;
+            border-radius: 50%;
+            height: 80px;
+            width: 80px;
+        }
+
+        .icon-circle-trans {
             border-radius: 50%;
             height: 80px;
             width: 80px;
@@ -61,8 +68,8 @@
             </a>
             @endpermission
             @permission('display_maintenance')
-            <a href="{{ route('aircraft_maintenance.index') }}" class="item-icon text-center">
-                <div class="icon-circle d-flex justify-content-center m-auto">
+            <a href="{{ route('aircraft_maintenance.index') }}" class=" text-center">
+                <div class="icon-circle-trans d-flex justify-content-center m-auto">
                     <img src="{{ asset('img/maintenance.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Aircraft Maintenance Planning</p>
@@ -100,7 +107,10 @@
 
 @section('scripts')
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
-    {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('js/report.js') }}
+{{ Html::script('material-pro/plugins/moment/moment.js') }}
+{{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
     <script>
         $().ready(function() {
             let route = {

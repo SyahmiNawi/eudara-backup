@@ -21,8 +21,11 @@
                         <p class="card-category">Pengguna Sistem</p>
                     </div>
                     <div class="card-body">
+                        <div class="pull-right d-flex">
+                            <button id="print_this" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button>
                         <button class="btn btn-primary pull-right" id="add-new-user"> Tambah Pengguna</button>
-                        <h4 class="card-title">PENGGUNA</h4>
+                        </div>
+                        <br>
                         <div class="jawatan-data" data-jawatan="{{ json_encode($jawatans) }}"></div>
                         <div class="role-data" data-role="{{ json_encode($roles) }}"></div>
                         <div class="gred-data" data-gred="{{ json_encode($greds) }}"></div>
@@ -36,6 +39,7 @@
         </div>
     </div>
     @include('users.create_modal')
+    @include('report.report_modal')
 @endsection
 
 @section('scripts')
@@ -44,6 +48,9 @@
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
     {{ Html::script('material-pro/js/validation.js') }}
     {{ Html::script('material-pro/js/form.js') }}
+    {{ Html::script('js/report.js') }}
+    {{ Html::script('material-pro/plugins/moment/moment.js') }}
+    {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
     <script>
         let sessionForm = "create";
         let isError = false;
@@ -210,6 +217,8 @@
                 if (sessionForm === 'create') $('.modal-title').text('Tambah Pengguna');
                 if (sessionForm === 'edit') $('.modal-title').text('Ubah Pengguna');
             }
+
+            reportFormUrl('#report-modal',  'user', 'report.report.report')
         });
     </script>
 @endsection

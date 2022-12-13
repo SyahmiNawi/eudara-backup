@@ -3,6 +3,7 @@
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
     <style type="text/css">
         select.form-control:not([size]):not([multiple]) {
             height: 20px !important;
@@ -46,7 +47,7 @@
                     name: "indexing",
                     title: 'No.',
                     type: 'number',
-                    width: '1%',
+                    width: '5%',
                     filtering: false,
                 }, {
                     name: "no_permohonan",
@@ -72,15 +73,6 @@
                     name: "tarikh_penugasan",
                     title: 'Tarikh / Masa',
                     type: "text",
-                    sorting: false
-                },
-                {
-                    name: "lokasi",
-                    title: 'Lokasi',
-                    type: "text",
-                    itemTemplate: function(value, item) {
-                        return item['lokasi'][0]['lokasi']
-                    },
                     sorting: false
                 },
                 {

@@ -64,6 +64,19 @@ return [
             'url' => env('AWS_URL'),
         ],
 
+        'report' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/report'),
+            'url' => env('APP_URL').'/storage/report',
+            'visibility' => 'public',
+        ],
+
+        'report-excel' => [
+            'driver' => 'local',
+            'root' => storage_path('exports'),
+            'url' => env('APP_URL').'/storage/exports',
+            'visibility' => 'public',
+        ]
     ],
 
 ];

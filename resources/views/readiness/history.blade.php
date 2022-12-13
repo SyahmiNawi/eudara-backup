@@ -27,9 +27,9 @@
                 id="add-new-user">
                 Kembali</a>
         </div>
-        <h3>Aircrew Readiness History</h3>
+        <h3>Aircrew Readiness History - {{ \Carbon\Carbon::parse($data->created_at)->format('Y-m-d H:i:s') }}</h3>
         <div class="row">
-            <div class="col-10">
+            <div class="col-12">
                 @php
                     $count = count($data->aircraft);
                     if($count > 0){
@@ -156,19 +156,6 @@
                         <td colspan="{{$count}}">{{ $data->catatan ?? '-' }}</td>
                     </tr>
                   </table>
-            </div>
-            <div class="col-2">
-                <div class="bg-white shadow-normal p-3 rounded text-center">
-                    <h6 class="text-center">Readiness History</h6>
-                    @foreach ($history as $dat)
-                    <div class="mt-3">
-                        <a href="{{  route('aircrew_readiness.history', $dat->id) }}">{{$dat->created_at}}
-                            <small class="d-block">{{ isset($dat->updated_pegawai) ? 'Updated by ' . $dat->updated_pegawai->nama : 'Updated by -'}}</small>
-                        </a>
-                    </div>
-                    @endforeach
-
-                </div>
             </div>
         </div>
     </div>

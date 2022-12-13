@@ -4,6 +4,7 @@ ss
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
     <style type="text/css">
         select.form-control:not([size]):not([multiple]) {
             height: 36px !important;
@@ -44,7 +45,7 @@ ss
                     title: 'No.',
                     type: 'number',
                     filtering: false,
-                    width: '1%',
+                    width: '5%',
                     filtering: false,
                 }, {
                     name: "rujukan",

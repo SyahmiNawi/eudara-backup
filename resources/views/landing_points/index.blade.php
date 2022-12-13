@@ -3,6 +3,7 @@
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
     <style type="text/css">
         select.form-control:not([size]):not([multiple]) {
             height: 36px !important;
@@ -21,8 +22,11 @@
                         <p class="card-category">Landing Points Sistem</p>
                     </div>
                     <div class="card-body">
-                        <a href="{{ route('landing.create') }}" class="btn btn-primary pull-right" id="add-new-user"> Tambah
-                            Landing Point</a>
+                        <div class="pull-right d-flex">
+                            <button id="print_this" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button>
+                            <a href="{{ route('landing.create') }}" class="btn btn-primary" id="add-new-user"> Tambah
+                                Landing Point</a>
+                        </div>
                         <br>
                         <div id="landingTable"></div>
                     </div>
@@ -34,11 +38,15 @@
             </div>
         </div>
     </div>
+    @include('report.report_modal')
 @endsection
 
 @section('scripts')
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+    {{ Html::script('js/report.js') }}
+    {{ Html::script('material-pro/plugins/moment/moment.js') }}
+    {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
     {{-- <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
     <script
     src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDavSbDrAFaReMIYUlq47HmM9DRkmgZVOU&callback=initMap&v=weekly"
@@ -208,6 +216,8 @@
                     window.location = route.show.replace(':id', args.id);
                 })
                 .init("#landingTable");
+
+            reportFormUrl('#report-modal',  'landing', 'report.report.report');
         });
 
         // let map;

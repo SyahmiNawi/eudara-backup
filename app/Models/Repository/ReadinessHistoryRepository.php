@@ -20,7 +20,7 @@ class ReadinessHistoryRepository extends BaseRepository
 
     public function jsGrid($request)
     {
-        $query = $this->getQuery();
+        $query = $this->getQuery()->with('updated_pegawai');
 
         if ($request->pengkalan_id) {
             $query = $query->where('pengkalan_id', $request->pengkalan_id);

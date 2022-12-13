@@ -7,7 +7,6 @@ use Carbon\Carbon;
 use App\Models\TrainingCrew;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Http\Requests\MaintenanceRequest;
 use App\Models\Repository\PesawatRepository;
 use App\Models\Repository\TrainingRepository;
 
@@ -57,7 +56,7 @@ class TrainingController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(MaintenanceRequest $request)
+    public function store(Request $request)
     {
         $input = $request->all();
         $input['etd'] = $input['etd'] != null ? Carbon::parse($input['etd']) : null;
@@ -111,7 +110,7 @@ class TrainingController extends Controller
      * @param  \App\Training  $training
      * @return \Illuminate\Http\Response
      */
-    public function update(MaintenanceRequest $request, $id)
+    public function update(Request $request, $id)
     {
         $input = $request->all();
         $input['etd'] = $input['etd'] != null ? Carbon::parse($input['etd']) : null;

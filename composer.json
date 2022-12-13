@@ -15,6 +15,8 @@
         "laravel/framework": "5.8.*",
         "laravel/tinker": "^1.0",
         "laravelcollective/html": "^5.4.0",
+        "mpdf/mpdf": "^8.1",
+        "rap2hpoutre/fast-excel": "^4.1",
         "zizaco/entrust": "dev-master"
     },
     "require-dev": {

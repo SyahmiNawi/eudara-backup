@@ -240,8 +240,39 @@ class ReadinessController extends Controller
             'aircraft.paskub4.jawatans'
         )->where('id',$id)->first();
 
-        $history = $this->history->getQuery()->where('readiness_id', $id)->with('updated_pegawai')->take(15)->get();
-        return view('readiness.show', compact('data', 'history'));
+        $request->request->add(['readiness_id' => $id]);
+        if ($request->wantsJson()) {
+            return $this->history->jsGrid($request);
+        }
+
+        return view('readiness.show', compact('data', 'id'));
+    }
+
+    public function print(Request $request, $id)
+    {
+        $data = $this->readiness->getQuery()->with(
+            'pengkalan',
+            'pegawai_operasi.jawatans',
+            'pegawai_bertugas.jawatans',
+            'bowser.jawatans',
+            'opsroom.jawatans',
+            'pemandu.jawatans',
+            'pemandu_oc.jawatans',
+            'pengelia.jawatans',
+            'aircraft.pesawat',
+            'aircraft.komander.jawatans',
+            'aircraft.pilot.jawatans',
+            'aircraft.engineer.jawatans',
+            'aircraft.aqm1.jawatans',
+            'aircraft.aqm2.jawatans',
+            'aircraft.ketua_paskub.jawatans',
+            'aircraft.paskub1.jawatans',
+            'aircraft.paskub2.jawatans',
+            'aircraft.paskub3.jawatans',
+            'aircraft.paskub4.jawatans'
+        )->where('id',$id)->first();
+
+        return view('readiness.print', compact('data', 'id'));
     }
 
     public function history(Request $request, $id)
@@ -268,8 +299,9 @@ class ReadinessController extends Controller
             'aircraft.paskub4.jawatans'
         )->where('id',$id)->first();
 
-        $history = $this->history->getQuery()->where('readiness_id', $data->readiness_id)->with('updated_pegawai')->take(15)->get();
-        return view('readiness.history', compact('data', 'history'));
+
+
+        return view('readiness.history', compact('data'));
     }
 
 

@@ -28,6 +28,10 @@ Route::middleware('log')->group(function () {
         Route::get('profil/password', 'ProfilController@password')->name('profil.password');
         Route::patch('profil/password', 'ProfilController@updatePassword')->name('profile.password.update');
 
+        Route::prefix('report')->group(function () {
+            Route::post('generate', 'ReportController@generateReport')->name('report.generate');
+        });
+
         Route::prefix('landing_points')->group(function () {
             // Route::resource('landing', 'LandingPointController');
             Route::get('landing', 'LandingPointController@index')->name('landing.index')->middleware(['permission:display_landing']);
@@ -45,6 +49,7 @@ Route::middleware('log')->group(function () {
             // Route::resource('training', 'TrainingController');
 
             Route::get('aircrew_readiness', 'ReadinessController@index')->name('aircrew_readiness.index')->middleware(['permission:display_readiness']);
+            Route::get('aircrew_readiness/print/{id}', 'ReadinessController@print')->name('aircrew_readiness.print')->middleware(['permission:display_readiness']);
             Route::get('aircrew_readiness/pengkalan/{id}', 'ReadinessController@pengkalan')->name('aircrew_readiness.pengkalan')->middleware(['permission:display_readiness']);
             Route::get('aircrew_readiness/create', 'ReadinessController@create')->name('aircrew_readiness.create')->middleware(['permission:create_readiness']);
             Route::post('aircrew_readiness', 'ReadinessController@store')->name('aircrew_readiness.store')->middleware(['permission:create_readiness']);

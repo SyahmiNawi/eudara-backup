@@ -21,10 +21,13 @@
                         <p class="card-category">Aircraft Maintenance Planning Sistem</p>
                     </div>
                     <div class="card-body">
+                        <div class="pull-right d-flex">
+                            <button id="print_this" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button>
                         <a href="{{ route('aircraft_maintenance.create') }}" class="btn btn-primary pull-right"
                             id="add-new-user">
                             Tambah
                             Aircraft Maintenance Planning</a>
+                        </div>
                         <br>
                         <div id="maintenanceTable"></div>
                     </div>
@@ -45,6 +48,7 @@
             </div>
         </div>
     </div>
+    @include('report.report_modal')
 @endsection
 
 @section('scripts')
@@ -52,6 +56,7 @@
     {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+    {{ Html::script('js/report.js') }}
     <script>
         $().ready(function() {
             let route = {
@@ -261,6 +266,8 @@
                 .canInsert(false)
                 .canEdit(false)
                 .init("#pesawatTable");
+
+            reportFormUrl('#report-modal',  'maintenance', 'report.report.report');
         });
     </script>
 @endsection

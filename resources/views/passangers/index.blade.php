@@ -3,6 +3,7 @@
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
     <style type="text/css">
         select.form-control:not([size]):not([multiple]) {
           height: 36px !important;
@@ -23,7 +24,7 @@
                         <div id="passengerTable"></div>
                     </div>
                     <div class="card-footer">
-                        <div>   
+                        <div>
                             <button class="btn btn-info" id="pengisytiharan">Borang Pengisytiharan</button>
                             <button class="btn btn-info" id="pelepasan">Borang Pelepasan</button>
                             <button class="btn btn-info" id="pengisytiharan_en">Borang Pengisytiharan (ENG)</button>
@@ -41,7 +42,10 @@
 
 @section('scripts')
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
-    {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('js/report.js') }}
+{{ Html::script('material-pro/plugins/moment/moment.js') }}
+{{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
     <script>
 
         $().ready(function () {

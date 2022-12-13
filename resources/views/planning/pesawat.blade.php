@@ -36,10 +36,13 @@
                         <p class="card-category">{{ $pesawat->nama_pesawat }}</p>
                     </div>
                     <div class="card-body">
+                        <div class="pull-right d-flex">
+                            <button id="print_this" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button>
                         <a href="{{ route('technical_record.create', $id) }}" class="btn btn-primary pull-right"
                             id="add-new-user">
                             Tambah
                             Technical Record</a>
+                        </div>
                         <br>
                         <div id="record2Table"></div>
                     </div>
@@ -47,13 +50,15 @@
             </div>
         </div>
     </div>
+    @include('report.report_modal')
 @endsection
 
 @section('scripts')
-    {{ Html::script('material-pro/plugins/moment/moment.js') }}
-    {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
-    {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
-    {{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+{{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('js/report.js') }}
+{{ Html::script('material-pro/plugins/moment/moment.js') }}
+{{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
     <script>
         $().ready(function() {
 
@@ -165,6 +170,8 @@
                     window.location = route2.show.replace(':id', args.id);
                 })
                 .init("#record2Table");
+
+            reportFormUrl('#report-modal',  'record', 'report.report.report');
         });
     </script>
 @endsection

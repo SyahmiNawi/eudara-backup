@@ -52,7 +52,7 @@
                                     <span class="sidebar-normal"><i class="material-icons">work</i> Agensi </span>
                                 </a>
                             </li>
-                            <li class="nav-item {{ request()->is('administration/negeri') ? 'active' : '' }}">
+                            <li class="nav-item {{ request()->is('administration/gred') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('gred.index') }}">
                                     <span class="sidebar-normal"><i class="material-icons">work</i> Gred </span>
                                 </a>

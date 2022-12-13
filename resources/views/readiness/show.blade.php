@@ -6,10 +6,10 @@
             height: 36px !important;
         }
 
-        tr {
+        .main-table tr {
         }
 
-        td {
+        .main-table td {
             border: 1px solid;
             padding-top: 5px;
             padding-bottom: 5px;
@@ -25,14 +25,17 @@
             <a href="{{ route('aircrew_readiness.index') }}" class="btn btn-info pull-right"
                 id="add-new-user">
                 Kembali</a>
-            <a href="{{ route('aircrew_readiness.edit', $data->id) }}" class="btn btn-primary pull-right"
-                id="add-new-user">
-                Kemaskini
-                Aircrew Readiness</a>
+                <div class="pull-right d-flex">
+                    <a href="{{ route('aircrew_readiness.print', $data->id) }}" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button>
+                    <a href="{{ route('aircrew_readiness.edit', $data->id) }}" class="btn btn-primary pull-right"
+                        id="add-new-user">
+                        Kemaskini
+                        Aircrew Readiness</a>
+                </div>
         </div>
         <div class="row">
 
-            <div class="col-10">
+            <div class="col-12">
                 @php
                     $count = count($data->aircraft);
                     if($count > 0){
@@ -41,7 +44,7 @@
                         $width = '72%';
                     }
                 @endphp
-                <table class="w-100 border">
+                <table class="w-100 border main-table">
                     <tr>
                         <td width="28%">TARIKH</td>
                         <td colspan="{{$count}}">{{ $data->date ?? '-'}}</td>
@@ -160,7 +163,7 @@
                     </tr>
                   </table>
             </div>
-            <div class="col-2">
+            {{-- <div class="col-2">
                 <div class="bg-white shadow-normal p-3 rounded text-center">
                     <h6 class="text-center">Readiness History</h6>
                     @foreach ($history as $dat)
@@ -172,13 +175,75 @@
                     @endforeach
 
                 </div>
+            </div> --}}
+            <div class="col-12">
+                <br>
+                <div class="card mt-5">
+                    <div class="card-header card-header-info">
+                        <h4 class="card-title">Aircrew Readiness History</h4>
+                        <p class="card-category">{{ $data->pesawat->nama_pesawat ?? '-' }}</p>
+                    </div>
+                    <div class="card-body">
+                        <div id="pesawatTable"></div>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="=row">
+
+
         </div>
     </div>
 @endsection
 
 @section('scripts')
+{{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+{{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('js/report.js') }}
+{{ Html::script('material-pro/plugins/moment/moment.js') }}
+{{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
     <script>
+    $().ready(function() {
+        let route = {
+            get: "{{ route('aircrew_readiness.show', $id) }}",
+            show: "{{ route('aircrew_readiness.history', ':id') }}",
+        };
 
+        let field = [{
+            name: "indexing",
+            title: 'No.',
+            type: 'number',
+            width: '5%',
+            filtering: false,
+        },{
+            name: "created_at",
+            title: 'History Date',
+            type: "text",
+            filtering:false,
+            sorting: false,
+        },{
+            name: "pegawai",
+            title: 'Updated By',
+            filtering:false,
+            sorting: false,
+            type: "text",
+            itemTemplate: function(value, item) {
+                let pangkat = item?.updated_pegawai?.jawatans?.kod ?? ''
+                let name = item?.updated_pegawai?.nama ?? '-'
+
+                return pangkat + ' ' + name
+            }
+        }];
+
+        new CGrid()
+            .setRoute(route)
+            .setField(field)
+            .canInsert(false)
+            .canEdit(false)
+            .customEditRow(function(args) {
+                window.location = route.show.replace(':id', args.id);
+            })
+            .init("#pesawatTable");
+        });
     </script>
 @endsection

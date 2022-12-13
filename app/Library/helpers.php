@@ -8,6 +8,7 @@ define('METHOD_DELETE', 'DELETE');
 use App\Library\ApiRequest;
 use App\Models\CmsActivity;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 if (!function_exists('push_notification')) {
     function push_notification($payload,  $channel = 'general')
@@ -240,7 +241,7 @@ if (!function_exists('cms_activity')) {
                 $action = "Data Action : ".(request()->route('id'));
             }
 
-            if (request()->getMethod() == 'PATCH' && !$action) {
+        if (request()->getMethod() == 'PATCH' && !$action) {
                 $action = "Data Action : ".(request()->route('id'));
             }
 
