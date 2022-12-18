@@ -76,14 +76,14 @@
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label class="title">Latitud</label>
-                                        <input class="form-control" placeholder="" name="latitud"
+                                        <input type="number" class="form-control" placeholder="" name="latitud"
                                             value="{{ $data->latitud ?? '' }}">
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label class="title">Longitud</label>
-                                        <input class="form-control" placeholder="" name="longitud"
+                                        <input type="number" class="form-control" placeholder="" name="longitud"
                                             value="{{ $data->longitud ?? '' }}">
                                     </div>
                                 </div>

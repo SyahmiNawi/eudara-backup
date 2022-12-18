@@ -47,11 +47,11 @@
     {{ Html::script('js/report.js') }}
     {{ Html::script('material-pro/plugins/moment/moment.js') }}
     {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
-    {{-- <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
     <script
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDavSbDrAFaReMIYUlq47HmM9DRkmgZVOU&callback=initMap&v=weekly"
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBkm-DlrCEe4DYZBvSHIPS1C_ExHVrJ9o4&callback=initMap&v=weekly"
     defer
-  ></script> --}}
+  ></script>
     <script>
         $().ready(function() {
             let route = {
@@ -60,6 +60,7 @@
                 edit: "{{ route('landing.edit', ':id') }}",
                 show: "{{ route('landing.show', ':id') }}",
                 delete: "{{ route('landing.destroy', ':id') }}",
+                gmap:  "{{ route('landing.gmap') }}"
             };
 
             let field = [{
@@ -218,17 +219,46 @@
                 .init("#landingTable");
 
             reportFormUrl('#report-modal',  'landing', 'report.report.report');
+
+
+            axios.get(route.gmap)
+                .then(function(response) {
+
+                    let map = new google.maps.Map(document.getElementById("map"), {
+                        center: { lat: 3.9457, lng: 108.1429 },
+                        zoom: 6,
+                    });
+
+                    let infowindow = new google.maps.InfoWindow();
+
+                    let marker, i;
+
+                    for (i = 0; i < response.data.length; i++) {
+                        marker = new google.maps.Marker({
+                            position: new google.maps.LatLng(response.data[i]['latitud'], response.data[i]['longitud']),
+                            map: map
+                        });
+
+                        google.maps.event.addListener(marker, 'click', (function(marker, i) {
+                            return function() {
+
+                            let location = route.show.replace(':id', response.data[i]['id']);
+                            let content = '<div class="text-center"><span class="font-weight-bold d-block mt-3" style="font-size: 18px;">' + response.data[i]['nama_lp'] + '</span> \
+                                <a href="' + location + '" target="_blank" class="btn btn-primary">Show Landing Point</a></div>'
+                            infowindow.setContent(content);
+
+                            infowindow.open(map, marker);
+                            }
+                        })(marker, i));
+                    }
+                });
+
+            map = new google.maps.Map(document.getElementById("map"), {
+                center: { lat: 3.9457, lng: 108.1429 },
+                zoom: 6,
+            });
         });
 
-        // let map;
 
-        // function initMap() {
-        // map = new google.maps.Map(document.getElementById("map"), {
-        //     center: { lat: 3.9457, lng: 108.1429 },
-        //     zoom: 6,
-        // });
-        // }
-
-        // window.initMap = initMap
     </script>
 @endsection

@@ -39,6 +39,14 @@ class LandingPointController extends Controller
         return view('landing_points.index', compact('negeris'));
     }
 
+    public function gmap(Request $request)
+    {
+
+        if ($request->wantsJson()) {
+            return $this->landing->getQuery()->get();
+        }
+    }
+
     /**
      * Show the form for creating a new resource.
      *

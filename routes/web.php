@@ -35,6 +35,7 @@ Route::middleware('log')->group(function () {
         Route::prefix('landing_points')->group(function () {
             // Route::resource('landing', 'LandingPointController');
             Route::get('landing', 'LandingPointController@index')->name('landing.index')->middleware(['permission:display_landing']);
+            Route::get('landing/gmap', 'LandingPointController@gmap')->name('landing.gmap')->middleware(['permission:display_landing']);
             Route::get('landing/create', 'LandingPointController@create')->name('landing.create')->middleware(['permission:create_landing']);
             Route::post('landing', 'LandingPointController@store')->name('landing.store')->middleware(['permission:create_landing']);
             Route::get('landing/{id}', 'LandingPointController@show')->name('landing.show')->middleware(['permission:display_landing']);
