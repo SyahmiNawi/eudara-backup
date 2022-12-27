@@ -170,7 +170,7 @@
                 }
             }, {
                 name: "surface",
-                title: 'Surface Tyoe',
+                title: 'Surface Type',
                 type: "select",
                 items: [ {
                         Name: "",
