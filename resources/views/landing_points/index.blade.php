@@ -4,6 +4,9 @@
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
     {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
+     integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI="
+     crossorigin=""/>
     <style type="text/css">
         select.form-control:not([size]):not([multiple]) {
             height: 36px !important;
@@ -47,11 +50,9 @@
     {{ Html::script('js/report.js') }}
     {{ Html::script('material-pro/plugins/moment/moment.js') }}
     {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
-    <script
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBkm-DlrCEe4DYZBvSHIPS1C_ExHVrJ9o4&callback=initMap&v=weekly"
-    defer
-  ></script>
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"
+     integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM="
+     crossorigin=""></script>
     <script>
         $().ready(function() {
             let route = {
@@ -220,43 +221,53 @@
 
             reportFormUrl('#report-modal',  'landing', 'report.report.report');
 
+            var map = L.map('map').setView([3.9457, 108.1429], 6);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
 
+            var greenIcon = new L.Icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41]
+            });
+
+            var redIcon = new L.Icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41]
+            });
+
+            var yellowIcon = new L.Icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-yellow.png',
+                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41]
+            });
             axios.get(route.gmap)
                 .then(function(response) {
-
-                    let map = new google.maps.Map(document.getElementById("map"), {
-                        center: { lat: 3.9457, lng: 108.1429 },
-                        zoom: 6,
-                    });
-
-                    let infowindow = new google.maps.InfoWindow();
-
-                    let marker, i;
-
                     for (i = 0; i < response.data.length; i++) {
-                        marker = new google.maps.Marker({
-                            position: new google.maps.LatLng(response.data[i]['latitud'], response.data[i]['longitud']),
-                            map: map
-                        });
+                        let icon = greenIcon
+                        if(response.data[i]['condition'] == 0) icon = greenIcon
+                        if(response.data[i]['condition'] == 1) icon = yellowIcon
+                        if(response.data[i]['condition'] == 2) icon = redIcon
 
-                        google.maps.event.addListener(marker, 'click', (function(marker, i) {
-                            return function() {
 
-                            let location = route.show.replace(':id', response.data[i]['id']);
-                            let content = '<div class="text-center"><span class="font-weight-bold d-block mt-3" style="font-size: 18px;">' + response.data[i]['nama_lp'] + '</span> \
+                        let content = '<div class="text-center"><span class="font-weight-bold d-block mt-3" style="font-size: 18px;">' + response.data[i]['nama_lp'] + '</span> \
                                 <a href="' + location + '" target="_blank" class="btn btn-primary">Show Landing Point</a></div>'
-                            infowindow.setContent(content);
-
-                            infowindow.open(map, marker);
-                            }
-                        })(marker, i));
+                        var marker = L.marker([response.data[i]['latitud'], response.data[i]['longitud']], {icon: icon}).addTo(map);
+                        marker.bindPopup(content).openPopup();
                     }
                 });
-
-            map = new google.maps.Map(document.getElementById("map"), {
-                center: { lat: 3.9457, lng: 108.1429 },
-                zoom: 6,
-            });
         });
 
 
