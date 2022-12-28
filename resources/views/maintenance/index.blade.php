@@ -29,7 +29,11 @@
                             Aircraft Maintenance Planning</a>
                         </div>
                         <br>
-                        <div id="maintenanceTable"></div>
+                        <div class="w-100" style="overflow-x:auto">
+                            <div style="width: 1500px">
+                                <div id="maintenanceTable"></div>
+                            </div>
+                        </div>
                     </div>
                     <div class="pesawat-data" data-pesawat="{{ json_encode($pesawats) }}"></div>
                 </div>

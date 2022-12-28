@@ -11,7 +11,6 @@
         select.form-control:not([size]):not([multiple]) {
             height: 36px !important;
         }
-
     </style>
 @endsection
 
@@ -31,7 +30,11 @@
                                 Landing Point</a>
                         </div>
                         <br>
-                        <div id="landingTable"></div>
+                        <div class="w-100" style="overflow-x:auto">
+                            <div style="width: 1500px">
+                                <div id="landingTable" class="trytest"></div>
+                            </div>
+                        </div>
                     </div>
                     <div class="negeri-data" data-negeri="{{ json_encode($negeris) }}"></div>
                 </div>
@@ -159,9 +162,10 @@
                 ],
                 valueField: "Id",
                 textField: "Name",
+                width: '12%',
                 itemTemplate: function(value, item) {
                     if (value === 0) {
-                        return '<label class="label label-table label-success">Good Conditio</label>'
+                        return '<label class="label label-table label-success">Good Condition</label>'
                     } else if (value === 1) {
                         return '<label class="label label-table label-warning">Under Maintenance</label>'
                     } else if (value === 2) {
@@ -261,7 +265,7 @@
                         if(response.data[i]['condition'] == 1) icon = yellowIcon
                         if(response.data[i]['condition'] == 2) icon = redIcon
 
-
+                        let location = route.show.replace(':id', response.data[i]['id']);
                         let content = '<div class="text-center"><span class="font-weight-bold d-block mt-3" style="font-size: 18px;">' + response.data[i]['nama_lp'] + '</span> \
                                 <a href="' + location + '" target="_blank" class="btn btn-primary">Show Landing Point</a></div>'
                         var marker = L.marker([response.data[i]['latitud'], response.data[i]['longitud']], {icon: icon}).addTo(map);

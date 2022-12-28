@@ -1,5 +1,5 @@
 ss
-******@extends('layouts.app_new')
+@extends('layouts.app_new')
 
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}

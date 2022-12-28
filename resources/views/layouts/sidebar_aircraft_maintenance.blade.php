@@ -13,9 +13,9 @@
                 </a>
             </li>
             <li class="nav-item {{ request()->is('maintenance/aircraft_maintenance*') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('aircraft_maintenance.index') }}">
+                <a class="nav-link" class="relative" style="width: 220px" href="{{ route('aircraft_maintenance.index') }}">
                     <i class="material-icons">build</i>
-                    <p>Aircraft Maintenance Planning</p>
+                    <span style="font-size: 14px">Aircraft Maintenance Planning</p>
                 </a>
             </li>
             <li class="nav-item {{ request()->is('maintenance/technical_publication*') ? 'active' : '' }}">

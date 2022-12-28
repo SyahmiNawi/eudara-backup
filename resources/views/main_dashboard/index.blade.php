@@ -53,7 +53,7 @@
             @endpermission
             @permission('display_landing')
             <a href="{{ route('landing.index') }}" class="item-icon text-center">
-                <div class="icon-circle d-flex justify-content-center m-auto">
+                <div class=" d-flex justify-content-center m-auto">
                     <img src="{{ asset('img/landing.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Landing Point</p>
@@ -61,7 +61,7 @@
             @endpermission
             @permission('display_aircraft_status')
             <a href="{{ route('aircraft_status.index') }}" class="item-icon text-center">
-                <div class="icon-circle d-flex justify-content-center m-auto">
+                <div class=" d-flex justify-content-center m-auto">
                     <img src="{{ asset('img/status.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Aircraft Status</p>
@@ -69,7 +69,7 @@
             @endpermission
             @permission('display_maintenance')
             <a href="{{ route('aircraft_maintenance.index') }}" class=" text-center">
-                <div class="icon-circle-trans d-flex justify-content-center m-auto">
+                <div class="-trans d-flex justify-content-center m-auto">
                     <img src="{{ asset('img/maintenance.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Aircraft Maintenance Planning</p>
@@ -77,7 +77,7 @@
             @endpermission
             @permission('display_readiness')
             <a href="{{ route('aircrew_readiness.index') }}" class="item-icon text-center">
-                <div class="icon-circle d-flex justify-content-center m-auto">
+                <div class=" d-flex justify-content-center m-auto">
                     <img src="{{ asset('img/readiness.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Aircrew Readiness</p>
@@ -85,8 +85,8 @@
             @endpermission
             @permission('administrator')
             <a href="{{ route('users.index') }}" class="item-icon text-center">
-                <div class="icon-circle d-flex justify-content-center m-auto">
-                    <i class="material-icons menu-icon text-white mt-3">verified_user</i>
+                <div class=" d-flex justify-content-center m-auto">
+                    <img src="{{ asset('img/admin.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Administration</p>
             </a>
