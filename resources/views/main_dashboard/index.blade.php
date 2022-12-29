@@ -44,7 +44,7 @@
 
 @section('content')
     <div class="container-fluid">
-        <div class="d-flex justify-content-between align-content-center w-100 pt-5 icon-wrapper">
+        <div class="d-flex justify-content-between align-content-center w-100 icon-wrapper">
             @permission('papar_permohonan')
             <a href="{{ route('dashboard.index') }}" class="item-icon text-center">
                 <img src="{{ asset('img/permohonan.png') }}" alt="" width="80px">
