@@ -128,7 +128,7 @@
                             <div class="col">
                                 <a href="{{ route('landing.index') }}"
                                     class="btn btn-success">Kembali</a>
-                                    <a href="{{ route('landing.print', $data->id) }}" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button>
+                                    <a href="{{ route('landing.print', $data->id) }}" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></a>
                             </div>
                             <div class="col">
                                 <a href="{{ route('landing.edit', $data->id) }}"
