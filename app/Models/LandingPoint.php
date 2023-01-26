@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Daerah;
 use Illuminate\Database\Eloquent\Model;
 
 class LandingPoint extends Model
@@ -32,6 +33,11 @@ class LandingPoint extends Model
     public function negeri()
     {
         return $this->belongsTo(Negeri::class, 'negeri_id');
+    }
+
+    public function daerahs()
+    {
+        return $this->belongsTo(Daerah::class, 'daerah_id');
     }
 
     public function created_by()

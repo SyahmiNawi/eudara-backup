@@ -23,7 +23,7 @@
 	                  <h4 class="card-title">MISSION BRIEF CREW</h4>
 	                  <p class="card-category">{{ $brief->tugas_pesawat->pesawat->nama_pesawat }} - {{ $brief->tugas_pesawat->pesawat->isy_panggilan }}</p>
 	                </div>
-	               
+
 	                <div class="card-body">
 						<div class="row">
 							<div class="col-md-12">
@@ -45,7 +45,7 @@
 										</tbody>
 									</table>
 								</div>
-							</div>						
+							</div>
 	                    </div>
 	                    <div class="row">
 							<div class="col-md-12">
@@ -123,7 +123,7 @@
 	        				<span class="text-muted">{{ $log->message }} {{$log->user->current_role }} {{ $log->user->jawatans->kod }} {{ $log->user->nama }}</span></p>
 	        			@endforeach
 	        		</div>
-	        	</div>		        	
+	        	</div>
     		</div>
     	</div>
     </div>
@@ -151,7 +151,6 @@
 
     let user_list = [];
     let id = {{ $brief->id ?? 0 }};
-    console.log(id);
 
     $( document ).ready(function() {
     	if(id > 0)

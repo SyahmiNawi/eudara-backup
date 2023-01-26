@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\View;
 use App\Models\Repository\RoleRepository;
 use App\Models\Repository\UserRepository;
 use App\Models\Repository\BriefRepository;
+use App\Models\Repository\DaerahRepository;
 use App\Models\Repository\PesawatRepository;
 use App\Models\Repository\PermohonanRepository;
 use App\Models\Repository\MaintenanceRepository;
@@ -26,6 +27,8 @@ use App\Models\Repository\SchedulerMaintenanceRepository;
 class AjaxController extends Controller
 {
     protected $role;
+    protected $udara;
+    protected $daerah;
     protected $user;
     protected $penugasan_kategori;
     protected $penugasan_pesawat;
@@ -39,6 +42,7 @@ class AjaxController extends Controller
     protected $scheduler;
 
     public function __construct(
+        DaerahRepository $daerah,
         RoleRepository $role,
         UserRepository $user,
         PermohonanRepository $permohonan,
@@ -53,6 +57,7 @@ class AjaxController extends Controller
         MaintenanceRepository $maintenance,
         SchedulerMaintenanceRepository $scheduler
     ) {
+        $this->daerah = $daerah;
         $this->role = $role;
         $this->user = $user;
         $this->darat = $darat;
@@ -387,6 +392,12 @@ class AjaxController extends Controller
     public function getUserCat(Request $request)
     {
         $users = $this->user->getQuery()->withRole($request->kategori)->with('jawatans')->get();
+        return $users;
+    }
+
+    public function getDaerah(Request $request, $id)
+    {
+        $users = $this->daerah->getQuery()->where('negeri_id', $id)->get();
         return $users;
     }
 

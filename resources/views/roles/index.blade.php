@@ -145,7 +145,6 @@
             function loadPermission(sessionForm, id, supervisor) {
                 $('.roles-list').empty();
                 $('#supervisor').empty();
-                console.log(supervisor);
                 axios.get(route.permission)
                     .then(function(response) {
                         let rolesList = '';

@@ -279,13 +279,6 @@
         $(this).closest('.set-relative').remove();
     });
 
-    // $('.container-fluid').off('click').on('click', '#degree-lat', function (e) {
-    //     e.stopImmediatePropagation();
-    //     element = $(this).siblings('.latitude-input');
-    //     string = element.val() + '°';
-    //     console.log(string);
-    //     setDegree(element, string)
-    // });
     function validate(file) {
         var ext = file.split(".");
         ext = ext[ext.length-1].toLowerCase();

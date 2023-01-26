@@ -35,14 +35,14 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label class="title">Daerah</label>
-                                    <br>{{ $data->daerah ?? '' }}
+                                    <label for="negeri_id" class="title">Negeri</label>
+                                    <br>{{ $data->negeri->negeri ?? '-' }}
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="negeri_id" class="title">Negeri</label>
-                                    <br>{{ $data->negeri->negeri ?? '-' }}
+                                    <label class="title">Daerah</label>
+                                    <br>{{ $data->daerahs->daerah ?? '' }}
                                 </div>
                             </div>
                         </div>
@@ -51,25 +51,25 @@
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="title">Latitud</label>
-                                    <br>{{ $data->latitud ?? '' }}
+                                    <br>{{ $data->cardinal_lat }} {{ $data->degree_lat }}&deg; {{ $data->minute_lat }}' {{ $data->second_lat }}"
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="title">Longitud</label>
-                                    <br>{{ $data->longitud ?? '' }}
+                                    <br>{{ $data->cardinal_long }} {{ $data->degree_long }}&deg; {{ $data->minute_long }}' {{ $data->second_long }}"
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="title">Ketinggian</label>
-                                    <br>{{ $data->ketinggian ?? '' }}
+                                    <br>{{ $data->ketinggian ?? '' }} {{ isset($data->ketinggian_type) ? $data->ketinggian_type == 0 ? 'Feet' : 'Meter' : ''}}
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="title">Saiz</label>
-                                    <br>{{ $data->saiz ?? '' }}
+                                    <br>{{ $data->saiz ?? '' }} {{  isset($data->saiz_type) ? $data->saiz_type == 0 ? 'Square Feet' : 'Square Meter' : ''}}
                                 </div>
                             </div>
                         </div>
@@ -128,6 +128,7 @@
                             <div class="col">
                                 <a href="{{ route('landing.index') }}"
                                     class="btn btn-success">Kembali</a>
+                                    <a href="{{ route('landing.print', $data->id) }}" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button>
                             </div>
                             <div class="col">
                                 <a href="{{ route('landing.edit', $data->id) }}"

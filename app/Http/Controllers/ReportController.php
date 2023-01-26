@@ -15,6 +15,7 @@ use App\Models\Repository\MaintenanceRepository;
 use App\Models\Repository\PublicationRepository;
 use App\Models\Repository\LandingPointRepository;
 use App\Models\Repository\AircraftStatusRepository;
+use App\Models\Repository\DaerahRepository;
 use App\Models\Repository\GredRepository;
 use App\Models\Repository\JawatanRepository;
 use App\Models\Repository\PengkalanRepository;
@@ -29,6 +30,7 @@ class ReportController extends Controller
     use GenerateCMSReport;
 
     protected $negeri;
+    protected $daerah;
     protected $landing;
     protected $status;
     protected $maintenance;
@@ -49,6 +51,7 @@ class ReportController extends Controller
 
     public function __construct(
         NegeriRepository $negeri,
+        DaerahRepository $daerah,
         LandingPointRepository $landing,
         AircraftStatusRepository $status,
         MaintenanceRepository $maintenance,
@@ -68,6 +71,7 @@ class ReportController extends Controller
         UserRepository $user
     ) {
         $this->negeri = $negeri;
+        $this->daerah = $daerah;
         $this->landing = $landing;
         $this->status = $status;
         $this->maintenance = $maintenance;
@@ -165,6 +169,10 @@ class ReportController extends Controller
                 break;
             case 'negeri':
                 $filename = 'Negeri';
+                break;
+            case 'daerah':
+                $query = $query->with('negeri');
+                $filename = 'Daerah';
                 break;
             case 'scheduler_category':
                 $filename = 'Scheduler Maintenance Category';
@@ -418,6 +426,16 @@ class ReportController extends Controller
                 return $collection->map(function ($data) {
                     return collect([
                         'Negeri' => $data->negeri,
+                        'Created At' => $data->created_at ?? '-',
+                        'Updated At' => $data->updated_at ?? '-'
+                    ]);
+                });
+                break;
+            case 'daerah':
+                return $collection->map(function ($data) {
+                    return collect([
+                        'Daerah' => $data->daerah,
+                        'Negeri' => $data->negeri->negeri ?? '-',
                         'Created At' => $data->created_at ?? '-',
                         'Updated At' => $data->updated_at ?? '-'
                     ]);

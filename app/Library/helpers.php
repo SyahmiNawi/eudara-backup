@@ -216,6 +216,19 @@ if (! function_exists('splitCamelCase')) {
     }
 }
 
+if (! function_exists('ConvertDMSToDD')) {
+    function ConvertDMSToDD($degrees, $minutes, $seconds, $direction)
+    {
+        $dd = (float)$degrees + ((float)$minutes/60) + ((float)$seconds/(60*60));
+
+        if ($direction == "S" || $direction == "W") {
+            $dd = $dd * -1;
+        } // Don't do anything for N or E
+        return bcdiv($dd, 1, 5);
+    }
+}
+
+
 if (!function_exists('cms_activity')) {
     function cms_activity($module = null, $action = null, $allowAjax = false): void
     {

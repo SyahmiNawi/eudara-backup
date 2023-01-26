@@ -165,8 +165,7 @@
                 </tr>
             </table>
             </tr>
-            </
-
+        </table>
 	</body>
     <script>
         window.onload = function() { window.print(); }

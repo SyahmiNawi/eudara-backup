@@ -100,7 +100,6 @@
                 .setField(field)
                 .customInsertData(
                     function(insertingClient) {
-                        console.log(insertingClient);
                         if (insertingClient.kategori_id != '' && insertingClient.nama_penugasan != '' &&
                             insertingClient.kod_penugasan != '') {
                             return axios.post(route.post, insertingClient)

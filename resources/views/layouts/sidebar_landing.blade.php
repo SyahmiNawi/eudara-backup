@@ -12,10 +12,22 @@
                     <p>Kembali</p>
                 </a>
             </li>
-            <li class="nav-item {{ request()->is('landing_points/*') ? 'active' : '' }}">
+            <li class="nav-item {{ request()->is('landing_points/landing*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('landing.index') }}">
                     <i class="material-icons">gps_not_fixed</i>
                     <p>Landing Point</p>
+                </a>
+            </li>
+            <li class="nav-item {{ request()->is('landing_points/map') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('landing.gmap') }}">
+                    <i class="material-icons">map</i>
+                    <p>Map</p>
+                </a>
+            </li>
+            <li class="nav-item {{ request()->is('landing_points/pdf*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('landing.pdf.index') }}">
+                    <i class="material-icons">library_books</i>
+                    <p>PDF Sheet</p>
                 </a>
             </li>
         </ul>

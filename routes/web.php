@@ -35,20 +35,22 @@ Route::middleware('log')->group(function () {
         Route::prefix('landing_points')->group(function () {
             // Route::resource('landing', 'LandingPointController');
             Route::get('landing', 'LandingPointController@index')->name('landing.index')->middleware(['permission:display_landing']);
-            Route::get('landing/gmap', 'LandingPointController@gmap')->name('landing.gmap')->middleware(['permission:display_landing']);
+            Route::get('landing/print/{id}', 'LandingPointController@print')->name('landing.print')->middleware(['permission:display_landing']);
+            Route::get('map', 'LandingPointController@gmap')->name('landing.gmap')->middleware(['permission:display_landing']);
             Route::get('landing/create', 'LandingPointController@create')->name('landing.create')->middleware(['permission:create_landing']);
             Route::post('landing', 'LandingPointController@store')->name('landing.store')->middleware(['permission:create_landing']);
             Route::get('landing/{id}', 'LandingPointController@show')->name('landing.show')->middleware(['permission:display_landing']);
             Route::get('landing/{id}/edit', 'LandingPointController@edit')->name('landing.edit')->middleware(['permission:update_landing']);
             Route::patch('landing/{id}', 'LandingPointController@update')->name('landing.update')->middleware(['permission:update_landing']);
             Route::delete('landing/{id}', 'LandingPointController@destroy')->name('landing.destroy')->middleware(['permission:delete_landing']);
+
+            Route::get('pdf', 'LandingPointController@pdf')->name('landing.pdf.index')->middleware(['permission:display_landing']);
+            Route::get('pdf/create', 'LandingPointController@pdfcreate')->name('landing.pdf.create')->middleware(['permission:create_landing']);
+            Route::post('pdf', 'LandingPointController@pdfstore')->name('landing.pdf.store')->middleware(['permission:create_landing']);
+            Route::delete('pdf/{id}', 'LandingPointController@pdfdestroy')->name('landing.pdf.destroy')->middleware(['permission:delete_landing']);
         });
 
         Route::prefix('aircrew')->group(function () {
-            // Route::resource('aircrew_readiness', 'ReadinessController');
-            // Route::resource('tasking', 'TaskingController');
-            // Route::resource('training', 'TrainingController');
-
             Route::get('aircrew_readiness', 'ReadinessController@index')->name('aircrew_readiness.index')->middleware(['permission:display_readiness']);
             Route::get('aircrew_readiness/print/{id}', 'ReadinessController@print')->name('aircrew_readiness.print')->middleware(['permission:display_readiness']);
             Route::get('aircrew_readiness/pengkalan/{id}', 'ReadinessController@pengkalan')->name('aircrew_readiness.pengkalan')->middleware(['permission:display_readiness']);
@@ -132,6 +134,7 @@ Route::middleware('log')->group(function () {
             Route::resource('gred', 'GredController')->middleware(['permission:tetapan']);
             Route::resource('agensi', 'AgensiController')->middleware(['permission:tetapan']);
             Route::resource('negeri', 'NegeriController')->middleware(['permission:tetapan']);
+            Route::resource('daerah', 'DaerahController')->middleware(['permission:tetapan']);
             Route::resource('pangkalan', 'PengkalanController')->middleware(['permission:tetapan']);
             Route::resource('pesawat', 'PesawatController')->middleware(['permission:tetapan']);
             Route::resource('users', 'UserController')->middleware(['permission:user']);
@@ -283,6 +286,7 @@ Route::middleware('log')->group(function () {
                 Route::get('lokasi_add', 'AjaxController@addLokasi')->name('ajax.app.lokasi_add');
                 Route::get('pegawai_add', 'AjaxController@addPegawai')->name('ajax.app.pegawai_add');
                 Route::get('role/{id}', 'AjaxController@getCurrentRole')->name('ajax.app.crole');
+                Route::get('daerah/{id}', 'AjaxController@getDaerah')->name('ajax.app.daerah');
                 Route::get('permission', 'AjaxController@getPermissionList')->name('ajax.app.permission');
                 Route::get('permission/{id}', 'AjaxController@getCurrentPermissionList')->name('ajax.app.cpermission');
                 Route::get('supervisor', 'AjaxController@getSupervisorList')->name('ajax.app.supervisor');

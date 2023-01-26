@@ -395,7 +395,6 @@
 
     let user_list = [];
     let id = {{ $brief->id ?? 0 }};
-    console.log(id);
 
     $( document ).ready(function() {
     	editor_config.selector = '#airmanship, #emergencies, #notam, #others';

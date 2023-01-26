@@ -20,6 +20,7 @@
         (request()->is('administration/gred*') ? 'active' : '') ||
         (request()->is('administration/pengkalan*') ? 'active' : '') ||
         (request()->is('administration/negeri*') ? 'active' : '') ||
+        (request()->is('administration/daerah*') ? 'active' : '') ||
         (request()->is('administration/penugasan*') ? 'active' : '') ||
         (request()->is('administration/scheduler_maintenance*') ? 'active' : '') ||
         (request()->is('administration/penugasan_kategori*') ? 'active' : '') }}
@@ -70,6 +71,11 @@
                             <li class="nav-item {{ request()->is('administration/negeri') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('negeri.index') }}">
                                     <span class="sidebar-normal"><i class="material-icons">work</i> Negeri </span>
+                                </a>
+                            </li>
+                            <li class="nav-item {{ request()->is('administration/daerah') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('daerah.index') }}">
+                                    <span class="sidebar-normal"><i class="material-icons">work</i> Daerah </span>
                                 </a>
                             </li>
                             <li class="nav-item {{ request()->is('administration/scheduler_maintenance') ? 'active' : '' }}">

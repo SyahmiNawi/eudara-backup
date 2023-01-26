@@ -37,7 +37,7 @@
 		                    	@endforeach
 		                    </div>
 		                </div>
-		                <br>	
+		                <br>
 		                <div class="row">
 		                    <div class="col-md-3 text-right"><h6>AIRCRAFT</h6></div>
 		                	<div class="col-md-9">
@@ -53,7 +53,7 @@
 		                    	@endforeach
 		                    </div>
 		                </div>
-		                <br>	
+		                <br>
 		                <div class="row">
 		                    <div class="col-md-3 text-right"><h6>AGENSI MEMOHON</h6></div>
 		                	<div class="col-md-9">
@@ -69,7 +69,7 @@
 		                    	@endforeach
 		                    </div>
 		                </div>
-		                <br>	
+		                <br>
 		                <div class="row">
 		                    <div class="col-md-3 text-right"><h6>STATE OF OPERATION</h6></div>
 		                	<div class="col-md-9">
@@ -91,7 +91,7 @@
 					</div>
 				</div>
 				<div class="card" id="laporan_janaan">
-					
+
 				</div>
 			</div>
 	    </div>
@@ -115,19 +115,15 @@
         var base = [];
         var agensi = [];
         $("#pesawat input:checked").each(function () {
-        		console.log($(this).val());
                 pesawat.push($(this).val());
          });
         $("#state input:checked").each(function () {
-        		console.log($(this).val());
                 state.push($(this).val());
          });
         $("#base input:checked").each(function () {
-        		console.log($(this).val());
                 base.push($(this).val());
          });
         $("#agensi input:checked").each(function () {
-        		console.log($(this).val());
                 agensi.push($(this).val());
          });
 

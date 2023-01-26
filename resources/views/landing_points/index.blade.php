@@ -37,10 +37,8 @@
                         </div>
                     </div>
                     <div class="negeri-data" data-negeri="{{ json_encode($negeris) }}"></div>
+                    <div class="daerah-data" data-daerah="{{ json_encode($daerahs) }}"></div>
                 </div>
-            </div>
-            <div class="col-12 mt-2 w-100" style="height: 600px;">
-                <div id="map" class="w-100 h-100"></div>
             </div>
         </div>
     </div>
@@ -89,9 +87,13 @@
                 title: 'Nama',
                 type: "text",
             }, {
-                name: "daerah",
+                name: "daerah_id",
                 title: 'Daerah',
-                type: "text",
+                type: "select",
+                items: $('.daerah-data').data('daerah'),
+                valueField: "Id",
+                textField: "Name",
+                filtering: false,
             }, {
                 name: "negeri_id",
                 title: 'Negeri',
@@ -103,6 +105,7 @@
                 name: "latlong",
                 title: 'LatLong',
                 type: "text",
+                filtering: false,
                 itemTemplate: function(value, item) {
                     var text = 'Lat: ' + item['latitud'] + '<br>Long: ' + item['longitud'];
                     return text;
@@ -111,6 +114,19 @@
                 name: "ketinggian",
                 title: 'Ketinggian',
                 type: "text",
+                itemTemplate: function(value, item) {
+                    var type = item['ketinggian_type'] === 0 ? ' Feet' : ' Meter'
+                    return value + type;
+                },
+            },
+            {
+                name: "saiz",
+                title: 'Saiz',
+                type: "text",
+                itemTemplate: function(value, item) {
+                    var type = item['saiz_type'] === 0 ? ' Square Feet' : ' Square Meter'
+                    return value + type;
+                },
             },
             {
                 name: "category",
@@ -199,18 +215,21 @@
                 valueField: "Id",
                 textField: "Name"
 
-            }, {
-                name: "saiz",
-                title: 'Saiz',
-                type: "text",
-            }, {
+            },  {
                 name: "catatan",
                 title: 'Catatan',
                 type: "text",
             }, {
                 editButton: false,
                 type: "control",
-
+                width: '7%',
+                itemTemplate: function(value, item) {
+                    var $result = jsGrid.fields.control.prototype.itemTemplate.apply(this, arguments);
+                    var $myButton = $('<a href="/landing_points/map?id=' + item['id'] + '" rel="tooltip" title="Papar Peta" class="btn btn-default btn-link btn-sm">\
+                                <i class="material-icons">map</i>\
+                            </a>');
+                    return $result.add($myButton);
+                }
             }];
 
             new CGrid()
@@ -225,53 +244,7 @@
 
             reportFormUrl('#report-modal',  'landing', 'report.report.report');
 
-            var map = L.map('map').setView([3.9457, 108.1429], 6);
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19,
-                attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            }).addTo(map);
 
-            var greenIcon = new L.Icon({
-                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
-                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-                iconSize: [25, 41],
-                iconAnchor: [12, 41],
-                popupAnchor: [1, -34],
-                shadowSize: [41, 41]
-            });
-
-            var redIcon = new L.Icon({
-                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
-                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-                iconSize: [25, 41],
-                iconAnchor: [12, 41],
-                popupAnchor: [1, -34],
-                shadowSize: [41, 41]
-            });
-
-            var yellowIcon = new L.Icon({
-                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-yellow.png',
-                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-                iconSize: [25, 41],
-                iconAnchor: [12, 41],
-                popupAnchor: [1, -34],
-                shadowSize: [41, 41]
-            });
-            axios.get(route.gmap)
-                .then(function(response) {
-                    for (i = 0; i < response.data.length; i++) {
-                        let icon = greenIcon
-                        if(response.data[i]['condition'] == 0) icon = greenIcon
-                        if(response.data[i]['condition'] == 1) icon = yellowIcon
-                        if(response.data[i]['condition'] == 2) icon = redIcon
-
-                        let location = route.show.replace(':id', response.data[i]['id']);
-                        let content = '<div class="text-center"><span class="font-weight-bold d-block mt-3" style="font-size: 18px;">' + response.data[i]['nama_lp'] + '</span> \
-                                <a href="' + location + '" target="_blank" class="btn btn-primary">Show Landing Point</a></div>'
-                        var marker = L.marker([response.data[i]['latitud'], response.data[i]['longitud']], {icon: icon}).addTo(map);
-                        marker.bindPopup(content).openPopup();
-                    }
-                });
         });
 
 

@@ -88,7 +88,6 @@
                 itemTemplate: function(value, item) {
                     let data = ''
                     item.crews.forEach(element => {
-                        console.log(element);
                         data = data + element.user.jawatans.kod + ' ' + element.user.nama + '<br>'
                     });
 

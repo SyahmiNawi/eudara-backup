@@ -52,13 +52,6 @@
                                 </div>
                                 <div class="col-md-3">
                                     <div class="form-group">
-                                        <label class="title">Daerah</label>
-                                        <input class="form-control" placeholder="" name="daerah"
-                                            value="{{ $data->daerah ?? '' }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-3">
-                                    <div class="form-group">
                                         <label for="negeri_id" class="title">Negeri</label>
                                         <select id="negeri_id" name="negeri_id" class="form-control serialize-input">
                                             @foreach ($negeris as $negeri)
@@ -70,35 +63,86 @@
                                         </select>
                                     </div>
                                 </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="title">Daerah</label>
+                                        <select id="daerah_id" name="daerah_id" class="form-control serialize-input">
+
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
                             <div class="row pr-5 mt-4 set-relative">
-
-                                <div class="col-md-3">
-                                    <div class="form-group">
-                                        <label class="title">Latitud</label>
-                                        <input type="number" class="form-control" placeholder="" step=".000001" name="latitud"
-                                            value="{{ $data->latitud ?? '' }}">
-                                    </div>
-                                </div>
-                                <div class="col-md-3">
-                                    <div class="form-group">
-                                        <label class="title">Longitud</label>
-                                        <input type="number" class="form-control" placeholder="" step=".000001" name="longitud"
-                                            value="{{ $data->longitud ?? '' }}">
-                                    </div>
-                                </div>
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label class="title">Ketinggian</label>
-                                        <input class="form-control" placeholder="" name="ketinggian"
+                                        <input class="form-control" placeholder="" type="number" name="ketinggian"
                                             value="{{ $data->ketinggian ?? '' }}">
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="form-group">
+                                        <label for="ketinggian_type" class="title">Jenis Ketinggian</label>
+                                        <select id="ketinggian_type" name="ketinggian_type" class="form-control serialize-input">
+                                            <option value="0"
+                                                {{ isset($data->ketinggian_type) ? ($data->ketinggian_type == 0 ? 'selected="selected"' : '') : '' }}>
+                                                Feet
+                                            </option>
+                                            <option value="1"
+                                                {{ isset($data->ketinggian_type) ? ($data->ketinggian_type == 1 ? 'selected="selected"' : '') : '' }}>
+                                                Meter
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
                                         <label class="title">Saiz</label>
-                                        <input class="form-control" placeholder="" name="saiz"
+                                        <input class="form-control" type="number" placeholder="" name="saiz"
                                             value="{{ $data->saiz ?? '' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="saiz_type" class="title">Jenis Saiz</label>
+                                        <select id="saiz_type" name="saiz_type" class="form-control serialize-input">
+                                            <option value="0"
+                                                {{ isset($data->ketinggian_type) ? ($data->ketinggian_type == 0 ? 'selected="selected"' : '') : '' }}>
+                                                Square Feet
+                                            </option>
+                                            <option value="1"
+                                                {{ isset($data->ketinggian_type) ? ($data->ketinggian_type == 1 ? 'selected="selected"' : '') : '' }}>
+                                                Square Meter
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row pr-5 mt-4 set-relative">
+                                <div class="col-md-6">
+                                    <label style="margin-top : 8px" class="title">Latitude</label>
+                                    <div class="input-group" style="margin-top: 0px">
+                                        <select class="form-control select-control" name="cardinal_lat" required="required">
+                                            <option value="">- Sila Pilih -</option>
+                                            <option value="N" {{ isset($data->cardinal_lat) ? $data->cardinal_lat == 'N' ? 'selected="selected"' : '' : '' }}>N</option>
+                                            <option value="S" {{ isset($data->cardinal_lat) ? $data->cardinal_lat == 'S' ? 'selected="selected"' : '' : '' }}>S</option>
+                                         </select>&nbsp;&nbsp;
+                                        <input type="text" name="degree_lat" class="form-control latitude-input" placeholder="degrees" value="{{ $data->degree_lat ?? '' }}" required="required">&deg;&nbsp;&nbsp;
+                                        <input type="text" name="minute_lat" class="form-control latitude-input" placeholder="minutes" value="{{ $data->minute_lat ?? '' }}" required="required">'&nbsp;&nbsp;
+                                        <input type="text" name="second_lat" class="form-control latitude-input" placeholder="seconds" value="{{ $data->second_lat ?? '' }}" required="required">"&nbsp;&nbsp;
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label style="margin-top : 8px" class="title">Longitude</label>
+                                    <div class="input-group" style="margin-top: 0px">
+                                        <select class="form-control select-control" name="cardinal_long" required="required">
+                                            <option value="">- Sila Pilih -</option>
+                                            <option value="E" {{ isset($data->cardinal_long) ? $data->cardinal_long == 'E' ? 'selected="selected"' : '' : '' }}>E</option>
+                                            <option value="W" {{ isset($data->cardinal_long) ? $data->cardinal_long == 'W' ? 'selected="selected"' : '' : '' }}>W</option>
+                                         </select>&nbsp;&nbsp;
+                                        <input type="text" class="form-control" name="degree_long" placeholder="degrees"  value="{{ $data->degree_long ?? '' }}" required="required">&deg;&nbsp;&nbsp;
+                                        <input type="text" name="minute_long" class="form-control" placeholder="minutes" value="{{ $data->minute_long ?? '' }}" required="required">'&nbsp;&nbsp;
+                                        <input type="text" name="second_long" class="form-control" placeholder="seconds" value="{{ $data->second_long ?? '' }}" required="required">"&nbsp;&nbsp;
                                     </div>
                                 </div>
                             </div>
@@ -220,6 +264,9 @@
     {{ Html::script('js/tinymce/js/tinymce/tinymce.min.js') }}
     {{ Html::script('scripts/tinymce.js') }}
     <script>
+        let route = {
+                daerah: "{{ route('ajax.app.daerah', ':id') }}",
+            };
         function updatePlacholder(input) {
             if (input.files && input.files[0]) {
                 var reader = new FileReader();
@@ -234,6 +281,37 @@
 
         $("#fileUpload").change(function() {
             updatePlacholder(this);
+        });
+
+        $("#negeri_id").change(function () {
+            $('#daerah_id').html('');
+            axios.get(route.daerah.replace(':id', this.value)).then(function(response) {
+                daerah_list = response.data;
+                option = '';
+                jQuery.each(daerah_list, function(index, item) {
+				    option += '<option value="' + item.id + '">' + item.daerah + '</option>'
+				});
+				$('#daerah_id').append(option)
+            });
+        });
+
+        $().ready(function() {
+            let negeri_id = {{ $data->negeri_id ?? 0 }};
+            let daerah_id = {{ $data->daerah_id ?? 0 }};
+            if(negeri_id !== 0) {
+                $('#daerah_id').html('');
+                axios.get(route.daerah.replace(':id', negeri_id)).then(function(response) {
+                    daerah_list = response.data;
+                    option = '';
+                    jQuery.each(daerah_list, function(index, item) {
+                        let selected = '';
+                        if(item.id === daerah_id) { selected = 'selected' }
+                        option += '<option value="' + item.id + '"'+ selected +'>' + item.daerah + '</option>'
+                    });
+                    $('#daerah_id').append(option)
+                });
+            }
+
         });
     </script>
 @endsection

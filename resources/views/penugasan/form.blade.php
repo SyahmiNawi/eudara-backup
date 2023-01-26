@@ -158,10 +158,9 @@
 
     let user_list = [];
     let id = {{ $penugasan_pesawat->id ?? 0 }};
-    console.log(id);
     $( document ).ready(function() {
         editor_config.selector = '#maklumat';
-        tinymce.init(editor_config);  
+        tinymce.init(editor_config);
     	if(id > 0)
     	{
 	    	addPesawat(id);
@@ -189,7 +188,7 @@
 	}
 
 	$('.container-fluid').on('click', '.delete-icon', function () {
-        
+
         $(this).closest('.set-relative').remove();
     });
 
@@ -209,7 +208,6 @@
 	});
 
     $( "#add_pesawat" ).click(function() {
-    	console.log('addd')
         addPesawat(0);
     });
 
@@ -218,7 +216,7 @@
     });
 
     $( "#add_catatan" ).click(function() {
-        // tinymce.remove();  
+        // tinymce.remove();
         addCatatan(0);
     });
 
@@ -258,9 +256,9 @@
         axios.get(route.addCatatan + '?id=' + permohonan)
             .then(function(response) {
                 $('#catatan_section').append(response.data);
-                // setTimeout(function(){ 
+                // setTimeout(function(){
                 //     editor_config.selector = '.catatan';
-                //     tinymce.init(editor_config);  
+                //     tinymce.init(editor_config);
                 // }, 3000)
             });
     }

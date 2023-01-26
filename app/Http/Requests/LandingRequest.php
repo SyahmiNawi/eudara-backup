@@ -25,7 +25,7 @@ class LandingRequest extends FormRequest
     {
         return [
             'nama_lp' => 'required',
-            'daerah' => 'required',
+            'daerah_id' => 'required',
             'negeri_id' => 'required',
         ];
     }
