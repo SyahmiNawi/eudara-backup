@@ -36,6 +36,7 @@
 
             <!-- Navbar -->
             @include('layouts.navbar')
+            @include('layouts.aircraft')
             <!-- End Navbar -->
             <!-- start content -->
             <div class="content">

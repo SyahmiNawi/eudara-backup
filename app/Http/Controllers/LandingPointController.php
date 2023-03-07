@@ -246,7 +246,7 @@ class LandingPointController extends Controller
 
         $pdf =  $this->pdf->create($input);
 
-        return redirect()->route('landing.pdf.index')->withMessage('PDF Sheet berjaya dicipta.');
+        return redirect()->route('landing.pdf.index')->withMessage('Document LP berjaya dicipta.');
     }
 
     public function pdfdestroy(Request $request, $id)
@@ -254,7 +254,7 @@ class LandingPointController extends Controller
         $this->pdf->delete($id);
 
         if ($request->wantsJson()) {
-            return response()->success('PDF Sheet berjaya dipadam.');
+            return response()->success('Document LP berjaya dipadam.');
         }
     }
 

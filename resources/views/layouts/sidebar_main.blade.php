@@ -37,10 +37,18 @@
             </li>
             @endpermission
             @permission('display_maintenance')
+            @php
+                $count = App\Models\Maintenance::where('status', 3)->count();
+            @endphp
             <li class="nav-item {{ request()->is('maintenance/*') ? 'active' : '' }}">
-                <a class="nav-link" class="relative" style="width: 220px" href="{{ route('aircraft_maintenance.index') }}">
+                <a class="nav-link set-relative" class="relative" style="width: 220px" href="{{ route('aircraft_maintenance.index') }}">
                     <i class="material-icons">build</i>
                     <span style="font-size: 14px">Aircraft Maintenance Planning</p>
+                    @if ($count)
+                        <div class="bullet-num text-white">
+                            {{ $count }}
+                        </div>
+                    @endif
                 </a>
             </li>
             @endpermission

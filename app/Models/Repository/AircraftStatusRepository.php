@@ -37,4 +37,58 @@ class AircraftStatusRepository extends BaseRepository
 
         return $this->getData($query);
     }
+
+    public function imageList()
+    {
+        return [
+            [
+                'column' => 'url_path',
+                'name' => 'status_image',
+            ],
+            [
+                'column' => 'url_path1',
+                'name' => 'status_image1',
+            ],
+            [
+                'column' => 'url_path2',
+                'name' => 'status_image2',
+            ],
+            [
+                'column' => 'url_path3',
+                'name' => 'status_image3',
+            ],
+            [
+                'column' => 'url_path4',
+                'name' => 'status_image4',
+            ],
+            [
+                'column' => 'url_path5',
+                'name' => 'status_image5',
+            ],
+            [
+                'column' => 'url_path6',
+                'name' => 'status_image6',
+            ],
+            [
+                'column' => 'url_path7',
+                'name' => 'status_image7',
+            ],
+            [
+                'column' => 'url_path8',
+                'name' => 'status_image8',
+            ],
+            [
+                'column' => 'url_path9',
+                'name' => 'status_image9',
+            ],
+            [
+                'column' => 'url_path10',
+                'name' => 'status_image10',
+            ],
+            [
+                'column' => 'url_path11',
+                'name' => 'status_image11',
+            ],
+        ];
+    }
 }

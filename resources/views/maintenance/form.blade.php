@@ -14,6 +14,11 @@
         .red {
             color: red;
         }
+
+        .hidden {
+            visibility: hidden;
+            display: none;
+        }
     </style>
 @endsection
 
@@ -58,16 +63,46 @@
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
+                                        <label for="work_order" class="title">Work Order No.</label>
+                                        <input type="text" id="work_order" class="form-control" name="work_order"
+                                            value="{{ $data->work_order ?? '' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
                                         <label for="current_hour" class="title">Current Hours</label>
                                         <input type="text" id="s" class="form-control" name="current_hours"
                                             value="{{ $data->current_hours ?? '' }}">
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                            </div>
+                            <div id="extra" class="row pr-5 mt-5 set-relative hidden">
+                                <div class="col-md-3">
                                     <div class="form-group">
-                                        <label for="work_order" class="title">Work Order No.</label>
-                                        <input type="text" id="work_order" class="form-control" name="work_order"
-                                            value="{{ $data->work_order ?? '' }}">
+                                        <label for="work_order" class="title">Engine No.1 Hours</label>
+                                        <input type="text" id="engine1" class="form-control" name="engine1"
+                                            value="{{ $data->engine1 ?? '' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="engine2" class="title">Engine No.2 Hours</label>
+                                        <input type="text" id="engine2" class="form-control" name="engine2"
+                                            value="{{ $data->engine2 ?? '' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="landing_cycle" class="title">Landing Cycle</label>
+                                        <input type="text" id="landing_cycle" class="form-control" name="landing_cycle"
+                                            value="{{ $data->landing_cycle ?? '' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="apu_hours" class="title">APU Hours</label>
+                                        <input type="text" id="apu_hours" class="form-control" name="apu_hours"
+                                            value="{{ $data->apu_hours ?? '' }}">
                                     </div>
                                 </div>
                             </div>
@@ -78,15 +113,15 @@
                                         <select id="work_type" name="work_type" class="form-control serialize-input">
                                             <option value="0"
                                                 {{ isset($data->work_type) ? ($data->work_type == 0 ? 'selected="selected"' : '') : '' }}>
-                                                Modification
+                                                Scheduled Maintenance Inspection (SMI)
                                             </option>
                                             <option value="1"
                                                 {{ isset($data->work_type) ? ($data->work_type == 1 ? 'selected="selected"' : '') : '' }}>
-                                                Rectification
+                                                Unscheduled Maintenance Check (UMC)
                                             </option>
                                             <option value="2"
                                                 {{ isset($data->work_type) ? ($data->work_type == 2 ? 'selected="selected"' : '') : '' }}>
-                                                Schedule Maintenance
+                                                Modification
                                             </option>
                                         </select>
                                     </div>
@@ -94,13 +129,13 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="status" class="title">Status</label>
-                                        <select id="status" name="status" class="form-control serialize-input">
+                                        <select id="status" name="status" class="form-control serialize-input" disabled>
                                             <option value="0"
                                                 {{ isset($data->status) ? ($data->status == 0 ? 'selected="selected"' : '') : '' }}>
                                                 Completed
                                             </option>
                                             <option value="1"
-                                                {{ isset($data->status) ? ($data->status == 1 ? 'selected="selected"' : '') : '' }}>
+                                                {{ isset($data->status) ? ($data->status == 1 ? 'selected="selected"' : '') : 'selected="selected' }}>
                                                 In-Progress
                                             </option>
                                             <option value="2"
@@ -111,7 +146,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <label for="status" class="title mt-5 schedule">Schedule Maintenance</label>
+                            <label for="status" class="title mt-5 schedule">Modification</label>
                             <div class="row pr-5 set-relative schedule" id="scheduler_container">
 
                             </div>
@@ -133,15 +168,15 @@
                                         <label class="title" for="date_in">Date In</label>
                                         <input type="text" name="date_in" class="form-control serialize-input"
                                             id="date_in" required="required"
-                                            value="{{ isset($data) ? \Carbon\Carbon::parse($data->date_in)->format('d-m-Y H:m') : '' }}">
+                                            value="{{ isset($data->date_in) ? \Carbon\Carbon::parse($data->date_in)->format('d-m-Y H:m') : '' }}">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label class="title" for="date_out">Date Out</label>
                                         <input type="text" name="date_out" class="form-control serialize-input"
-                                            id="date_out" required="required"
-                                            value="{{ isset($data) ? \Carbon\Carbon::parse($data->date_out)->format('d-m-Y H:m') : '' }}">
+                                            id="date_out"
+                                            value="{{ isset($data->date_out) ? \Carbon\Carbon::parse($data->date_out)->format('d-m-Y H:m') : '' }}">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -149,10 +184,25 @@
                                         <label class="title" for="date_estimated">Date Estimated</label>
                                         <input type="text" name="date_estimated" class="form-control serialize-input"
                                             id="date_estimated" required="required"
-                                            value="{{ isset($data) ? \Carbon\Carbon::parse($data->date_estimated)->format('d-m-Y H:m') : '' }}">
+                                            value="{{ isset($data->date_estimated) ? \Carbon\Carbon::parse($data->date_estimated)->format('d-m-Y H:m') : '' }}">
                                     </div>
                                 </div>
                             </div>
+                            @if(isset($data->status) && $data->status == 3)
+                            <div class="row pr-5 mt-5 set-relative hidden">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="title" for="remarks">remarks</label>
+                                        {!! Form::textarea('remarks', null, [
+                                            'class' => 'form-control serialize-input',
+                                            'rows' => 3,
+                                            'id' => 'remarks',
+                                            'required' => $data->status == 3 ? 'required' : ''
+                                        ]) !!}
+                                    </div>
+                                </div>
+                            </div>
+                            @endif
                             <div id="part_section" class="row set-relative mt-5">
                             </div>
                             <div>
@@ -195,7 +245,7 @@
             addPart: "{{ route('ajax.app.part_add') }}",
             scheduler: "{{ route('ajax.app.scheduler') }}"
         };
-
+        let ignore_id = [3,6,7];
         let id = {{ $data->id ?? 0 }};
         $(document).ready(function() {
 
@@ -240,11 +290,21 @@
             }
         });
 
+        if(id != 0 && !ignore_id.includes(parseInt(id))){
+            $('#extra').removeClass("hidden")
+        }
+
         $('#pesawat_id').on('change', function() {
             if(this.value == ''){
                 scheduler(0)
+                $('#extra').addClass("hidden")
             } else {
                 scheduler(this.value)
+                if(!ignore_id.includes(parseInt(this.value))){
+                    $('#extra').removeClass("hidden")
+                } else {
+                    $('#extra').addClass("hidden")
+                }
             }
         });
 
@@ -260,9 +320,9 @@
         }
 
         $('#file_rujukan').bind('change', function() {
-            if(this.files[0].size > 2000000)
+            if(this.files[0].size > 150000000)
             {
-                notifyError('Filesize cannot exceed 2MB');
+                notifyError('Filesize cannot exceed 150MB');
             }
         });
 

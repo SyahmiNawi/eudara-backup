@@ -11,6 +11,11 @@ class Maintenance extends Model
     protected $fillable = [
         'pesawat_id',
         'current_hours',
+        'remarks',
+        'engine1',
+        'engine2',
+        'landing_cycle',
+        'apu_hours',
         'work_order',
         'work_type',
         'schedule_maintenance',

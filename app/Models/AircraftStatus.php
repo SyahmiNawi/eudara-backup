@@ -16,6 +16,12 @@ class AircraftStatus extends Model
         'url_path3',
         'url_path4',
         'url_path5',
+        'url_path6',
+        'url_path7',
+        'url_path8',
+        'url_path9',
+        'url_path10',
+        'url_path11',
         'description',
         'created_by',
         'updated_by'

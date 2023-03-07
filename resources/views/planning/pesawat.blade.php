@@ -78,10 +78,6 @@
                 name: "work_order",
                 title: 'Work Order No',
                 type: "text"
-            }, {
-                name: "date_in",
-                title: 'Date In',
-                type: "date"
             },
             {
                 name: "date_in",

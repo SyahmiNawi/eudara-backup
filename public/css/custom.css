@@ -45,6 +45,10 @@ select{
   cursor: pointer;
 }
 
+.c-pointer {
+    cursor: pointer;
+}
+
 .overflow-auto {
     overflow: auto;
 }
@@ -261,6 +265,8 @@ select{
 }
 .label-success {
     background-color: #449D44;
+    padding: 3px 15px;
+    border-radius: 5px;
 }
 .label-info {
     background-color: #00D5E6;
@@ -272,9 +278,13 @@ select{
 }
 .label-warning {
     background-color: #FF9800;
+    padding: 3px 15px;
+    border-radius: 5px;
 }
 .label-danger {
     background-color: #f0300b;
+    padding: 3px 15px;
+    border-radius: 5px;
 }
 .label-primary {
     background-color: #2d85d2;
@@ -301,4 +311,26 @@ select{
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+}
+
+.aircraft-list {
+    margin-top: 70px;
+    margin-left: 30px;
+    margin-right: 30px;
+}
+
+.content {
+    margin-top: 0 !important;
+}
+
+.bullet-num {
+    font-size: 10px;
+    right: -10px;
+    top: calc(50% - 11px);
+    text-align: center;
+    height: 22px;
+    width: 25px;
+    position: absolute;
+    background-color: #f0300b;
+    border-radius: 40%;
 }

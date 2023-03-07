@@ -98,15 +98,15 @@
                         Id: null
                     },
                     {
-                        Name: "Modification ",
+                        Name: "Scheduled Maintenance Inspection (SMI) ",
                         Id: 0
                     },
                     {
-                        Name: "Rectification",
+                        Name: "Unscheduled Maintenance Check (UMC)",
                         Id: 1
                     },
                     {
-                        Name: "Schedule Maintenance ",
+                        Name: "Modification ",
                         Id: 2
                     },
                 ],

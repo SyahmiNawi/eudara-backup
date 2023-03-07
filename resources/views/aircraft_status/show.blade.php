@@ -41,7 +41,7 @@
                                     <label for="status" class="title">Status</label><br>
                                     {{ isset($data->status) ? ($data->status == 0 ? 'Serviceable' : '') : '' }}
                                     {{ isset($data->status) ? ($data->status == 1 ? 'Plan For Maintenance' : '') : '' }}
-                                    {{ isset($data->status) ? ($data->status == 2 ? 'sUnserviceable' : '') : '' }}
+                                    {{ isset($data->status) ? ($data->status == 2 ? 'Unserviceable' : '') : '' }}
                                 </div>
                             </div>
                         </div>
@@ -56,7 +56,7 @@
                         <div class="row pr-5 mt-4 set-relative">
                             <div class="col-sm-12 col-md-6">
                                 <div class="form-group label-floating">
-                                    <label class="control-label">Gambar Kerosakan</label>
+                                    <label class="control-label">Gambar Pesawat</label>
                                     <img class="image-placeholder"
                                         src="{{ isset($data) ? ($data->url_path != '' && $data->url_path != null ? $data->url_path : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
                                         width="100%" />
@@ -64,7 +64,7 @@
                                 </div>
                             </div>
                         </div>
-                        <h3>Gambar Tambahan</h3>
+                        <h3>Gambar Kerosakan</h3>
                         <div class="row pr-5 mt-1 set-relative">
                             @if($data->url_path2 != '' && $data->url_path2 != null)
                             <div class="col-sm-12 col-md-6">
@@ -105,6 +105,72 @@
                                     <label class="control-label">Gambar Kerosakan</label>
                                     <img class="image-placeholder"
                                         src="{{ isset($data) ? ($data->url_path5 != '' && $data->url_path5 != null ? $data->url_path5 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                        width="100%" />
+                                    <span class="material-input"></span>
+                                </div>
+                            </div>
+                            @endif
+                            @if($data->url_path6 != '' && $data->url_path6 != null)
+                            <div class="col-sm-12 col-md-6">
+                                <div class="form-group label-floating">
+                                    <label class="control-label">Gambar Kerosakan</label>
+                                    <img class="image-placeholder"
+                                        src="{{ isset($data) ? ($data->url_path6 != '' && $data->url_path6 != null ? $data->url_path6 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                        width="100%" />
+                                    <span class="material-input"></span>
+                                </div>
+                            </div>
+                            @endif
+                            @if($data->url_path7 != '' && $data->url_path7 != null)
+                            <div class="col-sm-12 col-md-6">
+                                <div class="form-group label-floating">
+                                    <label class="control-label">Gambar Kerosakan</label>
+                                    <img class="image-placeholder"
+                                        src="{{ isset($data) ? ($data->url_path7 != '' && $data->url_path7 != null ? $data->url_path7 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                        width="100%" />
+                                    <span class="material-input"></span>
+                                </div>
+                            </div>
+                            @endif
+                            @if($data->url_path8 != '' && $data->url_path8 != null)
+                            <div class="col-sm-12 col-md-6">
+                                <div class="form-group label-floating">
+                                    <label class="control-label">Gambar Kerosakan</label>
+                                    <img class="image-placeholder"
+                                        src="{{ isset($data) ? ($data->url_path8 != '' && $data->url_path8 != null ? $data->url_path8 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                        width="100%" />
+                                    <span class="material-input"></span>
+                                </div>
+                            </div>
+                            @endif
+                            @if($data->url_path9 != '' && $data->url_path9 != null)
+                            <div class="col-sm-12 col-md-6">
+                                <div class="form-group label-floating">
+                                    <label class="control-label">Gambar Kerosakan</label>
+                                    <img class="image-placeholder"
+                                        src="{{ isset($data) ? ($data->url_path9 != '' && $data->url_path9 != null ? $data->url_path9 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                        width="100%" />
+                                    <span class="material-input"></span>
+                                </div>
+                            </div>
+                            @endif
+                            @if($data->url_path10 != '' && $data->url_path10 != null)
+                            <div class="col-sm-12 col-md-6">
+                                <div class="form-group label-floating">
+                                    <label class="control-label">Gambar Kerosakan</label>
+                                    <img class="image-placeholder"
+                                        src="{{ isset($data) ? ($data->url_path10 != '' && $data->url_path10 != null ? $data->url_path10 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                        width="100%" />
+                                    <span class="material-input"></span>
+                                </div>
+                            </div>
+                            @endif
+                            @if($data->url_path11 != '' && $data->url_path11 != null)
+                            <div class="col-sm-12 col-md-6">
+                                <div class="form-group label-floating">
+                                    <label class="control-label">Gambar Kerosakan</label>
+                                    <img class="image-placeholder"
+                                        src="{{ isset($data) ? ($data->url_path11 != '' && $data->url_path11 != null ? $data->url_path11 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
                                         width="100%" />
                                     <span class="material-input"></span>
                                 </div>
@@ -229,7 +295,12 @@
 
                 return pangkat + ' ' + name
             }
-        }];
+        }, {
+            name: "created_at",
+            title: 'Updated At',
+            type: "date",
+        }
+    ];
 
         new CGrid()
             .setRoute(route)

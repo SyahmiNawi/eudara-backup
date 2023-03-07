@@ -14,6 +14,13 @@
         .red {
             color: red;
         }
+        table tr td {
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-top: 5px;
+            padding-bottom: 5px;
+            border: 1px gray solid
+        }
     </style>
 @endsection
 
@@ -26,90 +33,70 @@
                         <h4 class="card-title">LANDING POINT</h4>
                     </div>
                     <div class="card-body">
-                        <div class="row pr-5 mt-2 set-relative">
-                            <div class="col-md-6">
-                                <div class="form-group">
+                        <table class="w-100 border main-table">
+                            <tr>
+                                <td colspan="2">
                                     <label class="title">Nama Landing Point</label>
                                     <br>{{ $data->nama_lp ?? '' }}
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label for="negeri_id" class="title">Negeri</label>
                                     <br>{{ $data->negeri->negeri ?? '-' }}
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label class="title">Daerah</label>
                                     <br>{{ $data->daerahs->daerah ?? '' }}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row pr-5 mt-4 set-relative">
-
-                            <div class="col-md-3">
-                                <div class="form-group">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
                                     <label class="title">Latitud</label>
                                     <br>{{ $data->cardinal_lat }} {{ $data->degree_lat }}&deg; {{ $data->minute_lat }}' {{ $data->second_lat }}"
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label class="title">Longitud</label>
                                     <br>{{ $data->cardinal_long }} {{ $data->degree_long }}&deg; {{ $data->minute_long }}' {{ $data->second_long }}"
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label class="title">Ketinggian</label>
                                     <br>{{ $data->ketinggian ?? '' }} {{ isset($data->ketinggian_type) ? $data->ketinggian_type == 0 ? 'Feet' : 'Meter' : ''}}
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label class="title">Saiz</label>
                                     <br>{{ $data->saiz ?? '' }} {{  isset($data->saiz_type) ? $data->saiz_type == 0 ? 'Square Feet' : 'Square Meter' : ''}}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row pr-5 mt-4 set-relative">
-                            <div class="col-md-4">
-                                <div class="form-group">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
                                     <label for="condition" class="title">Condition</label><br>
                                     {{ isset($data->condition) ? ($data->condition == 0 ? 'Good Condition' : '') : '' }}
                                     {{ isset($data->condition) ? ($data->condition == 1 ? 'Under Maintenance' : '') : '' }}
                                     {{ isset($data->condition) ? ($data->condition == 2 ? 'Bad Condition' : '') : '' }}
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label for="category" class="title">Category</label><br>
                                     {{ isset($data->category) ? ($data->category == 0 ? 'Extric' : '') : '' }}
                                     {{ isset($data->category) ? ($data->category == 1 ? 'Open Field' : '') : '' }}
                                     {{ isset($data->category) ? ($data->category == 2 ? 'Confine Area' : '') : '' }}
                                     {{ isset($data->category) ? ($data->category == 3 ? 'Hill Top' : '') : '' }}
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label for="surface" class="title">Surface Type</label><br>
                                     {{ isset($data->surface) ? ($data->surface == 0 ? 'Tanah keras' : '') : '' }}
                                     {{ isset($data->surface) ? ($data->surface == 1 ? 'Tanah merah' : '') : '' }}
                                     {{ isset($data->surface) ? ($data->surface == 2 ? 'Berbatu' : '') : '' }}
                                     {{ isset($data->surface) ? ($data->surface == 3 ? 'Rumput' : '') : '' }}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row pr-5 mt-4 set-relative">
-                            <div class="col-md-12">
-                                <div class="form-group">
+                                </td>
+                                <td>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4">
                                     <label class="title">Catatan</label>
                                     <br>{{ $data->catatan }}
-                                </div>
-                            </div>
-                            <br>
-                        </div>
+                                </td>
+                            </tr>
+                        </table>
                         <div class="row pr-5 mt-4 set-relative">
                             <div class="col-sm-12 col-md-6">
                                 <div class="form-group label-floating">

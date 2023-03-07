@@ -27,7 +27,7 @@
             <li class="nav-item {{ request()->is('landing_points/pdf*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('landing.pdf.index') }}">
                     <i class="material-icons">library_books</i>
-                    <p>PDF Sheet</p>
+                    <p>Document LP</p>
                 </a>
             </li>
         </ul>

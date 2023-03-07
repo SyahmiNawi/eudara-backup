@@ -99,7 +99,7 @@
                                 <div class="col-sm-12 col-md-6">
                                     <div class="form-group label-floating">
                                         <input type="file" name="status_image" id="fileUpload" class="hide">
-                                        <label class="control-label">Gambar Kerosakan</label>
+                                        <label class="control-label">Gambar Pesawat</label>
                                         <label for="fileUpload">
                                             <img class="image-placeholder"
                                                 src="{{ isset($data) ? ($data->url_path != '' && $data->url_path != null ? $data->url_path : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
@@ -109,7 +109,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <h3>Gambar Tambahan</h3>
+                            <h3>Gambar Kerosakan</h3>
                             <div class="row pr-5 mt-1 set-relative">
                                 <div class="col-sm-12 col-md-6">
                                     <div class="form-group label-floating set-relative">
@@ -140,7 +140,7 @@
                                             @endif
                                         @endif
                                         <input type="file" name="status_image3" id="fileUpload3" class="hide">
-                                        <label class="control-label">Gambar Kerosakan)</label>
+                                        <label class="control-label">Gambar Kerosakan</label>
                                         <label for="fileUpload3">
                                             <img class="image-placeholder3"
                                                 src="{{ isset($data) ? ($data->url_path3 != '' && $data->url_path3 != null ? $data->url_path3 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
@@ -159,7 +159,7 @@
                                             @endif
                                         @endif
                                         <input type="file" name="status_image4" id="fileUpload4" class="hide">
-                                        <label class="control-label">Gambar Kerosakan)</label>
+                                        <label class="control-label">Gambar Kerosakan</label>
                                         <label for="fileUpload4">
                                             <img class="image-placeholder4"
                                                 src="{{ isset($data) ? ($data->url_path4 != '' && $data->url_path4 != null ? $data->url_path4 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
@@ -178,10 +178,124 @@
                                             @endif
                                         @endif
                                         <input type="file" name="status_image5" id="fileUpload5" class="hide">
-                                        <label class="control-label">Gambar Kerosakan)</label>
+                                        <label class="control-label">Gambar Kerosakan</label>
                                         <label for="fileUpload5">
                                             <img class="image-placeholder5"
                                                 src="{{ isset($data) ? ($data->url_path5 != '' && $data->url_path5 != null ? $data->url_path5 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                                width="100%" />
+                                        </label>
+                                        <span class="material-input"></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-6">
+                                    <div class="form-group label-floating set-relative">
+                                        @if(isset($data))
+                                            @if($data->url_path6 != '' && $data->url_path6 != null)
+                                                <a class="delete-icon2" data-id="6" rel="tooltip" title="Padam">
+                                                    <i class="material-icons" style="color: #f0300b">delete</i>
+                                                </a>
+                                            @endif
+                                        @endif
+                                        <input type="file" name="status_image6" id="fileUpload6" class="hide">
+                                        <label class="control-label">Gambar Kerosakan</label>
+                                        <label for="fileUpload6">
+                                            <img class="image-placeholder6"
+                                                src="{{ isset($data) ? ($data->url_path6 != '' && $data->url_path6 != null ? $data->url_path6 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                                width="100%" />
+                                        </label>
+                                        <span class="material-input"></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-6">
+                                    <div class="form-group label-floating set-relative">
+                                        @if(isset($data))
+                                            @if($data->url_path7 != '' && $data->url_path7 != null)
+                                                <a class="delete-icon2" data-id="7" rel="tooltip" title="Padam">
+                                                    <i class="material-icons" style="color: #f0300b">delete</i>
+                                                </a>
+                                            @endif
+                                        @endif
+                                        <input type="file" name="status_image7" id="fileUpload7" class="hide">
+                                        <label class="control-label">Gambar Kerosakan</label>
+                                        <label for="fileUpload7">
+                                            <img class="image-placeholder7"
+                                                src="{{ isset($data) ? ($data->url_path7 != '' && $data->url_path7 != null ? $data->url_path7 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                                width="100%" />
+                                        </label>
+                                        <span class="material-input"></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-6">
+                                    <div class="form-group label-floating set-relative">
+                                        @if(isset($data))
+                                            @if($data->url_path8 != '' && $data->url_path8 != null)
+                                                <a class="delete-icon2" data-id="8" rel="tooltip" title="Padam">
+                                                    <i class="material-icons" style="color: #f0300b">delete</i>
+                                                </a>
+                                            @endif
+                                        @endif
+                                        <input type="file" name="status_image8" id="fileUpload8" class="hide">
+                                        <label class="control-label">Gambar Kerosakan</label>
+                                        <label for="fileUpload8">
+                                            <img class="image-placeholder8"
+                                                src="{{ isset($data) ? ($data->url_path8 != '' && $data->url_path8 != null ? $data->url_path8 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                                width="100%" />
+                                        </label>
+                                        <span class="material-input"></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-6">
+                                    <div class="form-group label-floating set-relative">
+                                        @if(isset($data))
+                                            @if($data->url_path9 != '' && $data->url_path9 != null)
+                                                <a class="delete-icon2" data-id="9" rel="tooltip" title="Padam">
+                                                    <i class="material-icons" style="color: #f0300b">delete</i>
+                                                </a>
+                                            @endif
+                                        @endif
+                                        <input type="file" name="status_image9" id="fileUpload9" class="hide">
+                                        <label class="control-label">Gambar Kerosakan</label>
+                                        <label for="fileUpload9">
+                                            <img class="image-placeholder9"
+                                                src="{{ isset($data) ? ($data->url_path9 != '' && $data->url_path9 != null ? $data->url_path9 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                                width="100%" />
+                                        </label>
+                                        <span class="material-input"></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-6">
+                                    <div class="form-group label-floating set-relative">
+                                        @if(isset($data))
+                                            @if($data->url_path10 != '' && $data->url_path10 != null)
+                                                <a class="delete-icon2" data-id="10" rel="tooltip" title="Padam">
+                                                    <i class="material-icons" style="color: #f0300b">delete</i>
+                                                </a>
+                                            @endif
+                                        @endif
+                                        <input type="file" name="status_image10" id="fileUpload10" class="hide">
+                                        <label class="control-label">Gambar Kerosakan</label>
+                                        <label for="fileUpload10">
+                                            <img class="image-placeholder10"
+                                                src="{{ isset($data) ? ($data->url_path10 != '' && $data->url_path10 != null ? $data->url_path10 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
+                                                width="100%" />
+                                        </label>
+                                        <span class="material-input"></span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-6">
+                                    <div class="form-group label-floating set-relative">
+                                        @if(isset($data))
+                                            @if($data->url_path11 != '' && $data->url_path11 != null)
+                                                <a class="delete-icon2" data-id="11" rel="tooltip" title="Padam">
+                                                    <i class="material-icons" style="color: #f0300b">delete</i>
+                                                </a>
+                                            @endif
+                                        @endif
+                                        <input type="file" name="status_image11" id="fileUpload11" class="hide">
+                                        <label class="control-label">Gambar Kerosakan</label>
+                                        <label for="fileUpload11">
+                                            <img class="image-placeholder11"
+                                                src="{{ isset($data) ? ($data->url_path11 != '' && $data->url_path11 != null ? $data->url_path11 : asset('img/image-placeholder.jpg')) : asset('img/image-placeholder.jpg') }}"
                                                 width="100%" />
                                         </label>
                                         <span class="material-input"></span>
@@ -286,6 +400,79 @@
             }
         }
 
+        function updatePlacholder6(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+
+                reader.onload = function(e) {
+                    $('.image-placeholder6').attr('src', e.target.result);
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function updatePlacholder7(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+
+                reader.onload = function(e) {
+                    $('.image-placeholder7').attr('src', e.target.result);
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function updatePlacholder8(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+
+                reader.onload = function(e) {
+                    $('.image-placeholder8').attr('src', e.target.result);
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function updatePlacholder9(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+
+                reader.onload = function(e) {
+                    $('.image-placeholder9').attr('src', e.target.result);
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function updatePlacholder10(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+
+                reader.onload = function(e) {
+                    $('.image-placeholder10').attr('src', e.target.result);
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function updatePlacholder11(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+
+                reader.onload = function(e) {
+                    $('.image-placeholder11').attr('src', e.target.result);
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+
         $("#fileUpload").change(function() {
             updatePlacholder(this);
         });
@@ -304,6 +491,30 @@
 
         $("#fileUpload5").change(function() {
             updatePlacholder5(this);
+        });
+
+        $("#fileUpload6").change(function() {
+            updatePlacholder6(this);
+        });
+
+        $("#fileUpload7").change(function() {
+            updatePlacholder7(this);
+        });
+
+        $("#fileUpload8").change(function() {
+            updatePlacholder8(this);
+        });
+
+        $("#fileUpload9").change(function() {
+            updatePlacholder9(this);
+        });
+
+        $("#fileUpload10").change(function() {
+            updatePlacholder10(this);
+        });
+
+        $("#fileUpload11").change(function() {
+            updatePlacholder11(this);
         });
     </script>
 @endsection

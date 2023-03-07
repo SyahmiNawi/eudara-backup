@@ -20,13 +20,13 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header card-header-info">
-                        <h4 class="card-title">PDF Sheets</h4>
-                        <p class="card-category">PDF Sheets Sistem</p>
+                        <h4 class="card-title">Document LP</h4>
+                        <p class="card-category">Document LP Sistem</p>
                     </div>
                     <div class="card-body">
                         <div class="pull-right d-flex">
                             <a href="{{ route('landing.pdf.create') }}" class="btn btn-primary" id="add-new-user"> Tambah
-                                PDF Sheets</a>
+                                Document LP</a>
                         </div>
                         <br>
                         <div class="w-100" style="overflow-x:auto">

@@ -74,75 +74,24 @@ class AircraftStatusController extends Controller
         $status->status = $request->status;
         $status->created_by = $user->id;
         $status->description = $request->description;
-        if ($request->hasFile('status_image')) {
-            $file = $request->file('status_image');
 
-            // create image and store locally
-            $imageName = 'status_image_' . time() . '.' . $file->getClientOriginalExtension();
-            $path = public_path() . '/images/';
-            $file->move($path, $imageName);
 
-            // save to table
-            $status->url_path = '/images/' . $imageName;
-        } else {
-            $status->url_path = null;
-        }
+        foreach ($this->status->imageList() as $key => $value) {
+            if ($request->hasFile($value['name'])) {
+                $file = $request->file($value['name']);
 
-        if ($request->hasFile('status_image2')) {
-            $file2 = $request->file('status_image2');
+                // create image and store locally
+                $imageName = $value['name'] . '_' . time() . '.' . $file->getClientOriginalExtension();
+                $path = public_path() . '/images/';
+                $file->move($path, $imageName);
 
-            // create image and store locally
-            $imageName2 = 'status_image2_' . time() . '.' . $file2->getClientOriginalExtension();
-            $path2 = public_path() . '/images/';
-            $file2->move($path2, $imageName2);
+                // save to table
+                $status->{$value['column']} = '/images/' . $imageName;
+            } else {
+                $status->{$value['column']} = null;
+            }
 
-            // save to table
-            $status->url_path2 = '/images/' . $imageName2;
-        } else {
-            $status->url_path2 = null;
-        }
-
-        if ($request->hasFile('status_image3')) {
-            $file3 = $request->file('status_image3');
-
-            // create image and store locally
-            $imageName3 = 'status_image3_' . time() . '.' . $file3->getClientOriginalExtension();
-            $path3 = public_path() . '/images/';
-            $file3->move($path3, $imageName3);
-
-            // save to table
-            $status->url_path3 = '/images/' . $imageName3;
-        } else {
-            $status->url_path3 = null;
-        }
-
-        if ($request->hasFile('status_image4')) {
-            $file4 = $request->file('status_image4');
-
-            // create image and store locally
-            $imageName4 = 'status_image4_' . time() . '.' . $file4->getClientOriginalExtension();
-            $path4 = public_path() . '/images/';
-            $file4->move($path4, $imageName4);
-
-            // save to table
-            $status->url_path4 = '/images/' . $imageName4;
-        } else {
-            $status->url_path4 = null;
-        }
-
-        if ($request->hasFile('status_image5')) {
-            $file5 = $request->file('status_image5');
-
-            // create image and store locally
-            $imageName5 = 'status_image5_' . time() . '.' . $file5->getClientOriginalExtension();
-            $path5 = public_path() . '/images/';
-            $file5->move($path5, $imageName5);
-
-            // save to table
-            $status->url_path5 = '/images/' . $imageName5;
-        } else {
-            $status->url_path5 = null;
-        }
+        };
 
         $status->save();
 
@@ -204,65 +153,21 @@ class AircraftStatusController extends Controller
         $status->pesawat_id = $request->pesawat_id;
         $status->status = $request->status;
         $status->description = $request->description;
-        if ($request->hasFile('status_image')) {
-            $file = $request->file('status_image');
 
-            // create image and store locally
-            $imageName = 'status_image_' . time() . '.' . $file->getClientOriginalExtension();
-            $path = public_path() . '/images/';
-            $file->move($path, $imageName);
+        foreach ($this->status->imageList() as $key => $value) {
+            if ($request->hasFile($value['name'])) {
+                $file = $request->file($value['name']);
 
-            // save to table
-            $status->url_path = '/images/' . $imageName;
-        }
+                // create image and store locally
+                $imageName = $value['name'] . '_' . time() . '.' . $file->getClientOriginalExtension();
+                $path = public_path() . '/images/';
+                $file->move($path, $imageName);
 
-        if ($request->hasFile('status_image2')) {
-            $file2 = $request->file('status_image2');
+                // save to table
+                $status->{$value['column']} = '/images/' . $imageName;
+            }
 
-            // create image and store locally
-            $imageName2 = 'status_image2_' . time() . '.' . $file2->getClientOriginalExtension();
-            $path2 = public_path() . '/images/';
-            $file2->move($path2, $imageName2);
-
-            // save to table
-            $status->url_path2 = '/images/' . $imageName2;
-        }
-
-        if ($request->hasFile('status_image3')) {
-            $file3 = $request->file('status_image3');
-
-            // create image and store locally
-            $imageName3 = 'status_image3_' . time() . '.' . $file3->getClientOriginalExtension();
-            $path3 = public_path() . '/images/';
-            $file3->move($path3, $imageName3);
-
-            // save to table
-            $status->url_path3 = '/images/' . $imageName3;
-        }
-
-        if ($request->hasFile('status_image4')) {
-            $file4 = $request->file('status_image4');
-
-            // create image and store locally
-            $imageName4 = 'status_image4_' . time() . '.' . $file4->getClientOriginalExtension();
-            $path4 = public_path() . '/images/';
-            $file4->move($path4, $imageName4);
-
-            // save to table
-            $status->url_path4 = '/images/' . $imageName4;
-        }
-
-        if ($request->hasFile('status_image5')) {
-            $file5 = $request->file('status_image5');
-
-            // create image and store locally
-            $imageName5 = 'status_image5_' . time() . '.' . $file5->getClientOriginalExtension();
-            $path5 = public_path() . '/images/';
-            $file5->move($path5, $imageName5);
-
-            // save to table
-            $status->url_path5 = '/images/' . $imageName5;
-        }
+        };
 
         $status->save();
 
