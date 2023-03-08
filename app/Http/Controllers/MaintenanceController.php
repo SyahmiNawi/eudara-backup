@@ -87,8 +87,14 @@ class MaintenanceController extends Controller
                         'maintenance_id' => $maintenance->id,
                         'part_in' => $request->part_in[$key] ?? '-',
                         'part_out' => $request->part_out[$key] ?? '-',
-                        'serial' => $request->serial[$key] ?? '-',
-                        'quantity' => $request->quantity[$key] ?? 0
+                        'serial_in' => $request->serial_in[$key] ?? '-',
+                        'serial_out' => $request->serial_out[$key] ?? '-',
+                        'quantity_in' => $request->quantity_in[$key] ?? 0,
+                        'quantity_out' => $request->quantity_out[$key] ?? 0,
+                        'description_in' => $request->description_in[$key] ?? '-',
+                        'description_out' => $request->description_out[$key] ?? '-',
+                        'part_number_in' => $request->part_number_in[$key] ?? '-',
+                        'part_number_out' => $request->part_number_out[$key] ?? '-'
                     ]
                 );
             }
@@ -168,8 +174,14 @@ class MaintenanceController extends Controller
                         'maintenance_id' => $maintenance->id,
                         'part_in' => $request->part_in[$key] ?? '-',
                         'part_out' => $request->part_out[$key] ?? '-',
-                        'serial' => $request->serial[$key] ?? '-',
-                        'quantity' => $request->quantity[$key] ?? 0
+                        'serial_in' => $request->serial_in[$key] ?? '-',
+                        'serial_out' => $request->serial_out[$key] ?? '-',
+                        'quantity_in' => $request->quantity_in[$key] ?? 0,
+                        'quantity_out' => $request->quantity_out[$key] ?? 0,
+                        'description_in' => $request->description_in[$key] ?? '-',
+                        'description_out' => $request->description_out[$key] ?? '-',
+                        'part_number_in' => $request->part_number_in[$key] ?? '-',
+                        'part_number_out' => $request->part_number_out[$key] ?? '-'
                     ]
                 );
             }

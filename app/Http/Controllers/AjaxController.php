@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Maintenance;
+use App\Models\PartItem;
 use Carbon\Carbon;
 use App\Models\TaskingCrew;
 use Illuminate\Http\Request;
@@ -559,5 +560,18 @@ class AjaxController extends Controller
             ->get();
 
         return $data;
+    }
+
+    public function isPartInExisted(Request $request)
+    {
+        $in = PartItem::where('part_in', $request->part_in)->first();
+        return $in;
+    }
+
+
+    public function isPartOutExisted(Request $request)
+    {
+        $out = PartItem::where('part_out', $request->part_out)->first();
+        return $out;
     }
 }

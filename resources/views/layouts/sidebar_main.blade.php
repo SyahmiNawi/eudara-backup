@@ -38,7 +38,7 @@
             @endpermission
             @permission('display_maintenance')
             @php
-                $count = App\Models\Maintenance::where('status', 3)->count();
+                $count = App\Models\Maintenance::where('status', 2)->count();
             @endphp
             <li class="nav-item {{ request()->is('maintenance/*') ? 'active' : '' }}">
                 <a class="nav-link set-relative" class="relative" style="width: 220px" href="{{ route('aircraft_maintenance.index') }}">

@@ -12,8 +12,14 @@ class PartItem extends Model
         'maintenance_id',
         'part_in',
         'part_out',
-        'serial',
-        'quantity'
+        'serial_in',
+        'serial_out',
+        'quantity_in',
+        'quantity_out',
+        'part_number_in',
+        'part_number_out',
+        'description_in',
+        'description_out'
     ];
 
     public function maintenance()

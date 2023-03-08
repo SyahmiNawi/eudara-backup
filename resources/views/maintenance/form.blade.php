@@ -243,7 +243,9 @@
     <script>
         let route = {
             addPart: "{{ route('ajax.app.part_add') }}",
-            scheduler: "{{ route('ajax.app.scheduler') }}"
+            scheduler: "{{ route('ajax.app.scheduler') }}",
+            partIn: "{{ route('ajax.app.part_in') }}",
+            partOut: "{{ route('ajax.app.part_out') }}"
         };
         let ignore_id = [3,6,7];
         let id = {{ $data->id ?? 0 }};
@@ -272,10 +274,42 @@
             $('#date_estimated').bootstrapMaterialDatePicker({
                 format: 'DD-MM-YYYY HH:mm',
             });
+
+
         });
 
         $('.container-fluid').on('click', '.delete-icon', function() {
             $(this).closest('.set-relative').remove();
+        });
+
+        $('#part_section').on('focusout', '.part-in-input', function() {
+            let that = $(this).closest('.parent-in');
+            let part_in = $(this).closest('.part-in-input').val();
+
+            axios.get(route.partIn + '?part_in=' + part_in)
+                .then(function(response) {
+                    if(response.data != '') {
+                        $(that).find('.part-in-desc').val(response.data.description_in);
+                        $(that).find('.part-in-number').val(response.data.part_number_in);
+                        $(that).find('.part-in-serial').val(response.data.serial_in);
+                        $(that).find('.part-in-quantity').val(response.data.quantity_in);
+                    }
+                });
+        });
+
+        $('#part_section').on('focusout', '.part-out-input', function() {
+            let that = $(this).closest('.parent-out');
+            let part_out = $(this).closest('.part-out-input').val();
+
+            axios.get(route.partOut + '?part_out=' + part_out)
+                .then(function(response) {
+                    if(response.data != '') {
+                        $(that).find('.part-out-desc').val(response.data.description_out);
+                        $(that).find('.part-out-number').val(response.data.part_number_out);
+                        $(that).find('.part-out-serial').val(response.data.serial_out);
+                        $(that).find('.part-out-quantity').val(response.data.quantity_out);
+                    }
+                });
         });
 
         $("#add_part").click(function() {

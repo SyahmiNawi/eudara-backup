@@ -294,6 +294,8 @@ Route::middleware('log')->group(function () {
                 Route::get('getChart/{id}', 'AjaxController@getChart')->name('ajax.app.chart');
                 Route::get('getChartFull', 'AjaxController@getChartFull')->name('ajax.app.chartFull');
                 Route::get('cron', 'AjaxController@convertCronToString')->name('ajax.app.convert.cron');
+                Route::get('part_in', 'AjaxController@isPartInExisted')->name('ajax.app.part_in');
+                Route::get('part_out', 'AjaxController@isPartOutExisted')->name('ajax.app.part_out');
             });
         });
 
