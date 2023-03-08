@@ -69,9 +69,9 @@ class MaintenanceController extends Controller
         $user = Auth::user();
         $input = $request->all();
         $input['created_by'] = $user->id;
-        $input['date_in'] = $input['date_in'] != null ? Carbon::parse($input['date_in']) : null;
-        $input['date_out'] = $input['date_out'] != null ? Carbon::parse($input['date_out']) : null;
-        $input['date_estimated'] = $input['date_estimated'] != null ? Carbon::parse($input['date_estimated']) : null;
+        $input['date_in'] = isset($input['date_in']) ? Carbon::parse($input['date_in']) : null;
+        $input['date_out'] =  isset($input['date_out']) ? Carbon::parse($input['date_out']) : null;
+        $input['date_estimated'] =  isset($input['date_estimated']) ? Carbon::parse($input['date_estimated']) : null;
 
         if ($request->has('file_rujukan')) {
             $filePath = store_file($request->file('file_rujukan'));
@@ -143,6 +143,16 @@ class MaintenanceController extends Controller
         return view('maintenance.form', compact('pesawats', 'data', 'schedulers'));
     }
 
+    public function editAmo(Request $request, $id)
+    {
+        $data = $this->maintenance->getQuery()->with('schedule')->whereId($id)->first();
+
+        $pesawats = $this->pesawat->getJsGridCategory();
+        $schedulers = $this->scheduler->getJsGridCategory();
+
+        return view('maintenance.form_amo', compact('pesawats', 'data', 'schedulers'));
+    }
+
     /**
      * Update the specified resource in storage.
      *
@@ -155,9 +165,9 @@ class MaintenanceController extends Controller
         $user = Auth::user();
         $input = $request->all();
         $input['updated_by'] = $user->id;
-        $input['date_in'] = $input['date_in'] != null ? Carbon::parse($input['date_in']) : null;
-        $input['date_out'] = $input['date_out'] != null ? Carbon::parse($input['date_out']) : null;
-        $input['date_estimated'] = $input['date_estimated'] != null ? Carbon::parse($input['date_estimated']) : null;
+        $input['date_in'] = isset($input['date_in']) ? Carbon::parse($input['date_in']) : null;
+        $input['date_out'] =  isset($input['date_out']) ? Carbon::parse($input['date_out']) : null;
+        $input['date_estimated'] =  isset($input['date_estimated']) ? Carbon::parse($input['date_estimated']) : null;
 
         if ($request->has('file_rujukan')) {
             $filePath = store_file($request->file('file_rujukan'));

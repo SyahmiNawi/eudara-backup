@@ -71,7 +71,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="current_hour" class="title">Current Hours</label>
-                                        <input type="text" id="s" class="form-control" name="current_hours"
+                                        <input type="text" id="s" class="form-control" name="current_hours" disabled
                                             value="{{ $data->current_hours ?? '' }}">
                                     </div>
                                 </div>
@@ -80,28 +80,28 @@
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label for="work_order" class="title">Engine No.1 Hours</label>
-                                        <input type="text" id="engine1" class="form-control" name="engine1"
+                                        <input type="text" id="engine1" class="form-control" name="engine1" disabled
                                             value="{{ $data->engine1 ?? '' }}">
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label for="engine2" class="title">Engine No.2 Hours</label>
-                                        <input type="text" id="engine2" class="form-control" name="engine2"
+                                        <input type="text" id="engine2" class="form-control" name="engine2" disabled
                                             value="{{ $data->engine2 ?? '' }}">
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label for="landing_cycle" class="title">Landing Cycle</label>
-                                        <input type="text" id="landing_cycle" class="form-control" name="landing_cycle"
+                                        <input type="text" id="landing_cycle" class="form-control" name="landing_cycle" disabled
                                             value="{{ $data->landing_cycle ?? '' }}">
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label for="apu_hours" class="title">APU Hours</label>
-                                        <input type="text" id="apu_hours" class="form-control" name="apu_hours"
+                                        <input type="text" id="apu_hours" class="form-control" name="apu_hours" disabled
                                             value="{{ $data->apu_hours ?? '' }}">
                                     </div>
                                 </div>
@@ -175,7 +175,7 @@
                                     <div class="form-group">
                                         <label class="title" for="date_out">Date Out</label>
                                         <input type="text" name="date_out" class="form-control serialize-input"
-                                            id="date_out"
+                                            id="date_out" disabled
                                             value="{{ isset($data->date_out) ? \Carbon\Carbon::parse($data->date_out)->format('d-m-Y H:m') : '' }}">
                                     </div>
                                 </div>
@@ -187,23 +187,6 @@
                                             value="{{ isset($data->date_estimated) ? \Carbon\Carbon::parse($data->date_estimated)->format('d-m-Y H:m') : '' }}">
                                     </div>
                                 </div>
-                            </div>
-                            @if(isset($data->status) && $data->status == 3)
-                            <div class="row pr-5 mt-5 set-relative hidden">
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label class="title" for="remarks">remarks</label>
-                                        {!! Form::textarea('remarks', null, [
-                                            'class' => 'form-control serialize-input',
-                                            'rows' => 3,
-                                            'id' => 'remarks',
-                                            'required' => $data->status == 3 ? 'required' : ''
-                                        ]) !!}
-                                    </div>
-                                </div>
-                            </div>
-                            @endif
-                            <div id="part_section" class="row set-relative mt-5">
                             </div>
                             <div>
                                 <button type="button" class="btn btn-primary btn-sm" id="add_part"><i

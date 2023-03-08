@@ -34,140 +34,130 @@
                         <h4 class="card-title">AIRCRAFT MAINTENANCE PLANNING</h4>
                     </div>
                     <div class="card-body">
-                        <div class="row pr-5 mt-2 set-relative">
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="pesawat_id" class="title">Aircraft<span class="red">*</span></label>
+                        <table class="w-100 border main-table">
+                            <tr>
+                                <td colspan="2">
+                                    <label for="pesawat_id" class="title">Aircraft</label>
                                     <br>{{ $data->pesawat->nama_pesawat }}
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label for="work_order" class="title">Work Order No.</label>
                                     <br>{{ $data->work_order ?? '' }}
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label for="current_hour" class="title">Current Hours</label>
                                     <br>{{ $data->current_hours ?? '' }}
-                                </div>
-                            </div>
-                        </div>
-                        @if(!in_array($data->pesawat_id, [3,6,7]))
-                        <div id="extra" class="row pr-5 mt-2 set-relative hidden">
-                            <div class="col-md-3">
-                                <div class="form-group">
+                                </td>
+                            </tr>
+                            @if(!in_array($data->pesawat_id, [3,6,7]))
+                            <tr>
+                                <td>
                                     <label for="work_order" class="title">Engine No.1 Hours</label>
                                     <br>{{ $data->engine1 ?? '' }}
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label for="engine2" class="title">Engine No.2 Hours</label>
                                     <br>{{ $data->engine2 ?? '' }}
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label for="landing_cycle" class="title">Landing Cycle</label>
                                     <br>{{ $data->landing_cycle ?? '' }}
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label for="apu_hours" class="title">APU Hours</label>
                                     <br>{{ $data->apu_hours ?? '' }}
-                                </div>
-                            </div>
-                        </div>
-                        @endif
-                        <div class="row pr-5 mt-2 set-relative">
-                            <div class="col-md-6">
-                                <div class="form-group">
+                                </td>
+                            </tr>
+                            @endif
+                            <tr>
+                                <td colspan="2">
                                     <label for="work_type" class="title">Work Type</label><br>
                                     {{ isset($data->work_type) ? ($data->work_type == 0 ? 'Scheduled Maintenance Inspection (SMI)' : '') : '' }}
                                     {{ isset($data->work_type) ? ($data->work_type == 1 ? 'Unscheduled Maintenance Check (UMC)' : '') : '' }}
                                     {{ isset($data->work_type) ? ($data->work_type == 2 ? 'Modification' : '') : '' }}
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
+                                </td>
+                                <td colspan="2">
                                     <label for="status" class="title">Status</label><br>
                                     {{ isset($data->status) ? ($data->status == 0 ? 'Completed' : '') : '' }}
                                     {{ isset($data->status) ? ($data->status == 1 ? 'In-Progress' : '') : '' }}
                                     {{ isset($data->status) ? ($data->status == 2 ? 'Pending' : '') : '' }}
-                                </div>
-                            </div>
-                        </div>
-                        @if ($data->work_type == 2)
-                        <label for="status" class="title mt-2 schedule">Modification</label>
-                        <div class="row pr-5 set-relative schedule">
-                            @foreach ($data->schedule as $dt)
-                            <div class="col-md-3">
-                                {{ $dt->maintenance->name ?? '-' }}
-                            </div>
-                            @endforeach
-                        </div>
-                        @endif
-
-                        <div class="row pr-5 mt-2 set-relative">
-                            <div class="col-md-12">
-                                <div class="form-group">
+                                </td>
+                            </tr>
+                            @if ($data->work_type == 2)
+                            <tr>
+                                <td colspan="4">
+                                    <label for="status" class="title mt-2 schedule">Modification</label>
+                                    <div class="row pr-5 set-relative schedule">
+                                        @foreach ($data->schedule as $dt)
+                                        <div class="col-md-2">
+                                            {{ $dt->maintenance->name ?? '-' }}
+                                        </div>
+                                        @endforeach
+                                    </div>
+                                </td>
+                            </tr>
+                            @endif
+                            <tr>
+                                <td colspan="4">
                                     <label class="title" for="description">Description</label><br>
                                     {{ $data->description ?? '' }}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row pr-5 mt-2 set-relative">
-                            <div class="col-md-4">
-                                <div class="form-group">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
                                     <label class="title" for="date_in">Date In</label><br>
                                     {{ isset($data->date_in) ? \Carbon\Carbon::parse($data->date_in)->format('d-m-Y H:m') : '' }}
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label class="title" for="date_out">Date Out</label><br>
                                     {{ isset($data->date_out) ? \Carbon\Carbon::parse($data->date_out)->format('d-m-Y H:m') : '' }}
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
+                                </td>
+                                <td>
                                     <label class="title" for="date_estimated">Date Estimated</label><br>
                                     {{ isset($data->date_estimated) ? \Carbon\Carbon::parse($data->date_estimated)->format('d-m-Y H:m') : '' }}
-                                </div>
-                            </div>
-                        </div>
-                        @if($data->remarks !== null)
-                        <div class="row pr-5 mt-2 set-relative text-rose">
-                            <div class="col-md-12">
-                                <div class="form-group">
+                                </td>
+                                <td></td>
+                            </tr>
+                            @if($data->remarks !== null)
+                            <tr>
+                                <td colspan="4">
                                     <label class="title" for="description">Remarks</label><br>
                                     {{ $data->remarks ?? '' }}
-                                </div>
-                            </div>
-                        </div>
-                        @endif
+                                </td>
+                            </tr>
+                            @endif
+                        <table/>
+
                         <label class="title mt-2 schedule">Parts</label>
                         <div class="row pr-5 ml-1 set-relative schedule">
                             <table class="w-100 border">
-                                <tr>
-                                    <td class="font-weight-bold">Part In</td>
-                                    <td class="font-weight-bold">Part Out</td>
-                                    <td class="font-weight-bold">Serial Number</td>
-                                    <td class="font-weight-bold">Quantity</td>
-                                </tr>
                             @foreach ($data->part as $dt)
                                 <tr>
+                                    <td class="text-bold">Part In</td>
                                     <td>{{ $dt->part_in ?? '-' }}</td>
+                                    <td class="text-bold">Description</td>
+                                    <td>{{ $dt->description_in ?? '-' }}</td>
+                                    <td class="text-bold">Part Number</td>
+                                    <td>{{ $dt->part_number_in ?? '-' }}</td>
+                                    <td class="text-bold">Serial Number</td>
+                                    <td>{{ $dt->serial_in ?? '-' }}</td>
+                                    <td class="text-bold">Quantity</td>
+                                    <td>{{ $dt->quantity_in ?? '-' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">Part Out</td>
                                     <td>{{ $dt->part_out ?? '-' }}</td>
-                                    <td>{{ $dt->serial ?? '-' }}</td>
-                                    <td> {{ $dt->quantity ?? '-' }}</td>
+                                    <td class="text-bold">Description</td>
+                                    <td>{{ $dt->description_out ?? '-' }}</td>
+                                    <td class="text-bold">Part Number</td>
+                                    <td>{{ $dt->part_number_out ?? '-' }}</td>
+                                    <td class="text-bold">Serial Number</td>
+                                    <td>{{ $dt->serial_out ?? '-' }}</td>
+                                    <td class="text-bold">Quantity</td>
+                                    <td>{{ $dt->quantity_out ?? '-' }}</td>
                                 </tr>
                             @endforeach
                             </table>
-                        </div>
                         <div class=" pr-5 mt-4 set-relative">
                                 <label class="title">Document</label><br>
                                 @if (isset($data->doc_path))
@@ -183,9 +173,15 @@
                                 <a href="{{ route('aircraft_maintenance.index') }}"
                                     class="btn btn-success">Kembali</a>
                             </div>
-                            <div class="col">
+                            <div class="flex">
+                                @permission('update_maintenance_amo')
+                                <a href="{{ route('aircraft_maintenance.edit_amo', $data->id) }}"
+                                    class="btn btn-primary pull-right mr-2">Kemaskini Aircraft Maintenance (AMO)</a>
+                                @endpermission
+                                @permission('update_maintenance')
                                 <a href="{{ route('aircraft_maintenance.edit', $data->id) }}"
                                     class="btn btn-primary pull-right">Kemaskini Aircraft Maintenance</a>
+                                @endpermission
                             </div>
                         </div>
                     </div>

@@ -90,6 +90,7 @@ Route::middleware('log')->group(function () {
             Route::post('aircraft_maintenance', 'MaintenanceController@store')->name('aircraft_maintenance.store')->middleware(['permission:create_maintenance']);
             Route::get('aircraft_maintenance/{id}', 'MaintenanceController@show')->name('aircraft_maintenance.show')->middleware(['permission:display_maintenance']);
             Route::get('aircraft_maintenance/{id}/edit', 'MaintenanceController@edit')->name('aircraft_maintenance.edit')->middleware(['permission:update_maintenance']);
+            Route::get('aircraft_maintenance/{id}/edit_amo', 'MaintenanceController@editAmo')->name('aircraft_maintenance.edit_amo')->middleware(['permission:update_maintenance_amo']);
             Route::patch('aircraft_maintenance/{id}', 'MaintenanceController@update')->name('aircraft_maintenance.update')->middleware(['permission:update_maintenance']);
             Route::delete('aircraft_maintenance/{id}', 'MaintenanceController@destroy')->name('aircraft_maintenance.destroy')->middleware(['permission:delete_maintenance']);
 

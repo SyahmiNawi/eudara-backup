@@ -559,6 +559,14 @@ class PermissionTableSeeder extends Seeder
         		'category' => 'administration',
         		'subcategory' => 'administration'
             ],
+            [
+                'id' => 69,
+                'name' => 'update_maintenance_amo',
+                'display_name' => 'Aircraft Maintenance - Update (AMO)',
+                'description' => 'Aircraft Maintenance - Update (AMO)',
+        		'category' => 'Aircraft Maintenance',
+        		'subcategory' => 'update'
+            ],
         ];
 
         foreach ($permission as $key => $value) {
