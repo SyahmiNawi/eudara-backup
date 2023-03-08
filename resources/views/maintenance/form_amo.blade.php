@@ -29,7 +29,7 @@
                 <div class="card">
                     @if (isset($data))
                         {!! Form::model($data, [
-                            'url' => route('aircraft_maintenance.update', $data->id),
+                            'url' => route('aircraft_maintenance.update_amo', $data->id),
                             'class' => 'form form-need-loading',
                             'enctype' => 'multipart/form-data',
                         ]) !!}
@@ -189,8 +189,8 @@
                                     </div>
                                 </div>
                             </div>
-                            @if(isset($data->status) && $data->status == 3)
-                            <div class="row pr-5 mt-5 set-relative hidden">
+                            @if(isset($data->status) && $data->status == 2)
+                            <div class="row pr-5 mt-5 set-relative">
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label class="title" for="remarks">remarks</label>
@@ -198,7 +198,7 @@
                                             'class' => 'form-control serialize-input',
                                             'rows' => 3,
                                             'id' => 'remarks',
-                                            'required' => $data->status == 3 ? 'required' : ''
+                                            'required' => $data->status == 2 ? 'required' : ''
                                         ]) !!}
                                     </div>
                                 </div>

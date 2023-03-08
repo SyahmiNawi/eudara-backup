@@ -69,9 +69,9 @@ class MaintenanceController extends Controller
         $user = Auth::user();
         $input = $request->all();
         $input['created_by'] = $user->id;
-        $input['date_in'] = isset($input['date_in']) ? Carbon::parse($input['date_in']) : null;
-        $input['date_out'] =  isset($input['date_out']) ? Carbon::parse($input['date_out']) : null;
-        $input['date_estimated'] =  isset($input['date_estimated']) ? Carbon::parse($input['date_estimated']) : null;
+        if(isset($input['date_in'])) $input['date_in'] = Carbon::parse($input['date_in']);
+        if(isset($input['date_out'])) $input['date_out'] = Carbon::parse($input['date_out']);
+        if(isset($input['date_estimated'])) $input['date_estimated'] = Carbon::parse($input['date_estimated']);
 
         if ($request->has('file_rujukan')) {
             $filePath = store_file($request->file('file_rujukan'));
@@ -165,9 +165,66 @@ class MaintenanceController extends Controller
         $user = Auth::user();
         $input = $request->all();
         $input['updated_by'] = $user->id;
-        $input['date_in'] = isset($input['date_in']) ? Carbon::parse($input['date_in']) : null;
-        $input['date_out'] =  isset($input['date_out']) ? Carbon::parse($input['date_out']) : null;
-        $input['date_estimated'] =  isset($input['date_estimated']) ? Carbon::parse($input['date_estimated']) : null;
+        if(isset($input['date_in'])) $input['date_in'] = Carbon::parse($input['date_in']);
+        if(isset($input['date_out'])) $input['date_out'] = Carbon::parse($input['date_out']);
+        if(isset($input['date_estimated'])) $input['date_estimated'] = Carbon::parse($input['date_estimated']);
+
+        if ($request->has('file_rujukan')) {
+            $filePath = store_file($request->file('file_rujukan'));
+            $input['doc_path'] = $filePath;
+        }
+
+        $maintenance = $this->maintenance->update($id, $input);
+
+        if ($request->part_in) {
+            DB::table('part_items')->where('maintenance_id', $id)->delete();
+            foreach ($request->part_in as $key => $value) {
+                PartItem::create(
+                    [
+                        'maintenance_id' => $maintenance->id,
+                        'part_in' => $request->part_in[$key] ?? '-',
+                        'part_out' => $request->part_out[$key] ?? '-',
+                        'serial_in' => $request->serial_in[$key] ?? '-',
+                        'serial_out' => $request->serial_out[$key] ?? '-',
+                        'quantity_in' => $request->quantity_in[$key] ?? 0,
+                        'quantity_out' => $request->quantity_out[$key] ?? 0,
+                        'description_in' => $request->description_in[$key] ?? '-',
+                        'description_out' => $request->description_out[$key] ?? '-',
+                        'part_number_in' => $request->part_number_in[$key] ?? '-',
+                        'part_number_out' => $request->part_number_out[$key] ?? '-'
+                    ]
+                );
+            }
+        }
+
+
+        if($request->schedule) {
+            DB::table('maintenance_scheduler')->where('maintenance_id', $id)->delete();
+            foreach ($request->schedule as $key => $value) {
+                MaintenanceScheduler::create(
+                    [
+                        'maintenance_id' => $maintenance->id,
+                        'scheduler_maintenance_id' => $request->schedule[$key]
+                    ]
+                );
+            }
+        }
+
+        return redirect()->route('aircraft_maintenance.index')->withMessage('Aircraft Maintenance Planning berjaya dikemaskini.');
+    }
+
+    public function updateAmo(Request $request, $id)
+    {
+        $user = Auth::user();
+        $input = $request->all();
+        $input['updated_by'] = $user->id;
+        if(isset($input['date_in'])) $input['date_in'] = Carbon::parse($input['date_in']);
+        if(isset($input['date_estimated'])) $input['date_estimated'] = Carbon::parse($input['date_estimated']);
+        if(isset($input['date_out'])) {
+            $input['date_out'] = Carbon::parse($input['date_out']);
+            $input['status'] = 0;
+        }
+
 
         if ($request->has('file_rujukan')) {
             $filePath = store_file($request->file('file_rujukan'));

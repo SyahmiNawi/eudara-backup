@@ -92,6 +92,7 @@ Route::middleware('log')->group(function () {
             Route::get('aircraft_maintenance/{id}/edit', 'MaintenanceController@edit')->name('aircraft_maintenance.edit')->middleware(['permission:update_maintenance']);
             Route::get('aircraft_maintenance/{id}/edit_amo', 'MaintenanceController@editAmo')->name('aircraft_maintenance.edit_amo')->middleware(['permission:update_maintenance_amo']);
             Route::patch('aircraft_maintenance/{id}', 'MaintenanceController@update')->name('aircraft_maintenance.update')->middleware(['permission:update_maintenance']);
+            Route::patch('aircraft_maintenance_amo/{id}', 'MaintenanceController@updateAmo')->name('aircraft_maintenance.update_amo')->middleware(['permission:update_maintenance_amo']);
             Route::delete('aircraft_maintenance/{id}', 'MaintenanceController@destroy')->name('aircraft_maintenance.destroy')->middleware(['permission:delete_maintenance']);
 
             Route::get('technical_publication', 'PublicationController@index')->name('technical_publication.index')->middleware(['permission:display_publication']);
