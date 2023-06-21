@@ -1,13 +1,13 @@
 <div class="sidebar" data-color="danger" data-background-color="white" data-image="">
     <div class="logo">
-        <a href="#" class="simple-text logo-normal">
+        <a href="{{ route('dashboard') }}" class="simple-text logo-normal">
             Sistem <span style="text-transform:lowercase;">e</span>Udara
         </a>
     </div>
     <div class="sidebar-wrapper sidebar-flex">
         <ul class="nav">
             <li class="nav-item {{ request()->is('/') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('dashboard') }}">
+                <a class="nav-link" href="#" id="sidebar_back_button">
                     <i class="material-icons">arrow_back</i>
                     <p>Kembali</p>
                 </a>

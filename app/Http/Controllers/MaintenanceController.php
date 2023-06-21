@@ -111,7 +111,7 @@ class MaintenanceController extends Controller
             }
         }
 
-        return redirect()->route('aircraft_maintenance.index')->withMessage('Aircraft Maintenance Planning berjaya dicipta.');
+        return redirect()->route('aircraft_maintenance.index')->withMessage('Aircraft Maintenance Activity berjaya dicipta.');
     }
 
     /**
@@ -210,7 +210,7 @@ class MaintenanceController extends Controller
             }
         }
 
-        return redirect()->route('aircraft_maintenance.index')->withMessage('Aircraft Maintenance Planning berjaya dikemaskini.');
+        return redirect()->route('aircraft_maintenance.index')->withMessage('Aircraft Maintenance Activity berjaya dikemaskini.');
     }
 
     public function updateAmo(Request $request, $id)
@@ -267,7 +267,7 @@ class MaintenanceController extends Controller
             }
         }
 
-        return redirect()->route('aircraft_maintenance.index')->withMessage('Aircraft Maintenance Planning berjaya dikemaskini.');
+        return redirect()->route('aircraft_maintenance.index')->withMessage('Aircraft Maintenance Activity berjaya dikemaskini.');
     }
 
     /**
@@ -281,7 +281,7 @@ class MaintenanceController extends Controller
         $this->maintenance->delete($id);
 
         if ($request->wantsJson()) {
-            return response()->success('Aircraft Maintenance Planning berjaya dipadam.');
+            return response()->success('Aircraft Maintenance Activity berjaya dipadam.');
         }
     }
 }

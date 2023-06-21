@@ -87,7 +87,7 @@
                             </div>
                             <div class="col">
                                 <a href="{{ route('aircraft_maintenance.show', $data->id) }}"
-                                    class="btn btn-primary pull-right">Lihat Aircraft Maintenance Planning</a>
+                                    class="btn btn-primary pull-right">Lihat Aircraft Maintenance Activity</a>
                             </div>
                         </div>
                     </div>

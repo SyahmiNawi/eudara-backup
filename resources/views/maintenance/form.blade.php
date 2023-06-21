@@ -42,7 +42,7 @@
                         ]) !!}
                     @endif
                     <div class="card-header card-header-primary">
-                        <h4 class="card-title">AIRCRAFT MAINTENANCE PLANNING</h4>
+                        <h4 class="card-title">AIRCRAFT MAINTENANCE ACTIVITY</h4>
                         <p class="card-category">Sila Penuhkan Ruangan Dibawah</p>
                     </div>
                     <form>

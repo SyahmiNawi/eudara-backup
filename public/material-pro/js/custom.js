@@ -88,8 +88,23 @@ function logout() {
         .then(function (response) {
             console.log(response);
             window.location = $('body').data('login')
-        })
+    })
         .catch(function (error) {
             console.log(error);
     });
 }
+
+$('#sidebar_back_button').on('click', function() {
+    var base = window.location.origin;
+
+    var currentURL = window.location.host;
+    previousURL = window.frames.top.document.referrer
+
+    var pathArray = previousURL.split( '/' );
+    var host = pathArray[2];
+    if (currentURL.includes(host)) {
+        history.back();
+    } else {
+        window.location.href = base + '/dashboard';
+    }
+});

@@ -39,6 +39,16 @@
         .icon-circle:hover {
             background-color: rgb(110, 109, 109);
         }
+
+        .pesawat-container {
+
+        }
+        .pesawat-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
     </style>
 @endsection
 
@@ -72,7 +82,7 @@
                 <div class="-trans d-flex justify-content-center m-auto">
                     <img src="{{ asset('img/maintenance.png') }}" alt="" width="80px">
                 </div>
-                <p class="mt-2">Aircraft Maintenance Planning</p>
+                <p class="mt-2">Aircraft Maintenance Activity</p>
             </a>
             @endpermission
             @permission('display_readiness')
@@ -98,9 +108,17 @@
                 <p class="card-category">Aircraft Status Sistem</p>
             </div>
             <div class="card-body">
-                <div id="pesawatTable"></div>
+                <div class="row">
+                    @foreach ($statuses as $status)
+                        <div class="pesawat-container col-lg-4 col-md-4 col-sm-6 ">
+                            <div class="text-center w-100 mb-3 p-5 bg-info">
+                                <img class="pesawat-image" src="{{ $status->url_path ?? $status->default_img }}" alt="">
+                                <h4 class="d-block font-bold mt-2">{{ $status->pesawat->nama_pesawat }}</h4>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
             </div>
-            <div class="pesawat-data" data-pesawat="{{ json_encode($pesawats) }}"></div>
         </div>
     </div>
 @endsection
@@ -111,78 +129,78 @@
 {{ Html::script('js/report.js') }}
 {{ Html::script('material-pro/plugins/moment/moment.js') }}
 {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
-    <script>
-        $().ready(function() {
-            let route = {
-                get: "{{ route('aircraft_status.index') }}",
-            };
+<script>
+    $().ready(function() {
+        let route = {
+            get: "{{ route('aircraft_status.index') }}",
+            post: "{{ route('aircraft_status.store') }}",
+            edit: "{{ route('aircraft_status.edit', ':id') }}",
+            delete: "{{ route('aircraft_status.destroy', ':id') }}",
+        };
 
-            let field = [{
-                name: "indexing",
-                title: 'No.',
-                type: 'number',
-                width: '5%',
-                filtering: false,
-            }, {
-                name: "pesawat_id",
-                title: 'Pesawat',
-                type: "select",
-                items: $('.pesawat-data').data('pesawat'),
-                valueField: "Id",
-                width: '40%',
-                textField: "Name",
-            }, {
-                name: "url_path",
-                title: 'Thumbnail',
-                type: "text",
-                filtering: false,
-                itemTemplate: function(value, item) {
-                    if (value != null)
-                        return `<a href="${value}" target="_blank"><img src="${value}" class="img img-responsive" style="width: 100px;"/></a>`;
-                    else
-                        return `<a href="${item['default_img']}" target="_blank"><img src="${item['default_img']}" class="img img-responsive" style="width: 100px;"/></a>`;
-                }
-            }, {
-                name: "status",
-                type: "select",
-                title: "Status",
-                items: [
-                    {
-                        Name: "",
-                        Id: null
-                    },
-                    {
-                        Name: "Serviceable",
-                        Id: 0
-                    },
-                    {
-                        Name: "Plan For Maintenance",
-                        Id: 1
-                    },
-                    {
-                        Name: "Unserviceable",
-                        Id: 2
-                    },
-                ],
-                valueField: "Id",
-                textField: "Name",
-                itemTemplate: function(value, item) {
-                    if (value === 0) {
-                        return '<label class="label label-table label-success">Serviceable</label>'
-                    } else if (value === 1) {
-                        return '<label class="label label-table label-warning">Plan For Maintenance</label>'
-                    } else if (value === 2) {
-                        return '<label class="label label-table label-danger">Unserviceable</label>'
-                    }
-                }
-            }];
+        let field = [{
+            name: "indexing",
+            title: '#',
+            type: 'number',
+            width: '5%',
+            filtering: false,
+        }, {
+            name: "pesawat_id",
+            title: 'Pesawat',
+            type: "select",
+            items: $('.pesawat-data').data('pesawat'),
+            valueField: "Id",
+            width: '40%',
+            textField: "Name",
+        }, {
+            name: "url_path",
+            title: 'Thumbnail',
+            type: "text",
+            filtering: false,
+            itemTemplate: function(value, item) {
+                if (value != null)
+                    return `<a href="${value}" target="_blank"><img src="${value}" class="img img-responsive" style="width: 100px;"/></a>`;
+                else
+                    return `<a href="${item['default_img']}" target="_blank"><img src="${item['default_img']}" class="img img-responsive" style="width: 100px;"/></a>`;
+            }
+        }, {
+            name: "status",
+            type: "select",
+            title: "Status",
+            items: [
 
-            new CGrid()
-                .setRoute(route)
-                .setField(field)
-                .canInsert(false)
-                .canEdit(false)
-                .init("#pesawatTable");
-        });
-    </script>
+                {
+                    Name: "Serviceable",
+                    Id: 0
+                },
+                {
+                    Name: "Plan For Maintenance",
+                    Id: 1
+                },
+                {
+                    Name: "Unserviceable",
+                    Id: 2
+                },
+            ],
+            valueField: "Id",
+            textField: "Name",
+            itemTemplate: function(value, item) {
+                if (value === 0) {
+                    return '<label class="label label-table label-success">Serviceable</label>'
+                } else if (value === 1) {
+                    return '<label class="label label-table label-warning">Plan For Maintenance</label>'
+                } else if (value === 2) {
+                    return '<label class="label label-table label-danger">Unserviceable</label>'
+                }
+            }
+        }];
+
+        new CGrid()
+            .setRoute(route)
+            .setField(field)
+            .canInsert(false)
+            .canEdit(false)
+            .init("#pesawatTable");
+    });
+</script>
 @endsection

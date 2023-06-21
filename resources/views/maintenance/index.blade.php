@@ -17,8 +17,8 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header card-header-info">
-                        <h4 class="card-title">Aircraft Maintenance Planning</h4>
-                        <p class="card-category">Aircraft Maintenance Planning Sistem</p>
+                        <h4 class="card-title">Aircraft Maintenance Activity</h4>
+                        <p class="card-category">Aircraft Maintenance Activity Sistem</p>
                     </div>
                     <div class="card-body">
                         <div class="pull-right d-flex">
@@ -26,7 +26,7 @@
                         <a href="{{ route('aircraft_maintenance.create') }}" class="btn btn-primary pull-right"
                             id="add-new-user">
                             Tambah
-                            Aircraft Maintenance Planning</a>
+                            Aircraft Maintenance Activity</a>
                         </div>
                         <br>
                         <div class="w-100" style="overflow-x:auto">
@@ -34,18 +34,6 @@
                                 <div id="maintenanceTable"></div>
                             </div>
                         </div>
-                    </div>
-                    <div class="pesawat-data" data-pesawat="{{ json_encode($pesawats) }}"></div>
-                </div>
-            </div>
-            <div class="col-12">
-                <div class="card">
-                    <div class="card-header card-header-info">
-                        <h4 class="card-title">Aircraft Status</h4>
-                        <p class="card-category">Aircraft Status Sistem</p>
-                    </div>
-                    <div class="card-body">
-                        <div id="pesawatTable"></div>
                     </div>
                     <div class="pesawat-data" data-pesawat="{{ json_encode($pesawats) }}"></div>
                 </div>
@@ -197,81 +185,7 @@
                 })
                 .init("#maintenanceTable");
 
-            let route2 = {
-                get: "{{ route('aircraft_status.index') }}",
-                post: "{{ route('aircraft_status.store') }}",
-                edit: "{{ route('aircraft_status.edit', ':id') }}",
-                delete: "{{ route('aircraft_status.destroy', ':id') }}",
-            };
 
-            let field2 = [{
-                name: "indexing",
-                title: 'No.',
-                type: 'number',
-                width: '5%',
-                filtering: false,
-            }, {
-                name: "pesawat_id",
-                title: 'Pesawat',
-                type: "select",
-                items: $('.pesawat-data').data('pesawat'),
-                valueField: "Id",
-                width: '40%',
-                textField: "Name",
-            }, {
-                name: "url_path",
-                title: 'Thumbnail',
-                type: "text",
-                filtering: false,
-                itemTemplate: function(value, item) {
-                    if (value != null)
-                        return `<a href="${value}" target="_blank"><img src="${value}" class="img img-responsive" style="width: 100px;"/></a>`;
-                    else
-                        return `<a href="${item['default_img']}" target="_blank"><img src="${item['default_img']}" class="img img-responsive" style="width: 100px;"/></a>`;
-                }
-            }, {
-                name: "status",
-                type: "select",
-                title: "Status",
-                items: [
-                    {
-                        Name: "",
-                        Id: null
-                    },
-                    {
-                        Name: "Serviceable",
-                        Id: 0
-                    },
-                    {
-                        Name: "Plan For Maintenance",
-                        Id: 1
-                    },
-                    {
-                        Name: "Unserviceable",
-                        Id: 2
-                    },
-                ],
-                valueField: "Id",
-                textField: "Name",
-                itemTemplate: function(value, item) {
-                    if (value === 0) {
-                        return '<label class="label label-table label-success">Serviceable</label>'
-                    } else if (value === 1) {
-                        return '<label class="label label-table label-warning">Plan For Maintenance</label>'
-                    } else if (value === 2) {
-                        return '<label class="label label-table label-danger">Unserviceable</label>'
-                    }
-                }
-            }];
-
-            new CGrid()
-                .setRoute(route2)
-                .setField(field2)
-                .canInsert(false)
-                .canEdit(false)
-                .init("#pesawatTable");
-
-            reportFormUrl('#report-modal',  'maintenance', 'report.report.report');
         });
     </script>
 @endsection

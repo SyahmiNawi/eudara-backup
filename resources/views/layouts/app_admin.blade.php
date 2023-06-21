@@ -95,6 +95,7 @@
                 @endforeach
             @endif
         })
+        
     </script>
 </body>
 

@@ -21,8 +21,7 @@ class MainDashboardController extends Controller
 
     public function index(Request $request)
     {
-        $pesawats = $this->pesawat->getJsGridCategory();
-
-        return view('main_dashboard.index', compact('pesawats'));
+        $statuses = $this->status->getQuery()->with('pesawat')->get();
+        return view('main_dashboard.index', compact('statuses'));
     }
 }

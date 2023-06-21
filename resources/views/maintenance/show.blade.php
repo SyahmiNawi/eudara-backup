@@ -31,7 +31,7 @@
             <div class="col-md-12">
                 <div class="card">
                     <div class="card-header card-header-primary">
-                        <h4 class="card-title">AIRCRAFT MAINTENANCE PLANNING</h4>
+                        <h4 class="card-title">AIRCRAFT MAINTENANCE ACTIVITY</h4>
                     </div>
                     <div class="card-body">
                         <table class="w-100 border main-table">

@@ -126,7 +126,7 @@ class ReportController extends Controller
                 $query = $query->with('pesawat');
                 break;
             case 'maintenance':
-                $filename = 'Aircraft Maintenance Planning';
+                $filename = 'Aircraft Maintenance Activity';
                 $query = $query->with('pesawat', 'schedule.maintenance');
                 break;
             case 'publication':

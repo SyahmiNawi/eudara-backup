@@ -1,6 +1,6 @@
 <div class="sidebar" data-color="danger" data-background-color="white" data-image="">
     <div class="logo">
-        <a href="#" class="simple-text logo-normal">
+        <a href="{{ route('dashboard') }}" class="simple-text logo-normal">
             Sistem <span style="text-transform:lowercase;">e</span>Udara
         </a>
     </div>
@@ -43,7 +43,7 @@
             <li class="nav-item {{ request()->is('maintenance/*') ? 'active' : '' }}">
                 <a class="nav-link set-relative" class="relative" style="width: 220px" href="{{ route('aircraft_maintenance.index') }}">
                     <i class="material-icons">build</i>
-                    <span style="font-size: 14px">Aircraft Maintenance Planning</p>
+                    <span style="font-size: 14px">Aircraft Maintenance Activity</p>
                     @if ($count)
                         <div class="bullet-num text-white">
                             {{ $count }}

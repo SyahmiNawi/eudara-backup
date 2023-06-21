@@ -284,7 +284,7 @@ class PermissionTableSeeder extends Seeder
                 'name' => 'crew_brief',
                 'display_name' => 'Mission Brief - Crew',
                 'description' => 'Mission Brief - Crew',
-        		'category' => 'Mission Brief - Crew',
+        		'category' => 'Mission Brief',
         		'subcategory' => 'crud'
             ],
             [
@@ -556,7 +556,7 @@ class PermissionTableSeeder extends Seeder
                 'name' => 'administrator',
                 'display_name' => 'Administration',
                 'description' => 'Administration',
-        		'category' => 'administration',
+        		'category' => 'Administration',
         		'subcategory' => 'administration'
             ],
             [
@@ -565,7 +565,7 @@ class PermissionTableSeeder extends Seeder
                 'display_name' => 'Aircraft Maintenance - Update (AMO)',
                 'description' => 'Aircraft Maintenance - Update (AMO)',
         		'category' => 'Aircraft Maintenance',
-        		'subcategory' => 'update'
+        		'subcategory' => 'update(amo)'
             ],
         ];
 

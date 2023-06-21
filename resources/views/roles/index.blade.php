@@ -149,13 +149,37 @@
                     .then(function(response) {
                         let rolesList = '';
                         let roles = response.data;
+                        var categories = {};
                         $.each(roles, function(key, value) {
-                            rolesList += '<div class="col-md-4"><div class="switch"><label>' +
-                                '<input id="role_' + value.id + '" type="checkbox" name="role_' + value
-                                .id + '" class="serialize-input"><span class="lever"></span>' +
-                                value.display_name +
-                                '</label></div></div>'
+                            var item = roles[key];
+                            var category = item.category;
+                            var subcategory = item.subcategory;
+
+                            if (!categories[category]) {
+                                categories[category] = [];
+                            }
+
+                            if (!categories[category].includes(subcategory)) {
+                                categories[category].push({
+                                    subcategory: subcategory,
+                                    id: item.id,
+                                });
+                            }
                         });
+
+                        //loop the categories
+                        $.each(categories, function(key, value) {
+                            rolesList += '<div class="col-md-12 mt-3" ><h5 style="font-weight: bold">' + key + '</h5></div>';
+                            $.each(value, function(key, value) {
+                                rolesList += '<hr/><div class="col-md-4"><div class="switch"><label>' +
+                                    '<input id="role_' + value.id + '" type="checkbox" name="role_' + value
+                                    .id + '" class="serialize-input mr-1"><span class="lever"></span style="margin-right: 5px;">' +
+                                    value.subcategory +
+                                    '</label></div></div>'
+                            });
+                        });
+
+                        console.log(categories);
 
                         $('.roles-list').append(rolesList);
 
