@@ -72,9 +72,9 @@
                             <tr>
                                 <td colspan="2">
                                     <label for="work_type" class="title">Work Type</label><br>
-                                    {{ isset($data->work_type) ? ($data->work_type == 0 ? 'Scheduled Maintenance Inspection (SMI)' : '') : '' }}
+                                    {{ isset($data->work_type) ? ($data->work_type == 0 ? 'Modification' : '') : '' }}
                                     {{ isset($data->work_type) ? ($data->work_type == 1 ? 'Unscheduled Maintenance Check (UMC)' : '') : '' }}
-                                    {{ isset($data->work_type) ? ($data->work_type == 2 ? 'Modification' : '') : '' }}
+                                    {{ isset($data->work_type) ? ($data->work_type == 2 ? 'Scheduled Maintenance Inspection (SMI)' : '') : '' }}
                                 </td>
                                 <td colspan="2">
                                     <label for="status" class="title">Status</label><br>
@@ -86,7 +86,7 @@
                             @if ($data->work_type == 2)
                             <tr>
                                 <td colspan="4">
-                                    <label for="status" class="title mt-2 schedule">Modification</label>
+                                    <label for="status" class="title mt-2 schedule">Scheduled Maintenance Inspection (SMI)</label>
                                     <div class="row pr-5 set-relative schedule">
                                         @foreach ($data->schedule as $dt)
                                         <div class="col-md-2">

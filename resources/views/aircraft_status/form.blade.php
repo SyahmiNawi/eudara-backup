@@ -50,7 +50,7 @@
                     <form>
                         <div class="card-body">
                             <div class="row pr-5 mt-5 set-relative">
-                                <div class="col-md-6">
+                                <div class="col-md-3">
                                     <div class="form-group">
                                         <label for="pesawat_id" class="title">Pesawat</label>
                                         <select id="pesawat_id" name="pesawat_id" class="form-control serialize-input">
@@ -63,7 +63,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-3">
                                     <div class="form-group">
                                         <label for="status" class="title">Status</label>
                                         <select id="status" name="status" class="form-control serialize-input">
@@ -80,6 +80,24 @@
                                                 Unserviceable
                                             </option>
                                         </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="title" for="date_estimated">Hours</label>
+                                        <input type="number" name="hour" class="form-control serialize-input"
+                                            id="hour" min="0" max="10000" maxlength="5"
+                                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
+                                            value="{{ isset($data->hour) ? $data->hour : '' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="title" for="date_estimated">Minutes</label>
+                                        <input type="number" name="min" class="form-control serialize-input"
+                                            id="min" min="0" max="59" maxlength="2"
+                                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
+                                            value="{{ isset($data->min) ? $data->min : '' }}">
                                     </div>
                                 </div>
                             </div>

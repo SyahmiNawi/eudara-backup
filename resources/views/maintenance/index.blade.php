@@ -29,7 +29,7 @@
                             Aircraft Maintenance Activity</a>
                         </div>
                         <br>
-                        <div class="w-100" style="overflow-x:auto">
+                        <div class="w-100" style="overflow-x:scroll">
                             <div style="width: 1500px">
                                 <div id="maintenanceTable"></div>
                             </div>
@@ -44,11 +44,11 @@
 @endsection
 
 @section('scripts')
-    {{ Html::script('material-pro/plugins/moment/moment.js') }}
-    {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
-    {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
-    {{ Html::script('material-pro/js/jsgrid-custom.js') }}
-    {{ Html::script('js/report.js') }}
+{{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+{{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('js/report.js') }}
+{{ Html::script('material-pro/plugins/moment/moment.js') }}
+{{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
     <script>
         $().ready(function() {
             let route = {
@@ -86,7 +86,7 @@
                         Id: null
                     },
                     {
-                        Name: "Scheduled Maintenance Inspection (SMI) ",
+                        Name: "Modification ",
                         Id: 0
                     },
                     {
@@ -94,7 +94,7 @@
                         Id: 1
                     },
                     {
-                        Name: "Modification ",
+                        Name: "Scheduled Maintenance Inspection (SMI) ",
                         Id: 2
                     },
                 ],
@@ -116,7 +116,21 @@
                 name: "date_out",
                 title: 'Date Out',
                 type: "date"
-            }, {
+            },
+            {
+                name: "counting",
+                title: 'Counting Days',
+                type: "text",
+                filtering: false,
+                sorting: false,
+                itemTemplate: function(value, item) {
+                    const dateIn = moment(item.date_in);
+                    const dateOut = moment(item.date_out);
+                    const diff = dateOut.diff(dateIn, 'days');
+                    return diff ?? '-';
+                }
+            },
+            {
                 name: "created_by",
                 title: 'Fill By',
                 type: "text",
@@ -187,5 +201,7 @@
 
 
         });
+
+        reportFormUrl('#report-modal',  'maintenance', 'report.report.report');
     </script>
 @endsection

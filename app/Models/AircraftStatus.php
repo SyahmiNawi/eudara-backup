@@ -11,6 +11,8 @@ class AircraftStatus extends Model
     protected $fillable = [
         'pesawat_id',
         'status',
+        'hour',
+        'min',
         'url_path',
         'url_path2',
         'url_path3',

@@ -113,7 +113,7 @@
                                         <select id="work_type" name="work_type" class="form-control serialize-input" disabled>
                                             <option value="0"
                                                 {{ isset($data->work_type) ? ($data->work_type == 0 ? 'selected="selected"' : '') : '' }}>
-                                                Scheduled Maintenance Inspection (SMI)
+                                                Modification
                                             </option>
                                             <option value="1"
                                                 {{ isset($data->work_type) ? ($data->work_type == 1 ? 'selected="selected"' : '') : '' }}>
@@ -121,7 +121,7 @@
                                             </option>
                                             <option value="2"
                                                 {{ isset($data->work_type) ? ($data->work_type == 2 ? 'selected="selected"' : '') : '' }}>
-                                                Modification
+                                                Scheduled Maintenance Inspection (SMI)
                                             </option>
                                         </select>
                                     </div>
@@ -146,7 +146,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <label for="status" class="title mt-5 schedule">Modification</label>
+                            <label for="status" class="title mt-5 schedule">Scheduled Maintenance Inspection (SMI)</label>
                             <div class="row pr-5 set-relative schedule" id="scheduler_container">
 
                             </div>

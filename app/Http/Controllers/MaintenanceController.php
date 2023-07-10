@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\MaintenanceRequest;
 use App\Models\Repository\PesawatRepository;
 use App\Models\Maintenance as ModelsMaintenance;
+use App\Models\MaintenanceCalendar;
+use App\Models\MaintenanceDateEstimate;
 use App\Models\MaintenanceScheduler;
 use App\Models\Repository\MaintenanceRepository;
 use App\Models\Repository\SchedulerMaintenanceRepository;
@@ -111,6 +113,26 @@ class MaintenanceController extends Controller
             }
         }
 
+        if($request->date_estimate) {
+                MaintenanceDateEstimate::create(
+                    [
+                        'maintenance_id' => $maintenance->id,
+                        'date_estimated' => Carbon::parse($request->date_estimate)
+                    ]
+                );
+        }
+
+        if($request->calendar) {
+            foreach ($request->calendar as $key => $value) {
+                MaintenanceCalendar::create(
+                    [
+                        'maintenance_id' => $maintenance->id,
+                        'calendar_maintenance_id' => $request->calendar[$key]
+                    ]
+                );
+            }
+        }
+
         return redirect()->route('aircraft_maintenance.index')->withMessage('Aircraft Maintenance Activity berjaya dicipta.');
     }
 
@@ -122,7 +144,9 @@ class MaintenanceController extends Controller
      */
     public function show(Request $request, $id)
     {
-        $data = $this->maintenance->getQuery()->with('pesawat','schedule.maintenance', 'part')->whereId($id)->first();
+        $data = $this->maintenance->getQuery()->with(['pesawat','schedule.maintenance', 'part', 'date_estimate'=> function ($query) {
+            $query->orderBy('id', 'desc');
+        }])->whereId($id)->first();
         // return $data;
         return view('maintenance.show', compact('data'));
     }
@@ -135,7 +159,9 @@ class MaintenanceController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        $data = $this->maintenance->getQuery()->with('schedule')->whereId($id)->first();
+        $data = $this->maintenance->getQuery()->with(['schedule','date_estimate'=> function ($query) {
+            $query->orderBy('id', 'desc');
+        }])->whereId($id)->first();
 
         $pesawats = $this->pesawat->getJsGridCategory();
         $schedulers = $this->scheduler->getJsGridCategory();
@@ -200,6 +226,7 @@ class MaintenanceController extends Controller
 
         if($request->schedule) {
             DB::table('maintenance_scheduler')->where('maintenance_id', $id)->delete();
+            DB::table('maintenance_calendar')->where('maintenance_id', $id)->delete();
             foreach ($request->schedule as $key => $value) {
                 MaintenanceScheduler::create(
                     [
@@ -208,6 +235,29 @@ class MaintenanceController extends Controller
                     ]
                 );
             }
+        }
+
+        if($request->calendar) {
+            DB::table('maintenance_scheduler')->where('maintenance_id', $id)->delete();
+            DB::table('maintenance_calendar')->where('maintenance_id', $id)->delete();
+            foreach ($request->calendar as $key => $value) {
+                MaintenanceCalendar::create(
+                    [
+                        'maintenance_id' => $maintenance->id,
+                        'calendar_maintenance_id' => $request->calendar[$key]
+                    ]
+                );
+            }
+        }
+
+        // dd($request->date_in);
+        if($request->date_estimate) {
+            MaintenanceDateEstimate::create(
+                [
+                    'maintenance_id' => $maintenance->id,
+                    'date_estimated' => Carbon::parse($request->date_estimate)
+                ]
+            );
         }
 
         return redirect()->route('aircraft_maintenance.index')->withMessage('Aircraft Maintenance Activity berjaya dikemaskini.');

@@ -30,18 +30,30 @@
                     </div>
                     <div class="card-body">
                         <div class="row pr-5 mt-5 set-relative">
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="pesawat_id" class="title">Pesawat</label>
                                     <br>{{ $data->pesawat->nama_pesawat ?? '-' }}
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="status" class="title">Status</label><br>
                                     {{ isset($data->status) ? ($data->status == 0 ? 'Serviceable' : '') : '' }}
                                     {{ isset($data->status) ? ($data->status == 1 ? 'Plan For Maintenance' : '') : '' }}
                                     {{ isset($data->status) ? ($data->status == 2 ? 'Unserviceable' : '') : '' }}
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="status" class="title">Hours</label><br>
+                                    {{ isset($data->hour) ? $data->hour : '-' }}
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="status" class="title">Minutes</label><br>
+                                    {{ isset($data->min) ? $data->min : '-' }}
                                 </div>
                             </div>
                         </div>

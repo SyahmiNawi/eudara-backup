@@ -11,13 +11,24 @@ class Maintenance extends Model
     protected $fillable = [
         'pesawat_id',
         'current_hours',
+        'man_hours',
+        'current_hours_hour',
+        'current_hours_min',
         'remarks',
         'engine1',
+        'engine1_hour',
+        'engine2_hour',
+        'engine1_min',
+        'engine2_min',
         'engine2',
         'landing_cycle',
         'apu_hours',
+        'apu_hours_hour',
+        'apu_hours_min',
         'work_order',
         'work_type',
+        'smi_type',
+        'others',
         'schedule_maintenance',
         'description',
         'date_in',
@@ -54,6 +65,16 @@ class Maintenance extends Model
     public function schedule()
     {
         return $this->hasMany(MaintenanceScheduler::class);
+    }
+
+    public function calendar()
+    {
+        return $this->hasMany(MaintenanceCalendar::class);
+    }
+
+    public function date_estimate()
+    {
+        return $this->hasMany(MaintenanceDateEstimate::class);
     }
 
     public function getFilePathAttribute()

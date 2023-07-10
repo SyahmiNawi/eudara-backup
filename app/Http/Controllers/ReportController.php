@@ -15,6 +15,7 @@ use App\Models\Repository\MaintenanceRepository;
 use App\Models\Repository\PublicationRepository;
 use App\Models\Repository\LandingPointRepository;
 use App\Models\Repository\AircraftStatusRepository;
+use App\Models\Repository\CalendarMaintenanceRepository;
 use App\Models\Repository\DaerahRepository;
 use App\Models\Repository\GredRepository;
 use App\Models\Repository\JawatanRepository;
@@ -46,6 +47,7 @@ class ReportController extends Controller
     protected $pengkalan;
     protected $pesawat;
     protected $scheduler_category;
+    protected $calendar_category;
     protected $role;
     protected $user;
 
@@ -67,6 +69,7 @@ class ReportController extends Controller
         PengkalanRepository $pengkalan,
         PesawatRepository $pesawat,
         SchedulerMaintenanceRepository $scheduler_category,
+        CalendarMaintenanceRepository $calendar_category,
         RoleRepository $role,
         UserRepository $user
     ) {
@@ -87,6 +90,7 @@ class ReportController extends Controller
         $this->pengkalan = $pengkalan;
         $this->pesawat = $pesawat;
         $this->scheduler_category = $scheduler_category;
+        $this->calendar_category = $calendar_category;
         $this->role = $role;
         $this->user = $user;
     }
@@ -176,6 +180,10 @@ class ReportController extends Controller
                 break;
             case 'scheduler_category':
                 $filename = 'Scheduler Maintenance Category';
+                $query = $query->with('pesawat');
+                break;
+            case 'calendar_category':
+                $filename = 'Calendar Maintenance Category';
                 $query = $query->with('pesawat');
                 break;
             case 'role':
@@ -269,9 +277,9 @@ class ReportController extends Controller
                         'Pesawat' => $data->pesawat->nama_pesawat ?? '-',
                         'Current Hours' => $data->current_hours,
                         'Work Order' => $data->work_order,
-                        'Work Type' => $data->category == 0 ? 'Scheduled Maintenance Inspection (SMI)' : ($data->category == 1 ? 'Unscheduled Maintenance Check (UMC)' :  'Modification'),
+                        'Work Type' => $data->category == 0 ? 'Modification' : ($data->category == 1 ? 'Unscheduled Maintenance Check (UMC)' :  'Scheduled Maintenance Inspection (SMI)'),
                         'Status' => $data->category == 0 ? 'Completed' : ($data->category == 1 ? 'In-Progress' :  'Pending'),
-                        'Modification' => $schedule ?? '-',
+                        'Scheduled Maintenance Inspection (SMI)' => $schedule ?? '-',
                         'description' => $data->description,
                         'Dete In' => $data->date_in,
                         'Date Out' => $data->date_out,
@@ -442,6 +450,16 @@ class ReportController extends Controller
                 });
                 break;
             case 'scheduler_category':
+                return $collection->map(function ($data) {
+                    return collect([
+                        'Pesawat' => $data->pesawat->nama_pesawat ?? '-',
+                        'Name' => $data->name,
+                        'Created At' => $data->created_at ?? '-',
+                        'Updated At' => $data->updated_at ?? '-'
+                    ]);
+                });
+                break;
+            case 'calendar_category':
                 return $collection->map(function ($data) {
                     return collect([
                         'Pesawat' => $data->pesawat->nama_pesawat ?? '-',

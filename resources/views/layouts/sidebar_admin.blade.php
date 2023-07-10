@@ -83,6 +83,11 @@
                                     <span class="sidebar-normal"><i class="material-icons">work</i> Scheduler Maintenance </span>
                                 </a>
                             </li>
+                            <li class="nav-item {{ request()->is('administration/calendar_maintenance') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('calendar_maintenance.index') }}">
+                                    <span class="sidebar-normal"><i class="material-icons">work</i> Calendar Maintenance </span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>

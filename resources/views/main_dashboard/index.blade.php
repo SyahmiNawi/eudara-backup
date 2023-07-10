@@ -40,7 +40,11 @@
             background-color: rgb(110, 109, 109);
         }
 
-        .pesawat-container {
+        .pesawat-container:hover {
+            /* make background change to grey with animation in 0.2sec */
+            background-color: rgb(230, 228, 228);
+            transition: background-color 0.2s ease-in-out;
+
 
         }
         .pesawat-image {
@@ -110,10 +114,13 @@
             <div class="card-body">
                 <div class="row">
                     @foreach ($statuses as $status)
-                        <div class="pesawat-container col-lg-4 col-md-4 col-sm-6 ">
-                            <div class="text-center w-100 mb-3 p-5 bg-info">
-                                <img class="pesawat-image" src="{{ $status->url_path ?? $status->default_img }}" alt="">
-                                <h4 class="d-block font-bold mt-2">{{ $status->pesawat->nama_pesawat }}</h4>
+                        <div class=" col-lg-4 col-md-4 col-sm-6 ">
+                            <div class="text-center w-100 mb-3 p-5 rounded border pesawat-container">
+                                <img class="pesawat-image border" src="{{ $status->url_path ?? $status->default_img }}" alt="">
+                                <h4 class="d-block font-bold mt-2 mb-0">{{ $status->pesawat->nama_pesawat }}</h4>
+                                <span class="d-block">status</span>
+                                <span class="d-block">Monthly Percentage: %</span>
+                                <span class="d-block">Tarikh Kemaskini ()</span>
                             </div>
                         </div>
                     @endforeach

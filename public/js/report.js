@@ -103,6 +103,7 @@ function reportFormUrl(modal, repository, view) {
         promise = axios.post(url, data);
         if (promise != null) {
             promise.then(function (response) {
+                console.log('ssss')
                 console.log(response.data)
 
                 notifySuccess(response.data.message);

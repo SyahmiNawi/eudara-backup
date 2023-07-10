@@ -74,6 +74,8 @@ class AircraftStatusController extends Controller
         $status->status = $request->status;
         $status->created_by = $user->id;
         $status->description = $request->description;
+        $status->hour = $request->hour;
+        $status->min = $request->min;
 
 
         foreach ($this->status->imageList() as $key => $value) {
@@ -153,6 +155,8 @@ class AircraftStatusController extends Controller
         $status->pesawat_id = $request->pesawat_id;
         $status->status = $request->status;
         $status->description = $request->description;
+        $status->hour = $request->hour;
+        $status->min = $request->min;
 
         foreach ($this->status->imageList() as $key => $value) {
             if ($request->hasFile($value['name'])) {

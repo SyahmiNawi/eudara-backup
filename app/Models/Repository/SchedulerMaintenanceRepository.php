@@ -26,6 +26,10 @@ class SchedulerMaintenanceRepository extends BaseRepository
             $query = $query->where('name', "LIKE", "%$request->nama%");
         }
 
+        if ($request->pesawat_id) {
+            $query = $query->where('pesawat_id', $request->pesawat_id);
+        }
+
         $query = $query->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
 
         return $this->getData($query);

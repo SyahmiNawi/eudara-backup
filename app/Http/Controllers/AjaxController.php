@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\View;
 use App\Models\Repository\RoleRepository;
 use App\Models\Repository\UserRepository;
 use App\Models\Repository\BriefRepository;
+use App\Models\Repository\CalendarMaintenanceRepository;
 use App\Models\Repository\DaerahRepository;
 use App\Models\Repository\PesawatRepository;
 use App\Models\Repository\PermohonanRepository;
@@ -41,6 +42,7 @@ class AjaxController extends Controller
     protected $darat;
     protected $maintenance;
     protected $scheduler;
+    protected $calendar;
 
     public function __construct(
         DaerahRepository $daerah,
@@ -56,7 +58,8 @@ class AjaxController extends Controller
         LaporanDaratRepository $darat,
         LaporanUdaraRepository $udara,
         MaintenanceRepository $maintenance,
-        SchedulerMaintenanceRepository $scheduler
+        SchedulerMaintenanceRepository $scheduler,
+        CalendarMaintenanceRepository $calendar
     ) {
         $this->daerah = $daerah;
         $this->role = $role;
@@ -72,6 +75,7 @@ class AjaxController extends Controller
         $this->penugasan_pesawat = $penugasan_pesawat;
         $this->maintenance = $maintenance;
         $this->scheduler = $scheduler;
+        $this->calendar = $calendar;
     }
 
     public function getRoleList()
@@ -129,6 +133,24 @@ class AjaxController extends Controller
             return $html;
         }
         return view('form.part');
+    }
+
+    public function addDate(Request $request)
+    {
+        if ($request->id != 0) {
+            $maintenance = $this->maintenance->getQuery()->where('id', $request->id)->with(['date_estimate'=> function ($query) {
+                $query->orderBy('id', 'desc');
+            }])->first();
+            $html = '';
+            foreach ($maintenance->date_estimate as $key => $data) {
+                //skip first row
+                if($key > 0) {
+                    $html .= (string)View::make('form.date_estimated', compact('data'));
+                }
+            }
+            return $html;
+        }
+        return view('form.date_estimated');
     }
 
     public function addKasualti(Request $request)
@@ -253,6 +275,20 @@ class AjaxController extends Controller
             return $html;
         }
         return view('form.scheduler', compact('schedulers'));
+
+    }
+
+    public function getCalenderList(Request $request)
+    {
+        $calendars = $this->calendar->getQuery()->where('pesawat_id', $request->pesawat_id)->get();
+
+        if ($request->id != 0) {
+            $data = $this->maintenance->getQuery()->with('calendar')->whereId($request->id)->first();
+            $html = '';
+            $html .= (string)View::make('form.calendar', compact('calendars', 'data'));
+            return $html;
+        }
+        return view('form.calendar', compact('calendars'));
 
     }
 

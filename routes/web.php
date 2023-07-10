@@ -143,6 +143,7 @@ Route::middleware('log')->group(function () {
             Route::resource('roles', 'RoleController')->middleware(['permission:roles']);
             Route::resource('jawatan', 'JawatanController')->middleware(['permission:tetapan']);
             Route::resource('scheduler_maintenance', 'SchedulerMaintenanceController')->middleware(['permission:tetapan']);
+            Route::resource('calendar_maintenance', 'CalendarMaintenanceController')->middleware(['permission:tetapan']);
             Route::resource('penugasan', 'PenugasanController')->middleware(['permission:tetapan']);
             Route::resource('penugasan_kategori', 'PenugasanKategoriController')->middleware(['permission:tetapan']);
             Route::resource('penugasan_kategori', 'PenugasanKategoriController')->middleware(['permission:tetapan']);
@@ -271,6 +272,7 @@ Route::middleware('log')->group(function () {
                 Route::get('jentera_add', 'AjaxController@addJentera')->name('ajax.app.jentera_add');
                 Route::get('mangsa_add', 'AjaxController@addMangsa')->name('ajax.app.mangsa_add');
                 Route::get('part_add', 'AjaxController@addPart')->name('ajax.app.part_add');
+                Route::get('date_add', 'AjaxController@addDate')->name('ajax.app.date_add');
                 Route::get('readiness_add', 'AjaxController@addReadiness')->name('ajax.app.readiness_add');
                 Route::get('crews_add', 'AjaxController@addCrews')->name('ajax.app.crews_add');
                 Route::get('peralatan_add', 'AjaxController@addPeralatan')->name('ajax.app.peralatan_add');
@@ -293,6 +295,7 @@ Route::middleware('log')->group(function () {
                 Route::get('permission/{id}', 'AjaxController@getCurrentPermissionList')->name('ajax.app.cpermission');
                 Route::get('supervisor', 'AjaxController@getSupervisorList')->name('ajax.app.supervisor');
                 Route::get('scheduler', 'AjaxController@getschedulerList')->name('ajax.app.scheduler');
+                Route::get('calendar', 'AjaxController@getCalenderList')->name('ajax.app.calendar');
                 Route::get('getChart/{id}', 'AjaxController@getChart')->name('ajax.app.chart');
                 Route::get('getChartFull', 'AjaxController@getChartFull')->name('ajax.app.chartFull');
                 Route::get('cron', 'AjaxController@convertCronToString')->name('ajax.app.convert.cron');
