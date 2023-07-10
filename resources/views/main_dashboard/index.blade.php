@@ -126,7 +126,7 @@
                                         <label class="label label-table label-danger">Unserviceable</label>
                                     @endif
                                     <span class="d-block">Monthly Percentage: {{ number_format((float)$status->monthly_percentage, 2, '.', '') }}%</span>
-                                    <span class="d-block">Tarikh Kemaskini ( {{ \Carbon\Carbon::parse($status->updated_at)->format('d-m-Y H:m') ?? '' }})</span>
+                                    <span class="d-block">Tarikh Kemaskini ( {{ \Carbon\Carbon::parse($status->updated_at)->format('d-m-Y H:m') ?? '' }} )</span>
                                 </div>
                             </a>
                         </div>
