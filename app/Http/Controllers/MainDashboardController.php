@@ -24,7 +24,7 @@ class MainDashboardController extends Controller
 
     public function index(Request $request)
     {
-        $statuses = $this->status->getQuery()->with('pesawat')->get();
+        $statuses = $this->status->getQuery()->with('pesawat')->orderBy('status', 'desc')->get();
 
         //get this month total days
         $totalDays = Carbon::now()->daysInMonth;
