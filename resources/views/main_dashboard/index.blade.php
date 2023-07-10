@@ -114,19 +114,21 @@
                 <div class="row">
                     @foreach ($statuses as $status)
                         <div class=" col-lg-4 col-md-4 col-sm-6 ">
-                            <div class="text-center w-100 mb-3 p-5 rounded border pesawat-container">
-                                <img class="pesawat-image border" src="{{ $status->url_path ?? $status->default_img }}" alt="">
-                                <h4 class="d-block font-bold mt-2 mb-0">{{ $status->pesawat->nama_pesawat }}</h4>
-                                @if($status->status == 0)
-                                    <label class="label label-table label-success">Serviceable</label>
-                                @elseif($status->status == 1)
-                                    <label class="label label-table label-warning">Plan For Maintenance</label>
-                                @elseif($status->status == 2)
-                                    <label class="label label-table label-danger">Unserviceable</label>
-                                @endif
-                                <span class="d-block">Monthly Percentage: {{ number_format((float)$status->monthly_percentage, 2, '.', '') }}%</span>
-                                <span class="d-block">Tarikh Kemaskini ( {{ \Carbon\Carbon::parse($status->updated_at)->format('d-m-Y H:m') ?? '' }})</span>
-                            </div>
+                            <a href="{{ route('aircraft_status.show', $status->id) }}">
+                                <div class="text-center w-100 mb-3 p-5 rounded border pesawat-container">
+                                    <img class="pesawat-image border" src="{{ $status->url_path ?? $status->default_img }}" alt="">
+                                    <h4 class="d-block font-bold mt-2 mb-0">{{ $status->pesawat->nama_pesawat }}</h4>
+                                    @if($status->status == 0)
+                                        <label class="label label-table label-success">Serviceable</label>
+                                    @elseif($status->status == 1)
+                                        <label class="label label-table label-warning">Plan For Maintenance</label>
+                                    @elseif($status->status == 2)
+                                        <label class="label label-table label-danger">Unserviceable</label>
+                                    @endif
+                                    <span class="d-block">Monthly Percentage: {{ number_format((float)$status->monthly_percentage, 2, '.', '') }}%</span>
+                                    <span class="d-block">Tarikh Kemaskini ( {{ \Carbon\Carbon::parse($status->updated_at)->format('d-m-Y H:m') ?? '' }})</span>
+                                </div>
+                            </a>
                         </div>
                     @endforeach
                 </div>
