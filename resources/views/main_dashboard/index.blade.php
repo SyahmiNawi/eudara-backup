@@ -43,9 +43,8 @@
         .pesawat-container:hover {
             /* make background change to grey with animation in 0.2sec */
             background-color: rgb(230, 228, 228);
-            transition: background-color 0.2s ease-in-out;
-
-
+            transition: background-color 0.1s ease-in-out;
+            cursor: pointer;
         }
         .pesawat-image {
             width: 140px;
@@ -118,9 +117,15 @@
                             <div class="text-center w-100 mb-3 p-5 rounded border pesawat-container">
                                 <img class="pesawat-image border" src="{{ $status->url_path ?? $status->default_img }}" alt="">
                                 <h4 class="d-block font-bold mt-2 mb-0">{{ $status->pesawat->nama_pesawat }}</h4>
-                                <span class="d-block">status</span>
-                                <span class="d-block">Monthly Percentage: %</span>
-                                <span class="d-block">Tarikh Kemaskini ()</span>
+                                @if($status->status == 0)
+                                    <label class="label label-table label-success">Serviceable</label>
+                                @elseif($status->status == 1)
+                                    <label class="label label-table label-warning">Plan For Maintenance</label>
+                                @elseif($status->status == 2)
+                                    <label class="label label-table label-danger">Unserviceable</label>
+                                @endif
+                                <span class="d-block">Monthly Percentage: {{ number_format((float)$status->monthly_percentage, 2, '.', '') }}%</span>
+                                <span class="d-block">Tarikh Kemaskini ( {{ \Carbon\Carbon::parse($status->updated_at)->format('d-m-Y H:m') ?? '' }})</span>
                             </div>
                         </div>
                     @endforeach

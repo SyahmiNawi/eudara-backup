@@ -77,9 +77,6 @@
                                 </div>
                                 <div class="col-md-3">
                                     <div class="row">
-                                        {{-- <label for="current_hour" class="title">Current Hours</label>
-                                        <input type="text" id="s" class="form-control" name="current_hours" disabled
-                                            value="{{ $data->current_hours ?? '' }}"> --}}
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label class="title" for="current_hours_hour">Current</label>
@@ -104,9 +101,6 @@
                             <div id="extra" class="row pr-5 mt-5 set-relative hidden">
                                 <div class="col-md-3">
                                     <div class="row">
-                                        {{-- <label for="work_order" class="title">Engine No.1 Hours</label>
-                                        <input type="text" id="engine1" class="form-control" name="engine1" disabled
-                                            value="{{ $data->engine1 ?? '' }}"> --}}
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label class="title" for="engine1_hour">Engine No.1</label>
@@ -129,9 +123,6 @@
                                 </div>
                                 <div class="col-md-3">
                                     <div class="row">
-                                        {{-- <label for="engine2" class="title">Engine No.2 Hours</label>
-                                        <input type="text" id="engine2" class="form-control" name="engine2" disabled
-                                            value="{{ $data->engine2 ?? '' }}"> --}}
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label class="title" for="engine2_hour">Engine No.2</label>
@@ -161,9 +152,6 @@
                                 </div>
                                 <div class="col-md-3">
                                     <div class="row">
-                                        {{-- <label for="apu_hours" class="title">APU Hours</label>
-                                        <input type="text" id="apu_hours" class="form-control" name="apu_hours" disabled
-                                            value="{{ $data->apu_hours ?? '' }}"> --}}
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label class="title" for="apu_hours_hour">APU</label>

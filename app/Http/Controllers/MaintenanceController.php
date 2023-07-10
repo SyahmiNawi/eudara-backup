@@ -144,7 +144,7 @@ class MaintenanceController extends Controller
      */
     public function show(Request $request, $id)
     {
-        $data = $this->maintenance->getQuery()->with(['pesawat','schedule.maintenance', 'part', 'date_estimate'=> function ($query) {
+        $data = $this->maintenance->getQuery()->with(['pesawat','schedule.maintenance','calendar.maintenance', 'part', 'date_estimate'=> function ($query) {
             $query->orderBy('id', 'desc');
         }])->whereId($id)->first();
         // return $data;
@@ -217,7 +217,8 @@ class MaintenanceController extends Controller
                         'description_in' => $request->description_in[$key] ?? '-',
                         'description_out' => $request->description_out[$key] ?? '-',
                         'part_number_in' => $request->part_number_in[$key] ?? '-',
-                        'part_number_out' => $request->part_number_out[$key] ?? '-'
+                        'part_number_out' => $request->part_number_out[$key] ?? '-',
+                        'unit' => $request->unit[$key] ?? '-'
                     ]
                 );
             }
@@ -298,7 +299,8 @@ class MaintenanceController extends Controller
                         'description_in' => $request->description_in[$key] ?? '-',
                         'description_out' => $request->description_out[$key] ?? '-',
                         'part_number_in' => $request->part_number_in[$key] ?? '-',
-                        'part_number_out' => $request->part_number_out[$key] ?? '-'
+                        'part_number_out' => $request->part_number_out[$key] ?? '-',
+                        'unit' => $request->unit[$key] ?? '-'
                     ]
                 );
             }

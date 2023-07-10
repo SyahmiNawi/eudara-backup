@@ -19,7 +19,8 @@ class PartItem extends Model
         'part_number_in',
         'part_number_out',
         'description_in',
-        'description_out'
+        'description_out',
+        'unit'
     ];
 
     public function maintenance()

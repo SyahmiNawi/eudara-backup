@@ -131,6 +131,13 @@
                 }
             },
             {
+                name: "man_hours",
+                title: 'Man Hours',
+                type: "text",
+                filtering: false,
+                sorting: false,
+            },
+            {
                 name: "created_by",
                 title: 'Fill By',
                 type: "text",

@@ -70,6 +70,18 @@
                                     {{ isset($data->min) ? $data->min : '-' }}
                                 </div>
                             </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="status" class="title">Hours</label><br>
+                                    {{ isset($data->hour) ? $data->hour : '-' }}
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="status" class="title">Minutes</label><br>
+                                    {{ isset($data->min) ? $data->min : '-' }}
+                                </div>
+                            </div>
                         </div>
                         <div class="row pr-5 mt-4 set-relative">
                             <div class="col-md-12">

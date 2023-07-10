@@ -74,9 +74,14 @@ class AircraftStatusController extends Controller
         $status->status = $request->status;
         $status->created_by = $user->id;
         $status->description = $request->description;
-        $status->hour = $request->hour;
-        $status->min = $request->min;
 
+        $hour = $request->hour ?? 0;
+        $min = $request->min ?? 0;
+        $total = ($hour * 60) + $min;
+        $percentage = 0;
+        if($total > 0) {
+            $percentage = ($total/720) * 100;
+        }
 
         foreach ($this->status->imageList() as $key => $value) {
             if ($request->hasFile($value['name'])) {
@@ -94,6 +99,11 @@ class AircraftStatusController extends Controller
             }
 
         };
+
+
+        $status->hour = $hour;
+        $status->min = $min;
+        $status->percentage = $percentage;
 
         $status->save();
 
@@ -155,8 +165,14 @@ class AircraftStatusController extends Controller
         $status->pesawat_id = $request->pesawat_id;
         $status->status = $request->status;
         $status->description = $request->description;
-        $status->hour = $request->hour;
-        $status->min = $request->min;
+
+        $hour = $request->hour ?? 0;
+        $min = $request->min ?? 0;
+        $total = ($hour * 60) + $min;
+        $percentage = 0;
+        if($total > 0) {
+            $percentage = ($total/720) * 100;
+        }
 
         foreach ($this->status->imageList() as $key => $value) {
             if ($request->hasFile($value['name'])) {
@@ -173,6 +189,9 @@ class AircraftStatusController extends Controller
 
         };
 
+        $status->hour = $hour;
+        $status->min = $min;
+        $status->percentage = $percentage;
         $status->save();
 
         $input = $status->toArray();

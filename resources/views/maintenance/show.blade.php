@@ -70,11 +70,21 @@
                             </tr>
                             @endif
                             <tr>
+                                @php
+                                if($data->work_type == 2) {
+                                        $smi_type = '';
+                                        if($data->smi_type === 0) { $smi_type = ' (Hours)'; }
+                                        if($data->smi_type === 1) { $smi_type = ' (Calendar)'; }
+                                        if($data->smi_type === 2) { $smi_type = ' (Others)'; }
+                                }
+                                @endphp
+
                                 <td colspan="2">
                                     <label for="work_type" class="title">Work Type</label><br>
                                     {{ isset($data->work_type) ? ($data->work_type == 0 ? 'Modification' : '') : '' }}
                                     {{ isset($data->work_type) ? ($data->work_type == 1 ? 'Unscheduled Maintenance Check (UMC)' : '') : '' }}
-                                    {{ isset($data->work_type) ? ($data->work_type == 2 ? 'Scheduled Maintenance Inspection (SMI)' : '') : '' }}
+                                    {{ isset($data->work_type) ? ($data->work_type == 2 ? 'Scheduled Maintenance Inspection (SMI)' . $smi_type : '') : '' }}
+
                                 </td>
                                 <td colspan="2">
                                     <label for="status" class="title">Status</label><br>
@@ -83,7 +93,7 @@
                                     {{ isset($data->status) ? ($data->status == 2 ? 'Pending' : '') : '' }}
                                 </td>
                             </tr>
-                            @if ($data->work_type == 2)
+                            @if ($data->work_type == 2 && $data->smi_type === 0)
                             <tr>
                                 <td colspan="4">
                                     <label for="status" class="title mt-2 schedule">Scheduled Maintenance Inspection (SMI)</label>
@@ -97,12 +107,33 @@
                                 </td>
                             </tr>
                             @endif
+                            @if ($data->work_type == 2 && $data->smi_type === 1)
+                            <tr>
+                                <td colspan="4">
+                                    <label for="status" class="title mt-2 schedule">Scheduled Maintenance Inspection (SMI)</label>
+                                    <div class="row pr-5 set-relative schedule">
+                                        @foreach ($data->calendar as $dt)
+                                        <div class="col-md-2">
+                                            {{ $dt->maintenance->name ?? '-' }}
+                                        </div>
+                                        @endforeach
+                                    </div>
+                                </td>
+                            </tr>
+                            @endif
+                            @if ($data->work_type == 2 && $data->smi_type === 2)
+                            <tr>
+                                <td colspan="4">
+                                    <label for="status" class="title mt-2 schedule">Scheduled Maintenance Inspection (SMI)</label>
+                                    {{ $data->others ?? '' }}
+                                </td>
                             <tr>
                                 <td colspan="4">
                                     <label class="title" for="description">Description</label><br>
                                     {{ $data->description ?? '' }}
                                 </td>
                             </tr>
+                            @endif
                             <tr>
                                 <td>
                                     <label class="title" for="date_in">Date In</label><br>
@@ -130,33 +161,20 @@
 
                         <label class="title mt-2 schedule">Parts</label>
                         <div class="row pr-5 ml-1 set-relative schedule">
-                            <table class="w-100 border">
-                            @foreach ($data->part as $dt)
+                            <table class="w-100 border mb-2">
+                                @foreach ($data->part as $dt)
                                 <tr>
-                                    <td class="text-bold">Part In</td>
-                                    <td>{{ $dt->part_in ?? '-' }}</td>
-                                    <td class="text-bold">Description</td>
-                                    <td>{{ $dt->description_in ?? '-' }}</td>
-                                    <td class="text-bold">Part Number</td>
-                                    <td>{{ $dt->part_number_in ?? '-' }}</td>
-                                    <td class="text-bold">Serial Number</td>
-                                    <td>{{ $dt->serial_in ?? '-' }}</td>
-                                    <td class="text-bold">Quantity</td>
-                                    <td>{{ $dt->quantity_in ?? '-' }}</td>
+                                    <td class="text-bold" rowspan="2">Part : {{ $dt->part_in ?? '-' }}</td>
+                                    <td class="text-bold" rowspan="2">Description : {{ $dt->description_in ?? '-' }}</td>
+                                    <td class="text-bold" rowspan="2">Part Number : {{ $dt->part_number_in ?? '-' }}</td>
+                                    <td class="text-bold">Serial Number In: {{ $dt->serial_in ?? '-' }}</td>
+                                    <td class="text-bold" rowspan="2">Quantity : {{ $dt->quantity_in ?? '-' }}</td>
+                                    <td class="text-bold" rowspan="2">Unit : {{ $dt->unit ?? '-' }}</td>
                                 </tr>
                                 <tr>
-                                    <td class="text-bold">Part Out</td>
-                                    <td>{{ $dt->part_out ?? '-' }}</td>
-                                    <td class="text-bold">Description</td>
-                                    <td>{{ $dt->description_out ?? '-' }}</td>
-                                    <td class="text-bold">Part Number</td>
-                                    <td>{{ $dt->part_number_out ?? '-' }}</td>
-                                    <td class="text-bold">Serial Number</td>
-                                    <td>{{ $dt->serial_out ?? '-' }}</td>
-                                    <td class="text-bold">Quantity</td>
-                                    <td>{{ $dt->quantity_out ?? '-' }}</td>
+                                    <td class="text-bold">Serial Number Out : {{ $dt->serial_out ?? '-' }}</td>
                                 </tr>
-                            @endforeach
+                                @endforeach
                             </table>
                         <div class=" pr-5 mt-4 set-relative">
                                 <label class="title">Document</label><br>

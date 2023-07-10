@@ -86,7 +86,7 @@
                                     <div class="form-group">
                                         <label class="title" for="date_estimated">Hours</label>
                                         <input type="number" name="hour" class="form-control serialize-input"
-                                            id="hour" min="0" max="10000" maxlength="5"
+                                            id="hour" min="0" max="12" maxlength="2"
                                             oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
                                             value="{{ isset($data->hour) ? $data->hour : '' }}">
                                     </div>

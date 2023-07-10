@@ -13,6 +13,7 @@ class AircraftStatus extends Model
         'status',
         'hour',
         'min',
+        'percentage',
         'url_path',
         'url_path2',
         'url_path3',
@@ -46,6 +47,11 @@ class AircraftStatus extends Model
     public function pesawat()
     {
         return $this->belongsTo(Pesawat::class, 'pesawat_id');
+    }
+
+    public function history()
+    {
+        return $this->hasMany(AircraftStatusHistory::class, 'aircraft_status_id');
     }
 
     public function getDefaultImgAttribute()
