@@ -19,7 +19,9 @@ class MaintenanceRepository extends BaseRepository
 
     public function jsGrid($request)
     {
-        $query = $this->getQuery()->with('created_by');
+        $query = $this->getQuery()->with(['created_by', 'date_estimate'=> function ($query) {
+            $query->orderBy('id', 'desc');
+        }]);
 
         if ($request->pesawat_id) {
             $query = $query->where('pesawat_id', $request->pesawat_id);

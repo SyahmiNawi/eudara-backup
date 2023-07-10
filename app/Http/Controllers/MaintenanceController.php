@@ -71,6 +71,7 @@ class MaintenanceController extends Controller
         $user = Auth::user();
         $input = $request->all();
         $input['created_by'] = $user->id;
+        $input['status'] = 1;
         if(isset($input['date_in'])) $input['date_in'] = Carbon::parse($input['date_in']);
         if(isset($input['date_out'])) $input['date_out'] = Carbon::parse($input['date_out']);
         if(isset($input['date_estimated'])) $input['date_estimated'] = Carbon::parse($input['date_estimated']);

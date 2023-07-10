@@ -41,13 +41,20 @@ class CheckPendingMaintenance extends Command
 
         $now = \Carbon\Carbon::now();
 
-        $maintenances = Maintenance::where('status', 1)->where('date_estimated', '<', $now)->where('date_out', null)->get();
+        $maintenances = Maintenance::where('status', 1)->with(['date_estimate'=> function ($query) {
+            $query->orderBy('id', 'desc');
+        }])->where('date_out', null)->get();
+
         $this->info('total found: ' . count($maintenances));
 
         foreach ($maintenances as $key => $data) {
-            $this->info($data->id);
-            $data->status = 2;
-            $data->save();
+            if(isset($data->date_estimate[0])) {
+                if($data->date_estimate[0]->date_estimated < now()) {
+                    $this->info($data->id);
+                    $data->status = 2;
+                    $data->save();
+                }
+            }
         }
     }
 }

@@ -109,9 +109,18 @@
                 title: 'Date In',
                 type: "date"
             },  {
-                name: "date_estimated",
+                name: "date_estimate",
                 title: 'Date Estimated',
-                type: "date"
+                type: "date",
+                filtering: false,
+                sorting: false,
+                itemTemplate: function(value, item) {
+                    if (item['date_estimate'].length) {
+                        return item['date_estimate'][0]['date_estimated']
+                    }
+
+                    return ''
+                }
             }, {
                 name: "date_out",
                 title: 'Date Out',
