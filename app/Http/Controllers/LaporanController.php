@@ -145,9 +145,10 @@ class LaporanController extends Controller
 
     public function janaData(Request $request)
     {
+        // dd($request->all());
         $start = Carbon::parse($request->start);
         $end = Carbon::parse($request->end);
-        $permohonan = $this->permohonan->getQuery()->where('status', 4)->orWhere('status', 8)->has('penugasan_pesawat.pesawat');
+        $permohonan = $this->permohonan->getQuery()->whereIn('status', [4,8])->has('penugasan_pesawat.pesawat');
 
         if($request->start != null && $request->end != null)
         {
