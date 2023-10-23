@@ -135,6 +135,14 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="col-md-12 mb-3 remarks-sections">
+                                <div class="form-group">
+                                    <label>Catatan</label>
+                                    <div class="controls">
+                                        <input type="text" id="remarks" class="form-control serialize-input"  name="remarks">
+                                    </div>
+                                </div>
+                            </div>
                             <div class="col-md-6 mb-3 password-sections">
                                 <div class="form-group">
                                     <label>Password</label>

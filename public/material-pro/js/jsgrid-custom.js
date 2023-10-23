@@ -248,7 +248,7 @@ let CGrid = function () {
     };
 
     this.callbackData = (data) => {
-        console.log(data);
+        // console.log(data);
     };
 
     this.reloadData = () => {

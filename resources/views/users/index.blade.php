@@ -45,11 +45,13 @@
     {{ Html::script('material-pro/js/validation.js') }}
     {{ Html::script('material-pro/js/form.js') }}
     <script>
+        $('.remarks-sections').hide();
         let sessionForm = "create";
         let isError = false;
         let validationInput = $("input[required]").not("[type=submit]");
         let userModal = $('#editing-modal');
         $().ready(function () {
+
             let route = {
                 get: "{{ route('users.index') }}",
                 post: "{{ route('users.store') }}",
@@ -179,7 +181,6 @@
                 if(sessionForm === 'edit') {
                     $('.password-sections').show();
 
-                    console.log(roles.length);
                     for (let i = 0; i < roles.length; i++) {
                         currentRole.push(roles[i]['id'])
                     }
@@ -196,6 +197,12 @@
                             if(currentRole.indexOf(parseInt(key)) > -1)
                             {
                                 roleList += '<option value="' + key + '" selected>' + value + '</option>';
+                                if(value == 'TKPP')
+                                {
+                                    $('.remarks-sections').show();
+                                } else {
+                                    $('.remarks-sections').hide();
+                                }
                             }else
                             {
                                 roleList += '<option value="' + key + '">' + value + '</option>';
@@ -211,6 +218,16 @@
                 if(sessionForm === 'create') $('.modal-title').text('Tambah Pengguna');
                 if(sessionForm === 'edit') $('.modal-title').text('Ubah Pengguna');
             }
+
+            $(document).on('change', '#roles', function () {
+                let name = $(this).find('option:selected').text();
+                if(name === 'TKPP')
+                {
+                    $('.remarks-sections').show();
+                } else {
+                    $('.remarks-sections').hide();
+                }
+            });
         });
     </script>
 @endsection
