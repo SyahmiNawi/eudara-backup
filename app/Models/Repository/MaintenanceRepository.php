@@ -63,7 +63,13 @@ class MaintenanceRepository extends BaseRepository
             $query = $this->jsGridDateFilter($query, $request, 'date_estimated');
         }
 
-        $query = $query->orderBy('created_at', 'desc')->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
+        if($request->sortField && $request->sortOrder) {
+            $query = $query->orderBy($request->sortField, $request->sortOrder);
+        } else {
+            $query = $query->orderBy('status', 'desc')->orderBy('created_at', 'desc');
+        }
+
+        $query = $query->paginate($request->pageSize, ['*'], 'page', $request->pageIndex);
 
         return $this->getData($query);
     }

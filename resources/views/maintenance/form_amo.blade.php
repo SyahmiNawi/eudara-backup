@@ -271,7 +271,7 @@
                                     <div class="form-group">
                                         <label class="title" for="date_in">Date In</label>
                                         <input type="text" name="date_in" class="form-control serialize-input"
-                                            id="date_in" required="required"
+                                            id="date_in" required="required" disabled
                                             value="{{ isset($data->date_in) ? \Carbon\Carbon::parse($data->date_in)->format('d-m-Y H:m') : '' }}">
                                     </div>
                                 </div>
@@ -288,7 +288,7 @@
                                     <div class="form-group">
                                         <label class="title" for="date_out">Date Out</label>
                                         <input type="text" name="date_out" class="form-control serialize-input"
-                                            id="date_out" disabled
+                                            id="date_out"
                                             value="{{ isset($data->date_out) ? \Carbon\Carbon::parse($data->date_out)->format('d-m-Y H:m') : '' }}">
                                     </div>
                                 </div>

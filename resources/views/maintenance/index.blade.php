@@ -144,14 +144,12 @@
                 title: 'Man Hours',
                 type: "text",
                 filtering: false,
-                sorting: false,
             },
             {
                 name: "created_by",
                 title: 'Fill By',
                 type: "text",
                 filtering: false,
-                sorting: false,
                 itemTemplate: function(value, item) {
                     return item?.created_by?.nama ?? '-'
                 }

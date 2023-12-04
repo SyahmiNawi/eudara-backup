@@ -52,11 +52,14 @@
     {{ Html::script('material-pro/plugins/moment/moment.js') }}
     {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
     <script>
+        $('.remarks-sections').hide();
         let sessionForm = "create";
         let isError = false;
         let validationInput = $("input[required]").not("[type=submit]");
         let userModal = $('#editing-modal');
-        $().ready(function() {
+
+        $().ready(function () {
+
             let route = {
                 get: "{{ route('users.index') }}",
                 post: "{{ route('users.store') }}",
@@ -186,7 +189,6 @@
                 if (sessionForm === 'edit') {
                     $('.password-sections').show();
 
-                    console.log(roles.length);
                     for (let i = 0; i < roles.length; i++) {
                         currentRole.push(roles[i]['id'])
                     }
@@ -199,11 +201,19 @@
 
                         let roleList = '';
                         let roles = response.data;
-                        $.each(roles, function(key, value) {
-                            if (currentRole.indexOf(parseInt(key)) > -1) {
-                                roleList += '<option value="' + key + '" selected>' + value +
-                                    '</option>';
-                            } else {
+
+                        $.each(roles, function( key, value ){
+                            if(currentRole.indexOf(parseInt(key)) > -1)
+                            {
+                                roleList += '<option value="' + key + '" selected>' + value + '</option>';
+                                if(value == 'TKPP')
+                                {
+                                    $('.remarks-sections').show();
+                                } else {
+                                    $('.remarks-sections').hide();
+                                }
+                            }else
+                            {
                                 roleList += '<option value="' + key + '">' + value + '</option>';
                             }
                         });
@@ -219,6 +229,16 @@
             }
 
             reportFormUrl('#report-modal',  'user', 'report.report.report')
+
+            $(document).on('change', '#roles', function () {
+                let name = $(this).find('option:selected').text();
+                if(name === 'TKPP')
+                {
+                    $('.remarks-sections').show();
+                } else {
+                    $('.remarks-sections').hide();
+                }
+            });
         });
     </script>
 @endsection

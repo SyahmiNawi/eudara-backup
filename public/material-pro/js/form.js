@@ -21,7 +21,6 @@ $('.switcher').on('change', function () {
 
 
 function getFormData(form){
-    console.log(form);
     let indexed_array = {};
     $.map(form, function(n, i) {
         let name = n['name'].replace('[]', '');
