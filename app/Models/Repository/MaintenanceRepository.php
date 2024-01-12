@@ -7,6 +7,7 @@ use App\Models\Maintenance;
 use Carbon\Carbon;
 use App\Models\Traits\JsGridTrait;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class MaintenanceRepository extends BaseRepository
 {
@@ -49,6 +50,14 @@ class MaintenanceRepository extends BaseRepository
 
         if ($request->description) {
             $query = $query->where('description', $request->description);
+        }
+
+        if ($request->man_hours) {
+            $query = $query->where('man_hours', $request->man_hours);
+        }
+
+        if ($request->counting) {
+            $query = $query->where(DB::raw('DATEDIFF(CAST(date_out AS DATE), CAST(date_in AS DATE))'), '=', $request->counting);
         }
 
         if ($request->date_in) {

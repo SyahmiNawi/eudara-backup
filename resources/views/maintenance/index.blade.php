@@ -130,11 +130,10 @@
                 name: "counting",
                 title: 'Counting Days',
                 type: "text",
-                filtering: false,
                 sorting: false,
                 itemTemplate: function(value, item) {
-                    const dateIn = moment(item.date_in);
-                    const dateOut = moment(item.date_out);
+                    const dateIn = moment(item.date_in, 'YYYY-MM-DD');
+                    const dateOut = moment(item.date_out, 'YYYY-MM-DD');
                     const diff = dateOut.diff(dateIn, 'days');
                     return diff ?? '-';
                 }
@@ -143,7 +142,6 @@
                 name: "man_hours",
                 title: 'Man Hours',
                 type: "text",
-                filtering: false,
             },
             {
                 name: "created_by",
