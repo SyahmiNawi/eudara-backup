@@ -1,0 +1,87 @@
+@extends('layouts.app_admin')
+
+@section('styles')
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
+    {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
+    {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
+    <style type="text/css">
+        select.form-control:not([size]):not([multiple]) {
+            height: 36px !important;
+        }
+    </style>
+@endsection
+
+@section('content')
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header card-header-info">
+                        <h4 class="card-title">Pesawat</h4>
+                        <p class="card-category">Tetapan Pesawat</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="pull-right d-flex">
+                            <button id="print_this" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button>
+                        </div>
+                        <br>
+                        <div id="pesawatTable"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @include('report.report_modal')
+@endsection
+
+@section('scripts')
+    {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
+{{ Html::script('material-pro/js/jsgrid-custom.js') }}
+{{ Html::script('js/report.js') }}
+{{ Html::script('material-pro/plugins/moment/moment.js') }}
+{{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
+    <script>
+        $().ready(function() {
+            let route = {
+                get: "{{ route('drones.index') }}",
+                post: "{{ route('drones.store') }}",
+                update: "{{ route('drones.update', ':id') }}",
+                delete: "{{ route('drones.destroy', ':id') }}",
+            };
+
+            let field = [{
+                name: "name",
+                title: 'Nama Drone',
+                type: "text",
+            }, {
+                name: "isy_panggilan",
+                title: 'Isyarat Panggilan',
+                type: "text",
+            }, {
+                type: "control",
+            }];
+
+            new CGrid()
+                .setRoute(route)
+                .setField(field)
+                .customInsertData(
+                    function(insertingClient) {
+                        if (insertingClient.name != '' && insertingClient.isy_panggilan != '') {
+                            return axios.post(route.post, insertingClient)
+                                .then(function(response) {
+                                    notifySuccess(response.data.message);
+                                    return response.data.data;
+                                }).catch(function(reason) {
+                                    $(jsName).jsGrid('onError', reason);
+                                    notifyError(reason.response.data);
+                                })
+                        } else {
+                            notifyError('Field cannot be empty');
+                        }
+                    })
+                .init("#pesawatTable");
+
+                reportFormUrl('#report-modal',  'pesawat', 'report.report.report')
+        });
+    </script>
+@endsection

@@ -132,6 +132,21 @@ Route::middleware('log')->group(function () {
             Route::get('aircraft_status_history/show/{id}', 'AircraftStatusController@showHistory')->name('aircraft_status.show_history')->middleware(['permission:display_aircraft_status']);
         });
 
+        Route::prefix('drone')->group(function () {
+            // Route::resource('drone_status', 'AircraftStatusController');
+            Route::get('drone_status', 'DroneStatusController@index')->name('drone_status.index')->middleware(['permission:display_drone_status']);
+            Route::get('drone_status/create', 'DroneStatusController@create')->name('drone_status.create')->middleware(['permission:create_drone_status']);
+            Route::post('drone_status', 'DroneStatusController@store')->name('drone_status.store')->middleware(['permission:create_drone_status']);
+            Route::get('drone_status/{id}', 'DroneStatusController@show')->name('drone_status.show')->middleware(['permission:display_drone_status']);
+            Route::get('drone_status/{id}/edit', 'DroneStatusController@edit')->name('drone_status.edit')->middleware(['permission:update_drone_status']);
+            Route::get('drone_status_image/image', 'DroneStatusController@deleteImage')->name('drone_status.image')->middleware(['permission:update_drone_status']);
+            Route::patch('drone_status/{id}', 'DroneStatusController@update')->name('drone_status.update')->middleware(['permission:update_drone_status']);
+            Route::delete('drone_status/{id}', 'DroneStatusController@destroy')->name('drone_status.destroy')->middleware(['permission:delete_drone_status']);
+
+            Route::get('drone_status_history/{id}', 'DroneStatusController@indexHistory')->name('drone_status.index_history')->middleware(['permission:display_drone_status']);
+            Route::get('drone_status_history/show/{id}', 'DroneStatusController@showHistory')->name('drone_status.show_history')->middleware(['permission:display_drone_status']);
+        });
+
         Route::prefix('administration')->group(function () {
             Route::resource('gred', 'GredController')->middleware(['permission:tetapan']);
             Route::resource('agensi', 'AgensiController')->middleware(['permission:tetapan']);
@@ -139,6 +154,7 @@ Route::middleware('log')->group(function () {
             Route::resource('daerah', 'DaerahController')->middleware(['permission:tetapan']);
             Route::resource('pangkalan', 'PengkalanController')->middleware(['permission:tetapan']);
             Route::resource('pesawat', 'PesawatController')->middleware(['permission:tetapan']);
+            Route::resource('drones', 'DronesController')->middleware(['permission:tetapan']);
             Route::resource('users', 'UserController')->middleware(['permission:user']);
             Route::resource('roles', 'RoleController')->middleware(['permission:roles']);
             Route::resource('jawatan', 'JawatanController')->middleware(['permission:tetapan']);

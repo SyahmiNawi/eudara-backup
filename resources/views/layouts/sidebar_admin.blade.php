@@ -23,6 +23,9 @@
         (request()->is('administration/daerah*') ? 'active' : '') ||
         (request()->is('administration/penugasan*') ? 'active' : '') ||
         (request()->is('administration/scheduler_maintenance*') ? 'active' : '') ||
+        (request()->is('administration/calendar_maintenance*') ? 'active' : '') ||
+        (request()->is('administration/pesawat*') ? 'active' : '') ||
+        (request()->is('administration/drones*') ? 'active' : '') ||
         (request()->is('administration/penugasan_kategori*') ? 'active' : '') }}
 	      	">
                     <a class="nav-link collapsed" data-toggle="collapse" href="#tetapan" aria-expanded="false">
@@ -66,6 +69,11 @@
                             <li class="nav-item {{ request()->is('administration/pesawat') ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('pesawat.index') }}">
                                     <span class="sidebar-normal"><i class="material-icons">work</i> Pesawat </span>
+                                </a>
+                            </li>
+                            <li class="nav-item {{ request()->is('administration/drones') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('drones.index') }}">
+                                    <span class="sidebar-normal"><i class="material-icons">work</i> Drones </span>
                                 </a>
                             </li>
                             <li class="nav-item {{ request()->is('administration/negeri') ? 'active' : '' }}">

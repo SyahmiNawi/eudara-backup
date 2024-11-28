@@ -46,10 +46,6 @@ class AircraftStatusRepository extends BaseRepository
                 'name' => 'status_image',
             ],
             [
-                'column' => 'url_path1',
-                'name' => 'status_image1',
-            ],
-            [
                 'column' => 'url_path2',
                 'name' => 'status_image2',
             ],

@@ -567,6 +567,38 @@ class PermissionTableSeeder extends Seeder
         		'category' => 'Aircraft Maintenance',
         		'subcategory' => 'update(amo)'
             ],
+            [
+                'id' => 70,
+                'name' => 'create_drone_status',
+                'display_name' => 'Drone Status - Create',
+                'description' => 'Drone Status - Create',
+                'category' => 'Drone Status',
+                'subcategory' => 'create'
+            ],
+            [
+                'id' => 71,
+                'name' => 'display_drone_status',
+                'display_name' => 'Drone Status - Display',
+                'description' => 'Drone Status - Display',
+                'category' => 'Drone Status',
+                'subcategory' => 'show'
+            ],
+            [
+                'id' => 72,
+                'name' => 'update_drone_status',
+                'display_name' => 'Drone Status - Update',
+                'description' => 'Drone Status - Update',
+                'category' => 'Drone Status',
+                'subcategory' => 'update'
+            ],
+            [
+                'id' => 73,
+                'name' => 'delete_drone_status',
+                'display_name' => 'Drone Status - Delete',
+                'description' => 'Drone Status - Delete',
+                'category' => 'Drone Status',
+                'subcategory' => 'delete'
+            ]
         ];
 
         foreach ($permission as $key => $value) {
