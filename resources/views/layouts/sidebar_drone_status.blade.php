@@ -14,8 +14,20 @@
             </li>
             <li class="nav-item {{ request()->is('drone/*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('drone_status.index') }}">
-                    <i class="material-icons">airplanemode_inactive</i>
+                    <i class="material-icons">group_work</i>
                     <p>Drone Status</p>
+                </a>
+            </li>
+            <li class="nav-item {{ request()->is('drone_location/location*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('location.index') }}">
+                    <i class="material-icons">gps_not_fixed</i>
+                    <p>Drone Location</p>
+                </a>
+            </li>
+            <li class="nav-item {{ request()->is('drone_location/map') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('location.gmap') }}">
+                    <i class="material-icons">map</i>
+                    <p>Map</p>
                 </a>
             </li>
         </ul>

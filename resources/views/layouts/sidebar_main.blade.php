@@ -36,6 +36,14 @@
                 </a>
             </li>
             @endpermission
+            @permission('display_drone_status')
+            <li class="nav-item {{ request()->is('drone/*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('drone_status.index') }}">
+                    <i class="material-icons">group_work</i>
+                    <p>Drone Status</p>
+                </a>
+            </li>
+            @endpermission
             @permission('display_maintenance')
             @php
                 $count = App\Models\Maintenance::where('status', 2)->count();

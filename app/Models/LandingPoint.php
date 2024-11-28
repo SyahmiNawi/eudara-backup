@@ -13,6 +13,7 @@ class LandingPoint extends Model
         'nama_lp',
         'daerah',
         'negeri_id',
+        'daerah_id',
         'latitud',
         'longitud',
         'ketinggian',

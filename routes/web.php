@@ -50,6 +50,19 @@ Route::middleware('log')->group(function () {
             Route::delete('pdf/{id}', 'LandingPointController@pdfdestroy')->name('landing.pdf.destroy')->middleware(['permission:delete_landing']);
         });
 
+        Route::prefix('drone_location')->group(function () {
+            // Route::resource('landing', 'LandingPointController');
+            Route::get('location', 'DroneLocationController@index')->name('location.index')->middleware(['permission:display_drone_location']);
+            Route::get('location/print/{id}', 'DroneLocationController@print')->name('location.print')->middleware(['permission:display_drone_location']);
+            Route::get('map', 'DroneLocationController@gmap')->name('location.gmap')->middleware(['permission:display_drone_location']);
+            Route::get('location/create', 'DroneLocationController@create')->name('location.create')->middleware(['permission:create_drone_location']);
+            Route::post('location', 'DroneLocationController@store')->name('location.store')->middleware(['permission:create_drone_location']);
+            Route::get('location/{id}', 'DroneLocationController@show')->name('location.show')->middleware(['permission:display_drone_location']);
+            Route::get('location/{id}/edit', 'DroneLocationController@edit')->name('location.edit')->middleware(['permission:update_drone_location']);
+            Route::patch('location/{id}', 'DroneLocationController@update')->name('location.update')->middleware(['permission:update_drone_location']);
+            Route::delete('location/{id}', 'DroneLocationController@destroy')->name('location.destroy')->middleware(['permission:delete_drone_location']);
+        });
+
         Route::prefix('aircrew')->group(function () {
             Route::get('aircrew_readiness', 'ReadinessController@index')->name('aircrew_readiness.index')->middleware(['permission:display_readiness']);
             Route::get('aircrew_readiness/print/{id}', 'ReadinessController@print')->name('aircrew_readiness.print')->middleware(['permission:display_readiness']);

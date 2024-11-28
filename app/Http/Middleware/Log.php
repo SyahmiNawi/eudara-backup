@@ -15,13 +15,17 @@ class Log
      */
     public function handle($request, Closure $next)
     {
-        if(!$request->wantsJson()) {
+        // if(!$request->wantsJson()) {
+        //     cms_activity();
+        // } else {
+        //     if(request()->method() !== 'GET') {
+        //         cms_activity();
+        //     }
+        // }
+        if(request()->method() !== 'GET') {
             cms_activity();
-        } else {
-            if(request()->method() !== 'GET') {
-                cms_activity();
-            }
         }
+
         return $next($request);
     }
 }

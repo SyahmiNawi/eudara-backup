@@ -598,11 +598,43 @@ class PermissionTableSeeder extends Seeder
                 'description' => 'Drone Status - Delete',
                 'category' => 'Drone Status',
                 'subcategory' => 'delete'
+            ],
+            [
+                'id' => 74,
+                'name' => 'create_drone_location',
+                'display_name' => 'Drone Location - Create',
+                'description' => 'Drone Location - Create',
+                'category' => 'Drone Location',
+                'subcategory' => 'create'
+            ],
+            [
+                'id' => 75,
+                'name' => 'display_drone_location',
+                'display_name' => 'Drone Location - Display',
+                'description' => 'Drone Location - Display',
+                'category' => 'Drone Location',
+                'subcategory' => 'show'
+            ],
+            [
+                'id' => 76,
+                'name' => 'update_drone_location',
+                'display_name' => 'Drone Location - Update',
+                'description' => 'Drone Location - Update',
+                'category' => 'Drone Location',
+                'subcategory' => 'update'
+            ],
+            [
+                'id' => 77,
+                'name' => 'delete_drone_location',
+                'display_name' => 'Drone Location - Delete',
+                'description' => 'Drone Location - Delete',
+                'category' => 'Drone Location',
+                'subcategory' => 'delete'
             ]
         ];
 
         foreach ($permission as $key => $value) {
-            $this->command->info($value['id']);
+            $this->command->info($value['id'] . ' - ' . $value['name']);
             Permission::updateOrCreate(['id' => $value['id'] ] ,$value);
         }
     }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DroneStatus;
 use App\Models\Repository\AgensiRepository;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -15,6 +16,7 @@ use App\Models\Repository\MaintenanceRepository;
 use App\Models\Repository\PublicationRepository;
 use App\Models\Repository\LandingPointRepository;
 use App\Models\Repository\AircraftStatusRepository;
+use App\Models\Repository\DroneStatusRepository;
 use App\Models\Repository\CalendarMaintenanceRepository;
 use App\Models\Repository\DaerahRepository;
 use App\Models\Repository\GredRepository;
@@ -34,6 +36,7 @@ class ReportController extends Controller
     protected $daerah;
     protected $landing;
     protected $status;
+    protected $drone_status;
     protected $maintenance;
     protected $publication;
     protected $record;
@@ -56,6 +59,7 @@ class ReportController extends Controller
         DaerahRepository $daerah,
         LandingPointRepository $landing,
         AircraftStatusRepository $status,
+        DroneStatusRepository $drone_status,
         MaintenanceRepository $maintenance,
         PublicationRepository $publication,
         PlanningRepository $record,
@@ -93,6 +97,7 @@ class ReportController extends Controller
         $this->calendar_category = $calendar_category;
         $this->role = $role;
         $this->user = $user;
+        $this->drone_status = $drone_status;
     }
 
     public function generateReport(Request $request)
@@ -128,6 +133,10 @@ class ReportController extends Controller
             case 'status':
                 $filename = 'Aircraft Status';
                 $query = $query->with('pesawat');
+                break;
+            case 'drone_status':
+                $filename = 'Drone Status';
+                $query = $query->with('drone');
                 break;
             case 'maintenance':
                 $filename = 'Aircraft Maintenance Activity';
@@ -261,7 +270,34 @@ class ReportController extends Controller
                         'Gambar Kerosakkan 3' =>  $data->url_path3 != '' ? request()->getHttpHost() . $data->url_path3 : '-',
                         'Gambar Kerosakkan 4' =>  $data->url_path4 != '' ? request()->getHttpHost() . $data->url_path4 : '-',
                         'Gambar Kerosakkan 5' =>  $data->url_path5 != '' ? request()->getHttpHost() . $data->url_path5 : '-',
-                        // 'Gambar Kerosakkan 5' =>  get_store_file($data->url_path5),
+                        'Gambar Kerosakkan 6' =>  $data->url_path6 != '' ? request()->getHttpHost() . $data->url_path6 : '-',
+                        'Gambar Kerosakkan 7' =>  $data->url_path7 != '' ? request()->getHttpHost() . $data->url_path7 : '-',
+                        'Gambar Kerosakkan 8' =>  $data->url_path8 != '' ? request()->getHttpHost() . $data->url_path8 : '-',
+                        'Gambar Kerosakkan 9' =>  $data->url_path9 != '' ? request()->getHttpHost() . $data->url_path9 : '-',
+                        'Gambar Kerosakkan 10' =>  $data->url_path10 != '' ? request()->getHttpHost() . $data->url_path10 : '-',
+                        'Gambar Kerosakkan 11' =>  $data->url_path11 != '' ? request()->getHttpHost() . $data->url_path11 : '-',
+                        'Created At' => $data->created_at ?? '-',
+                        'Updated At' => $data->updated_at ?? '-'
+                    ]);
+                });
+                break;
+            case 'drone_status':
+                return $collection->map(function ($data) {
+                    return collect([
+                        'Drone' => $data->drone->name ?? '-',
+                        'Status' => $data->category == 0 ? 'Serviceable' : ($data->category == 1 ? 'Plan For Maintenance' :  'Unserviceable'),
+                        'Description' => $data->description,
+                        'Gambar Kerosakkan 1' =>  $data->url_path != '' ? request()->getHttpHost() . $data->url_path : '-',
+                        'Gambar Kerosakkan 2' =>  $data->url_path2 != '' ? request()->getHttpHost() . $data->url_path2 : '-',
+                        'Gambar Kerosakkan 3' =>  $data->url_path3 != '' ? request()->getHttpHost() . $data->url_path3 : '-',
+                        'Gambar Kerosakkan 4' =>  $data->url_path4 != '' ? request()->getHttpHost() . $data->url_path4 : '-',
+                        'Gambar Kerosakkan 5' =>  $data->url_path5 != '' ? request()->getHttpHost() . $data->url_path5 : '-',
+                        'Gambar Kerosakkan 6' =>  $data->url_path6 != '' ? request()->getHttpHost() . $data->url_path6 : '-',
+                        'Gambar Kerosakkan 7' =>  $data->url_path7 != '' ? request()->getHttpHost() . $data->url_path7 : '-',
+                        'Gambar Kerosakkan 8' =>  $data->url_path8 != '' ? request()->getHttpHost() . $data->url_path8 : '-',
+                        'Gambar Kerosakkan 9' =>  $data->url_path9 != '' ? request()->getHttpHost() . $data->url_path9 : '-',
+                        'Gambar Kerosakkan 10' =>  $data->url_path10 != '' ? request()->getHttpHost() . $data->url_path10 : '-',
+                        'Gambar Kerosakkan 11' =>  $data->url_path11 != '' ? request()->getHttpHost() . $data->url_path11 : '-',
                         'Created At' => $data->created_at ?? '-',
                         'Updated At' => $data->updated_at ?? '-'
                     ]);

@@ -22,7 +22,7 @@
                     </div>
                     <div class="card-body">
                         <div class="pull-right d-flex">
-                            {{-- <button id="print_this" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button> --}}
+                            <button id="print_this" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button>
                         <a href="{{ route('drone_status.create') }}" class="btn btn-primary pull-right" id="add-new-user">
                             Tambah
                             Drone Status</a>
@@ -132,7 +132,7 @@
                 })
                 .init("#dronesTable");
 
-                // reportFormUrl('#report-modal',  'status-drone', 'report.report.report');
+                reportFormUrl('#report-modal',  'drone_status', 'report.report.report');
         });
     </script>
 @endsection

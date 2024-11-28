@@ -62,44 +62,46 @@
                         <div class="col-12 mt-2 w-100 set-relative" style="height: 750px;">
                             <div id="mySidenav" class="sidenav">
                                 <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-                                <div class="d-block mb-2 mr-3 text-center" id="img">
+                                <div id="information" style="display:none">
+                                    <div class="d-block mb-2 mr-3 text-center" id="img">
 
-                                </div>
-                                <div class="d-block mb-2 " >
-                                    <label class="title d-block m-0 font-bold">Nama Landing Point</label>
-                                    <span id="nama">adsadasd</span>
-                                </div>
-                                <div class="d-block mb-2">
-                                    <label class="title d-block m-0 font-bold">Daerah & Negeri</label>
-                                    <span id="negeri">adsadasd</span>
-                                </div>
-                                <div class="d-block mb-2">
-                                    <label class="title d-block m-0 font-bold">Latitud & Longitud</label>
-                                    <span id="latlong">adsadasd</span>
-                                </div>
-                                <div class="d-block mb-2">
-                                    <label class="title d-block m-0 font-bold">Ketinggian</label>
-                                    <span id="height">adsadasd</span>
-                                </div>
-                                <div class="d-block mb-2">
-                                    <label class="title d-block m-0 font-bold">Saiz</label>
-                                    <span id="size">adsadasd</span>
-                                </div>
-                                <div class="d-block mb-2">
-                                    <label class="title d-block m-0 font-bold">Condition</label>
-                                    <span id="condition">adsadasd</span>
-                                </div>
-                                <div class="d-block mb-2">
-                                    <label class="title d-block m-0 font-bold">Category</label>
-                                    <span id="category">adsadasd</span>
-                                </div>
-                                <div class="d-block mb-2">
-                                    <label class="title d-block m-0 font-bold">Surface Type</label>
-                                    <span id="type">adsadasd</span>
-                                </div>
-                                <div class="d-block mb-2">
-                                    <label class="title d-block m-0 font-bold">Catatan</label>
-                                    <span id="catatan">adsadasd</span>
+                                    </div>
+                                    <div class="d-block mb-2 " >
+                                        <label class="title d-block m-0 font-bold">Nama Landing Point</label>
+                                        <span id="nama">adsadasd</span>
+                                    </div>
+                                    <div class="d-block mb-2">
+                                        <label class="title d-block m-0 font-bold">Daerah & Negeri</label>
+                                        <span id="negeri">adsadasd</span>
+                                    </div>
+                                    <div class="d-block mb-2">
+                                        <label class="title d-block m-0 font-bold">Latitud & Longitud</label>
+                                        <span id="latlong">adsadasd</span>
+                                    </div>
+                                    <div class="d-block mb-2">
+                                        <label class="title d-block m-0 font-bold">Ketinggian</label>
+                                        <span id="height">adsadasd</span>
+                                    </div>
+                                    <div class="d-block mb-2">
+                                        <label class="title d-block m-0 font-bold">Saiz</label>
+                                        <span id="size">adsadasd</span>
+                                    </div>
+                                    <div class="d-block mb-2">
+                                        <label class="title d-block m-0 font-bold">Condition</label>
+                                        <span id="condition">adsadasd</span>
+                                    </div>
+                                    <div class="d-block mb-2">
+                                        <label class="title d-block m-0 font-bold">Category</label>
+                                        <span id="category">adsadasd</span>
+                                    </div>
+                                    <div class="d-block mb-2">
+                                        <label class="title d-block m-0 font-bold">Surface Type</label>
+                                        <span id="type">adsadasd</span>
+                                    </div>
+                                    <div class="d-block mb-2">
+                                        <label class="title d-block m-0 font-bold">Catatan</label>
+                                        <span id="catatan">adsadasd</span>
+                                    </div>
                                 </div>
                             </div>
                             <div id="map" class="w-100 h-100"></div>
@@ -214,10 +216,15 @@
 
         function openNav() {
             document.getElementById("mySidenav").style.width = "250px";
+            setTimeout(function() {
+                document.getElementById("information").style.display = "block";
+            }, 350);
         }
 
         function closeNav() {
+            document.getElementById("information").style.display = "none";
             document.getElementById("mySidenav").style.width = "0";
+
         }
 
         function sideBar(id) {
