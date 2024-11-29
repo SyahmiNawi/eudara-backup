@@ -17,8 +17,8 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header card-header-info">
-                        <h4 class="card-title">Pesawat</h4>
-                        <p class="card-category">Tetapan Pesawat</p>
+                        <h4 class="card-title">Drones</h4>
+                        <p class="card-category">Tetapan Drones</p>
                     </div>
                     <div class="card-body">
                         <div class="pull-right d-flex">
