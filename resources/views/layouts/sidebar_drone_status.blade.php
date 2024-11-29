@@ -12,7 +12,13 @@
                     <p>Kembali</p>
                 </a>
             </li>
-            <li class="nav-item {{ request()->is('drone/*') ? 'active' : '' }}">
+            <li class="nav-item {{ request()->is('drone/dashboard') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('dashboard.drone') }}">
+                    <i class="material-icons">group_work</i>
+                    <p>Dashboard</p>
+                </a>
+            </li>
+            <li class="nav-item {{ request()->is('drone/drone_status*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('drone_status.index') }}">
                     <i class="material-icons">group_work</i>
                     <p>Drone Status</p>

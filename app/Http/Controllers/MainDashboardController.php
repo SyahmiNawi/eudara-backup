@@ -6,6 +6,7 @@ use App\Models\AircraftStatusHistory;
 use Illuminate\Http\Request;
 use App\Models\Repository\PesawatRepository;
 use App\Models\Repository\AircraftStatusRepository;
+use App\Models\Repository\DroneStatusRepository;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
@@ -13,13 +14,16 @@ class MainDashboardController extends Controller
 {
     protected $status;
     protected $pesawat;
+    protected $drone_status;
 
     public function __construct(
         AircraftStatusRepository $status,
-        PesawatRepository $pesawat
+        PesawatRepository $pesawat,
+        DroneStatusRepository $drone_status
     ) {
         $this->status = $status;
         $this->pesawat = $pesawat;
+        $this->drone_status = $drone_status;
     }
 
     public function index(Request $request)
@@ -54,5 +58,11 @@ class MainDashboardController extends Controller
         }
 
         return view('main_dashboard.index', compact('statuses'));
+    }
+
+    public function drone(Request $request) {
+        $statuses = $this->drone_status->getQuery()->with('drone')->orderBy('status', 'desc')->get();
+
+        return view('main_dashboard.drone', compact('statuses'));
     }
 }

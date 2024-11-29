@@ -80,6 +80,14 @@
                 <p class="mt-2">Aircraft Status</p>
             </a>
             @endpermission
+            @permission('display_drone_status')
+            <a href="{{ route('dashboard.drone') }}" class="item-icon text-center">
+                <div class=" d-flex justify-content-center m-auto">
+                    <img src="{{ asset('img/status.png') }}" alt="" width="80px">
+                </div>
+                <p class="mt-2">Drone Status</p>
+            </a>
+            @endpermission
             @permission('display_maintenance')
             <a href="{{ route('aircraft_maintenance.index') }}" class=" text-center">
                 <div class="-trans d-flex justify-content-center m-auto">

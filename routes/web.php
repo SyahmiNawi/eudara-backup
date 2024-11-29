@@ -24,6 +24,7 @@ Route::middleware('log')->group(function () {
         });
 
         Route::get('dashboard', 'MainDashboardController@index')->name('dashboard');
+        Route::get('drone/dashboard', 'MainDashboardController@drone')->name('dashboard.drone');
         Route::get('profil', 'ProfilController@index')->name('profil.index');
         Route::get('profil/password', 'ProfilController@password')->name('profil.password');
         Route::patch('profil/password', 'ProfilController@updatePassword')->name('profile.password.update');

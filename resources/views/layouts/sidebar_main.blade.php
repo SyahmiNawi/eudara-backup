@@ -38,9 +38,9 @@
             @endpermission
             @permission('display_drone_status')
             <li class="nav-item {{ request()->is('drone/*') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('drone_status.index') }}">
+                <a class="nav-link" href="{{ route('dashboard.drone') }}">
                     <i class="material-icons">group_work</i>
-                    <p>Drone Status</p>
+                    <p>Drone</p>
                 </a>
             </li>
             @endpermission
