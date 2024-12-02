@@ -37,7 +37,7 @@
                             <tr>
                                 <td colspan="2">
                                     <label class="title">Drone</label>
-                                    <br>{{ $data->drone->name ?? '' }}
+                                    <br>{{ $data->drone->name ?? '-' }}
                                 </td>
                                 <td>
                                     <label for="negeri_id" class="title">Negeri</label>
