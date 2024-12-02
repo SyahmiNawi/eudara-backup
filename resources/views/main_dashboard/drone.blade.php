@@ -117,7 +117,7 @@
                             <a href="{{ route('aircraft_status.show', $status->id) }}">
                                 <div class="text-center w-100 mb-3 p-5 rounded border pesawat-container">
                                     <img class="pesawat-image border" src="{{ $status->url_path ?? $status->default_img }}" alt="">
-                                    <h4 class="d-block font-bold mt-2 mb-0">{{ $status->drone->name }}</h4>
+                                    <h4 class="d-block font-bold mt-2 mb-0">{{ $status->drone->name ?? '-' }}</h4>
                                     @if($status->status == 0)
                                         <label class="label label-table label-success">Serviceable</label>
                                     @elseif($status->status == 1)
