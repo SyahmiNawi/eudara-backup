@@ -85,7 +85,7 @@
                 <div class=" d-flex justify-content-center m-auto">
                     <img src="{{ asset('img/status.png') }}" alt="" width="80px">
                 </div>
-                <p class="mt-2">Drone Status</p>
+                <p class="mt-2">Drone</p>
             </a>
             @endpermission
             @permission('display_maintenance')
