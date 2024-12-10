@@ -36,7 +36,6 @@
 
             <!-- Navbar -->
             @include('layouts.navbar')
-            @include('layouts.aircraft')
             <!-- End Navbar -->
             <!-- start content -->
             <div class="content">
@@ -95,7 +94,7 @@
                 @endforeach
             @endif
         })
-        
+
     </script>
 </body>
 

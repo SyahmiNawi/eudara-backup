@@ -83,7 +83,7 @@
             @permission('display_drone_status')
             <a href="{{ route('dashboard.drone') }}" class="item-icon text-center">
                 <div class=" d-flex justify-content-center m-auto">
-                    <img src="{{ asset('img/status.png') }}" alt="" width="80px">
+                    <img src="{{ asset('img/drone.png') }}" alt="" width="80px">
                 </div>
                 <p class="mt-2">Drone</p>
             </a>

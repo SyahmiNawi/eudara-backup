@@ -93,10 +93,6 @@
                         Id: 0
                     },
                     {
-                        Name: "Plan For Maintenance",
-                        Id: 1
-                    },
-                    {
                         Name: "Unserviceable",
                         Id: 2
                     },

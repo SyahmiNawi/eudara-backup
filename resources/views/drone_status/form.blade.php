@@ -71,10 +71,6 @@
                                                 {{ isset($data->status) ? ($data->status == 0 ? 'selected="selected"' : '') : '' }}>
                                                 Serviceable
                                             </option>
-                                            <option value="1"
-                                                {{ isset($data->status) ? ($data->status == 1 ? 'selected="selected"' : '') : '' }}>
-                                                Plan For Maintenance
-                                            </option>
                                             <option value="2"
                                                 {{ isset($data->status) ? ($data->status == 2 ? 'selected="selected"' : '') : '' }}>
                                                 Unserviceable
