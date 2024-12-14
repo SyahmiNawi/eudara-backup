@@ -130,7 +130,7 @@
                 })
                 .init("#droneTable");
 
-            reportFormUrl('#report-modal',  'drone-location', 'report.report.report');
+            reportFormUrl('#report-modal',  'drone_location', 'report.report.report');
 
 
         });

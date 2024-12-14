@@ -19,6 +19,7 @@ use App\Models\Repository\AircraftStatusRepository;
 use App\Models\Repository\DroneStatusRepository;
 use App\Models\Repository\CalendarMaintenanceRepository;
 use App\Models\Repository\DaerahRepository;
+use App\Models\Repository\DroneLocationRepository;
 use App\Models\Repository\GredRepository;
 use App\Models\Repository\JawatanRepository;
 use App\Models\Repository\PengkalanRepository;
@@ -37,6 +38,7 @@ class ReportController extends Controller
     protected $landing;
     protected $status;
     protected $drone_status;
+    protected $drone_location;
     protected $maintenance;
     protected $publication;
     protected $record;
@@ -75,7 +77,8 @@ class ReportController extends Controller
         SchedulerMaintenanceRepository $scheduler_category,
         CalendarMaintenanceRepository $calendar_category,
         RoleRepository $role,
-        UserRepository $user
+        UserRepository $user,
+        DroneLocationRepository $drone_location
     ) {
         $this->negeri = $negeri;
         $this->daerah = $daerah;
@@ -98,6 +101,7 @@ class ReportController extends Controller
         $this->role = $role;
         $this->user = $user;
         $this->drone_status = $drone_status;
+        $this->drone_location = $drone_location;
     }
 
     public function generateReport(Request $request)
@@ -137,6 +141,10 @@ class ReportController extends Controller
             case 'drone_status':
                 $filename = 'Drone Status';
                 $query = $query->with('drone');
+                break;
+            case 'drone_location':
+                $filename = 'Drone Location';
+                $query = $query->with('drone', 'negeri', 'daerahs');
                 break;
             case 'maintenance':
                 $filename = 'Aircraft Maintenance Activity';
@@ -300,6 +308,18 @@ class ReportController extends Controller
                         'Gambar Kerosakkan 11' =>  $data->url_path11 != '' ? request()->getHttpHost() . $data->url_path11 : '-',
                         'Created At' => $data->created_at ?? '-',
                         'Updated At' => $data->updated_at ?? '-'
+                    ]);
+                });
+                break;
+            case 'drone_location':
+                return $collection->map(function ($data) {
+                    return collect([
+                        'Drone' => $data->drone->name ?? '-',
+                        'Daerah' => $data->daerahs->daerah ?? '-',
+                        'Negeri' => $data->negeri->negeri ?? '-',
+                        'Latitud' => $data->latitud,
+                        'Longitud' => $data->longitud,
+                        'Catatan' => $data->catatan,
                     ]);
                 });
                 break;
