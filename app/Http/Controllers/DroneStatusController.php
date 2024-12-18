@@ -37,7 +37,7 @@ class DroneStatusController extends Controller
 
         $drones = $this->drone->getJsGridCategory();
 
-        return view('drone_status.index', compact('drones'));
+        return view('drone_status.v2.index', compact('drones'));
     }
 
     public function indexHistory(Request $request, $id)

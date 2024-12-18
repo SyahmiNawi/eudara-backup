@@ -19,6 +19,9 @@ Route::middleware('log')->group(function () {
     Route::post('maklumbalas', 'MaklumbalasController@store')->name('maklumbalas.store');
     Route::get('public', 'MaklumbalasController@thanks')->name('maklumbalas.thanks');
     Route::middleware('auth')->group(function () {
+        Route::get('dev', 'DevController@index')->name('dev');
+        Route::get('dev2', 'DevController@index2')->name('dev2');
+
         Route::get('/', function () {
             return redirect()->route('dashboard');
         });
