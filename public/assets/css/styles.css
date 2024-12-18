@@ -2,13 +2,13 @@
 [Master Stylesheet]
 
 Project                            :   Solic - HTML5 Bootstrap Admin Template
-Create Date                        :   
-Author & Copyright Ownership       :   Spruko Technologies Private Limited 
+Create Date                        :
+Author & Copyright Ownership       :   Spruko Technologies Private Limited
 Author URL                         :   https://themeforest.net/user/spruko
 Support	                           :   https://support.spruko.com/
 License Details                    :   https://spruko.com/licenses-details
 ------------------------------------------------------------------*/
-/* Table Of Content 
+/* Table Of Content
 variables
 switcher
 accordion
@@ -68,7 +68,7 @@ typography
 @import url("https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900");
 :root {
   --body-bg-rgb:	249, 247, 253;
-  --primary-rgb:	86, 78, 193;
+  --primary-rgb:	186, 59, 48;
   --secondary-rgb:	4, 202, 208;
   --warning-rgb:	247, 183, 49;
   --info-rgb:	38, 194, 247;
@@ -12341,7 +12341,7 @@ div:where(.swal2-container) input:where(.swal2-input), div:where(.swal2-containe
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
-  background: var(--header-bg);
+  background: #9b3229;
   border-block-end: 1px solid var(--header-border-color);
   transition: all 0.1s ease;
 }

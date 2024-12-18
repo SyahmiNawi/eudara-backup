@@ -2,7 +2,7 @@
   "use strict";
 
   /* page loader */
-  
+
   function hideLoader() {
     const loader = document.getElementById("loader");
     loader.classList.add("d-none")
@@ -378,10 +378,10 @@
     window.scrollTo(0, 0);
   };
   /* back to top */
-  
+
   /* header dropdowns scroll */
   var myHeaderCart = document.getElementById("header-cart-items-scroll");
-  new SimpleBar(myHeaderCart, { autoHide: true });
+//   new SimpleBar(myHeaderCart, { autoHide: true });
   /* header dropdowns scroll */
 
 })();

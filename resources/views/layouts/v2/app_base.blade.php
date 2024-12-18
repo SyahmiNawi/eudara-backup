@@ -16,7 +16,7 @@
     <link rel="icon" href="{{ asset('assets/images/brand-logos/favicon.ico')}}" type="image/x-icon">
 
     <!-- Choices JS -->
-    <script src="{{ asset('assets/libs/choices.js/public/assets/scripts/choices.min.js')}}"></script>
+    <script src="{{ asset('assets/libs/choices.js/pub/assets/scripts/choices.min.js')}}"></script>
 
     <!-- Main Theme Js -->
     <script src="{{ asset('assets/js/main.js')}}"></script>
@@ -41,7 +41,7 @@
     <link rel="stylesheet" href="{{ asset('assets/libs/@simonwep/pickr/themes/nano.min.css')}}">
 
     <!-- Choices Css -->
-    <link rel="stylesheet" href="{{ asset('assets/libs/choices.js/public/assets/styles/choices.min.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets/libs/choices.js/pub/assets/styles/choices.min.css')}}">
 
 <link rel="stylesheet" href="{{ asset('assets/libs/glightbox/css/glightbox.min.css')}}">
 

@@ -16,7 +16,7 @@
     <link rel="icon" href="{{ asset('assets/images/brand-logos/favicon.ico')}}" type="image/x-icon">
 
     <!-- Choices JS -->
-    <script src="{{ asset('assets/libs/choices.js/public/assets/scripts/choices.min.js')}}"></script>
+    <script src="{{ asset('assets/libs/choices.js/pub/assets/scripts/choices.min.js')}}"></script>
 
     <!-- Main Theme Js -->
     <script src="{{ asset('assets/js/main.js')}}"></script>
@@ -24,8 +24,13 @@
     <!-- Bootstrap Css -->
     <link id="style" href="{{ asset('assets/libs/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet" >
 
+    <script src="https://cdn.tailwindcss.com/3.4.13"></script>
+    <script>
+        tailwind.config = { prefix: 'tw-' }
+    </script>
+
     <!-- Style Css -->
-    <link href="{{ asset('assets/css/styles.min.css')}}" rel="stylesheet" >
+    <link href="{{ asset('assets/css/styles.css')}}" rel="stylesheet" >
 
     <!-- Icons Css -->
     <link href="{{ asset('assets/css/icons.css')}}" rel="stylesheet" >
@@ -41,54 +46,22 @@
     <link rel="stylesheet" href="{{ asset('assets/libs/@simonwep/pickr/themes/nano.min.css')}}">
 
     <!-- Choices Css -->
-    <link rel="stylesheet" href="{{ asset('assets/libs/choices.js/public/assets/styles/choices.min.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets/libs/choices.js/pub/assets/styles/choices.min.css')}}">
 
-<link rel="stylesheet" href="{{ asset('assets/libs/glightbox/css/glightbox.min.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets/libs/glightbox/css/glightbox.min.css')}}">
 
+    @yield('styles')
 </head>
 
 <body>
 
-    <!-- Start Switcher -->
     @include('layouts.v2.setting')
-    <!-- End Switcher -->
 
-
-    <!-- Loader -->
     <div id="loader" >
         <img src="{{ asset('assets/images/media/loader.svg')}}" alt="">
     </div>
-    <!-- Loader -->
 
     @yield('content')
-{{--
-    <div class="page">
-        <!-- app-header -->
-        @include('layouts.v2.header')
-        <!-- /app-header -->
-        <!-- Start::app-sidebar -->
-        @include('layouts.v2.sidebar')
-        <!-- End::app-sidebar -->
-
-        <!-- Start::app-content -->
-        <div class="main-content app-content">
-            <div class="container-fluid">
-
-                <!-- Page Header -->
-
-                <!-- Page Header Close -->
-
-                <!-- Start::row-1 -->
-				<!-- row -->
-				<!-- row closed -->
-                <!--End::row-1 -->
-
-            </div>
-        </div>
-        <!-- End::app-content -->
-        @include('layouts.v2.footer')
-        <!-- Footer End -->
-    </div> --}}
 
 
     <!-- Scroll To Top -->
@@ -97,8 +70,10 @@
     </div>
     <div id="responsive-overlay"></div>
     <!-- Scroll To Top -->
-
     <!-- Popper JS -->
+
+    <script src="{{ asset('material-pro/js/jquery.min.js') }}"></script>
+
     <script src="{{ asset('assets/libs/@popperjs/core/umd/popper.min.js')}}"></script>
 
     <!-- Bootstrap JS -->
@@ -114,8 +89,8 @@
     <script src="{{ asset('assets/js/sticky.js')}}"></script>
 
     <!-- Simplebar JS -->
-    <script src="{{ asset('assets/libs/simplebar/simplebar.min.js')}}"></script>
-    <script src="{{ asset('assets/js/simplebar.js')}}"></script>
+    {{-- <script src="{{ asset('assets/libs/simplebar/simplebar.min.js')}}"></script> --}}
+    {{-- <script src="{{ asset('assets/js/simplebar.js')}}"></script> --}}
 
     <!-- Color Picker JS -->
     <script src="{{ asset('assets/libs/@simonwep/pickr/pickr.es5.min.js')}}"></script>
@@ -136,6 +111,7 @@
 
     <script src="{{ asset('material-pro/js/custom.js') }}"></script>
 
+    @yield('scripts')
 </body>
 
 </html>

@@ -2,7 +2,6 @@
 
 @section('styles')
     {{ Html::style('material-pro/plugins/jsgrid/jsgrid.min.css') }}
-    {{ Html::style('material-pro/plugins/jsgrid/jsgrid-theme.min.css') }}
     {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
     <style type="text/css">
         select.form-control:not([size]):not([multiple]) {
@@ -16,18 +15,18 @@
     <div class="row">
         <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12">
             <div class="card custom-card">
-                <div class="card-header w-100">
-                    <div class="card-title">Listing</div>
-                    <div class="pull-right d-flex">
-                        <button id="print_this" class="btn waves-effect waves-light btn-info mr-2"><i class="fa fa-print"></i></button>
-                        <a href="{{ route('drone_status.create') }}" class="btn btn-primary pull-right" id="add-new-user">
-                        Tambah
-                        Drone Status</a>
+                <div class="card-header tw-w-full">
+                    <div class="tw-flex tw-w-full tw-justify-between tw-items-center">
+                        <div class="card-title">Listing</div>
+                        <div>
+                            <button id="print_this" class="btn waves-effect waves-light btn-info tw-mr-2"><i class="fa fa-print"></i></button>
+                            <a href="{{ route('drone_status.create') }}" class="btn btn-primary pull-right" id="add-new-user">
+                            Tambah
+                            Drone Status</a>
+                        </div>
                     </div>
                 </div>
                 <div class="card-body">
-
-                    <br>
                     <div id="dronesTable"></div>
                 </div>
                 <div class="drone-data" data-drone="{{ json_encode($drones) }}"></div>

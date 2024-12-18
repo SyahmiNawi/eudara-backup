@@ -424,7 +424,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="menu-image mb-3">
+                    {{-- <div class="menu-image mb-3">
                         <p class="switcher-style-head">Menu With Background Image:</p>
                         <div class="d-flex flex-wrap align-items-center switcher-style">
                             <div class="form-check switch-select m-2">
@@ -448,7 +448,7 @@
                                     name="theme-background" id="switcher-bg-img4">
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
             <div class="d-grid canvas-footer">
