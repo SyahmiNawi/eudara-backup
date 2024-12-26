@@ -29,9 +29,46 @@
 @endsection
 
 @section('page')
+    @php
+        if(isset($data)){
+            $breadcrumbs = [
+                [
+                    'name' => 'List',
+                    'url' => route('drone_status.index'),
+                    'active' => false,
+                ],
+                [
+                    'name' => 'Detail',
+                    'url' => route('drone_status.show', $data->id),
+                    'active' => false,
+                ],
+                [
+                    'name' => 'Form',
+                    'url' => '#',
+                    'active' => true,
+                ]
+            ];
+        }
+        else{
+            $breadcrumbs = [
+                [
+                    'name' => 'List',
+                    'url' => route('drone_status.index'),
+                    'active' => false,
+                ],
+                [
+                    'name' => 'Form',
+                    'url' => '#',
+                    'active' => true,
+                ],
+            ];
+        }
+    @endphp
+    @include('layouts.v2.drone')
     @include('layouts.v2.page_header', [
         'title' => 'Drone Status Form',
         'description' => 'Drone Status Sistem',
+        'breadcrumbs' => $breadcrumbs,
     ])
     <div class="row">
         <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12">
@@ -52,7 +89,7 @@
                 @endif
                 <div class="card-header tw-w-full">
                     <div class="tw-flex tw-w-full tw-justify-between tw-items-center">
-                        <div></div>
+                        <div>Form</div>
                         <div>
                             <button type="submit"
                                 class="btn btn-primary pull-right">{{ isset($data) ? 'Kemaskini' : 'Hantar' }}</button>
@@ -153,7 +190,7 @@
                                                     <path
                                                         d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" />
                                                 </svg>
-ß
+
                                             </a>
                                         @endif
                                     @endif

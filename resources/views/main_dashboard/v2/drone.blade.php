@@ -5,6 +5,7 @@
 @endsection
 
 @section('page')
+    @include('layouts.v2.drone')
     @include('layouts.v2.page_header', ['title' => 'Drone Status', 'description' => 'Drone Status Sistem'])
     <div class="row">
         <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12">

@@ -12,13 +12,20 @@
 @endsection
 
 @section('page')
-    @include('layouts.v2.page_header', ['title' => 'Drone Status', 'description' => 'Drone Status Sistem'])
+    @include('layouts.v2.drone')
+    @include('layouts.v2.page_header', ['title' => 'Drone Status', 'description' => 'Drone Status Sistem', 'breadcrumbs' => [
+                [
+                    'name' => 'List',
+                    'url' => '#',
+                    'active' => true,
+                ],
+            ]])
     <div class="row">
         <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12">
             <div class="card custom-card">
                 <div class="card-header tw-w-full">
                     <div class="tw-flex tw-w-full tw-justify-between tw-items-center">
-                        <div class="card-title">Listing</div>
+                        <div class="card-title">List</div>
                         <div>
                             <button data-bs-toggle="modal"
                             data-bs-target="#reportModal" class="btn waves-effect waves-light btn-secondary tw-mr-2"><i class="fa fa-print"></i></button>
