@@ -20,6 +20,7 @@
     <link href="{{ asset('css/material-dashboard.css?v=2.1.0') }}" rel="stylesheet" />
     <link href="{{ asset('material-pro/plugins/toastr/css/toastr.min.css') }}" rel="stylesheet">
 
+
     <!-- CSS Just for demo purpose, don't include it in your project -->
     <!-- Custom CSS -->
     <link href="{{ asset('css/custom.css') }}" rel="stylesheet" />

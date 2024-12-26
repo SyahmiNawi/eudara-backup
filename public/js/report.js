@@ -1,4 +1,4 @@
-let modal_name = '#';
+let modal_name = '.';
 
 function reportDateInit() {
     $(modal_name).find('.date-format input').bootstrapMaterialDatePicker({
@@ -12,7 +12,8 @@ function reportDateInit() {
 }
 
 function reportSelectSwitcher() {
-    $(modal_name).find('#report_range').change(function () {
+
+    $(modal_name).find('#report_range').on('change', function () {
         let self = this;
         $(this).find('option').each(function() {
             if (self.value === this.value) {
@@ -86,21 +87,30 @@ function reportFormUrl(modal, repository, view) {
     modal_name = modal;
 
     let url = $(modal).data('form');
-
     reportDateInit();
+
     reportSelectSwitcher();
 
     $(modal_name).find('#report-form').attr('action', url);
     $(modal_name).find('#repository').val(repository);
     $(modal_name).find('#report_view').val(view);
 
-    $(modal_name).find('#report-form').submit(function (event) {
+    console.log($(modal_name).find('#report-form').length);
+
+
+    $(modal_name).find('#report-form').on('submit', function (event) {
+        console.log('submit');
+
         event.preventDefault();
         let promise;
 
         let data = getDataFromInArray(($(this)));
 
         promise = axios.post(url, data);
+        // console.log(promise);
+        // console.log(url);
+        // console.log(data);
+
         if (promise != null) {
             promise.then(function (response) {
                 console.log('ssss')
@@ -109,6 +119,8 @@ function reportFormUrl(modal, repository, view) {
                 notifySuccess(response.data.message);
                 finishAjaxFormSpinner();
                 window.open(response.data.data, '_blank');
+                console.log('triggered');
+
             }).catch(function (reason) {
                 finishAjaxFormSpinner();
                 notifyError(reason.response.data);

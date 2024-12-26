@@ -1,59 +1,61 @@
-<div id="report-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" data-form="{{ route('report.generate') }}">
-    <div class="modal-dialog modal-lg">
-        <form id="report-form" action="" class="form-need-loading" method="POST">
+<div class="modal fade reportModal" id="reportModal" tabindex="-1" aria-labelledby="reportModal" data-bs-keyboard="false"
+    aria-hidden="true">
+    <!-- Scrollable modal -->
+    <div class="modal-dialog modal-dialog-centered" id="report-modal" data-form="{{ route('report.generate') }}">
+        <form id="report-form" action="" class="form-need-loading" method="POST" >
             {{ csrf_field() }}
-            <input type="hidden" name="repository" id="repository"/>
-            <input type="hidden" name="report_view" id="report_view"/>
-            <div class="modal-content">
+            <input type="hidden" name="repository" id="repository" />
+            <input type="hidden" name="report_view" id="report_view" />
+            <div class="modal-content" style="min-width: 500px">
                 <div class="modal-header">
-                    <h4 class="modal-title">Generate Report by Created At</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h6 class="modal-title" id="staticBackdropLabel2">Generate Report by Created At
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="row p-t-20">
+                    <div class="row gy-3">
                         <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Report Date Range</label>
-                                <select class="form-control serialize-input" name="report_range" title="" id="report_range">
-                                    <option value="all">All</option>
-                                    <option value="range_date">By Date Range</option>
-                                </select>
-                            </div>
+                            <label for="report_range" class="form-label">Report Date Range</label>
+                            <select class="form-select" name="report_range" title="" id="report_range">
+                                <option value="all">All</option>
+                                <option value="range_date">By Date Range</option>
+                            </select>
                         </div>
-                        <div id="range_date" style="display: none" class="row col-sm-12">
+                        <br/>
+                        <div id="range_date" style="display: none" class="row col-sm-12 tw-mt-3">
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Start Date</label>
-                                    <div class="controls date-format">
-                                        <input type="text" id="start_date" class="form-control serialize-input" name="start_date" placeholder="Start Date">
-                                    </div>
+                                <div class="form-group
+                                    ">
+                                    <label for="start_date" class="form-label">Start Date</label>
+                                    <input type="text" id="start_date" class="form-control serialize-input"
+                                        name="start_date" placeholder="Start Date">
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>End Date</label>
-                                    <div class="controls date-format">
-                                        <input type="text" id="end_date" class="form-control serialize-input" name="end_date" placeholder="End Date">
-                                    </div>
+                                <div class="form-group
+                                    ">
+                                    <label for="end_date" class="form-label">End Date</label>
+                                    <input type="text" id="end_date" class="form-control serialize-input" name="end_date"
+                                        placeholder="End Date">
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Report Type</label>
-                                <select class="form-control serialize-input" name="report_type" title="" id="report_type">
-                                    <option value="pdf">PDF</option>
-                                    <option value="excel">Excel</option>
-                                </select>
-                            </div>
+                            <label for="report_type" class="form-label">Report Type</label>
+                            <select class="form-select" name="report_type" title="" id="report_type">
+                                <option value="pdf">PDF</option>
+                                <option value="excel">Excel</option>
+                            </select>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <a class="btn btn-default" data-dismiss="modal">Close</a>
-                    <button type="submit" class="btn btn-success">Generate <i class="fa fa-spinner fa-spin" style="display: none"></i></button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Generate</button>
                 </div>
             </div>
         </form>
+
     </div>
 </div>
+

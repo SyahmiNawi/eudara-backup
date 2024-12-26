@@ -334,3 +334,24 @@ select{
     background-color: #f0300b;
     border-radius: 40%;
 }
+
+.dtp-picker-days>:not(caption)>*>* {
+    background-color: white !important;
+}
+
+.dtp div.dtp-date, .dtp div.dtp-time {
+    background: #ba3b30 !important;
+}
+
+.dtp-header {
+    background: #783232 !important;
+}
+
+.dtp table.dtp-picker-days tr > td > a.selected  {
+    background: #ba3b30 !important;
+}
+
+#toast-container > .toast-success:before {
+    color: crimson;
+}
+

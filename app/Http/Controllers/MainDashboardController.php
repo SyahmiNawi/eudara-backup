@@ -63,6 +63,6 @@ class MainDashboardController extends Controller
     public function drone(Request $request) {
         $statuses = $this->drone_status->getQuery()->with('drone')->orderBy('status', 'desc')->get();
 
-        return view('main_dashboard.drone', compact('statuses'));
+        return view('main_dashboard.v2.drone', compact('statuses'));
     }
 }

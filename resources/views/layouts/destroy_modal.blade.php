@@ -13,7 +13,7 @@
                 <div class="modal-footer">
                     {{ csrf_field() }}
                     {{ method_field('DELETE') }}
-                    <a class="btn btn-default" data-dismiss="modal">Close</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     <button type="submit" class="btn btn-danger">Confirm <i class="fa fa-spinner fa-spin" style="display: none"></i></button>
                 </div>
             </div>

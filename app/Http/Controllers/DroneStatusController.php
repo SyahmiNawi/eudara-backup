@@ -57,7 +57,7 @@ class DroneStatusController extends Controller
     {
         $drones = $this->drone->getJsGridCategory();
 
-        return view('drone_status.form', compact('drones'));
+        return view('drone_status.v2.form', compact('drones'));
     }
 
     /**
@@ -112,7 +112,7 @@ class DroneStatusController extends Controller
         $data = $this->status->getQuery()->where('id', $id)->with('drone')->first();
         $drones = $this->drone->getJsGridCategory();
 
-        return view('drone_status.show', compact('data', 'drones'));
+        return view('drone_status.v2.show', compact('data', 'drones'));
     }
 
     public function showHistory(Request $request, $id)
@@ -120,7 +120,7 @@ class DroneStatusController extends Controller
         $data = $this->history->getQuery()->where('id', $id)->with('updatedBy', 'drone')->first();
         $drones = $this->drone->getJsGridCategory();
 
-        return view('drone_status.show_history', compact('data', 'drones'));
+        return view('drone_status.v2.show_history', compact('data', 'drones'));
     }
 
     /**
@@ -134,7 +134,7 @@ class DroneStatusController extends Controller
         $data = $this->status->getQuery()->where('id', $id)->first();
         $drones = $this->drone->getJsGridCategory();
 
-        return view('drone_status.form', compact('drones', 'data'));
+        return view('drone_status.v2.form', compact('drones', 'data'));
     }
 
     /**

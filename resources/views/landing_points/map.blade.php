@@ -62,7 +62,7 @@
                         <div class="col-12 mt-2 w-100 set-relative" style="height: 750px;">
                             <div id="mySidenav" class="sidenav">
                                 <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-                                <div id="information" style="display:none">
+                                <div id="information" style="display:none" class="tw-p-3">
                                     <div class="d-block mb-2 mr-3 text-center" id="img">
 
                                     </div>

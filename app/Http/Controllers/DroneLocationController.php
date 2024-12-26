@@ -52,7 +52,7 @@ class DroneLocationController extends Controller
         $negeris = $this->negeri->getJsGridCategory();
         $daerahs = $this->daerah->getJsGridCategory();
 
-        return view('drone_location.index', compact('negeris', 'daerahs', 'drones'));
+        return view('drone_location.v2.index', compact('negeris', 'daerahs', 'drones'));
     }
 
     public function gmap(Request $request)
@@ -62,7 +62,7 @@ class DroneLocationController extends Controller
             return $this->location->getQuery()->with('negeri', 'daerahs', 'drone')->get();
         }
 
-        return view('drone_location.map');
+        return view('drone_location.v2.map');
     }
 
     /**
@@ -75,7 +75,7 @@ class DroneLocationController extends Controller
         $negeris = $this->negeri->getJsGridCategory();
         $drones = $this->drones->getJsGridCategory();
 
-        return view('drone_location.form', compact('negeris', 'drones'));
+        return view('drone_location.v2.form', compact('negeris', 'drones'));
     }
 
     /**
@@ -115,7 +115,7 @@ class DroneLocationController extends Controller
         }
 
 
-        return view('drone_location.show', compact('data'));
+        return view('drone_location.v2.show', compact('data'));
     }
 
     /**
@@ -130,7 +130,7 @@ class DroneLocationController extends Controller
         $negeris = $this->negeri->getJsGridCategory();
         $drones = $this->drones->getJsGridCategory();
 
-        return view('drone_location.form', compact('negeris', 'data', 'drones'));
+        return view('drone_location.v2.form', compact('negeris', 'data', 'drones'));
     }
 
     /**
