@@ -28,7 +28,7 @@ class PenugasanController extends Controller
             return $this->penugasan->jsGrid($request);
         }
 
-        return view('settings.penugasan', compact('kategori'));
+        return view('settings.v2.penugasan', compact('kategori'));
     }
 
     /**

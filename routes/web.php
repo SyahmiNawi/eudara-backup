@@ -180,6 +180,8 @@ Route::middleware('log')->group(function () {
             Route::resource('penugasan', 'PenugasanController')->middleware(['permission:tetapan']);
             Route::resource('penugasan_kategori', 'PenugasanKategoriController')->middleware(['permission:tetapan']);
             Route::resource('penugasan_kategori', 'PenugasanKategoriController')->middleware(['permission:tetapan']);
+            Route::resource('kategori_pengguna', 'KategoriPenggunaController')->middleware(['permission:tetapan']);
+
             Route::get('/activity_log', 'CmsActivityController@index')->name('activity_log.index');
         });
 

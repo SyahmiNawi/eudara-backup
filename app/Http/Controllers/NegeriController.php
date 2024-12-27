@@ -23,7 +23,7 @@ class NegeriController extends Controller
             return $this->negeri->jsGrid($request);
         }
 
-        return view('settings.negeri');
+        return view('settings.v2.negeri');
     }
 
     /**
@@ -101,6 +101,6 @@ class NegeriController extends Controller
 
         if ($request->wantsJson()) {
             return response()->success('Negeri has been successfully deleted.');
-        }    
+        }
     }
 }

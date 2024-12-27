@@ -23,7 +23,7 @@ class JawatanController extends Controller
             return $this->jawatan->jsGrid($request);
         }
 
-        return view('settings.jawatan');
+        return view('settings.v2.jawatan');
     }
 
     /**
@@ -101,6 +101,6 @@ class JawatanController extends Controller
 
         if ($request->wantsJson()) {
             return response()->success('Jawatan has been successfully deleted.');
-        }    
+        }
     }
 }

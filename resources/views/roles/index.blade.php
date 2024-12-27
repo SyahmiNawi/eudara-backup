@@ -44,7 +44,7 @@
     {{ Html::script('material-pro/js/form.js') }}
     {{ Html::script('js/report.js') }}
     {{ Html::script('material-pro/plugins/moment/moment.js') }}
-{{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
+    {{ Html::script('material-pro/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}
     <script>
         let sessionForm = "create";
         let isError = false;

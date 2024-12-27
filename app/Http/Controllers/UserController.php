@@ -64,7 +64,7 @@ class UserController extends Controller
         $negeris = $this->negeri->getJsGridCategory();
         $pengkalans = $this->pengkalan->getJsGridCategory();
 
-        return view('users.index', compact('jawatans', 'roles', 'greds', 'negeris', 'pengkalans'));
+        return view('users.v2.index', compact('jawatans', 'roles', 'greds', 'negeris', 'pengkalans'));
     }
 
     public function currentUser(Request $request)

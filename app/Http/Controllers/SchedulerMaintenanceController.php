@@ -31,7 +31,7 @@ class SchedulerMaintenanceController extends Controller
 
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('settings.scheduler', compact('pesawats'));
+        return view('settings.v2.scheduler', compact('pesawats'));
     }
 
     /**

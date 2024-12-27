@@ -22,7 +22,7 @@ class PenugasanKategoriController extends Controller
             return $this->kategori->jsGrid($request);
         }
 
-        return view('settings.penugasan_kategori');
+        return view('settings.v2.penugasan_kategori');
     }
 
     /**

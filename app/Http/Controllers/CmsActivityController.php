@@ -19,6 +19,6 @@ class CmsActivityController extends Controller
             return $this->cms->jsGrid($request);
         }
 
-        return view('log.index');
+        return view('log.v2.index');
     }
 }

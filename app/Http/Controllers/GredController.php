@@ -23,7 +23,7 @@ class GredController extends Controller
             return $this->gred->jsGrid($request);
         }
 
-        return view('settings.gred');
+        return view('settings.v2.gred');
     }
 
     /**
@@ -101,6 +101,6 @@ class GredController extends Controller
 
         if ($request->wantsJson()) {
             return response()->success('Gred has been successfully deleted.');
-        }    
+        }
     }
 }

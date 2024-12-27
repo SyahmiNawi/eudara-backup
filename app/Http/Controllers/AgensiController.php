@@ -23,7 +23,7 @@ class AgensiController extends Controller
             return $this->agensi->jsGrid($request);
         }
 
-        return view('settings.agensi');
+        return view('settings.v2.agensi');
     }
 
     /**
@@ -101,6 +101,6 @@ class AgensiController extends Controller
 
         if ($request->wantsJson()) {
             return response()->success('Agensi has been successfully deleted.');
-        }    
+        }
     }
 }

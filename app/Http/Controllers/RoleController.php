@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Http\Controllers;
 
@@ -28,7 +28,7 @@ class RoleController extends Controller
             return $this->role->jsGrid($request);
         }
 
-        return view('roles.index');
+        return view('roles.v2.index');
     }
 
     /**
@@ -129,7 +129,7 @@ class RoleController extends Controller
             $role = $this->role->update($id, $input);
 
             \DB::table("permission_role")->where("role_id", $id)->delete();
-            
+
             foreach ($permission as $value) {
                 $role->attachPermission($value);
             }

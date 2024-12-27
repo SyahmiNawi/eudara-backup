@@ -31,7 +31,7 @@ class CalendarMaintenanceController extends Controller
 
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('settings.calendar', compact('pesawats'));
+        return view('settings.v2.calendar', compact('pesawats'));
     }
 
     /**

@@ -23,7 +23,7 @@ class PesawatController extends Controller
             return $this->pesawat->jsGrid($request);
         }
 
-        return view('settings.pesawat');
+        return view('settings.v2.pesawat');
     }
 
     /**
@@ -101,6 +101,6 @@ class PesawatController extends Controller
 
         if ($request->wantsJson()) {
             return response()->success('Pesawat has been successfully deleted.');
-        }   
+        }
     }
 }

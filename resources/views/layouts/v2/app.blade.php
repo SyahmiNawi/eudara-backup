@@ -125,6 +125,8 @@
 
     <script src="{{ asset('material-pro/js/custom.js') }}"></script>
 
+
+
     @yield('scripts')
 </body>
 

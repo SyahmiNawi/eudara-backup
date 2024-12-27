@@ -23,7 +23,7 @@ class PengkalanController extends Controller
             return $this->pengkalan->jsGrid($request);
         }
 
-        return view('settings.pengkalan');
+        return view('settings.v2.pengkalan');
     }
 
     /**
@@ -101,6 +101,6 @@ class PengkalanController extends Controller
 
         if ($request->wantsJson()) {
             return response()->success('Pengkalan has been successfully deleted.');
-        }    
+        }
     }
 }

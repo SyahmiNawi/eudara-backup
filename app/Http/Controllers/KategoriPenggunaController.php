@@ -23,7 +23,7 @@ class KategoriPenggunaController extends Controller
             return $this->kategori_pengguna->jsGrid($request);
         }
 
-        return view('settings.kategori_pengguna');
+        return view('settings.v2.kategori_pengguna');
     }
 
     /**
@@ -101,6 +101,6 @@ class KategoriPenggunaController extends Controller
 
         if ($request->wantsJson()) {
             return response()->success('Kategori has been successfully deleted.');
-        }    
+        }
     }
 }

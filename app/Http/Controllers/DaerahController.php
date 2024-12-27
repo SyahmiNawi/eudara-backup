@@ -28,7 +28,7 @@ class DaerahController extends Controller
 
         $negeris = $this->negeri->getJsGridCategory();
 
-        return view('settings.daerah', compact('negeris'));
+        return view('settings.v2.daerah', compact('negeris'));
     }
 
     /**

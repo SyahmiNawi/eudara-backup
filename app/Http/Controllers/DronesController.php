@@ -23,7 +23,7 @@ class DronesController extends Controller
             return $this->drone->jsGrid($request);
         }
 
-        return view('settings.drones');
+        return view('settings.v2.drones');
     }
 
     /**
