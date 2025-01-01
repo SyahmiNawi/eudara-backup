@@ -47,7 +47,6 @@
 
 @section('scripts')
     {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
-    {{ Html::script('material-pro/plugins/bootstrap-select/bootstrap-select.min.js') }}
     {{ Html::script('material-pro/js/jsgrid-custom.js') }}
     {{ Html::script('material-pro/js/validation.js') }}
     {{ Html::script('material-pro/js/form.js') }}

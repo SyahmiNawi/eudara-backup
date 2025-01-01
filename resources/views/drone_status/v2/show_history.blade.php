@@ -33,7 +33,21 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <div class="row pr-5 mt-5 set-relative">
+                    <div class="row pr-5 set-relative">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="pesawat_id" class="form-label">Updated By</label>
+                                <br>{{ $data->updatedBy->jawatans->kod ?? '' }} {{ $data->updatedBy->nama ?? '-' }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="status" class="form-label">History Date Time</label><br>
+                                {{ \Carbon\Carbon::parse($data->created_at)->format('d/m/Y H:m') }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row pr-5 mt-3 set-relative">
                         <div class="col-md-3">
                             <div class="form-group">
                                 <label for="drone_id" class="form-label">Drone</label>

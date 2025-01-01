@@ -101,7 +101,7 @@
                         <div class="row pr-5 mt-5 set-relative">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="drone_id" class="title">Drone</label>
+                                    <label for="drone_id" class="form-label">Drone</label>
                                     <select id="drone_id" name="drone_id" class="form-control serialize-input">
                                         @foreach ($drones as $drone)
                                             <option value="{{ $drone['Id'] }}"
@@ -114,7 +114,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="status" class="title">Status</label>
+                                    <label for="status" class="form-label">Status</label>
                                     <select id="status" name="status" class="form-control serialize-input">
                                         <option value="0"
                                             {{ isset($data->status) ? ($data->status == 0 ? 'selected="selected"' : '') : '' }}>
@@ -131,7 +131,7 @@
                         <div class="row pr-5 mt-4 set-relative">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label class="title" for="description">Description</label>
+                                    <label class="form-label" for="description">Description</label>
                                     {!! Form::textarea('description', null, [
                                         'class' => 'form-control serialize-input',
                                         'rows' => 3,

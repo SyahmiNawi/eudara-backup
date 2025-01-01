@@ -37,7 +37,7 @@ class AircraftStatusController extends Controller
 
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('aircraft_status.index', compact('pesawats'));
+        return view('aircraft_status.v2.index', compact('pesawats'));
     }
 
     public function indexHistory(Request $request, $id)
@@ -57,7 +57,7 @@ class AircraftStatusController extends Controller
     {
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('aircraft_status.form', compact('pesawats'));
+        return view('aircraft_status.v2.form', compact('pesawats'));
     }
 
     /**
@@ -125,7 +125,7 @@ class AircraftStatusController extends Controller
         $data = $this->status->getQuery()->where('id', $id)->with('pesawat')->first();
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('aircraft_status.show', compact('data', 'pesawats'));
+        return view('aircraft_status.v2.show', compact('data', 'pesawats'));
     }
 
     public function showHistory(Request $request, $id)
@@ -133,7 +133,7 @@ class AircraftStatusController extends Controller
         $data = $this->history->getQuery()->where('id', $id)->with('updatedBy', 'pesawat')->first();
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('aircraft_status.show_history', compact('data', 'pesawats'));
+        return view('aircraft_status.v2.show_history', compact('data', 'pesawats'));
     }
 
     /**
@@ -147,7 +147,7 @@ class AircraftStatusController extends Controller
         $data = $this->status->getQuery()->where('id', $id)->first();
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('aircraft_status.form', compact('pesawats', 'data'));
+        return view('aircraft_status.v2.form', compact('pesawats', 'data'));
     }
 
     /**

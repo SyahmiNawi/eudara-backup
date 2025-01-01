@@ -59,6 +59,40 @@
                     @endpermission
                 @endif
 
+                @if(isset($type) ? $type == 'aircraft_status' : false)
+                    @permission('display_aircraft_status')
+                    <li class="slide">
+                        <a href="{{ route('aircraft_status.index') }}" class="side-menu__item {{ request()->is('aircraft/*') ? 'active' : '' }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>airplane-check</title><path d="M15.97 13.83C15.08 14.35 14.34 15.09 13.82 16L11.55 11.63L7.66 15.5L8 18L6.95 19.06L5.18 15.87L2 14.11L3.06 13.05L5.54 13.4L9.43 9.5L2 5.62L3.41 4.21L12.61 6.33L16.5 2.44C17.08 1.85 18.03 1.85 18.62 2.44C19.2 3.03 19.2 4 18.62 4.56L14.73 8.45L15.97 13.83M21.34 15.84L17.75 19.43L16.16 17.84L15 19L17.75 22L22.5 17.25L21.34 15.84Z" /></svg>
+                            <span class="side-menu__label">Aircraft Status</span>
+                        </a>
+                    </li>
+                    @endpermission
+                @endif
+
+                @if(isset($type) ? $type == 'landing_point' : false)
+                @permission('display_landing')
+                    <li class="slide">
+                        <a href="{{ route('landing.index') }}" class="side-menu__item {{ request()->is('landing_points/landing*') ? 'active' : '' }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon"viewBox="0 0 24 24"><title>map-marker-multiple</title><path d="M14,11.5A2.5,2.5 0 0,0 16.5,9A2.5,2.5 0 0,0 14,6.5A2.5,2.5 0 0,0 11.5,9A2.5,2.5 0 0,0 14,11.5M14,2C17.86,2 21,5.13 21,9C21,14.25 14,22 14,22C14,22 7,14.25 7,9A7,7 0 0,1 14,2M5,9C5,13.5 10.08,19.66 11,20.81L10,22C10,22 3,14.25 3,9C3,5.83 5.11,3.15 8,2.29C6.16,3.94 5,6.33 5,9Z" /></svg>
+                            <span class="side-menu__label">Landing Point</span>
+                        </a>
+                    </li>
+                    <li class="slide">
+                        <a href="{{ route('landing.gmap') }}" class="side-menu__item {{ request()->is('landing_points/map') ? 'active' : '' }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>map</title><path d="M15,19L9,16.89V5L15,7.11M20.5,3C20.44,3 20.39,3 20.34,3L15,5.1L9,3L3.36,4.9C3.15,4.97 3,5.15 3,5.38V20.5A0.5,0.5 0 0,0 3.5,21C3.55,21 3.61,21 3.66,20.97L9,18.9L15,21L20.64,19.1C20.85,19 21,18.85 21,18.62V3.5A0.5,0.5 0 0,0 20.5,3Z" /></svg>
+                            <span class="side-menu__label">Map</span>
+                        </a>
+                    </li>
+                    <li class="slide">
+                        <a href="{{ route('landing.pdf.index') }}" class="side-menu__item {{ request()->is('landing_points/pdf*') ? 'active' : '' }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>library-books</title><path d="M3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5H3M12,7H14V13H12V7M12,15H14V17H12V15Z" /></svg>
+                            <span class="side-menu__label">Document LP</span>
+                        </a>
+                    </li>
+                @endpermission
+                @endif
+
                 @if(isset($type) ? $type == 'admin' : false)
                     @permission('tetapan')
                     <li class="slide has-sub">

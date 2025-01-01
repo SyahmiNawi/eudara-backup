@@ -56,31 +56,31 @@
                     <table class="w-100 border main-table">
                         <tr>
                             <td colspan="2">
-                                <label class="title">Drone</label>
+                                <label class="form-label">Drone</label>
                                 <br>{{ $data->drone->name ?? '-' }}
                             </td>
                             <td>
-                                <label for="negeri_id" class="title">Negeri</label>
+                                <label for="negeri_id" class="form-label">Negeri</label>
                                 <br>{{ $data->negeri->negeri ?? '-' }}
                             </td>
                             <td>
-                                <label class="title">Daerah</label>
+                                <label class="form-label">Daerah</label>
                                 <br>{{ $data->daerahs->daerah ?? '' }}
                             </td>
                         </tr>
                         <tr>
                             <td colspan="2">
-                                <label class="title">Latitud</label>
+                                <label class="form-label">Latitud</label>
                                 <br>{{ $data->latitud }}"
                             </td>
                             <td colspan="2">
-                                <label class="title">Longitud</label>
+                                <label class="form-label">Longitud</label>
                                 <br>{{ $data->longitud }}"
                             </td>
                         </tr>
                         <tr>
                             <td colspan="4">
-                                <label class="title">Catatan</label>
+                                <label class="form-label">Catatan</label>
                                 <br>{{ $data->catatan }}
                             </td>
                         </tr>

@@ -46,7 +46,7 @@ class LandingPointController extends Controller
         $negeris = $this->negeri->getJsGridCategory();
         $daerahs = $this->daerah->getJsGridCategory();
 
-        return view('landing_points.index', compact('negeris', 'daerahs'));
+        return view('landing_points.v2.index', compact('negeris', 'daerahs'));
     }
 
     public function gmap(Request $request)
@@ -56,7 +56,7 @@ class LandingPointController extends Controller
             return $this->landing->getQuery()->get();
         }
 
-        return view('landing_points.map');
+        return view('landing_points.v2.map');
     }
 
     /**
@@ -68,7 +68,7 @@ class LandingPointController extends Controller
     {
         $negeris = $this->negeri->getJsGridCategory();
 
-        return view('landing_points.form', compact('negeris'));
+        return view('landing_points.v2.form', compact('negeris'));
     }
 
     /**
@@ -138,7 +138,7 @@ class LandingPointController extends Controller
         }
 
 
-        return view('landing_points.show', compact('data'));
+        return view('landing_points.v2.show', compact('data'));
     }
 
     /**
@@ -152,7 +152,7 @@ class LandingPointController extends Controller
         $data = $this->landing->getQuery()->where('id', $id)->first();
         $negeris = $this->negeri->getJsGridCategory();
 
-        return view('landing_points.form', compact('negeris', 'data'));
+        return view('landing_points.v2.form', compact('negeris', 'data'));
     }
 
     /**
@@ -225,12 +225,12 @@ class LandingPointController extends Controller
             return $this->pdf->jsGrid($request);
         }
 
-        return view('landing_points.pdf.index');
+        return view('landing_points.pdf.v2.index');
     }
 
     public function pdfcreate(Request $request)
     {
-        return view('landing_points.pdf.form');
+        return view('landing_points.pdf.v2.form');
     }
 
     public function pdfstore(Request $request)
