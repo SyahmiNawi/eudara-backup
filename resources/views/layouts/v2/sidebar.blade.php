@@ -70,6 +70,33 @@
                     @endpermission
                 @endif
 
+                @if(isset($type) ? $type == 'maintenance' : false)
+                    @if (Entrust::can('display_maintenance'))
+                        <li class="slide">
+                            <a href="{{ route('aircraft_maintenance.index') }}" class="side-menu__item {{ request()->is('maintenance/aircraft_maintenance*') ? 'active' : '' }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>wrench</title><path d="M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z" /></svg>
+                                <span class="side-menu__label">Aircraft Maintenance Activity</span>
+                            </a>
+                        </li>
+                    @endif
+                    @if (Entrust::can('display_publication'))
+                        <li class="slide">
+                            <a href="{{ route('technical_publication.index') }}" class="side-menu__item {{ request()->is('maintenance/technical_publication*') ? 'active' : '' }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>file-document-outline</title><path d="M6,2A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2H6M6,4H13V9H18V20H6V4M8,12V14H16V12H8M8,16V18H13V16H8Z" /></svg>
+                                <span class="side-menu__label">Technical Publication</span>
+                            </a>
+                        </li>
+                    @endif
+                    @if (Entrust::can('display_record'))
+                        <li class="slide">
+                            <a href="{{ route('technical_record.index') }}" class="side-menu__item {{ request()->is('maintenance/technical_record*') ? 'active' : '' }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>file-document</title><path d="M13,9H18.5L13,3.5V9M6,2H14L20,8V20A2,2 0 0,1 18,22H6C4.89,22 4,21.1 4,20V4C4,2.89 4.89,2 6,2M15,18V16H6V18H15M18,14V12H6V14H18Z" /></svg>
+                                <span class="side-menu__label">Technical Record</span>
+                            </a>
+                        </li>
+                    @endif
+                @endif
+
                 @if(isset($type) ? $type == 'landing_point' : false)
                 @permission('display_landing')
                     <li class="slide">

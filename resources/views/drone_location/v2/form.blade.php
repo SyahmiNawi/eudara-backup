@@ -3,9 +3,6 @@
 @section('styles')
     {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
     <style type="text/css">
-        .select-control {
-            height: 36px !important;
-        }
 
         .mt-0 {
             margin-top: 0px !important;

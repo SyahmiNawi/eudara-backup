@@ -3,9 +3,6 @@
 @section('styles')
     {{ Html::style('material-pro/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css') }}
     <style type="text/css">
-        .select-control {
-            height: 36px !important;
-        }
 
         .mt-0 {
             margin-top: 0px !important;
@@ -96,7 +93,7 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <div class="row pr-5 mt-5 set-relative">
+                    <div class="row pr-5 set-relative">
                         <div class="col-md-3">
                             <div class="form-group">
                                 <label for="pesawat_id" class="form-label">Pesawat</label>

@@ -128,11 +128,11 @@ class AjaxController extends Controller
             $maintenance = $this->maintenance->getQuery()->where('id', $request->id)->with('part')->first();
             $html = '';
             foreach ($maintenance->part as $key => $data) {
-                $html .= (string)View::make('form.part', compact('data'));
+                $html .= (string)View::make('form.v2.part', compact('data'));
             }
             return $html;
         }
-        return view('form.part');
+        return view('form.v2.part');
     }
 
     public function addDate(Request $request)

@@ -37,7 +37,7 @@ class PlanningController extends Controller
         }
 
         $pesawat = $this->pesawat->find($id);
-        return view('planning.pesawat', compact('id', 'pesawat'));
+        return view('planning.v2.pesawat', compact('id', 'pesawat'));
     }
 
     public function index(Request $request)
@@ -48,7 +48,7 @@ class PlanningController extends Controller
         }
 
 
-        return view('planning.index');
+        return view('planning.v2.index');
     }
 
     public function record(Request $request, $id)
@@ -70,7 +70,7 @@ class PlanningController extends Controller
         $pesawat_id = $id;
         $work_orders =  $this->maintenance->getQuery()->where('pesawat_id', $id)->pluck('work_order');
 
-        return view('planning.form', compact('pesawat_id', 'work_orders'));
+        return view('planning.v2.form', compact('pesawat_id', 'work_orders'));
     }
 
     /**
@@ -104,14 +104,14 @@ class PlanningController extends Controller
     public function show(Request $request, $id)
     {
         $data = $this->maintenance->getQuery()->with('pesawat')->whereId($id)->first();
-        return view('planning.show', compact('data'));
+        return view('planning.v2.show', compact('data'));
         //
     }
 
     public function showRecord(Request $request, $id)
     {
         $data = $this->planning->getQuery()->with('pesawat')->whereId($id)->first();
-        return view('planning.show_record', compact('data'));
+        return view('planning.v2.show_record', compact('data'));
         //
     }
 
@@ -127,7 +127,7 @@ class PlanningController extends Controller
         $pesawat_id = $data->pesawat_id;
         $work_orders =  $this->maintenance->getQuery()->where('pesawat_id', $data->pesawat_id)->pluck('work_order');
 
-        return view('planning.form', compact('data', 'pesawat_id', 'work_orders'));
+        return view('planning.v2.form', compact('data', 'pesawat_id', 'work_orders'));
     }
 
 

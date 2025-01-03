@@ -33,7 +33,7 @@ class PublicationController extends Controller
 
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('publication.index', compact('pesawats'));
+        return view('publication.v2.index', compact('pesawats'));
     }
 
     /**
@@ -45,7 +45,7 @@ class PublicationController extends Controller
     {
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('publication.form', compact('pesawats'));
+        return view('publication.v2.form', compact('pesawats'));
     }
 
     /**
@@ -80,7 +80,7 @@ class PublicationController extends Controller
     public function show(Request $request, $id)
     {
         $data = $this->publication->getQuery()->with('pesawat')->whereId($id)->first();
-        return view('publication.show', compact('data'));
+        return view('publication.v2.show', compact('data'));
     }
 
     /**
@@ -94,7 +94,7 @@ class PublicationController extends Controller
         $data = $this->publication->find($id);
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('publication.form', compact('data', 'pesawats'));
+        return view('publication.v2.form', compact('data', 'pesawats'));
     }
 
     /**

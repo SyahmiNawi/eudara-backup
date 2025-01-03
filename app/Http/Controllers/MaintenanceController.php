@@ -45,7 +45,7 @@ class MaintenanceController extends Controller
 
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('maintenance.index', compact('pesawats'));
+        return view('maintenance.v2.index', compact('pesawats'));
     }
 
     /**
@@ -57,7 +57,7 @@ class MaintenanceController extends Controller
     {
         $pesawats = $this->pesawat->getJsGridCategory();
         $schedulers = $this->scheduler->getJsGridCategory();
-        return view('maintenance.form', compact('pesawats','schedulers'));
+        return view('maintenance.v2.form', compact('pesawats','schedulers'));
     }
 
     /**
@@ -149,7 +149,7 @@ class MaintenanceController extends Controller
             $query->orderBy('id', 'desc');
         }])->whereId($id)->first();
         // return $data;
-        return view('maintenance.show', compact('data'));
+        return view('maintenance.v2.show', compact('data'));
     }
 
     /**
@@ -167,7 +167,7 @@ class MaintenanceController extends Controller
         $pesawats = $this->pesawat->getJsGridCategory();
         $schedulers = $this->scheduler->getJsGridCategory();
 
-        return view('maintenance.form', compact('pesawats', 'data', 'schedulers'));
+        return view('maintenance.v2.form', compact('pesawats', 'data', 'schedulers'));
     }
 
     public function editAmo(Request $request, $id)
@@ -177,7 +177,7 @@ class MaintenanceController extends Controller
         $pesawats = $this->pesawat->getJsGridCategory();
         $schedulers = $this->scheduler->getJsGridCategory();
 
-        return view('maintenance.form_amo', compact('pesawats', 'data', 'schedulers'));
+        return view('maintenance.v2.form_amo', compact('pesawats', 'data', 'schedulers'));
     }
 
     /**
