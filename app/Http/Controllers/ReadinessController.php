@@ -114,7 +114,7 @@ class ReadinessController extends Controller
             'aircraft.paskub4.jawatans'
         )->where('pengkalan_id', 3)->whereDate('updated_at', Carbon::today())->first();
 
-        return view('readiness.index', compact('pengkalans', 'utara', 'serawak', 'tengah'));
+        return view('readiness.v2.index', compact('pengkalans', 'utara', 'serawak', 'tengah'));
     }
 
     public function pengkalan(Request $request, $id)
@@ -126,7 +126,7 @@ class ReadinessController extends Controller
 
         $pengkalan = $this->pengkalan->find($id);
 
-        return view('readiness.pengkalan', compact('pengkalan', 'id'));
+        return view('readiness.v2.pengkalan', compact('pengkalan', 'id'));
     }
 
     /**
