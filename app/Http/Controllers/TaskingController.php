@@ -35,7 +35,7 @@ class TaskingController extends Controller
 
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('tasking.index', compact('pesawats'));
+        return view('tasking.v2.index', compact('pesawats'));
     }
 
     /**
@@ -47,7 +47,7 @@ class TaskingController extends Controller
     {
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('tasking.form', compact('pesawats'));
+        return view('tasking.v2.form', compact('pesawats'));
     }
 
     /**
@@ -86,7 +86,7 @@ class TaskingController extends Controller
     {
         $data = $this->tasking->getQuery()->where('id', $id)->with('crews.user',
         'pesawat')->first();
-        return view('tasking.show', compact('data'));
+        return view('tasking.v2.show', compact('data'));
     }
 
     /**
@@ -100,7 +100,7 @@ class TaskingController extends Controller
         $data = $this->tasking->find($id);
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('tasking.form', compact('data', 'pesawats'));
+        return view('tasking.v2.form', compact('data', 'pesawats'));
     }
 
     /**

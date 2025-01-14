@@ -93,7 +93,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div id="crew_section" class="row set-relative mt-5">
+                            <div id="crew_section" class="row set-relative">
                             </div>
                             <div>
                                 <button type="button" class="btn btn-primary btn-sm" id="add_crew"><i

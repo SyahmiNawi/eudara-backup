@@ -16,6 +16,11 @@
     @include('layouts.v2.page_header', ['title' => 'Aircrew Readiness','breadcrumbs' => [
                 [
                     'name' => 'Pengkalan',
+                    'url' => route('aircrew_readiness.index'),
+                    'active' => false,
+                ],
+                [
+                    'name' => 'List',
                     'url' => '#',
                     'active' => true,
                 ],
@@ -27,6 +32,9 @@
                     <div class="tw-flex tw-w-full tw-justify-between tw-items-center">
                         <div class="card-title">{{ $pengkalan->nama }}</div>
                         <div>
+                            <a href="{{ route('aircrew_readiness.create') }}" class="btn btn-primary pull-right" id="add-new-user">
+                            Tambah
+                           Aircrew Readiness</a>
                         </div>
                     </div>
                 </div>

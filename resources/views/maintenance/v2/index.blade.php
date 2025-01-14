@@ -29,7 +29,7 @@
                         <div>
                             <button data-bs-toggle="modal"
                             data-bs-target="#reportModal" class="btn waves-effect waves-light btn-secondary tw-mr-2"><i class="fa fa-print"></i></button>
-                            <a href="{{ route('landing.pdf.create') }}" class="btn btn-primary pull-right" id="add-new-user">
+                            <a href="{{ route('aircraft_maintenance.create') }}" class="btn btn-primary pull-right" id="add-new-user">
                             Tambah
                             Aircraft Maintenance Activity</a>
                         </div>

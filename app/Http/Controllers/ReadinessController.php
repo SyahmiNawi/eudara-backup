@@ -140,7 +140,7 @@ class ReadinessController extends Controller
         $pegawais = $this->pegawai->getQuery()->with('jawatans')->get();
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('readiness.form', compact('pengkalans', 'pegawais', 'pesawats'));
+        return view('readiness.v2.form', compact('pengkalans', 'pegawais', 'pesawats'));
     }
 
     /**
@@ -245,7 +245,7 @@ class ReadinessController extends Controller
             return $this->history->jsGrid($request);
         }
 
-        return view('readiness.show', compact('data', 'id'));
+        return view('readiness.v2.show', compact('data', 'id'));
     }
 
     public function print(Request $request, $id)
@@ -301,7 +301,7 @@ class ReadinessController extends Controller
 
 
 
-        return view('readiness.history', compact('data'));
+        return view('readiness.v2.history', compact('data'));
     }
 
 
@@ -319,7 +319,7 @@ class ReadinessController extends Controller
         $pegawais = $this->pegawai->getQuery()->with('jawatans')->get();
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('readiness.form', compact('pengkalans', 'pegawais', 'pesawats', 'data'));
+        return view('readiness.v2.form', compact('pengkalans', 'pegawais', 'pesawats', 'data'));
     }
 
     /**

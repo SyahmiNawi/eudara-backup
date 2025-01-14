@@ -108,7 +108,7 @@
                     @endif
                     @if (Entrust::can('display_publication'))
                         <li class="slide">
-                            <a href="{{ route('technical_publication.index') }}" class="side-menu__item {{ request()->is('aircrew/training*') ? 'active' : '' }}">
+                            <a href="{{ route('training.index') }}" class="side-menu__item {{ request()->is('aircrew/training*') ? 'active' : '' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>run</title><path d="M13.5,5.5C14.59,5.5 15.5,4.58 15.5,3.5C15.5,2.38 14.59,1.5 13.5,1.5C12.39,1.5 11.5,2.38 11.5,3.5C11.5,4.58 12.39,5.5 13.5,5.5M9.89,19.38L10.89,15L13,17V23H15V15.5L12.89,13.5L13.5,10.5C14.79,12 16.79,13 19,13V11C17.09,11 15.5,10 14.69,8.58L13.69,7C13.29,6.38 12.69,6 12,6C11.69,6 11.5,6.08 11.19,6.08L6,8.28V13H8V9.58L9.79,8.88L8.19,17L3.29,16L2.89,18L9.89,19.38Z" /></svg>
                                 <span class="side-menu__label">Training Scheduler</span>
                             </a>
@@ -116,7 +116,7 @@
                     @endif
                     @if (Entrust::can('display_record'))
                         <li class="slide">
-                            <a href="{{ route('technical_record.index') }}" class="side-menu__item {{ request()->is('aircrew/tasking*') ? 'active' : '' }}">
+                            <a href="{{ route('tasking.index') }}" class="side-menu__item {{ request()->is('aircrew/tasking*') ? 'active' : '' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>walk</title><path d="M14.12,10H19V8.2H15.38L13.38,4.87C13.08,4.37 12.54,4.03 11.92,4.03C11.74,4.03 11.58,4.06 11.42,4.11L6,5.8V11H7.8V7.33L9.91,6.67L6,22H7.8L10.67,13.89L13,17V22H14.8V15.59L12.31,11.05L13.04,8.18M14,3.8C15,3.8 15.8,3 15.8,2C15.8,1 15,0.2 14,0.2C13,0.2 12.2,1 12.2,2C12.2,3 13,3.8 14,3.8Z" /></svg>
                                 <span class="side-menu__label">Tasking Scheduler</span>
                             </a>

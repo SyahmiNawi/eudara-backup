@@ -8,6 +8,10 @@
         select.form-control:not([size]):not([multiple]) {
             height: 36px !important;
         }
+
+        tr, td {
+            padding: 5px;
+        }
     </style>
 @endsection
 
@@ -38,7 +42,7 @@
         </div>
         @if(isset($utara))
             <div class="col-12 mt-1">
-                <h3 class="">{{ $utara->pengkalan->nama }}</h3>
+                <h3 class="tw-mb-2">{{ $utara->pengkalan->nama }}</h3>
                 @php
                     $count = count($utara->aircraft);
                     if($count > 0){
@@ -169,7 +173,7 @@
             @endif
             @if(isset($serawak))
             <div class="col-12 mt-1">
-                <h3 class="">{{ $serawak->pengkalan->nama }}</h3>
+                <h3 class="tw-mb-2">{{ $serawak->pengkalan->nama }}</h3>
                 @php
                     $count = count($serawak->aircraft);
                     if($count > 0){
@@ -300,7 +304,7 @@
             @endif
             @if(isset($tengah))
             <div class="col-12 mt-1">
-                <h3 class="">{{ $tengah->pengkalan->nama }}</h3>
+                <h3 class="tw-mb-2">{{ $tengah->pengkalan->nama }}</h3>
                 @php
                     $count = count($tengah->aircraft);
                     if($count > 0){

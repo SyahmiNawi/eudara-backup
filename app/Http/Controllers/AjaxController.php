@@ -256,11 +256,11 @@ class AjaxController extends Controller
             $readiness = ReadinessAircraft::where('readiness_id', $request->id)->get();
             $html = '';
             foreach ($readiness as $key => $data) {
-                $html .= (string)View::make('form.readiness', compact('pesawats', 'pegawais', 'data'));
+                $html .= (string)View::make('form.v2.readiness', compact('pesawats', 'pegawais', 'data'));
             }
             return $html;
         }
-        return view('form.readiness', compact('pesawats', 'pegawais'));
+        return view('form.v2.readiness', compact('pesawats', 'pegawais'));
     }
 
     public function getschedulerList(Request $request)
@@ -301,11 +301,11 @@ class AjaxController extends Controller
             $tasking = TaskingCrew::where('tasking_id', $request->id)->get();
             $html = '';
             foreach ($tasking as $key => $data) {
-                $html .= (string)View::make('form.crew', compact('pegawais', 'data'));
+                $html .= (string)View::make('form.v2.crew', compact('pegawais', 'data'));
             }
             return $html;
         }
-        return view('form.crew', compact('pegawais'));
+        return view('form.v2.crew', compact('pegawais'));
     }
 
     public function addDeparture(Request $request)

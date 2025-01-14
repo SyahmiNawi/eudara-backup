@@ -29,7 +29,7 @@
                         <div>
                             <button data-bs-toggle="modal"
                             data-bs-target="#reportModal" class="btn waves-effect waves-light btn-secondary tw-mr-2"><i class="fa fa-print"></i></button>
-                            <a href="{{ route('drone_status.create') }}" class="btn btn-primary pull-right" id="add-new-user">
+                            <a href="{{ route('aircraft_status.create') }}" class="btn btn-primary pull-right" id="add-new-user">
                             Tambah
                             Aircraft Status</a>
                         </div>

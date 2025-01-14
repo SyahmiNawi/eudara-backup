@@ -35,7 +35,7 @@ class TrainingController extends Controller
 
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('training.index', compact('pesawats'));
+        return view('training.v2.index', compact('pesawats'));
     }
 
     /**
@@ -47,7 +47,7 @@ class TrainingController extends Controller
     {
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('training.form', compact('pesawats'));
+        return view('training.v2.form', compact('pesawats'));
     }
 
     /**
@@ -86,7 +86,7 @@ class TrainingController extends Controller
     {
         $data = $this->training->getQuery()->where('id', $id)->with('crews.user',
         'pesawat')->first();
-        return view('training.show', compact('data'));
+        return view('training.v2.show', compact('data'));
     }
 
     /**
@@ -100,7 +100,7 @@ class TrainingController extends Controller
         $data = $this->training->find($id);
         $pesawats = $this->pesawat->getJsGridCategory();
 
-        return view('training.form', compact('data', 'pesawats'));
+        return view('training.v2.form', compact('data', 'pesawats'));
     }
 
     /**
