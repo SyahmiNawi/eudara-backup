@@ -1,4 +1,4 @@
-<div class="row tw-pr-8 mt-4 set-relative ml-2">
+<div class="row !tw-pb-0 tw-pr-8 tw-mt-2 set-relative ml-2">
 	<div class="col-md-12">
         <div class="form-group">
             <label for="user_id" class="form-title">Crew</label>

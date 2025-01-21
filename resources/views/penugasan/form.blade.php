@@ -94,7 +94,7 @@
 		            <div class="card-footer">
 		            	<div class="row">
 	                		<div class="col">
-	                			<button type="submit" class="btn btn-success">{{ isset($penugasan_pesawat) ? 'Kemaskini' : 'Hantar' }}</button>
+	                			<button type="submit" class="btn btn-primary">{{ isset($penugasan_pesawat) ? 'Kemaskini' : 'Hantar' }}</button>
 	                		</div>
 	                	</div>
 		            </div>

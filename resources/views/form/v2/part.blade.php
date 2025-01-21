@@ -1,4 +1,4 @@
-<div class="col-md-12 row pr-5 mt-2 set-relative">
+<div class="col-md-12 row !tw-pb-0 pr-5 tw-mt-2 set-relative">
     <div class="col-md-12  row parent-in">
         <div class="col-md-2">
             <div class="form-group">

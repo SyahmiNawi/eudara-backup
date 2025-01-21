@@ -147,6 +147,119 @@
                 @endpermission
                 @endif
 
+                @if(isset($type) ? $type == 'pesawat' : false)
+                    <li class="slide">
+                        <a href="{{ route('dashboard.index') }}" class="side-menu__item {{ request()->is('permohonan_pesawat') ? 'active' : '' }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>view-dashboard</title><path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z" /></svg>
+                            <span class="side-menu__label">Dashboard</span>
+                        </a>
+                    </li>
+                    @if (Entrust::can('create_permohonan', true) || Entrust::can('papar_permohonan', true))
+                        <li class="slide has-sub">
+                            <a href="javascript:void(0);" class="side-menu__item _expanded_ {{ (request()->is('permohonan_pesawat/permohonan*') ? 'active' : '') || (request()->is('permohonan_pesawat/permohonan*') ? 'active' : '') }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>flight-takeoff</title><path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z" /></svg>
+                                <span class="side-menu__label">Permohonan Pesawat</span>
+                                <i class="fe fe-chevron-right side-menu__angle"></i>
+                            </a>
+                            <ul class="slide-menu child1 mega-menu">
+                                @permission('create_permohonan')
+                                    <li class="slide">
+                                        <a href="{{ route('permohonan.create') }}" class="side-menu__item {{ request()->is('permohonan_pesawat/permohonan/create') ? 'active' : '' }}">Permohonan Baru</a>
+                                    </li>
+                                @endpermission
+                                @permission('papar_permohonan')
+                                    <li class="slide">
+                                        <a href="{{ route('permohonan.index') }}" class="side-menu__item {{ request()->is('permohonan_pesawat/permohonan*') ? 'active' : '' }}">Senarai Permohonan</a>
+                                    </li>
+                                @endpermission
+                            </ul>
+                        </li>
+                    @endif
+                    @permission('papar_penugasan')
+                        <li class="slide">
+                            <a href="{{ route('penugasan_pesawat.index') }}" class="side-menu__item {{ request()->is('permohonan_pesawat/penugasan_pesawat*') ? 'active' : '' }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>airplane-takeoff</title><path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z" /></svg>
+                                <span class="side-menu__label">Penugasan Pesawat</span>
+                            </a>
+                        </li>
+                    @endpermission
+                    @permission('papar_brief')
+                        <li class="slide">
+                            <a href="{{ route('mission_brief.index') }}" class="side-menu__item {{ request()->is('permohonan_pesawat/mission_brief*') ? 'active' : '' }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>briefcase-upload</title><path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z" /></svg>
+                                <span class="side-menu__label">Mission Brief</span>
+                            </a>
+                        </li>
+                    @endpermission
+                    @permission('maklumbalas')
+                        <li class="slide">
+                            <a href="{{ route('maklumbalas.index') }}" class="side-menu__item {{ request()->is('permohonan_pesawat/maklumbalas') ? 'active' : '' }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>comment-text-outline</title><path d="M3,3V21L7,17H21V3H3M19,5V15H9V19H5V5H19Z" /></svg>
+                                <span class="side-menu__label">Maklumbalas</span>
+                            </a>
+                        </li>
+                    @endpermission
+                    @if (Entrust::can('papar_laporan_udara', true) || Entrust::can('papar_laporan_darat', true))
+                        <li class="slide has-sub">
+                            <a href="javascript:void(0);" class="side-menu__item _expanded_ {{ (request()->is('permohonan_pesawat/laporan_udara*') ? 'active' : '') || (request()->is('permohonan_pesawat/laporan_darat*') ? 'active' : '') }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>assessment</title><path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z" /></svg>
+                                <span class="side-menu__label">Laporan Operasi</span>
+                                <i class="fe fe-chevron-right side-menu__angle"></i>
+                            </a>
+                            <ul class="slide-menu
+                                child1 mega-menu">
+                                @permission('papar_laporan_udara')
+                                    <li class="slide">
+                                        <a href="{{ route('laporan_udara.index') }}" class="side-menu__item {{ request()->is('permohonan_pesawat/laporan_udara') ? 'active' : '' }}">Udara</a>
+                                    </li>
+                                @endpermission
+                                @permission('papar_laporan_darat')
+                                    <li class="slide">
+                                        <a href="{{ route('laporan_darat.index') }}" class="side-menu__item {{ request()->is('permohonan_pesawat/laporan_darat') ? 'active' : '' }}">Khas Udara</a>
+                                    </li>
+                                @endpermission
+                            </ul>
+                        </li>
+                    @endif
+                    @if (Entrust::can('laporan_jana', true) || Entrust::can('laporan_statistik', true) || Entrust::can('laporan_flying', true) || Entrust::can('laporan_sortie', true))
+                        <li class="slide has-sub">
+                            <a href="javascript:void(0);" class="side-menu__item _expanded_ {{ (request()->is('permohonan_pesawat/laporan/jana*') ? 'active' : '') || (request()->is('permohonan_pesawat/laporan/statistik*') ? 'active' : '') || (request()->is('permohonan_pesawat/laporan/sortie*') ? 'active' : '') || (request()->is('permohonan_pesawat/laporan/flying*') ? 'active' : '') || (request()->is('permohonan_pesawat/laporan/flying_hour*') ? 'active' : '') }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><title>print</title><path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z" /></svg>
+                                <span class="side-menu__label">Laporan</span>
+                                <i class="fe fe-chevron-right side-menu__angle"></i>
+                            </a>
+                            <ul class="slide-menu
+                                child1 mega-menu">
+                                @permission('laporan_jana')
+                                    <li class="slide">
+                                        <a href="{{ route('laporan.jana') }}" class="side-menu__item {{ request()->is('permohonan_pesawat/laporan/jana*') ? 'active' : '' }}">Jana</a>
+                                    </li>
+                                @endpermission
+                                @permission('laporan_statistik')
+                                    <li class="slide">
+                                        <a href="{{ route('laporan.statistik') }}" class="side-menu__item {{ request()->is('permohonan_pesawat/laporan/statistik*') ? 'active' : '' }}">Statistik</a>
+                                    </li>
+                                @endpermission
+                                @permission('laporan_sortie')
+                                    <li class="slide">
+                                        <a href="{{ route('laporan.sortie') }}" class="side-menu__item {{ request()->is('permohonan_pesawat/laporan/sortie*') ? 'active' : '' }}">Sortie</a>
+                                    </li>
+                                @endpermission
+                                @permission('laporan_flying')
+                                    <li class="slide">
+                                        <a href="{{ route('laporan.fly') }}" class="side-menu__item {{ request()->is('permohonan_pesawat/laporan/flying*') ? 'active' : '' }}">Flying Hours</a>
+                                    </li>
+                                @endpermission
+                                @permission('laporan_flying')
+                                    <li class="slide">
+                                        <a href="{{ route('laporan.flying_hour') }}" class="side-menu__item {{ request()->is('permohonan_pesawat/laporan/flying_hour*') ? 'active' : '' }}">Crew Flying Hours</a>
+                                    </li>
+                                @endpermission
+                            </ul>
+                        </li>
+                    @endif
+                @endif
+
                 @if(isset($type) ? $type == 'admin' : false)
                     @permission('tetapan')
                     <li class="slide has-sub">

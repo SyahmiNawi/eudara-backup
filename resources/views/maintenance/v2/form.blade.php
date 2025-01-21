@@ -10,6 +10,8 @@
         .red {
             color: red;
         }
+
+
     </style>
 @endsection
 

@@ -65,7 +65,7 @@ class PermohonanController extends Controller
             return $this->permohonan->jsGrid($request);
         }
 
-        return view('permohonan.index', compact('agensis'));
+        return view('permohonan.v2.index', compact('agensis'));
     }
 
     public function logs($id)
@@ -86,7 +86,7 @@ class PermohonanController extends Controller
         $agensis = $this->agensi->getSelectionField();
         $negeris = $this->negeri->getSelectionField();
 
-        return view('permohonan.form', compact('agensis', 'negeris'));
+        return view('permohonan.v2.form', compact('agensis', 'negeris'));
     }
 
     /**
@@ -114,7 +114,9 @@ class PermohonanController extends Controller
         $input['tarikh_rujukan'] = $input['tarikh_rujukan'] != null ? Carbon::parse($input['tarikh_penugasan'])->format('Y-m-d') : null;
         $input['masa_penugasan'] = Carbon::parse($input['masa_penugasan'])->format('H:i');
 
-        if ($request->has('file_rujukan')) {
+        // return $request->all();
+
+        if ($request->has('file_rujukan') && $request->file('file_rujukan') != null && $request->file('file_rujukan') != '') {
             $filePath = store_file($request->file('file_rujukan'));
             $input['file_rujukan'] = $filePath;
         }
@@ -336,13 +338,13 @@ class PermohonanController extends Controller
                 $laporan_khas = false;
             }
         }
-        // dd($laporan_khas);
+
         $show_selesai = false;
 
         if ($laporan_khas === null) {
             $show_selesai = $laporan_udara;
         } else {
-            if ($laporan_udara && $laporan_khas) $show_selesai = true;
+            if ($laporan_udara && $laporan_khas && !$permohonan->status == 8) $show_selesai = true;
             else $show_selesai = false;
         }
 
@@ -351,7 +353,7 @@ class PermohonanController extends Controller
 
         $logs = $this->logs->getQuery()->where('permohonan_id', $permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
 
-        return view('permohonan.view', compact('permohonan', 'logs', 'pengkalan', 'show_selesai'));
+        return view('permohonan.v2.view', compact('permohonan', 'logs', 'pengkalan', 'show_selesai'));
     }
 
     /**
@@ -381,7 +383,7 @@ class PermohonanController extends Controller
     {
         $input = $request->all();
 
-        if ($request->has('file_rujukan')) {
+        if ($request->has('file_rujukan') && $request->file('file_rujukan') != null && $request->file('file_rujukan') != '') {
             $filePath = store_file($request->file('file_rujukan'));
             $input['file_rujukan'] = $filePath;
         }

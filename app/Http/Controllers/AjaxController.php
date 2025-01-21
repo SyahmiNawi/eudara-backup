@@ -115,11 +115,11 @@ class AjaxController extends Controller
             $permohonan = $this->permohonan->getQuery()->where('id', $request->id)->with('penumpang')->first();
             $html = '';
             foreach ($permohonan->penumpang as $key => $data) {
-                $html .= (string)View::make('form.penumpang', compact('data'));
+                $html .= (string)View::make('form.v2.penumpang', compact('data'));
             }
             return $html;
         }
-        return view('form.penumpang');
+        return view('form.v2.penumpang');
     }
 
     public function addPart(Request $request)
@@ -159,11 +159,11 @@ class AjaxController extends Controller
             $permohonan = $this->permohonan->getQuery()->where('id', $request->id)->with('kasualti')->first();
             $html = '';
             foreach ($permohonan->kasualti as $key => $data) {
-                $html .= (string)View::make('form.kasualti', compact('data'));
+                $html .= (string)View::make('form.v2.kasualti', compact('data'));
             }
             return $html;
         }
-        return view('form.kasualti');
+        return view('form.v2.kasualti');
     }
 
     public function addBarang(Request $request)
@@ -172,11 +172,11 @@ class AjaxController extends Controller
             $permohonan = $this->permohonan->getQuery()->where('id', $request->id)->with('barang')->first();
             $html = '';
             foreach ($permohonan->barang as $key => $data) {
-                $html .= (string)View::make('form.barang', compact('data'));
+                $html .= (string)View::make('form.v2.barang', compact('data'));
             }
             return $html;
         }
-        return view('form.barang');
+        return view('form.v2.barang');
     }
 
     public function addLokasi(Request $request)
@@ -185,11 +185,11 @@ class AjaxController extends Controller
             $permohonan = $this->permohonan->getQuery()->where('id', $request->id)->with('lokasi')->first();
             $html = '';
             foreach ($permohonan->lokasi as $key => $data) {
-                $html .= (string)View::make('form.lokasi', compact('data'));
+                $html .= (string)View::make('form.v2.lokasi', compact('data'));
             }
             return $html;
         }
-        return view('form.lokasi');
+        return view('form.v2.lokasi');
     }
 
     public function addPegawai(Request $request)
@@ -198,11 +198,11 @@ class AjaxController extends Controller
             $permohonan = $this->permohonan->getQuery()->where('id', $request->id)->with('pegawai')->first();
             $html = '';
             foreach ($permohonan->pegawai as $key => $data) {
-                $html .= (string)View::make('form.pegawai', compact('data'));
+                $html .= (string)View::make('form.v2.pegawai', compact('data'));
             }
             return $html;
         }
-        return view('form.pegawai');
+        return view('form.v2.pegawai');
     }
 
     public function addPenugasan(Request $request)
@@ -240,11 +240,11 @@ class AjaxController extends Controller
             $penugasan_pesawat = $this->penugasan_pesawat->getQuery()->where('id', $request->id)->with('pesawat.pesawat')->first();
             $html = '';
             foreach ($penugasan_pesawat->pesawat as $key => $data) {
-                $html .= (string)View::make('form.tugas_pesawat', compact('pesawats', 'users', 'data'));
+                $html .= (string)View::make('form.v2.tugas_pesawat', compact('pesawats', 'users', 'data'));
             }
             return $html;
         }
-        return view('form.tugas_pesawat', compact('pesawats', 'users'));
+        return view('form.v2.tugas_pesawat', compact('pesawats', 'users'));
     }
 
     public function addReadiness(Request $request)
@@ -314,11 +314,11 @@ class AjaxController extends Controller
             $penugasan_pesawat = $this->penugasan_pesawat->getQuery()->where('id', $request->id)->with('departure_arrival')->first();
             $html = '';
             foreach ($penugasan_pesawat->departure_arrival as $key => $data) {
-                $html .= (string)View::make('form.departure_arrival', compact('data'));
+                $html .= (string)View::make('form.v2.departure_arrival', compact('data'));
             }
             return $html;
         }
-        return view('form.departure_arrival');
+        return view('form.v2.departure_arrival');
     }
 
     public function addCatatan(Request $request)
@@ -327,11 +327,11 @@ class AjaxController extends Controller
             $penugasan_pesawat = $this->penugasan_pesawat->getQuery()->where('id', $request->id)->with('catatan')->first();
             $html = '';
             foreach ($penugasan_pesawat->catatan as $key => $data) {
-                $html .= (string)View::make('form.catatan', compact('data'));
+                $html .= (string)View::make('form.v2.catatan', compact('data'));
             }
             return $html;
         }
-        return view('form.catatan');
+        return view('form.v2.catatan');
     }
 
     public function addMangsa(Request $request)
@@ -419,11 +419,11 @@ class AjaxController extends Controller
                 }
 
                 $user_list = $this->user->getQuery()->withRole($user_role)->with('jawatans')->get();
-                $html .= (string)View::make('form.anak_kapal', compact('kategoris', 'data', 'user_list', 'user_role'));
+                $html .= (string)View::make('form.v2.anak_kapal', compact('kategoris', 'data', 'user_list', 'user_role'));
             }
             return $html;
         }
-        return view('form.anak_kapal', compact('kategoris'));
+        return view('form.v2.anak_kapal', compact('kategoris'));
     }
 
     public function getUserCat(Request $request)

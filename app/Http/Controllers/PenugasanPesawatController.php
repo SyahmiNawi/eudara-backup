@@ -47,7 +47,7 @@ class PenugasanPesawatController extends Controller
             return $this->penugasan_pesawat->jsGrid($request);
         }
 
-        return view('penugasan.index');
+        return view('penugasan.v2.index');
     }
 
     /**
@@ -71,7 +71,7 @@ class PenugasanPesawatController extends Controller
             return redirect()->route('penugasan_pesawat.edit', $permohonan->penugasan_pesawat->id);
         }
 
-        return view('penugasan.form', compact('id', 'permohonan'));
+        return view('penugasan.v2.form', compact('id', 'permohonan'));
     }
 
     /**
@@ -184,7 +184,7 @@ class PenugasanPesawatController extends Controller
 
             $logs = $this->logs->getQuery()->where('permohonan_id', $penugasan->permohonan_id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
 
-            return view('penugasan.view', compact('penugasan', 'logs'));
+            return view('penugasan.v2.view', compact('penugasan', 'logs'));
         }
 
         return redirect()->route('penugasan_pesawat.create', $id);
@@ -206,7 +206,7 @@ class PenugasanPesawatController extends Controller
             'penugasan'
         )->first();
 
-        return view('penugasan.form', compact('penugasan_pesawat', 'permohonan'));
+        return view('penugasan.v2.form', compact('penugasan_pesawat', 'permohonan'));
     }
 
     /**

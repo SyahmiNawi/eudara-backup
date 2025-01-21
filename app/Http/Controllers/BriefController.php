@@ -42,7 +42,7 @@ class BriefController extends Controller
             return $this->mission_brief->jsGrid($request);
         }
 
-        return view('brief.index');
+        return view('brief.v2.index');
     }
 
     public function list(Request $request)
@@ -51,7 +51,8 @@ class BriefController extends Controller
             return $this->mission_brief->jsGrid2($request, $request->route('id'));
         }
 
-        return view('brief.index_sub');
+        $data = $this->tugas_pesawat->getQuery()->where('penugasan_pesawat_id', $request->route('id'))->with('penugasan_pesawat.permohonan')->first();
+        return view('brief.v2.index_sub', compact('data'));
     }
 
     /**
@@ -79,7 +80,7 @@ class BriefController extends Controller
         // )->first();
 
 
-        // return view('brief.form', compact('id', 'permohonan', 'tugas_pesawat'));
+        // return view('brief.v2.form', compact('id', 'permohonan', 'tugas_pesawat'));
     }
 
     /**
@@ -139,8 +140,8 @@ class BriefController extends Controller
         )->first();
 
         $logs = $this->logs->getQuery()->where('permohonan_id', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
-        
-        return view('brief.view', compact('brief', 'logs'));
+
+        return view('brief.v2.view', compact('brief', 'logs'));
     }
 
     /**
@@ -160,7 +161,7 @@ class BriefController extends Controller
             'penugasan_pesawat'
         )->first();
 
-        return view('brief.form', compact('brief', 'permohonan'));
+        return view('brief.v2.form', compact('brief', 'permohonan'));
     }
 
     /**
@@ -226,7 +227,7 @@ class BriefController extends Controller
 
         $logs = $this->logs->getQuery()->where('permohonan_id', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
 
-        return view('brief.crew', compact('brief', 'logs'));
+        return view('brief.v2.crew', compact('brief', 'logs'));
     }
 
     public function crew_update(Request $request, $id)
