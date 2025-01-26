@@ -47,7 +47,7 @@ class LaporanUdaraController extends Controller
             return $this->udara->jsGrid($request);
         }
 
-        return view('laporan.udara.index');
+        return view('laporan.udara.v2.index');
     }
 
     public function list(Request $request)
@@ -59,7 +59,7 @@ class LaporanUdaraController extends Controller
             return $this->udara->jsGrid2($request, $request->route('id'));
         }
 
-        return view('laporan.udara.index_sub', compact('permohonan'));
+        return view('laporan.udara.v2.index_sub', compact('permohonan'));
     }
 
     /**
@@ -80,7 +80,7 @@ class LaporanUdaraController extends Controller
             'tugas_pesawat.penugasan_pesawat.permohonan.pengkalan'
         )->first();
 
-        return view('laporan.udara.form', compact('id', 'brief'));
+        return view('laporan.udara.v2.form', compact('id', 'brief'));
     }
 
     /**
@@ -175,7 +175,7 @@ class LaporanUdaraController extends Controller
 
         $logs = $this->logs->getQuery()->where('permohonan_id', $brief->tugas_pesawat->penugasan_pesawat->permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
 
-        return view('laporan.udara.view', compact('id', 'brief', 'logs'));
+        return view('laporan.udara.v2.view', compact('id', 'brief', 'logs'));
     }
 
     /**
@@ -200,7 +200,7 @@ class LaporanUdaraController extends Controller
 
 
 
-        return view('laporan.udara.form', compact('brief'));
+        return view('laporan.udara.v2.form', compact('brief'));
     }
 
     /**

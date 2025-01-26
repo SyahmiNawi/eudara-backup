@@ -340,11 +340,11 @@ class AjaxController extends Controller
             $laporan = $this->darat->getQuery()->where('id', $request->id)->with('mangsa')->first();
             $html = '';
             foreach ($laporan->mangsa as $key => $data) {
-                $html .= (string)View::make('form.mangsa', compact('data'));
+                $html .= (string)View::make('form.v2.mangsa', compact('data'));
             }
             return $html;
         }
-        return view('form.mangsa');
+        return view('form.v2.mangsa');
     }
 
     public function AddDarat(Request $request)
@@ -353,11 +353,11 @@ class AjaxController extends Controller
             $laporan = $this->darat->getQuery()->where('id', $request->id)->with('pegawai')->first();
             $html = '';
             foreach ($laporan->pegawai as $key => $data) {
-                $html .= (string)View::make('form.pegawai_darat', compact('data'));
+                $html .= (string)View::make('form.v2.pegawai_darat', compact('data'));
             }
             return $html;
         }
-        return view('form.pegawai_darat');
+        return view('form.v2.pegawai_darat');
     }
 
     public function AddJentera(Request $request)
@@ -366,11 +366,11 @@ class AjaxController extends Controller
             $laporan = $this->darat->getQuery()->where('id', $request->id)->with('jentera')->first();
             $html = '';
             foreach ($laporan->jentera as $key => $data) {
-                $html .= (string)View::make('form.jentera', compact('data'));
+                $html .= (string)View::make('form.v2.jentera', compact('data'));
             }
             return $html;
         }
-        return view('form.jentera');
+        return view('form.v2.jentera');
     }
 
     public function AddPeralatan(Request $request)
@@ -383,7 +383,7 @@ class AjaxController extends Controller
             }
             return $html;
         }
-        return view('form.peralatan');
+        return view('form.v2.peralatan');
     }
 
     public function AddFlight(Request $request)
@@ -396,7 +396,7 @@ class AjaxController extends Controller
             }
             return $html;
         }
-        return view('form.flight_detail');
+        return view('form.v2.flight_detail');
     }
 
     public function addCrew(Request $request)

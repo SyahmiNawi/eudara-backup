@@ -51,6 +51,6 @@ class DashboardController extends Controller
         }
 
 
-        return view('dashboard.index', compact('agensis', 'data'));
+        return view('dashboard.v2.index', compact('agensis', 'data'));
     }
 }

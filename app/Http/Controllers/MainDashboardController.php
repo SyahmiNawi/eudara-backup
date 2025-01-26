@@ -57,7 +57,7 @@ class MainDashboardController extends Controller
             $statuses[$key]['monthly_percentage'] = ($addedPercentage / $monthPercentage) * 100;
         }
 
-        return view('main_dashboard.index', compact('statuses'));
+        return view('main_dashboard.v2.index', compact('statuses'));
     }
 
     public function drone(Request $request) {

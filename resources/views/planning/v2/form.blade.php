@@ -6,10 +6,7 @@
         .mt-0 {
             margin-top: 0px !important;
         }
-
-        .select-control {
-            height: 36px !important;
-        }
+        
 
         .red {
             color: red;

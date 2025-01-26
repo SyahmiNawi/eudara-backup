@@ -20,13 +20,13 @@ class ProfilController extends Controller
     {
     	$user = User::whereId(\Auth::user()->id)->with('greds', 'jawatans', 'pengkalans', 'negeris')->first();
 
-    	return view('users.profil', compact('user'));
+    	return view('users.v2.profil', compact('user'));
     	return $user;
     }
 
     function password()
     {
-    	return view('users.password');
+    	return view('users.v2.password');
     }
 
     function updatePassword(Request $request)

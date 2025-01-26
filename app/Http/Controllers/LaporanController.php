@@ -102,7 +102,7 @@ class LaporanController extends Controller
 
     public function statistik($value='')
     {
-    	return view('laporan.statistik.index');
+    	return view('laporan.statistik.v2.index');
     }
 
 
@@ -116,7 +116,7 @@ class LaporanController extends Controller
     	$merge = $pilot->merge($aqm);
     	$pegawai = $merge->merge($paskub);
 
-    	return view('laporan.flying.index', compact('pegawai'));
+    	return view('laporan.flying.v2.index', compact('pegawai'));
     }
 
     public function flyingData(Request $request)
@@ -204,12 +204,12 @@ class LaporanController extends Controller
         $agensis = Agensi::get();
         $negeris = Negeri::get();
 
-        return view('laporan.jana.index', compact('bases', 'pesawats', 'agensis', 'negeris'));
+        return view('laporan.jana.v2.index', compact('bases', 'pesawats', 'agensis', 'negeris'));
     }
 
     public function sortie()
     {
-        return view('laporan.sortie.index');
+        return view('laporan.sortie.v2.index');
     }
 
     public function sortieData(Request $request)
@@ -313,7 +313,7 @@ class LaporanController extends Controller
 
     public function fly()
     {
-        return view('laporan.flying_hours.index');
+        return view('laporan.flying_hours.v2.index');
     }
 
     public function flyData(Request $request)

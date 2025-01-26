@@ -79,6 +79,8 @@ function setDeleteTextInModal(text) {
 }
 
 $('.btn-logout').on('click', function (e) {
+    console.log('logout');
+
     e.preventDefault();
     logout();
 });
@@ -92,6 +94,25 @@ function logout() {
         .catch(function (error) {
             console.log(error);
     });
+
+    //convert above code to ajax call
+    // $.ajaxSetup({
+    //     headers: {
+    //         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    //     }
+    // });
+
+    // $.ajax({
+    //     url: $('body').data('logout'),
+    //     type: 'POST',
+    //     success: function (response) {
+    //         console.log(response);
+    //         // refresh the page
+    //     },
+    //     error: function (xhr, status, error) {
+    //         console.error("Error:", error);
+    //     }
+    // });
 }
 
 $('#sidebar_back_button').on('click', function() {

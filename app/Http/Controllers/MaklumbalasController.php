@@ -30,7 +30,7 @@ class MaklumbalasController extends Controller
             return $this->permohonan->jsGrid2($request);
         }
 
-        return view('maklumbalas.index');
+        return view('maklumbalas.v2.index');
     }
 
     public function list(Request $request)
@@ -42,7 +42,7 @@ class MaklumbalasController extends Controller
         }
         $permohonan = $this->permohonan->where('id', $request->route('id'))->first();
 
-    	return view('maklumbalas.index_sub', compact('permohonan'));
+    	return view('maklumbalas.v2.index_sub', compact('permohonan'));
     }
 
     public function chart(Request $request)
@@ -50,14 +50,14 @@ class MaklumbalasController extends Controller
     	$permohonan = $this->permohonan->where('id', $request->route('id'))->first();
     	$maklumbalas = $this->maklumbalas->getQuery()->where('permohonan_id', $request->route('id'))->get();
 
-    	return view('maklumbalas.ringkasan', compact('permohonan', 'maklumbalas'));
+    	return view('maklumbalas.v2.ringkasan', compact('permohonan', 'maklumbalas'));
     }
 
     public function chartFull()
     {
     	$maklumbalas = $this->maklumbalas->getQuery()->take(20)->get();
 
-    	return view('maklumbalas.ringkasan_full', compact('maklumbalas'));
+    	return view('maklumbalas.v2.ringkasan_full', compact('maklumbalas'));
     }
 
     /**
@@ -68,7 +68,7 @@ class MaklumbalasController extends Controller
     public function create(Request $request)
     {
     	$id = $request->route('id');
-        return view('maklumbalas.form', compact('id'));
+        return view('maklumbalas.v2.form', compact('id'));
     }
 
     /**
@@ -80,7 +80,7 @@ class MaklumbalasController extends Controller
     public function store(Request $request)
     {
     	$permohonan = $this->permohonan->getQuery()->where('id', $request->permohonan_id)->where('status', 8)->with('maklumbalas', 'penumpang')->first();
-        
+
     	if(!isset($permohonan))
     	{
     		return redirect()->route('maklumbalas.thanks')->withErrors('Maklumbalas ini tidak sah.');

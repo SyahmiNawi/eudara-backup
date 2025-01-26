@@ -43,7 +43,7 @@ class LaporanDaratController extends Controller
             return $this->darat->jsGrid($request);
         }
 
-        return view('laporan.darat.index');
+        return view('laporan.darat.v2.index');
     }
 
     public function list()
@@ -67,7 +67,7 @@ class LaporanDaratController extends Controller
             'pemohon.negeris'
         )->first();
 
-        return view('laporan.darat.form', compact('id', 'permohonan'));
+        return view('laporan.darat.v2.form', compact('id', 'permohonan'));
     }
 
     /**
@@ -175,7 +175,7 @@ class LaporanDaratController extends Controller
 
         $logs = $this->logs->getQuery()->where('permohonan_id', $laporan->permohonan->id)->with('user.jawatans')->orderBy('created_at', 'desc')->take(20)->get();
 
-        return view('laporan.darat.view', compact('laporan', 'logs'));
+        return view('laporan.darat.v2.view', compact('laporan', 'logs'));
     }
 
     /**
@@ -196,7 +196,7 @@ class LaporanDaratController extends Controller
             'laporan_darat'
         )->first();
 
-        return view('laporan.darat.form', compact('permohonan'));
+        return view('laporan.darat.v2.form', compact('permohonan'));
     }
 
     /**

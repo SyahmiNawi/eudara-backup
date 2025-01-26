@@ -1,0 +1,111 @@
+@extends('layouts.v2.content_main')
+
+@section('styles')
+
+@endsection
+
+@section('page')
+    @include('layouts.v2.aircraft')
+    @include('layouts.v2.page_header', ['title' => 'Aircraft Status', 'description' => 'Aircraft Status Sistem'])
+    <div class="d-flex justify-content-between align-content-center w-100 icon-wrapper tw-mb-5">
+        @permission('papar_permohonan')
+        <a href="{{ route('dashboard.index') }}" class="item-icon text-center">
+            <img src="{{ asset('img/permohonan.png') }}" alt="" width="80px">
+            <p class="mt-2">Permohonan Pesawat</p>
+        </a>
+        @endpermission
+        @permission('display_landing')
+        <a href="{{ route('landing.index') }}" class="item-icon text-center">
+            <div class=" d-flex justify-content-center m-auto">
+                <img src="{{ asset('img/landing.png') }}" alt="" width="80px">
+            </div>
+            <p class="mt-2">Landing Point</p>
+        </a>
+        @endpermission
+        @permission('display_aircraft_status')
+        <a href="{{ route('aircraft_status.index') }}" class="item-icon text-center">
+            <div class=" d-flex justify-content-center m-auto">
+                <img src="{{ asset('img/status.png') }}" alt="" width="80px">
+            </div>
+            <p class="mt-2">Aircraft Status</p>
+        </a>
+        @endpermission
+        @permission('display_drone_status')
+        <a href="{{ route('dashboard.drone') }}" class="item-icon text-center">
+            <div class=" d-flex justify-content-center m-auto">
+                <img src="{{ asset('img/drone.png') }}" alt="" width="80px">
+            </div>
+            <p class="mt-2">Drone</p>
+        </a>
+        @endpermission
+        @permission('display_maintenance')
+        <a href="{{ route('aircraft_maintenance.index') }}" class=" text-center">
+            <div class="-trans d-flex justify-content-center m-auto">
+                <img src="{{ asset('img/maintenance.png') }}" alt="" width="80px">
+            </div>
+            <p class="mt-2">Aircraft Maintenance Activity</p>
+        </a>
+        @endpermission
+        @permission('display_readiness')
+        <a href="{{ route('aircrew_readiness.index') }}" class="item-icon text-center">
+            <div class=" d-flex justify-content-center m-auto">
+                <img src="{{ asset('img/readiness.png') }}" alt="" width="80px">
+            </div>
+            <p class="mt-2">Aircrew Readiness</p>
+        </a>
+        @endpermission
+        @permission('administrator')
+        <a href="{{ route('users.index') }}" class="item-icon text-center">
+            <div class=" d-flex justify-content-center m-auto">
+                <img src="{{ asset('img/admin.png') }}" alt="" width="80px">
+            </div>
+            <p class="mt-2">Administration</p>
+        </a>
+        @endpermission
+    </div>
+    <div class="row">
+        <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12">
+            <div class="card custom-card">
+                <div class="card-header tw-w-full">
+                    <div class="tw-flex tw-w-full tw-justify-between tw-items-center">
+                        <div class="card-title">Dashboard</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        @foreach ($statuses as $status)
+                            <div class="col-xl-4">
+                                <a href="{{ route('drone_status.show', $status->id) }}">
+                                    <div class="card text-center custom-card !tw-bg-gray-400">
+                                        <div class="card-body">
+                                            <div class="mb-2">
+                                                <span class="avatar avatar-xl">
+                                                    <img src="{{ $status->url_path ?? $status->default_img }}" alt="img">
+                                                </span>
+                                            </div>
+                                            <h6 class="card-title fw-medium !tw-text-gray-800">{{ $status->pesawat->nama_pesawat ?? '-' }}</h6>
+                                            @if($status->status == 0)
+                                                <label class="label label-table label-success">Serviceable</label>
+                                            @elseif($status->status == 1)
+                                                <label class="label label-table label-warning">Plan For Maintenance</label>
+                                            @elseif($status->status == 2)
+                                                <label class="label label-table label-danger">Unserviceable</label>
+                                            @endif
+                                            <span class="d-block !tw-text-gray-800 tw-mt-2">Tarikh Kemaskini ( {{ \Carbon\Carbon::parse($status->updated_at)->format('d-m-Y H:m') ?? '' }} )</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('scripts')
+    <script>
+
+    </script>
+@endsection

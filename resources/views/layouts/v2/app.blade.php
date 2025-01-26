@@ -13,7 +13,7 @@
     <meta name="Author" content="Spruko Technologies Private Limited">
     <meta name="keywords"
         content="dashboard template,dashboard,admin,admin dashboard,admin dashboard template,html and css template, html template,html and css,html css,bootstrap template,html css js, html admin template, admin panel html template,dashboard html css,admin panel">
-
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('assets/images/brand-logos/favicon.ico') }}" type="image/x-icon">
 
@@ -62,7 +62,7 @@
     @yield('styles')
 </head>
 
-<body>
+<body data-logout="{{ route('logout') }}" data-login="{{ route('login') }}">
 
     @include('layouts.v2.setting')
 

@@ -44,7 +44,7 @@
     </div>
     @include('report.report_modal')
 @endsection
-
+am
 @section('scripts')
 {{ Html::script('material-pro/plugins/jsgrid/jsgrid.min.js') }}
 {{ Html::script('material-pro/js/jsgrid-custom.js') }}
