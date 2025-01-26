@@ -68,8 +68,8 @@ typography
 @import url("https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900");
 :root {
   --body-bg-rgb:	249, 247, 253;
-  --primary-rgb:	186, 59, 48;
-  --secondary-rgb:	120, 50, 50;
+  --primary-rgb:	96, 139, 193;
+  --secondary-rgb:	19, 62, 135;
   --warning-rgb:	247, 183, 49;
   --info-rgb:	38, 194, 247;
   --success-rgb:	33, 196, 76;
@@ -12341,7 +12341,7 @@ div:where(.swal2-container) input:where(.swal2-input), div:where(.swal2-containe
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
-  background: #9b3229;
+  background: #133E87;
   border-block-end: 1px solid var(--header-border-color);
   transition: all 0.1s ease;
 }
