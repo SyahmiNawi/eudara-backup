@@ -1,6 +1,6 @@
-<footer class="footer mt-auto py-3 bg-white text-center">
+<footer class="footer mt-auto py-3 text-center" style="background-color: #608BC1">
     <div class="container">
-        <span class="text-muted"> Copyright © <span id="year"></span> <span
+        <span class="text-white"> Copyright © <span id="year"></span> <span
                  class="text-dark fw-medium">eUdara</span>.
              All
             rights
