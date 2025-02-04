@@ -26,7 +26,8 @@
     <!-- Bootstrap Css -->
     <link id="style" href="{{ asset('assets/libs/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
 
-    <script src="https://cdn.tailwindcss.com/3.4.13"></script>
+    {{-- <script src="https://cdn.tailwindcss.com/3.4.13"></script> --}}
+    <script src="{{ asset('js/tailwind.js')}}"></script>
     <script>
         tailwind.config = {
             prefix: 'tw-'
@@ -98,14 +99,14 @@
     <script src="{{ asset('assets/js/sticky.js') }}"></script>
 
     <!-- Simplebar JS -->
-    {{-- <script src="{{ asset('assets/libs/simplebar/simplebar.min.js')}}"></script> --}}
-    {{-- <script src="{{ asset('assets/js/simplebar.js')}}"></script> --}}
+    <script src="{{ asset('assets/libs/simplebar/simplebar.min.js')}}"></script>
+    <script src="{{ asset('assets/js/simplebar.js')}}"></script>
 
     <!-- Color Picker JS -->
     <script src="{{ asset('assets/libs/@simonwep/pickr/pickr.es5.min.js') }}"></script>
 
     <!-- Custom-Switcher JS -->
-    {{-- <script src="{{ asset('assets/js/custom-switcher.min.js')}}"></script> --}}
+    <script src="{{ asset('assets/js/custom-switcher.min.js')}}"></script>
 
     <!-- Gallery JS -->
     <script src="{{ asset('assets/libs/glightbox/js/glightbox.min.js') }}"></script>
