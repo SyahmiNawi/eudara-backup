@@ -4,8 +4,8 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="apple-touch-icon" sizes="76x76" href="{{asset('img/apple-icon.png')}}">
-    <link rel="icon" type="image/png" href="{{asset('img/logosmall.png')}}">
+    <link rel="apple-touch-icon" sizes="76x76" href="{{asset('img/eudara.png')}}">
+    <link rel="icon" type="image/png" href="{{asset('img/eudara.png')}}">
     <title>
     Sistem eUdara | Sistem Permohonan Bantuan Udara
     </title>
@@ -29,7 +29,7 @@
             -webkit-box-sizing: border-box;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: Poppins,sans-serif;
             color: White;
@@ -40,8 +40,8 @@
             color: #BBB;
         }
 
-        html { 
-            background: url("{{ asset('img/login_2.jpg') }}") no-repeat center bottom fixed; 
+        html {
+            background: url("{{ asset('img/login_2.jpg') }}") no-repeat center bottom fixed;
             -webkit-background-size: cover;
             -moz-background-size: cover;
             -o-background-size: cover;

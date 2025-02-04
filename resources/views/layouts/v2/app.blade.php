@@ -15,7 +15,7 @@
         content="dashboard template,dashboard,admin,admin dashboard,admin dashboard template,html and css template, html template,html and css,html css,bootstrap template,html css js, html admin template, admin panel html template,dashboard html css,admin panel">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Favicon -->
-    <link rel="icon" href="{{ asset('assets/images/brand-logos/favicon.ico') }}" type="image/x-icon">
+    <link rel="icon" href="{{ asset('img/eudara.png') }}" type="image/x-icon">
 
     <!-- Choices JS -->
     <script src="{{ asset('assets/libs/choices.js/pub/assets/scripts/choices.min.js') }}"></script>
