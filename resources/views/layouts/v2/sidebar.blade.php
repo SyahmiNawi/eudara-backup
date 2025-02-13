@@ -3,7 +3,11 @@
     <!-- Start::main-sidebar-header -->
     <div class="main-sidebar-header">
         <a href="{{ route('dashboard') }}" class="header-logo">
-            Sistem eUdara
+            <div class="tw-flex tw-items-center tw-justify-center">
+                <img src="{{ asset('img/eudara.png') }}" alt="logo" class="tw-h-8 tw-w-8">
+                <span class="side-menu__label">Sistem eUdara</span>
+
+            </div>
         </a>
     </div>
     <!-- End::main-sidebar-header -->
