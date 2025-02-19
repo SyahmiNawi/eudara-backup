@@ -10,7 +10,9 @@
     <div class="tw-flex tw-flex-row tw-justify-between w-100 icon-wrapper tw-mb-5">
         @permission('papar_permohonan')
         <a href="{{ route('dashboard.index') }}" class="item-icon text-center tw-flex-1 ">
-            <img src="{{ asset('img/permohonan.png') }}" alt="" width="80px">
+            <div class=" d-flex justify-content-center m-auto">
+                <img src="{{ asset('img/permohonan.png') }}" alt="" width="80px">
+            </div>
             <p class="mt-2">Permohonan Pesawat</p>
         </a>
         @endpermission
