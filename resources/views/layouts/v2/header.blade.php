@@ -53,7 +53,7 @@
                 <a href="javascript:void(0);" class="header-link dropdown-toggle" id="mainHeaderProfile" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                     <div>
                         <div class="me-sm-2 me-0">
-                            <img src="{{ asset('assets/images/faces/9.jpg')}}" alt="img" width="32" height="32" class="rounded-circle">
+                            <img src="{{ auth()->user()->profile_path }}" alt="img" class="rounded-circle tw-bg-white tw-w-8 tw-h-8">
                         </div>
                     </div>
                 </a>

@@ -7,15 +7,15 @@
 @section('page')
     @include('layouts.v2.aircraft')
     @include('layouts.v2.page_header', ['title' => 'Aircraft Status', 'description' => 'Aircraft Status Sistem'])
-    <div class="d-flex justify-content-between align-content-center w-100 icon-wrapper tw-mb-5">
+    <div class="tw-flex tw-flex-row tw-justify-between w-100 icon-wrapper tw-mb-5">
         @permission('papar_permohonan')
-        <a href="{{ route('dashboard.index') }}" class="item-icon text-center">
+        <a href="{{ route('dashboard.index') }}" class="item-icon text-center tw-flex-1 ">
             <img src="{{ asset('img/permohonan.png') }}" alt="" width="80px">
             <p class="mt-2">Permohonan Pesawat</p>
         </a>
         @endpermission
         @permission('display_landing')
-        <a href="{{ route('landing.index') }}" class="item-icon text-center">
+        <a href="{{ route('landing.index') }}" class="item-icon text-center tw-flex-1 ">
             <div class=" d-flex justify-content-center m-auto">
                 <img src="{{ asset('img/landing.png') }}" alt="" width="80px">
             </div>
@@ -23,7 +23,7 @@
         </a>
         @endpermission
         @permission('display_aircraft_status')
-        <a href="{{ route('aircraft_status.index') }}" class="item-icon text-center">
+        <a href="{{ route('aircraft_status.index') }}" class="item-icon text-center tw-flex-1 ">
             <div class=" d-flex justify-content-center m-auto">
                 <img src="{{ asset('img/status.png') }}" alt="" width="80px">
             </div>
@@ -31,7 +31,7 @@
         </a>
         @endpermission
         @permission('display_drone_status')
-        <a href="{{ route('dashboard.drone') }}" class="item-icon text-center">
+        <a href="{{ route('dashboard.drone') }}" class="item-icon text-center tw-flex-1 ">
             <div class=" d-flex justify-content-center m-auto">
                 <img src="{{ asset('img/drone.png') }}" alt="" width="80px">
             </div>
@@ -39,7 +39,7 @@
         </a>
         @endpermission
         @permission('display_maintenance')
-        <a href="{{ route('aircraft_maintenance.index') }}" class=" text-center">
+        <a href="{{ route('aircraft_maintenance.index') }}" class="item-icon text-center tw-flex-1 ">
             <div class="-trans d-flex justify-content-center m-auto">
                 <img src="{{ asset('img/maintenance.png') }}" alt="" width="80px">
             </div>
@@ -47,7 +47,7 @@
         </a>
         @endpermission
         @permission('display_readiness')
-        <a href="{{ route('aircrew_readiness.index') }}" class="item-icon text-center">
+        <a href="{{ route('aircrew_readiness.index') }}" class="item-icon text-center tw-flex-1 ">
             <div class=" d-flex justify-content-center m-auto">
                 <img src="{{ asset('img/readiness.png') }}" alt="" width="80px">
             </div>
@@ -55,7 +55,7 @@
         </a>
         @endpermission
         @permission('administrator')
-        <a href="{{ route('users.index') }}" class="item-icon text-center">
+        <a href="{{ route('users.index') }}" class="item-icon text-center tw-flex-1 ">
             <div class=" d-flex justify-content-center m-auto">
                 <img src="{{ asset('img/admin.png') }}" alt="" width="80px">
             </div>

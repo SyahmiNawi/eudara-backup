@@ -112,6 +112,8 @@ crossorigin=""/>
             show: "{{ route('location.show', ':id') }}",
         };
 
+        var img = "{{ asset('img/pin.png') }}"
+
         $().ready(function() {
 
 

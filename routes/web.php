@@ -31,6 +31,7 @@ Route::middleware('log')->group(function () {
         Route::get('profil', 'ProfilController@index')->name('profil.index');
         Route::get('profil/password', 'ProfilController@password')->name('profil.password');
         Route::patch('profil/password', 'ProfilController@updatePassword')->name('profile.password.update');
+        Route::post('/profile/upload', 'ProfilController@upload')->name('profile.upload');
 
         Route::prefix('report')->group(function () {
             Route::post('generate', 'ReportController@generateReport')->name('report.generate');

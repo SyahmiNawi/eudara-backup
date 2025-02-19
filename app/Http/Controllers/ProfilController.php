@@ -29,6 +29,31 @@ class ProfilController extends Controller
     	return view('users.v2.password');
     }
 
+    public function upload(Request $request)
+    {
+        // dd($request->profile_image);
+        $request->validate([
+            'profile_image' => 'required', // Allow only images up to 2MB
+        ]);
+
+
+        $user = \Auth::user();
+
+        // Delete old image if it exists
+        if ($user->profile_image) {
+            \Storage::delete('public/' . $user->profile_image);
+        }
+
+        // Store new image
+        $path = $request->file('profile_image')->store('profile_images', 'public');
+
+        // Update user record
+        $user->profile_path = '/' . $path;
+        $user->save();
+
+        return back()->with('success', 'Profile image updated successfully!');
+    }
+
     function updatePassword(Request $request)
     {
     	$current_password = \Auth::user()->password;
