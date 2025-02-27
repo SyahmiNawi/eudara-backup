@@ -77,7 +77,7 @@
                     <div class="row">
                         @foreach ($statuses as $status)
                             <div class="col-xl-4">
-                                <a href="{{ route('drone_status.show', $status->id) }}">
+                                <a href="{{ route('aircraft_status.show', $status->id) }}">
                                     <div class="card text-center custom-card" style="background-color: #CBDCEB;">
                                         <div class="card-body">
                                             <div class="mb-2">
