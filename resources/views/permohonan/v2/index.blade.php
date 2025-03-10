@@ -35,8 +35,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="permohonanTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="permohonanTable"></div>
                 </div>
                 <div class="agensi-data" data-agensi="{{ json_encode($agensis) }}"></div>
             </div>

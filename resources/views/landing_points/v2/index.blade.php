@@ -35,8 +35,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="landingTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="landingTable"></div>
                 </div>
                 <div class="negeri-data" data-negeri="{{ json_encode($negeris) }}"></div>
                 <div class="daerah-data" data-daerah="{{ json_encode($daerahs) }}"></div>

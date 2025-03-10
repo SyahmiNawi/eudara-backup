@@ -36,8 +36,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="penugasanTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="penugasanTable"></div>
                 </div>
                 <div class="card-footer">
                     <a href="{{ route('maklumbalas.chart', $permohonan->id ) }}"><button class="btn btn-primary">Ringkasan Maklumbalas</button></a>

@@ -31,8 +31,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="pesawatTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="pesawatTable"></div>
                 </div>
             </div>
         </div>

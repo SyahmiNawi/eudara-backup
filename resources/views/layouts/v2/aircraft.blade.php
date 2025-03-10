@@ -6,7 +6,7 @@
      <div class="row">
 
     @foreach ($aircrafts as $aircraft)
-        <div class="col-md-2">
+        <div class="col-md-2 col-sm-4 col-4">
             <div class="tw-mb-5 d-flex align-content-between justify-content-between">
                 <a href="{{ route('drone_status.show', $aircraft->id) }}" class="tw-pl-10 text-white c-pointer set-relative {{ $aircraft->status == 0 ? ' label-success ' :  ($aircraft->status == 2  ? ' label-danger ' : ' label-warning ') }}" style="font-size: 12px">
                     {{ $aircraft->pesawat->nama_pesawat ?? '-' }}

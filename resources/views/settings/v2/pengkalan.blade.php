@@ -31,8 +31,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="pengkalanTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="pengkalanTable"></div>
                 </div>
             </div>
         </div>

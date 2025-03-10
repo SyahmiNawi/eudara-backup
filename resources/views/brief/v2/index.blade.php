@@ -35,8 +35,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="briefTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="briefTable"></div>
                 </div>
             </div>
         </div>

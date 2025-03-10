@@ -35,8 +35,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="penugasanTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="penugasanTable"></div>
                 </div>
                 <div class="card-footer">
                     <a href="{{ route('maklumbalas.chartFull') }}"><button class="btn btn-primary">Ringkasan Keseluruhan

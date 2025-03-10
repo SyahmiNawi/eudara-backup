@@ -2,9 +2,9 @@
     @php
         $drones = App\Models\DroneStatus::with('drone')->get();
     @endphp
-
+    <div class="row">
     @foreach ($drones as $drone)
-        <div class="col-md-2">
+        <div class="col-md-2 col-sm-4 col-4">
             <div class="tw-mb-5 d-flex align-content-between justify-content-between">
                 <a href="{{ route('drone_status.show', $drone->id) }}"
                     class="tw-pl-10 text-white c-pointer set-relative {{ $drone->status == 0 ? ' label-success ' : ($drone->status == 2 ? ' label-danger ' : ' label-warning ') }}"
@@ -16,4 +16,5 @@
             </div>
         </div>
     @endforeach
+    </div>
 </div>

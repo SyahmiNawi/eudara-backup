@@ -30,8 +30,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="userTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="userTable"></div>
                 </div>
                 <div class="jawatan-data" data-jawatan="{{ json_encode($jawatans) }}"></div>
                 <div class="role-data" data-role="{{ json_encode($roles) }}"></div>

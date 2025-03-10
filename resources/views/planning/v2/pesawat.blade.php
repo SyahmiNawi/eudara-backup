@@ -35,8 +35,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="recordTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="recordTable"></div>
                 </div>
             </div>
             <div class="card custom-card">
@@ -52,8 +52,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="record2Table"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="record2Table"></div>
                 </div>
             </div>
         </div>

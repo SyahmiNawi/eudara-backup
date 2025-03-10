@@ -35,8 +35,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="udaraTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="udaraTable"></div>
                 </div>
             </div>
         </div>

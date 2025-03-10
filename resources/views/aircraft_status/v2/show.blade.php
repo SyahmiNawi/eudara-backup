@@ -219,8 +219,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="pesawatTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="pesawatTable"></div>
                 </div>
                 <div class="pesawat-data" data-pesawat="{{ json_encode($pesawats) }}"></div>
             </div>

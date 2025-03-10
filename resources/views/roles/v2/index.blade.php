@@ -30,8 +30,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="roleTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="roleTable"></div>
                 </div>
             </div>
         </div>

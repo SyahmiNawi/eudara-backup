@@ -35,8 +35,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="taskingTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="taskingTable"></div>
                 </div>
                 <div class="pesawat-data" data-pesawat="{{ json_encode($pesawats) }}"></div>
             </div>

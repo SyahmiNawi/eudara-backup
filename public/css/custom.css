@@ -361,3 +361,7 @@ select{
     padding-bottom: 6px !important;
 }
 
+.table-wrapper {
+    overflow-x: auto;
+}
+

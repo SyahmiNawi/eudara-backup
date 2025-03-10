@@ -31,8 +31,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="gredTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="gredTable"></div>
                 </div>
             </div>
         </div>

@@ -209,8 +209,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div id="droneTable"></div>
+                <div class="card-body table-wrapper">
+                    <div style="min-width: 1000px !important" id="droneTable"></div>
                 </div>
                 <div class="drone-data" data-drone="{{ json_encode($drones) }}"></div>
             </div>
