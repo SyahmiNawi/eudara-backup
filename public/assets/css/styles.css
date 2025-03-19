@@ -12714,67 +12714,6 @@ div:where(.swal2-container) input:where(.swal2-input), div:where(.swal2-containe
   content: "";
 }
 
-[data-toggled=icon-overlay-close] .animated-arrow span,
-[data-toggled=close-menu-close] .animated-arrow span,
-[data-toggled=icon-text-close] .animated-arrow span,
-[data-toggled=detached-close] .animated-arrow span,
-[data-toggled=menu-click-closed] .animated-arrow span,
-[data-toggled=menu-hover-closed] .animated-arrow span,
-[data-toggled=icon-click-closed] .animated-arrow span,
-[data-toggled=icon-hover-closed] .animated-arrow span {
-  background-color: transparent;
-  background: none !important;
-}
-[data-toggled=icon-overlay-close] .animated-arrow span:before,
-[data-toggled=close-menu-close] .animated-arrow span:before,
-[data-toggled=icon-text-close] .animated-arrow span:before,
-[data-toggled=detached-close] .animated-arrow span:before,
-[data-toggled=menu-click-closed] .animated-arrow span:before,
-[data-toggled=menu-hover-closed] .animated-arrow span:before,
-[data-toggled=icon-click-closed] .animated-arrow span:before,
-[data-toggled=icon-hover-closed] .animated-arrow span:before {
-  transform: rotate(45deg);
-  -moz-transform: rotate(45deg);
-  -ms-transform: rotate(45deg);
-  -o-transform: rotate(45deg);
-  -webkit-transform: rotate(45deg);
-  bottom: 0px;
-}
-[data-toggled=icon-overlay-close] .animated-arrow span:before,
-[data-toggled=close-menu-close] .animated-arrow span:before,
-[data-toggled=icon-text-close] .animated-arrow span:before,
-[data-toggled=detached-close] .animated-arrow span:before,
-[data-toggled=menu-click-closed] .animated-arrow span:before,
-[data-toggled=menu-hover-closed] .animated-arrow span:before,
-[data-toggled=icon-click-closed] .animated-arrow span:before,
-[data-toggled=icon-hover-closed] .animated-arrow span:before {
-  inset-block-start: -1px;
-}
-[data-toggled=icon-overlay-close] .animated-arrow span:after,
-[data-toggled=close-menu-close] .animated-arrow span:after,
-[data-toggled=icon-text-close] .animated-arrow span:after,
-[data-toggled=detached-close] .animated-arrow span:after,
-[data-toggled=menu-click-closed] .animated-arrow span:after,
-[data-toggled=menu-hover-closed] .animated-arrow span:after,
-[data-toggled=icon-click-closed] .animated-arrow span:after,
-[data-toggled=icon-hover-closed] .animated-arrow span:after {
-  transform: rotate(-45deg);
-  -moz-transform: rotate(-45deg);
-  -ms-transform: rotate(-45deg);
-  -o-transform: rotate(-45deg);
-  -webkit-transform: rotate(-45deg);
-}
-[data-toggled=icon-overlay-close] .animated-arrow span:after,
-[data-toggled=close-menu-close] .animated-arrow span:after,
-[data-toggled=icon-text-close] .animated-arrow span:after,
-[data-toggled=detached-close] .animated-arrow span:after,
-[data-toggled=menu-click-closed] .animated-arrow span:after,
-[data-toggled=menu-hover-closed] .animated-arrow span:after,
-[data-toggled=icon-click-closed] .animated-arrow span:after,
-[data-toggled=icon-hover-closed] .animated-arrow span:after {
-  width: 1.0625rem;
-  inset-block-start: -1px;
-}
 
 /* End::toggle */
 /* Start::header notification dropdown */

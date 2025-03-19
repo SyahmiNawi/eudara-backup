@@ -306,6 +306,8 @@ select{
   .main-panel-public {
     width: 100% !important;
   }
+
+
 }
 
 .sidebar-flex {
@@ -363,5 +365,15 @@ select{
 
 .table-wrapper {
     overflow-x: auto;
+}
+
+.show-md-down {
+    display: none;
+}
+
+@media only screen and (max-width: 990px) {
+    .show-md-down {
+        display: block;
+    }
 }
 

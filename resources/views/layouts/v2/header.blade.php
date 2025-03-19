@@ -10,7 +10,7 @@
             <div class="header-element">
                 <div class="horizontal-logo">
                     <a href="{{ route('dashboard') }}" class="header-logo">
-                        Sistem eUdara
+                        {{-- <span class="tw-hidden">Sistem eUdara</span> --}}
                     </a>
                 </div>
             </div>
@@ -25,6 +25,10 @@
             <!-- End::header-element -->
         </div>
         <!-- End::header-content-left -->
+
+        <div class="header-content-center tw-justify-center tw-items-center tw-flex">
+            <span class="show-md-down">Sistem eUdara</span>
+        </div>
 
         <!-- Start::header-content-right -->
         <div class="header-content-right">

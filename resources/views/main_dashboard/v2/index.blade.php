@@ -6,69 +6,78 @@
 
 @section('page')
     @include('layouts.v2.aircraft')
-    <div class="tw-grid tw-grid-cols-7 tw-gap-4 tw-sm:grid-cols-2 tw-w-full tw-mb-5">
-        @permission('papar_permohonan')
-        <a href="{{ route('dashboard.index') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center">
-            <div class="tw-flex tw-justify-center tw-m-auto">
-                <img src="{{ asset('img/permohonan.png') }}" alt="" width="80px">
-            </div>
-            <p class="tw-mt-2">Permohonan Pesawat</p>
-        </a>
-        @endpermission
+    <div class="tw-w-full tw-overflow-x-auto">
+        <div class="tw-grid tw-grid-cols-7 tw-gap-4 tw-sm:grid-cols-2 tw-mb-5 tw-min-w-[850px]">
+            @permission('papar_permohonan')
+            <a href="{{ route('dashboard.index') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center tw-mt-24 tw-min-w-40">
+                <span class="tw-relative">Permohonan Pesawat
+                    <div class="tw-flex tw-justify-center tw-m-auto tw-absolute tw--top-20 tw-right-[calc(50%-40px)]">
+                        <img src="{{ asset('img/permohonan.png') }}" alt="" width="80px">
+                    </div>
+                </span>
+            </a>
+            @endpermission
 
-        @permission('display_landing')
-        <a href="{{ route('landing.index') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center">
-            <div class="tw-flex tw-justify-center tw-m-auto">
-                <img src="{{ asset('img/landing.png') }}" alt="" width="80px">
-            </div>
-            <p class="tw-mt-2">Landing Point</p>
-        </a>
-        @endpermission
+            @permission('display_landing')
+            <a href="{{ route('landing.index') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center tw-mt-24 tw-min-w-40">
+                <span class="tw-relative">Landing Point
+                    <div class="tw-flex tw-justify-center tw-m-auto tw-absolute tw--top-20 tw-right-[calc(50%-40px)]">
+                        <img src="{{ asset('img/landing.png') }}" alt="" width="80px">
+                    </div>
+                </span>
+            </a>
+            @endpermission
 
-        @permission('display_aircraft_status')
-        <a href="{{ route('aircraft_status.index') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center">
-            <div class="tw-flex tw-justify-center tw-m-auto">
-                <img src="{{ asset('img/status.png') }}" alt="" width="80px">
-            </div>
-            <p class="tw-mt-2">Aircraft Status</p>
-        </a>
-        @endpermission
+            @permission('display_aircraft_status')
+            <a href="{{ route('aircraft_status.index') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center tw-mt-24 tw-min-w-40">
+                <span class="tw-relative">Aircraft Status
+                    <div class="tw-flex tw-justify-center tw-m-auto tw-absolute tw--top-20 tw-right-[calc(50%-40px)]">
+                        <img src="{{ asset('img/status.png') }}" alt="" width="80px">
+                    </div>
+                </span>
+            </a>
+            @endpermission
 
-        @permission('display_drone_status')
-        <a href="{{ route('dashboard.drone') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center">
-            <div class="tw-flex tw-justify-center tw-m-auto">
-                <img src="{{ asset('img/drone.png') }}" alt="" width="80px">
-            </div>
-            <p class="tw-mt-2">Drone</p>
-        </a>
-        @endpermission
+            @permission('display_drone_status')
+            <a href="{{ route('dashboard.drone') }}"  class="item-icon text-center tw-flex tw-flex-col tw-items-center tw-mt-24 tw-min-w-40">
+                <span class="tw-relative">Drone Status
+                    <div class="tw-flex tw-justify-center tw-m-auto tw-absolute tw--top-20 tw-right-[calc(50%-40px)]">
+                        <img src="{{ asset('img/drone.png') }}" alt="" width="80px">
+                    </div>
+                </span>
+            </a>
+            @endpermission
 
-        @permission('display_maintenance')
-        <a href="{{ route('aircraft_maintenance.index') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center">
-            <div class="tw-flex tw-justify-center tw-m-auto">
-                <img src="{{ asset('img/maintenance.png') }}" alt="" width="80px">
-            </div>
-            <p class="tw-mt-2">Aircraft Maintenance Activity</p>
-        </a>
-        @endpermission
+            @permission('display_maintenance')
+            <a href="{{ route('aircraft_maintenance.index') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center tw-mt-24 tw-min-w-40">
+                <span class="tw-relative">Aircraft Maintenance Activity
+                    <div class="tw-flex tw-justify-center tw-m-auto tw-absolute tw--top-20 tw-right-[calc(50%-40px)]">
+                        <img src="{{ asset('img/maintenance.png') }}" alt="" width="80px">
+                    </div>
+                </span>
+            </a>
+            @endpermission
 
-        @permission('display_readiness')
-        <a href="{{ route('aircrew_readiness.index') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center">
-            <div class="tw-flex tw-justify-center tw-m-auto">
-                <img src="{{ asset('img/readiness.png') }}" alt="" width="80px">
-            </div>
-            <p class="tw-mt-2">Aircrew Readiness</p>
-        </a>
-        @endpermission
+            @permission('display_readiness')
+            <a href="{{ route('aircrew_readiness.index') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center tw-mt-24 tw-min-w-40">
+                <span class="tw-relative">Aircrew Readiness
+                    <div class="tw-flex tw-justify-center tw-m-auto tw-absolute tw--top-20 tw-right-[calc(50%-40px)]">
+                        <img src="{{ asset('img/readiness.png') }}" alt="" width="80px">
+                    </div>
+                </span>
+            </a>
+            @endpermission
 
-        @permission('administrator')
-        <a href="{{ route('users.index') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center">
-            <div class="tw-flex tw-justify-center tw-m-auto">
-                <img src="{{ asset('img/admin.png') }}" alt="" width="80px">
-            </div>
-            <p class="tw-mt-2">Administration</p>
-        </a>
-        @endpermission
+            @permission('administrator')
+            <a href="{{ route('users.index') }}" class="item-icon text-center tw-flex tw-flex-col tw-items-center tw-mt-24 tw-min-w-40">
+                <span class="tw-relative">Administration
+                    <div class="tw-flex tw-justify-center tw-m-auto tw-absolute tw--top-20 tw-right-[calc(50%-40px)]">
+                        <img src="{{ asset('img/admin.png') }}" alt="" width="80px">
+                    </div>
+                </span>
+            </a>
+            @endpermission
+        </div>
     </div>
 
     <div class="row">
