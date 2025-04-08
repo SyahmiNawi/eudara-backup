@@ -1,9 +1,9 @@
-<div class="tw-m-5 d-flex align-content-between justify-content-between tw-mb-10">
+<div class="tw-m-5 d-flex align-content-between justify-content-between tw-mb-5">
 
     @php
         $aircrafts = App\Models\AircraftStatus::with('pesawat')->get();
     @endphp
-    <div class="tw-w-full tw-min-w-full tw-overflow-x-auto tw-whitespace-nowrap">
+    <div class="tw-w-full tw-min-w-full tw-overflow-x-auto tw-whitespace-nowrap tw-mt-5">
         @foreach ($aircrafts as $aircraft)
             <div class="mx-3 tw-inline-block mt-3">
                 <div class="tw-mb-5 d-flex align-content-between justify-content-between">
