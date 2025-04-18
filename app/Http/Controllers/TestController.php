@@ -25,42 +25,42 @@ class TestController extends Controller
     public function index()
     {
 
-        $pengkalan = Pengkalan::where('id',1)->first();
-        return $pengkalan;
-        $kpgou = User::withRole('ketua_pgou')->get();
-        return $kpgou;
-        $user = Auth::user();
-        dd($user->hasRole('superadmin'));
-        $mission_brief = $this->data->getQuery()->where('id', 20)->with('crew.user.roles')->first();
-        $kategoris = $this->role->getQuery()->whereIn('id',[16,17,18,19])->get();
+        // $pengkalan = Pengkalan::where('id',1)->first();
+        // return $pengkalan;
+        // $kpgou = User::withRole('ketua_pgou')->get();
+        // return $kpgou;
+        // $user = Auth::user();
+        // // dd($user->hasRole('superadmin'));
+        // $mission_brief = $this->data->getQuery()->where('id', 20)->with('crew.user.roles')->first();
+        // $kategoris = $this->role->getQuery()->whereIn('id',[16,17,18,19])->get();
 
-        $role_array = [];
-        foreach ($kategoris as $key => $value) {
-            array_push($role_array,$value->name);
-        }
+        // $role_array = [];
+        // foreach ($kategoris as $key => $value) {
+        //     array_push($role_array,$value->name);
+        // }
 
-        foreach($mission_brief->crew as $key => $crew) {
-            $user_role = '';
-            foreach($crew->user->roles as $key => $role){
-                if(in_array($role->name, $role_array)) $user_role = $role->name;
-            }
-            return $user_role;
-        }
+        // foreach($mission_brief->crew as $key => $crew) {
+        //     $user_role = '';
+        //     foreach($crew->user->roles as $key => $role){
+        //         if(in_array($role->name, $role_array)) $user_role = $role->name;
+        //     }
+        //     return $user_role;
+        // }
 
-        return $kategoris;
-        return $mission_brief;
+        // return $kategoris;
+        // return $mission_brief;
 
-        $user = Auth::user();
-        $data = [];
-        $mission_brief = BriefRepository::getQuery()->where('id', 23)->with('crew.user.roles')->first();
-        return $mission_brief;
-        foreach ($user->roles as $key => $value) {
-            array_push($data,$value->name);
-        }
-        if(in_array("superadminx", $data)) return 'found pgou';
-        else return 'not found';
+        // $user = Auth::user();
+        // $data = [];
+        // $mission_brief = BriefRepository::getQuery()->where('id', 23)->with('crew.user.roles')->first();
+        // return $mission_brief;
+        // foreach ($user->roles as $key => $value) {
+        //     array_push($data,$value->name);
+        // }
+        // if(in_array("superadminx", $data)) return 'found pgou';
+        // else return 'not found';
 
-        return $data;
+        // return $data;
 
     	return view('tester.index');
     }
