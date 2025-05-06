@@ -9,7 +9,7 @@
             <li class="nav-item {{ request()->is('/') ? 'active' : '' }}">
                 <a class="nav-link" href="#" id="sidebar_back_button">
                     <i class="material-icons">arrow_back</i>
-                    <p>Kembali x</p>
+                    <p>Kembali</p>
                 </a>
             </li>
             @permission('dashboard')
