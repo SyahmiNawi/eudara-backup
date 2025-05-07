@@ -31,7 +31,7 @@
                             @csrf
                         <div
                             class="tw-relative tw-w-32 tw-h-32 tw-rounded-full tw-overflow-hidden tw-border tw-border-gray-300">
-                            <img id="profilePreview" src="{{ auth()->user()->profile_path ?? asset('default-avatar.png') }}"
+                            <img id="profilePreview" src="{{ '/storage' . auth()->user()->profile_path ?? asset('default-avatar.png') }}"
                                class="tw-w-full tw-h-full tw-object-cover">
                             <label for="profileImage"
                                 class="tw-absolute tw-bottom-0 tw-left-0 tw-right-0 tw-bg-black/50 tw-text-white tw-text-sm tw-text-center tw-py-1 tw-cursor-pointer">
