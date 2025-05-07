@@ -57,7 +57,7 @@
                 <a href="javascript:void(0);" class="header-link dropdown-toggle" id="mainHeaderProfile" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                     <div>
                         <div class="me-sm-2 me-0">
-                            <img src="{{ auth()->user()->profile_path }}" alt="img" class="rounded-circle tw-bg-white tw-w-8 tw-h-8">
+                            <img src="{{ '/storage' . auth()->user()->profile_path }}" alt="img" class="rounded-circle tw-bg-white tw-w-8 tw-h-8">
                         </div>
                     </div>
                 </a>
