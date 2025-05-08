@@ -15,7 +15,7 @@
 
 @section('page')
     @php
-        if (isset($permohonan)) {
+        if (isset($penugasan_pesawat)) {
             $breadcrumbs = [
                 [
                     'name' => 'List',

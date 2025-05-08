@@ -368,7 +368,7 @@ class PermohonanController extends Controller
 
         $agensis = $this->agensi->getSelectionField();
         $negeris = $this->negeri->getSelectionField();
-        return view('permohonan.form', compact('agensis', 'negeris', 'permohonan'));
+        return view('permohonan.v2.form', compact('agensis', 'negeris', 'permohonan'));
         return $permohonan;
     }
 

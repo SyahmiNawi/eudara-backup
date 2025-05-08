@@ -32,7 +32,7 @@ class PenumpangController extends Controller
         $permohonan = $this->permohonan->getQuery()->where('id', $request->route('id'))->with('penugasan')->first();
 
 
-        return view('passangers.index', compact('permohonan'));
+        return view('passangers.v2.index', compact('permohonan'));
     }
 
     /**
