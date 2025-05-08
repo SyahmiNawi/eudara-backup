@@ -66,7 +66,7 @@
                 {{ method_field('PATCH') }}
             @else
                 {!! Form::open([
-                    'url' => route('penugasan_pesawat.store'),
+                    'url' => route('penugasan_pesawat.store', $id),
                     'class' => 'form form-need-loading',
                     'enctype' => 'multipart/form-penugasan_pesawat',
                 ]) !!}
