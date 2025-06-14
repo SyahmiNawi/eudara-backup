@@ -91,12 +91,16 @@ class LaporanUdaraController extends Controller
      */
     public function store(Request $request)
     {
-        $laporan_udara = $this->udara->create($request->all());
+        // get id from route
+        $brief_id = $request->route('id');
+        $input = $request->all();
+        $input['mission_brief_id'] = $brief_id;
+
+        $laporan_udara = $this->udara->create($input);
 
         $brief = $this->brief->getQuery()->where('id', $laporan_udara->mission_brief_id)->with('crew', 'tugas_pesawat.pegawai', 'tugas_pesawat.penugasan_pesawat.permohonan', 'tugas_pesawat.pesawat')->first();
 
-
-        $pic = $brief->tugas_pesawat->pegawai->id;
+        $pic = $brief->tugas_pesawat->pegawai->id ?? null;
 
         foreach ($brief->crew as $key => $crew) {
             if($pic != $crew->id)
