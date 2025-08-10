@@ -61,14 +61,14 @@
                 {!! Form::model($penugasan_pesawat, [
                     'url' => route('penugasan_pesawat.update', $penugasan_pesawat->id),
                     'class' => 'form form-need-loading',
-                    'enctype' => 'multipart/form-penugasan_pesawat',
+                    'enctype' => 'multipart/form-data',
                 ]) !!}
                 {{ method_field('PATCH') }}
             @else
                 {!! Form::open([
                     'url' => route('penugasan_pesawat.store', $id),
                     'class' => 'form form-need-loading',
-                    'enctype' => 'multipart/form-penugasan_pesawat',
+                    'enctype' => 'multipart/form-data',
                 ]) !!}
             @endif
                 <div class="card-header tw-w-full">

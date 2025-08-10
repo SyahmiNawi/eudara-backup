@@ -40,7 +40,7 @@
 
             @permission('display_drone_status')
             <a href="{{ route('dashboard.drone') }}"  class="item-icon text-center tw-flex tw-flex-col tw-items-center tw-mt-24 tw-min-w-40">
-                <span class="tw-relative">Drone Status
+                <span class="tw-relative">Drone
                     <div class="tw-flex tw-justify-center tw-m-auto tw-absolute tw--top-20 tw-right-[calc(50%-40px)]">
                         <img src="{{ asset('img/drone.png') }}" alt="" width="80px">
                     </div>

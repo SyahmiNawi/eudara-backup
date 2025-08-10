@@ -66,14 +66,14 @@
                 {!! Form::model($brief, [
                     'url' => route('mission_brief.update', $brief->id),
                     'class' => 'form form-need-loading',
-                    'enctype' => 'multipart/form-mission_brief',
+                    'enctype' => 'multipart/form-data',
                 ]) !!}
                 {{ method_field('PATCH') }}
             @else
                 {!! Form::open([
                     'url' => route('mission_brief.store'),
                     'class' => 'form form-need-loading',
-                    'enctype' => 'multipart/form-mission_brief',
+                    'enctype' => 'multipart/form-data',
                 ]) !!}
             @endif
                 <div class="card-header tw-w-full">
