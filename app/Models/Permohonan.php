@@ -149,7 +149,21 @@ class Permohonan extends Model
             $no = (string)$this->id;
         }
 
-        return \Carbon\Carbon::parse($this->created_at)->format('Y/m') . '/' . $this->penugasan[0]->kod_penugasan . '/' . $no;
+        if ($this->created_at) {
+            $tarikh = \Carbon\Carbon::parse($this->created_at)->format('Y/m');
+        } else {
+            $tarikh = \Carbon\Carbon::now()->format('Y/m');
+        }
+
+        $penugasan = $this->penugasan->first();
+
+        if ($penugasan) {
+            $kodPenugasan = $penugasan->kod_penugasan;
+        } else {
+            $kodPenugasan = 'TIADA'; // fallback if no relation
+        }
+
+        return $tarikh . '/' . $kodPenugasan . '/' . $no;
     }
 
     public function getYearAttribute($value = '')
